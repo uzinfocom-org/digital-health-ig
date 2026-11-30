@@ -205,6 +205,7 @@ class CheckConcepts(unittest.TestCase):
         code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "display": "Yiring"}, {"code": "a2", "display": "Yiring"}]))
         self.assertEqual(code, 0)
         self.assertEqual(len(self.findings(out)), 1)
+        self.assertIn("Checked 1 CodeSystem(s): 0 error(s), 1 warning(s).", out)
 
     def test_2_4_per_language(self):
         code, out, _ = self.run_on(original("a-cs", [
@@ -289,7 +290,9 @@ class CheckConcepts(unittest.TestCase):
 
     def test_2_8_checks_designations(self):
         code, out, _ = self.run_on(original("a-cs", [
-            {"code": "a1", "display": "Birinchi", "designation": [dg("ru", "Первый  раз")]}]))
+            {"code": "a1", "display": "Birinchi", "designation": [dg("ru", "Первый  раз")]},
+            {"code": "a2", "display": "Ikkinchi", "designation": [dg("ru", "Кот-д`Ивуар")]}]))
+        self.assertEqual(self.findings(out), ["error 2.8 #a1: designation (ru): double space: 'Первый  раз'"])
         self.assertIn("error 2.8 #a1: designation (ru): double space: 'Первый  раз'", self.findings(out))
 
     def test_2_8_skips_definitions(self):
