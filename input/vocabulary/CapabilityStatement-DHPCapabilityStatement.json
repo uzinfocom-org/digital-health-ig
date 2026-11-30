@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-25T10:53:07+00:00",
+  "date": "2026-11-30T08:55:45+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -106,27 +106,27 @@
               "type": "string"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='composed-of').resource",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='composed-of').resource\nsubtype: canonical",
               "name": "composed-of",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='depends-on').resource | ActivityDefinition.library",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='depends-on').resource | ActivityDefinition.library\nsubtype: canonical",
               "name": "depends-on",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='derived-from').resource",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='predecessor').resource",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='successor').resource",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='successor').resource\nsubtype: canonical",
               "name": "successor",
               "type": "reference"
             },
@@ -1062,7 +1062,7 @@
           "type": "CarePlan"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -1102,7 +1102,7 @@
               "type": "date"
             },
             {
-              "documentation": "expression: Claim.encounter",
+              "documentation": "expression: Claim.encounter | Claim.item.encounter",
               "name": "encounter",
               "type": "reference"
             },
@@ -1142,6 +1142,16 @@
               "type": "reference"
             },
             {
+              "documentation": "expression: Claim.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Claim.patient",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
               "documentation": "expression: Claim.payee.party",
               "name": "payee",
               "type": "reference"
@@ -1165,21 +1175,6 @@
               "documentation": "expression: Claim.status\nsubtype: code",
               "name": "status",
               "type": "token"
-            },
-            {
-              "documentation": "expression: Claim.subject | Claim.item.subject",
-              "name": "subject",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: Claim.subject.where(reference.contains('/Group')) |\n\t\t Claim.item.subject.where(reference.contains('/Group'))",
-              "name": "group",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: Claim.subject.where(reference.contains('/Patient')) |\n\t\t Claim.item.subject.where(reference.contains('/Patient'))",
-              "name": "patient",
-              "type": "reference"
             },
             {
               "documentation": "expression: Claim.use\nsubtype: code",
@@ -1235,7 +1230,7 @@
           "type": "Claim"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -1290,6 +1285,16 @@
               "type": "token"
             },
             {
+              "documentation": "expression: ClaimResponse.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ClaimResponse.patient",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
               "documentation": "expression: ClaimResponse.payment.date\nsubtype: date",
               "name": "payment-date",
               "type": "date"
@@ -1308,21 +1313,6 @@
               "documentation": "expression: ClaimResponse.status\nsubtype: code",
               "name": "status",
               "type": "token"
-            },
-            {
-              "documentation": "expression: ClaimResponse.subject | ClaimResponse.addItem.subject",
-              "name": "subject",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: ClaimResponse.subject.where(reference.contains('/Group')) |\n\t\t ClaimResponse.addItem.subject.where(reference.contains('/Group'))",
-              "name": "group",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: ClaimResponse.subject.where(reference.contains('/Patient')) |\n\t\t ClaimResponse.addItem.subject.where(reference.contains('/Patient'))",
-              "name": "patient",
-              "type": "reference"
             },
             {
               "documentation": "expression: ClaimResponse.use\nsubtype: code",
@@ -1378,7 +1368,7 @@
           "type": "ClaimResponse"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -1478,12 +1468,12 @@
               "type": "string"
             },
             {
-              "documentation": "expression: CodeSystem.relatedArtifact.where(type='derived-from').resource\n(Any)",
+              "documentation": "expression: CodeSystem.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: CodeSystem.relatedArtifact.where(type='predecessor').resource\n(Any)",
+              "documentation": "expression: CodeSystem.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
@@ -1493,7 +1483,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: CodeSystem.supplements\n(CodeSystem)",
+              "documentation": "expression: CodeSystem.supplements\nsubtype: canonical",
               "name": "supplements",
               "type": "reference"
             },
@@ -1911,7 +1901,7 @@
           "type": "Composition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -1943,7 +1933,7 @@
           ],
           "searchParam": [
             {
-              "documentation": "expression: (ConceptMap.sourceScope as canonical)\n(ValueSet)",
+              "documentation": "expression: (ConceptMap.sourceScope as canonical)\nsubtype: canonical",
               "name": "source-scope",
               "type": "reference"
             },
@@ -1953,7 +1943,7 @@
               "type": "uri"
             },
             {
-              "documentation": "expression: (ConceptMap.targetScope as canonical)\n(ValueSet)",
+              "documentation": "expression: (ConceptMap.targetScope as canonical)\nsubtype: canonical",
               "name": "target-scope",
               "type": "reference"
             },
@@ -1998,17 +1988,17 @@
               "type": "token"
             },
             {
-              "documentation": "expression: ConceptMap.group.source\n(CodeSystem)",
+              "documentation": "expression: ConceptMap.group.source\nsubtype: canonical",
               "name": "source-group-system",
               "type": "reference"
             },
             {
-              "documentation": "expression: ConceptMap.group.target\n(CodeSystem)",
+              "documentation": "expression: ConceptMap.group.target\nsubtype: canonical",
               "name": "target-group-system",
               "type": "reference"
             },
             {
-              "documentation": "expression: ConceptMap.group.unmapped.otherMap\n(ConceptMap)",
+              "documentation": "expression: ConceptMap.group.unmapped.otherMap\nsubtype: canonical",
               "name": "other-map",
               "type": "reference"
             },
@@ -2038,12 +2028,12 @@
               "type": "string"
             },
             {
-              "documentation": "expression: ConceptMap.relatedArtifact.where(type='derived-from').resource\n(Any)",
+              "documentation": "expression: ConceptMap.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: ConceptMap.relatedArtifact.where(type='predecessor').resource\n(Any)",
+              "documentation": "expression: ConceptMap.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
@@ -2134,7 +2124,7 @@
           "type": "ConceptMap"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -2340,7 +2330,7 @@
           "type": "Condition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -2430,7 +2420,7 @@
               "type": "reference"
             },
             {
-              "documentation": "expression: Coverage.subscriberId\nsubtype: string",
+              "documentation": "expression: Coverage.subscriberId\nsubtype: Identifier",
               "name": "subscriberid",
               "type": "token"
             },
@@ -2684,249 +2674,6 @@
           ],
           "searchParam": [
             {
-              "documentation": "expression: (DocumentReference.content.profile.value.ofType(Coding))\nsubtype: Coding",
-              "name": "format-code",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: (DocumentReference.content.profile.value.ofType(canonical))",
-              "name": "format-canonical",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: (DocumentReference.content.profile.value.ofType(uri))",
-              "name": "format-uri",
-              "type": "uri"
-            },
-            {
-              "documentation": "expression: DocumentReference.attester.party",
-              "name": "attester",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.author",
-              "name": "author",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.basedOn",
-              "name": "based-on",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.bodySite.concept\nsubtype: CodeableConcept",
-              "name": "bodysite",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.bodySite.reference",
-              "name": "bodysite-reference",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.category\nsubtype: CodeableConcept",
-              "name": "category",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.content.attachment.contentType\nsubtype: code",
-              "name": "contenttype",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.content.attachment.creation\nsubtype: dateTime",
-              "name": "creation",
-              "type": "date"
-            },
-            {
-              "documentation": "expression: DocumentReference.content.attachment.language\nsubtype: code",
-              "name": "language",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.content.attachment.url",
-              "name": "location",
-              "type": "uri"
-            },
-            {
-              "documentation": "expression: DocumentReference.context",
-              "name": "context",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.custodian",
-              "name": "custodian",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.date\nsubtype: instant",
-              "name": "date",
-              "type": "date"
-            },
-            {
-              "documentation": "expression: DocumentReference.description",
-              "name": "description",
-              "type": "string"
-            },
-            {
-              "documentation": "expression: DocumentReference.docStatus\nsubtype: code",
-              "name": "doc-status",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.event.concept\nsubtype: CodeableConcept",
-              "name": "event-code",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.event.reference",
-              "name": "event-reference",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.facilityType\nsubtype: CodeableConcept",
-              "name": "facility",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.identifier\nsubtype: Identifier",
-              "name": "identifier",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.modality\nsubtype: CodeableConcept",
-              "name": "modality",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.period\nsubtype: period",
-              "name": "period",
-              "type": "date"
-            },
-            {
-              "documentation": "expression: DocumentReference.practiceSetting\nsubtype: CodeableConcept",
-              "name": "setting",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.relatesTo.code\nsubtype: code",
-              "name": "relation",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.relatesTo.target",
-              "name": "relatesto",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.securityLabel\nsubtype: CodeableConcept",
-              "name": "security-label",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.status\nsubtype: code",
-              "name": "status",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.subject",
-              "name": "subject",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.subject.where(reference.contains('Patient/'))",
-              "name": "patient",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: DocumentReference.type\nsubtype: CodeableConcept",
-              "name": "type",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: DocumentReference.version",
-              "name": "version",
-              "type": "string"
-            },
-            {
-              "documentation": "expression: Resource.id\nsubtype: id",
-              "name": "_id",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
-              "name": "_lastUpdated",
-              "type": "date"
-            },
-            {
-              "documentation": "expression: Resource.meta.profile",
-              "name": "_profile",
-              "type": "reference"
-            },
-            {
-              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
-              "name": "_security",
-              "type": "token"
-            },
-            {
-              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
-              "name": "_tag",
-              "type": "token"
-            },
-            {
-              "name": "_has",
-              "type": "special"
-            },
-            {
-              "name": "_include",
-              "type": "special"
-            },
-            {
-              "name": "_include:iterate",
-              "type": "special"
-            },
-            {
-              "name": "_revinclude",
-              "type": "special"
-            },
-            {
-              "name": "_revinclude:iterate",
-              "type": "special"
-            }
-          ],
-          "type": "DocumentReference"
-        },
-        {
-          "conditionalCreate": false,
-          "conditionalDelete": "not-supported",
-          "conditionalPatch": false,
-          "conditionalRead": "not-supported",
-          "conditionalUpdate": false,
-          "interaction": [
-            {
-              "code": "create"
-            },
-            {
-              "code": "delete"
-            },
-            {
-              "code": "history-instance"
-            },
-            {
-              "code": "read"
-            },
-            {
-              "code": "search-type"
-            },
-            {
-              "code": "update"
-            },
-            {
-              "code": "vread"
-            }
-          ],
-          "searchParam": [
-            {
               "documentation": "expression: Encounter.account",
               "name": "account",
               "type": "reference"
@@ -3113,7 +2860,7 @@
           "type": "Encounter"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -3786,11 +3533,6 @@
               "type": "token"
             },
             {
-              "documentation": "expression: HealthcareService.code\nsubtype: CodeableConcept",
-              "name": "program",
-              "type": "token"
-            },
-            {
               "documentation": "expression: HealthcareService.communication\nsubtype: CodeableConcept",
               "name": "communication",
               "type": "token"
@@ -4323,7 +4065,7 @@
           "type": "ImmunizationRecommendation"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -4348,6 +4090,26 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "expression: InventoryItem.code\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryItem.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryItem.instance.subject",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: InventoryItem.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
             {
               "documentation": "expression: Resource.id\nsubtype: id",
               "name": "_id",
@@ -4397,7 +4159,7 @@
           "type": "InventoryItem"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -4432,7 +4194,7 @@
               "type": "reference"
             },
             {
-              "documentation": "expression: Invoice.creation\nsubtype: dateTime",
+              "documentation": "expression: Invoice.date | Invoice.creation\nsubtype: dateTime",
               "name": "date",
               "type": "date"
             },
@@ -4472,7 +4234,7 @@
               "type": "reference"
             },
             {
-              "documentation": "expression: Invoice.subject.where(reference.contains('/Patient'))",
+              "documentation": "expression: Invoice.subject.where(reference.contains('Patient/'))",
               "name": "patient",
               "type": "reference"
             },
@@ -5062,7 +4824,7 @@
           "type": "Measure"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -5185,7 +4947,7 @@
           "type": "Medication"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -5552,6 +5314,11 @@
               "type": "date"
             },
             {
+              "documentation": "expression: MedicationRequest.dosageInstruction.timing.event | (MedicationRequest.dosageInstruction.timing.repeat.bounds.ofType(Period))\nsubtype: period",
+              "name": "combo-date",
+              "type": "date"
+            },
+            {
               "documentation": "expression: MedicationRequest.encounter",
               "name": "encounter",
               "type": "reference"
@@ -5665,7 +5432,7 @@
           "type": "MedicationRequest"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -5751,12 +5518,12 @@
               "type": "string"
             },
             {
-              "documentation": "expression: NamingSystem.relatedArtifact.where(type='derived-from').resource\n(Any)",
+              "documentation": "expression: NamingSystem.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: NamingSystem.relatedArtifact.where(type='predecessor').resource\n(Any)",
+              "documentation": "expression: NamingSystem.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
@@ -5867,7 +5634,7 @@
           "type": "NamingSystem"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -6252,7 +6019,7 @@
           "type": "ObservationDefinition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -6288,7 +6055,7 @@
               "type": "quantity"
             },
             {
-              "documentation": "expression: OperationDefinition.base",
+              "documentation": "expression: OperationDefinition.base\nsubtype: canonical",
               "name": "base",
               "type": "reference"
             },
@@ -6313,7 +6080,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: OperationDefinition.inputProfile",
+              "documentation": "expression: OperationDefinition.inputProfile\nsubtype: canonical",
               "name": "input-profile",
               "type": "reference"
             },
@@ -6338,7 +6105,7 @@
               "type": "string"
             },
             {
-              "documentation": "expression: OperationDefinition.outputProfile",
+              "documentation": "expression: OperationDefinition.outputProfile\nsubtype: canonical",
               "name": "output-profile",
               "type": "reference"
             },
@@ -6586,7 +6353,7 @@
           "type": "Organization"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -6639,11 +6406,6 @@
               "type": "token"
             },
             {
-              "documentation": "expression: Patient.address",
-              "name": "address",
-              "type": "string"
-            },
-            {
               "documentation": "expression: Patient.address.city",
               "name": "address-city",
               "type": "string"
@@ -6651,6 +6413,11 @@
             {
               "documentation": "expression: Patient.address.country",
               "name": "address-country",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Patient.address.line | Patient.address.city | Patient.address.district | Patient.address.state | Patient.address.postalCode | Patient.address.country | Patient.address.text",
+              "name": "address",
               "type": "string"
             },
             {
@@ -6714,18 +6481,18 @@
               "type": "reference"
             },
             {
-              "documentation": "expression: Patient.name",
+              "documentation": "expression: Patient.name.family",
+              "name": "family",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Patient.name.family | Patient.name.given | Patient.name.prefix | Patient.name.suffix | Patient.name.text",
               "name": "name",
               "type": "string"
             },
             {
-              "documentation": "expression: Patient.name",
+              "documentation": "expression: Patient.name.family | Patient.name.given | Patient.name.prefix | Patient.name.suffix | Patient.name.text",
               "name": "phonetic",
-              "type": "string"
-            },
-            {
-              "documentation": "expression: Patient.name.family",
-              "name": "family",
               "type": "string"
             },
             {
@@ -6739,12 +6506,12 @@
               "type": "token"
             },
             {
-              "documentation": "expression: Patient.telecom.where(system='email')\nsubtype: string",
+              "documentation": "expression: Patient.telecom.where(system='email')\nsubtype: ContactPoint",
               "name": "email",
               "type": "token"
             },
             {
-              "documentation": "expression: Patient.telecom.where(system='phone')\nsubtype: string",
+              "documentation": "expression: Patient.telecom.where(system='phone')\nsubtype: ContactPoint",
               "name": "phone",
               "type": "token"
             },
@@ -6800,7 +6567,7 @@
           "type": "Patient"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -6913,7 +6680,7 @@
           "type": "PaymentNotice"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -7041,7 +6808,7 @@
           "type": "PaymentReconciliation"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -7256,7 +7023,7 @@
               "type": "quantity"
             },
             {
-              "documentation": "expression: PlanDefinition.action.definition.ofType(canonical) | PlanDefinition.action.definition.ofType(uri)",
+              "documentation": "expression: PlanDefinition.action.definition.ofType(canonical) | PlanDefinition.action.definition.ofType(uri)\nsubtype: canonical",
               "name": "definition",
               "type": "reference"
             },
@@ -7296,27 +7063,27 @@
               "type": "string"
             },
             {
-              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='composed-of').resource",
+              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='composed-of').resource\nsubtype: canonical",
               "name": "composed-of",
               "type": "reference"
             },
             {
-              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='depends-on').resource | PlanDefinition.library",
+              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='depends-on').resource | PlanDefinition.library\nsubtype: canonical",
               "name": "depends-on",
               "type": "reference"
             },
             {
-              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='derived-from').resource",
+              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='predecessor').resource",
+              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
             {
-              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='successor').resource",
+              "documentation": "expression: PlanDefinition.relatedArtifact.where(type='successor').resource\nsubtype: canonical",
               "name": "successor",
               "type": "reference"
             },
@@ -7324,6 +7091,11 @@
               "documentation": "expression: PlanDefinition.status\nsubtype: code",
               "name": "status",
               "type": "token"
+            },
+            {
+              "documentation": "expression: PlanDefinition.subject.ofType(Reference)",
+              "name": "subject-reference",
+              "type": "reference"
             },
             {
               "documentation": "expression: PlanDefinition.title",
@@ -7909,7 +7681,7 @@
           "type": "Procedure"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8085,7 +7857,7 @@
           "type": "Questionnaire"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8226,7 +7998,7 @@
           "type": "QuestionnaireResponse"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8261,11 +8033,6 @@
               "type": "token"
             },
             {
-              "documentation": "expression: RelatedPerson.address",
-              "name": "address",
-              "type": "string"
-            },
-            {
               "documentation": "expression: RelatedPerson.address.city",
               "name": "address-city",
               "type": "string"
@@ -8273,6 +8040,11 @@
             {
               "documentation": "expression: RelatedPerson.address.country",
               "name": "address-country",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: RelatedPerson.address.line | RelatedPerson.address.city | RelatedPerson.address.district | RelatedPerson.address.state | RelatedPerson.address.postalCode | RelatedPerson.address.country | RelatedPerson.address.text",
+              "name": "address",
               "type": "string"
             },
             {
@@ -8306,18 +8078,18 @@
               "type": "token"
             },
             {
-              "documentation": "expression: RelatedPerson.name",
+              "documentation": "expression: RelatedPerson.name.family",
+              "name": "family",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: RelatedPerson.name.family | RelatedPerson.name.given | RelatedPerson.name.prefix | RelatedPerson.name.suffix | RelatedPerson.name.text",
               "name": "name",
               "type": "string"
             },
             {
-              "documentation": "expression: RelatedPerson.name",
+              "documentation": "expression: RelatedPerson.name.family | RelatedPerson.name.given | RelatedPerson.name.prefix | RelatedPerson.name.suffix | RelatedPerson.name.text",
               "name": "phonetic",
-              "type": "string"
-            },
-            {
-              "documentation": "expression: RelatedPerson.name.family",
-              "name": "family",
               "type": "string"
             },
             {
@@ -8341,12 +8113,12 @@
               "type": "token"
             },
             {
-              "documentation": "expression: RelatedPerson.telecom.where(system='email')\nsubtype: string",
+              "documentation": "expression: RelatedPerson.telecom.where(system='email')\nsubtype: ContactPoint",
               "name": "email",
               "type": "token"
             },
             {
-              "documentation": "expression: RelatedPerson.telecom.where(system='phone')\nsubtype: string",
+              "documentation": "expression: RelatedPerson.telecom.where(system='phone')\nsubtype: ContactPoint",
               "name": "phone",
               "type": "token"
             },
@@ -8653,7 +8425,7 @@
           "type": "Schedule"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -8724,7 +8496,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: SearchParameter.component.definition",
+              "documentation": "expression: SearchParameter.component.definition\nsubtype: canonical",
               "name": "component",
               "type": "reference"
             },
@@ -8734,7 +8506,7 @@
               "type": "date"
             },
             {
-              "documentation": "expression: SearchParameter.derivedFrom",
+              "documentation": "expression: SearchParameter.derivedFrom\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
@@ -8825,7 +8597,7 @@
           "type": "SearchParameter"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8925,7 +8697,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: ServiceRequest.instantiatesCanonical",
+              "documentation": "expression: ServiceRequest.instantiatesCanonical\nsubtype: canonical",
               "name": "instantiates-canonical",
               "type": "reference"
             },
@@ -9285,7 +9057,7 @@
           "type": "Specimen"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -9351,7 +9123,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: StructureDefinition.baseDefinition",
+              "documentation": "expression: StructureDefinition.baseDefinition\nsubtype: canonical",
               "name": "base",
               "type": "reference"
             },
@@ -9421,7 +9193,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: StructureDefinition.snapshot.element.binding.valueSet",
+              "documentation": "expression: StructureDefinition.snapshot.element.binding.valueSet\nsubtype: canonical",
               "name": "valueset",
               "type": "reference"
             },
@@ -9496,7 +9268,7 @@
           "type": "StructureDefinition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -9545,6 +9317,31 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyDelivery.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyDelivery.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: SupplyDelivery.receiver",
+              "name": "receiver",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: SupplyDelivery.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyDelivery.supplier",
+              "name": "supplier",
+              "type": "reference"
             },
             {
               "name": "_has",
@@ -9570,7 +9367,7 @@
           "type": "SupplyDelivery"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -9621,6 +9418,46 @@
               "type": "token"
             },
             {
+              "documentation": "expression: SupplyRequest.authoredOn\nsubtype: dateTime",
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: SupplyRequest.category\nsubtype: CodeableConcept",
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyRequest.deliverFor",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: SupplyRequest.deliverTo",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: SupplyRequest.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyRequest.requester",
+              "name": "requester",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: SupplyRequest.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: SupplyRequest.supplier",
+              "name": "supplier",
+              "type": "reference"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -9644,7 +9481,7 @@
           "type": "SupplyRequest"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -9832,7 +9669,7 @@
           "type": "Task"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -9953,12 +9790,12 @@
               "type": "string"
             },
             {
-              "documentation": "expression: ValueSet.relatedArtifact.where(type='derived-from').resource\n(Any)",
+              "documentation": "expression: ValueSet.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: ValueSet.relatedArtifact.where(type='predecessor').resource\n(Any)",
+              "documentation": "expression: ValueSet.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
