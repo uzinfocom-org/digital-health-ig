@@ -16,6 +16,8 @@
 
 [Encounter type](ValueSet-encounter-type-vs.html) includes SNOMED CT `25179006` for a whole blood donation.
 
+[EpisodeOfCare types](CodeSystem-episode-of-care-type-cs.html) adds a dedicated dispensary-observation type, with Uzbek, Russian and English labels. An [example](EpisodeOfCare-example-dispensary-observation-episode.html) demonstrates it. The existing type value set includes the code automatically.
+
 [Event status](ValueSet-procedure-event-status-vs.html), formerly Procedure event status, is now shared by UZ Core Procedure and UZ Core Communication.
 
 [Group kind](ValueSet-group-kind-vs.html) adds the organization employee group.
