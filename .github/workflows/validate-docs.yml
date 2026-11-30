@@ -52,7 +52,10 @@ jobs:
       - name: Check QA report
         run: |
           # Configuration
-          MAX_ALLOWED_ERRORS=0
+          # 2 known errors: the template adds path-image-source, which hl7.fhir.uv.tools#1.3.0 lacks.
+          # Set back to 0 once https://github.com/HL7/ig-template-base2/issues/59 or
+          # https://github.com/FHIR/fhir-tools-ig/issues/19 is fixed.
+          MAX_ALLOWED_ERRORS=2
           MAX_ALLOWED_WARNINGS=0
 
           if [ ! -f "output/qa.json" ]; then
