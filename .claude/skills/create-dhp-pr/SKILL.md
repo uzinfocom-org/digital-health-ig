@@ -55,8 +55,6 @@ and in `AGENTS.md`, and fix each violation that is mechanical: the rule leaves
 one right answer and applying it does not change what the model means.
 
 A few fixes need more than the rule says:
-- A binding with no strength is `required` to SUSHI, so writing `(required)`
-  changes nothing, but mention it to the user so the author confirms it.
 - For checklist rules 2.2, 2.3 and 2.8, run `scripts/check-concepts.py` from this
   skill (stage 4) and fix every error it reports. Its warnings (shared terms,
   `@ $ # \` characters) are often legitimate: fix the obvious slips, such as a
@@ -66,7 +64,7 @@ A few fixes need more than the rule says:
 - Keep each file's existing line endings.
 
 Judgement items are not mechanical: do not change them, list them for the user
-at the end. They include choosing a binding strength, replacing a local code
+at the end. They include changing a binding strength the author set, replacing a local code
 where a standard one may exist, whether a profile or extension should exist at
 all, re-slicing a repeating coded element, replacing an invariant with a profile
 constraint, recoding a published hierarchy, a ValueSet or CodeSystem nothing
