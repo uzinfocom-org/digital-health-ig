@@ -105,6 +105,11 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a3", "designation": [{"value": "Uchinchi", "use": SYNONYM}]}]))
         self.assertEqual((code, self.findings(out)), (0, ["warning 2.3 #a1: no preferred term", "warning 2.3 #a3: no preferred term"]))
 
+    def test_2_3_definition_is_no_term_in_the_codesystem_language(self):
+        code, out, _ = self.run_on(original("a-cs", [
+            {"code": "a1", "designation": [dg("uz", "Birinchi tartib raqami", DEFINITION), dg("ru", "Первый")]}]))
+        self.assertEqual((code, self.findings(out)), (0, ["warning 2.3 #a1: no term in the CodeSystem's language 'uz'"]))
+
     def test_2_3_no_language_warning_needs_a_codesystem_language(self):
         code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("ru", "Первый")]}], language=None))
         self.assertEqual((code, self.findings(out)), (0, []))
@@ -242,6 +247,8 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a7", "display": "Yetti\x1f"},
             {"code": "a`5", "display": "Besh"},
             {"code": " a6", "display": "Olti"},
+            {"code": "a8", "display": "Sakkiz\xa0"},
+            {"code": "a9", "display": "To'qqiz\t"},
         ]))
         self.assertEqual(code, 1)
         f = self.findings(out)
@@ -253,6 +260,8 @@ class CheckConcepts(unittest.TestCase):
         self.assertIn("error 2.8 # a6: code: leading or trailing whitespace: ' a6'", f)
         self.assertIn("error 2.8 #a7: display: control character: 'Yetti\\x1f'", f)
         self.assertEqual(sum("#a7:" in x for x in f), 1, f)
+        self.assertIn("error 2.8 #a8: display: leading or trailing whitespace: 'Sakkiz\\xa0'", f)
+        self.assertIn("error 2.8 #a9: display: leading or trailing whitespace: \"To'qqiz\\t\"", f)
 
     def test_2_8_warnings_only(self):
         code, out, _ = self.run_on(original("a-cs", [
@@ -262,6 +271,7 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a4", "display": "Grave ` in a term is fine"},
             {"code": "a5", "display": "Mail@x $5 C:\\dir"},
             {"code": "a6", "display": "Olti\rqator"},
+            {"code": "a7", "display": "Yetti\nqator"},
         ]))
         self.assertEqual(code, 0)
         self.assertEqual(self.findings(out), [
@@ -270,6 +280,7 @@ class CheckConcepts(unittest.TestCase):
             "warning 2.8 #a3: display: contains #: 'Cells [#/area]'",
             "warning 2.8 #a5: display: contains $ @ \\: 'Mail@x $5 C:\\\\dir'",
             "warning 2.8 #a6: display: tab or newline: 'Olti\\rqator'",
+            "warning 2.8 #a7: display: tab or newline: 'Yetti\\nqator'",
         ])
 
     def test_2_8_checks_designations(self):
