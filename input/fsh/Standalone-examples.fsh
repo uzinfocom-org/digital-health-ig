@@ -10,7 +10,7 @@ Description: "Bilateral mammography registered in the DHP by the RIS after image
 * identifier.system = "urn:dicom:uid"
 * identifier.value = "urn:oid:2.25.123456789012345678901"
 * status = #available
-* modality = http://dicom.nema.org/resources/ontology/DCM#MG
+* modality = $dicom-dcm#MG
 * subject = Reference(example-nodira)
 * encounter = Reference(example-mammography-encounter)
 * started = "2026-11-27T09:00:00+05:00"
@@ -22,24 +22,32 @@ Description: "Bilateral mammography registered in the DHP by the RIS after image
 * description = "Bilateral breast mammography"
 * series[0].uid = "2.25.123456789012345678902"
 * series[0].number = 1
-* series[0].modality = http://dicom.nema.org/resources/ontology/DCM#MG
+* series[0].modality = $dicom-dcm#MG
 * series[0].description = "Right breast craniocaudal view (R-CC)"
 * series[0].numberOfInstances = 1
+* series[0].bodySite.concept = $sct#76752008 "Breast structure"
+* series[0].laterality = $sct#24028007 "Right"
 * series[1].uid = "2.25.123456789012345678903"
 * series[1].number = 2
-* series[1].modality = http://dicom.nema.org/resources/ontology/DCM#MG
+* series[1].modality = $dicom-dcm#MG
 * series[1].description = "Left breast craniocaudal view (L-CC)"
 * series[1].numberOfInstances = 1
+* series[1].bodySite.concept = $sct#76752008 "Breast structure"
+* series[1].laterality = $sct#7771000 "Left"
 * series[2].uid = "2.25.123456789012345678904"
 * series[2].number = 3
-* series[2].modality = http://dicom.nema.org/resources/ontology/DCM#MG
+* series[2].modality = $dicom-dcm#MG
 * series[2].description = "Right breast mediolateral oblique view (R-MLO)"
 * series[2].numberOfInstances = 1
+* series[2].bodySite.concept = $sct#76752008 "Breast structure"
+* series[2].laterality = $sct#24028007 "Right"
 * series[3].uid = "2.25.123456789012345678905"
 * series[3].number = 4
-* series[3].modality = http://dicom.nema.org/resources/ontology/DCM#MG
+* series[3].modality = $dicom-dcm#MG
 * series[3].description = "Left breast mediolateral oblique view (L-MLO)"
 * series[3].numberOfInstances = 1
+* series[3].bodySite.concept = $sct#76752008 "Breast structure"
+* series[3].laterality = $sct#7771000 "Left"
 
 Instance: example-pacs-endpoint
 InstanceOf: Endpoint

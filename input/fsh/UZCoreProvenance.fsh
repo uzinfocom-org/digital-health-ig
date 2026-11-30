@@ -16,7 +16,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
   * type and who MS
   * type from ProvenanceParticipationRoleTypeVS (required)
   * who only Reference(UZCorePractitionerRole or UZCoreOrganization or UZCoreDevice)
-  * onBehalfOf only Reference(UZCoreOrganization or UZCorePractitioner or UZCorePractitionerRole or UZCorePatient)
+  * onBehalfOf only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or CareTeam or UZCorePatient)
 * entity
   * role and what MS
   * role from ProvenanceEntityRoleVS (required)
@@ -63,15 +63,17 @@ Usage: #example
 Instance: example-imaging-study-provenance
 InstanceOf: UZCoreProvenance
 Usage: #example
-Title: "Imaging Study Metadata Provenance"
+Title: "Example UZ Core Provenance - Imaging Study Metadata"
 Description: "An example of recording the source of imaging study metadata registered in the DHP by the RIS."
+* language = #en
 
-* target[0] = Reference(ImagingStudy/example-imaging-study)
+* target = Reference(ImagingStudy/example-imaging-study)
+* patient = Reference(Patient/example-nodira)
 
 * occurredDateTime = "2026-11-27T09:30:00+05:00"
 * recorded = "2026-11-27T09:30:05+05:00"
 
-* activity = http://terminology.hl7.org/CodeSystem/v3-DataOperation#CREATE
+* activity = $v3-DataOperation#CREATE
 
 * agent[0].type = $provenance-participant-type#author
 * agent[0].who = Reference(Device/example-pacs)

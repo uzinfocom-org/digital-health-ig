@@ -203,7 +203,7 @@ Description: "An outpatient visit for bilateral mammography."
 * language = #uz
 * status = #completed
 * class[dhpClass] = $v3-ActCode#AMB
-* type[nationalType] = encounter-type-cs#mserv-0001-00004
+* type[nationalType] = encounter-type-cs#mserv-0001-00002
 * subject = Reference(example-nodira)
 * actualPeriod.start = "2026-11-27T08:30:00+05:00"
 * actualPeriod.end = "2026-11-27T10:00:00+05:00"

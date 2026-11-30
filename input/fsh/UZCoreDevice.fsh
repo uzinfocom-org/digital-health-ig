@@ -161,6 +161,7 @@ Description: "A picture archiving and communication system providing imaging stu
 * status = #active
 * name.value = "Picture Archiving and Communication System"
 * name.type = #user-friendly-name
+* type = $sct#463258001 "Radiology picture archiving and communication system application software"
 * type.text = "Picture Archiving and Communication System (PACS)"
 * owner = Reference(example-organization)
 
@@ -173,6 +174,7 @@ Description: "A radiology information system registering imaging study metadata 
 * status = #active
 * name.value = "Radiology Information System"
 * name.type = #user-friendly-name
+* type = $sct#464066007 "Radiology information system application software"
 * type.text = "Radiology Information System (RIS)"
 * owner = Reference(example-organization)
 
