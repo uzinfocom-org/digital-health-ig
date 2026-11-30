@@ -40,7 +40,9 @@ PREFERRED_USES = {"preferredForLanguage"}
 DEFINITION_USES = {"900000000000550004"}
 INACTIVE_STATUS = {"retired", "inactive", "deprecated"}
 WARN_CHARS = "@$#\\"
-DOUBLE_SPACE = re.compile(r"[^\S\t\r\n]{2,}")
+# Python counts \x1c-\x1f as whitespace; they are reported as control characters
+EDGE_SPACE = re.compile(r"^[^\S\x1c-\x1f]|[^\S\x1c-\x1f]$")
+DOUBLE_SPACE = re.compile(r"[^\S\t\r\n\x1c-\x1f]{2,}")
 NO_LANGUAGE = "(no language)"
 
 wanted = set(sys.argv[1:])
@@ -51,7 +53,7 @@ errors = warnings = 0
 def text_problems(value, is_code):
     """Return (errors, warnings) for one code or term (rule 2.8)."""
     errs, warns = [], []
-    if value != value.strip():
+    if EDGE_SPACE.search(value):
         errs.append("leading or trailing whitespace")
     if DOUBLE_SPACE.search(value):
         errs.append("double space")
@@ -145,7 +147,8 @@ for d in DIRS:
             for lang, values in preferred.items():
                 if len(values) > 1:
                     found.append(("E", "2.3", where, f"{len(values)} preferred terms in '{lang}': {values}"))
-                if is_active(c) and own_displays:
+                # Designations in another language are ours even where the base displays are not
+                if is_active(c) and (own_displays or lang != cs_lang):
                     terms[(lang, values[0].strip().casefold())].append(code)
             if own_displays and terms_of_concept and not preferred and is_active(c):
                 found.append(("W", "2.3", where, "no preferred term"))
