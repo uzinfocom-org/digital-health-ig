@@ -9,4 +9,3 @@ Usage: #example
 * patient = Reference(example-salim)
 * managingOrganization = Reference(example-organization)
 * period.start = "2026-06-17"
-
