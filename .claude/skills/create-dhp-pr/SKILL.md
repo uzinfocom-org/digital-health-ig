@@ -55,7 +55,7 @@ and in `AGENTS.md`, and fix each violation that is mechanical: the rule leaves
 one right answer and applying it does not change what the model means.
 
 A few fixes need more than the rule says:
-- For checklist rules 2.2, 2.3 and 2.8, run `scripts/check-concepts.py` from this
+- For checklist rules 2.2, 2.3, 2.4 and 2.8, run `scripts/check-concepts.py` from this
   skill (stage 4) and fix every error it reports. Its warnings are often
   legitimate (a shared term, a `#` in a LOINC-style name) or need a translation
   (a concept with no term in the CodeSystem's language): fix the obvious slips,

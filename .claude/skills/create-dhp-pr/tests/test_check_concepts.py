@@ -159,6 +159,10 @@ class CheckConcepts(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(any(f.startswith("error 2.3 #a1: 2 preferred terms in 'uz'") for f in self.findings(out)))
 
+    def test_2_3_designation_copying_the_display(self):
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "display": "Birinchi", "designation": [dg("uz", "Birinchi")]}]))
+        self.assertEqual((code, self.findings(out)), (1, ["error 2.3 #a1: 2 preferred terms in 'uz': ['Birinchi', 'Birinchi']"]))
+
     def test_2_3_two_unmarked_designations(self):
         code, out, _ = self.run_on(supplement("s-cs", [
             {"code": "mg", "designation": [dg("ru", "миллиграмм"), dg("ru", "мг")]}]))
