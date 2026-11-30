@@ -106,11 +106,27 @@ jobs:
       #     chmod +x ./.github/scripts/wait-for-deployment.sh
       #     ./.github/scripts/wait-for-deployment.sh https://dhp.uz/fhir/core/en/index.html 3600
 
+      - name: Upload QA report
+        if: always() && hashFiles('output/qa.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ig-qa-${{ github.run_number }}
+          path: output/qa*
+          retention-days: 30
+
+      # Skip the download bundles (full-ig.zip, package tarballs, expansions, package.db):
+      # they are rebuilt by release.yml and make up most of the artifact's size.
       - name: Upload output folder
         if: always() && hashFiles('output/**/*') != ''
         uses: actions/upload-artifact@v7
         with:
           name: ig-output-${{ github.run_number }}
-          path: output/
-          retention-days: 30
+          path: |
+            output/
+            !output/**/*.zip
+            !output/**/*.tgz
+            !output/**/*.pack
+            !output/**/*.db
+            !output/**/expansions.*
+          retention-days: 7
           if-no-files-found: warn
