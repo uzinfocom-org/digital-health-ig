@@ -4,8 +4,9 @@ quality checklist that software can verify:
 
   2.2  every concept has a term: a display or a designation that is not a
        definition
-  2.3  at most one preferred term per language; a concept with no term in the
-       CodeSystem's own language is a warning
+  2.3  at most one preferred term per language; an active concept with no
+       preferred term, or a concept with no term in the CodeSystem's own
+       language, is a warning
   2.4  no two active concepts share a preferred term in the same language
        (warning)
   2.8  codes and terms have no leading, trailing or double spaces and no
@@ -17,13 +18,14 @@ only its designations are checked, and its base display counts as the preferred
 term in the supplement's language. A CodeSystem published here under another
 organisation's canonical (ICD-O-3, ICHI) takes its codes from that source; its
 displays are ours unless they are English or have no language, and where they
-are not ours a missing term (2.2) is only a warning.
+are not ours a missing term (2.2) is only a warning. Language tags are compared
+without case or region (en-US is en, uz-Cyrl stays uz-cyrl).
 
 Usage: check-concepts.py [CodeSystem-id ...]
 Run from the repository root after a build or `sushi .`. Reads
 fsh-generated/resources and input/vocabulary. Without ids it checks every
 CodeSystem there; with ids, only those.
-Exit status: 1 if an error was found, 2 if an id was not found, else 0.
+Exit status: 1 if an error was found, else 2 if an id was not found, else 0.
 """
 import glob
 import json
@@ -75,7 +77,10 @@ def is_active(concept):
 
 
 def lang_of(tag, default):
-    return tag.lower() if tag else default
+    if not tag:
+        return default
+    parts = tag.lower().split("-")
+    return "-".join(parts[:1] + [p for p in parts[1:2] if len(p) == 4 and p.isalpha()])
 
 
 def walk(concepts):
@@ -111,6 +116,7 @@ for d in DIRS:
             where = f"#{code}"
             designations = c.get("designation", [])
             terms_of_concept = [d for d in designations if (d.get("use") or {}).get("code") not in DEFINITION_USES]
+            term_langs = {lang_of(d.get("language"), cs_lang) for d in terms_of_concept}
             if not supplement and not c.get("display") and not terms_of_concept:
                 # Where the source owns the displays, the missing term is the source's to supply
                 found.append(("E" if own_displays else "W", "2.2", where,
@@ -119,7 +125,7 @@ for d in DIRS:
             own = ([(code, "code", True)] if own_codes else []) + (
                 [(c.get("display"), "display", False)] if own_displays else [])
             for value, label, is_code in own + [
-                (dg.get("value"), f"designation ({dg.get('language', '?')})", False) for dg in designations
+                (dg.get("value"), f"designation ({dg.get('language', '?')})", False) for dg in terms_of_concept
             ]:
                 if value is None:
                     continue
@@ -141,7 +147,9 @@ for d in DIRS:
                     found.append(("E", "2.3", where, f"{len(values)} preferred terms in '{lang}': {values}"))
                 if is_active(c) and own_displays:
                     terms[(lang, values[0].strip().casefold())].append(code)
-            if own_displays and cs_lang != NO_LANGUAGE and cs_lang not in preferred and terms_of_concept:
+            if own_displays and terms_of_concept and not preferred and is_active(c):
+                found.append(("W", "2.3", where, "no preferred term"))
+            if own_displays and cs_lang != NO_LANGUAGE and terms_of_concept and cs_lang not in set(preferred) | term_langs:
                 found.append(("W", "2.3", where, f"no term in the CodeSystem's language '{cs_lang}'"))
 
         for (lang, term), codes in sorted(terms.items()):
@@ -159,5 +167,4 @@ print(f"\nChecked {len(seen)} CodeSystem(s): {errors} error(s), {warnings} warni
 missing = sorted(wanted - seen)
 if missing:
     print(f"No CodeSystem with id: {', '.join(missing)}", file=sys.stderr)
-    sys.exit(2)
-sys.exit(1 if errors else 0)
+sys.exit(1 if errors else 2 if missing else 0)

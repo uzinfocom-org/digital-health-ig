@@ -14,6 +14,7 @@ SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts
 OWN_URL = "https://terminology.dhp.uz/fhir/core/CodeSystem/"
 PREFERRED = {"system": "http://terminology.hl7.org/CodeSystem/hl7TermMaintInfra", "code": "preferredForLanguage"}
 DEFINITION = {"system": "http://snomed.info/sct", "code": "900000000000550004"}
+SYNONYM = {"system": "http://snomed.info/sct", "code": "900000000000013009"}
 
 
 def original(cs_id, concepts, language="uz", url=None):
@@ -54,7 +55,7 @@ class CheckConcepts(unittest.TestCase):
     def test_clean(self):
         code, out, _ = self.run_on(original("a-cs", [
             {"code": "a1", "display": "Birinchi", "designation": [dg("ru", "Первый"), dg("en", "First")]},
-            {"code": "a2", "display": "Ikkinchi", "designation": [dg("ru", "Второй"), dg("en", "Second")]},
+            {"code": "a2", "display": "Ikkinchi raqam", "designation": [dg("ru", "Второй"), dg("en", "Second one")]},
         ]))
         self.assertEqual(code, 0)
         self.assertEqual(self.findings(out), [])
@@ -96,6 +97,52 @@ class CheckConcepts(unittest.TestCase):
         f = self.findings(out)
         self.assertTrue(any(x.startswith("error 2.3 #a1: 2 preferred terms in 'uz'") for x in f), f)
         self.assertIn("error 2.8 #a2: designation (?): double space: 'Ikki  nchi'", f)
+
+    def test_2_3_synonyms_alone_are_no_preferred_term(self):
+        code, out, _ = self.run_on(original("a-cs", [
+            {"code": "a1", "designation": [dg("uz", "Birinchi", SYNONYM)]},
+            {"code": "a2", "designation": [dg("uz", "Ikkinchi", SYNONYM)],
+             "property": [{"code": "status", "valueCode": "retired"}]}]))
+        self.assertEqual((code, self.findings(out)), (0, ["warning 2.3 #a1: no preferred term"]))
+
+    def test_2_3_no_language_warning_needs_a_codesystem_language(self):
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("ru", "Первый")]}], language=None))
+        self.assertEqual((code, self.findings(out)), (0, []))
+
+    def test_2_3_no_language_warning_not_on_top_of_2_2(self):
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1"}]))
+        self.assertEqual(self.findings(out), ["error 2.2 #a1: no display or designation other than a definition"])
+
+    def test_2_3_no_warnings_where_the_source_owns_displays(self):
+        ext = original("icd-o-3", [{"code": "8000/0", "designation": [dg("ru", "Новообразование", SYNONYM)]}],
+                       language="en", url="http://terminology.hl7.org/CodeSystem/icd-o-3")
+        code, out, _ = self.run_on(vocabulary=[ext])
+        self.assertEqual((code, self.findings(out)), (0, []))
+
+    def test_language_tags_ignore_region(self):
+        code, out, _ = self.run_on(original("a-cs", [
+            {"code": "a1", "display": "Bir", "designation": [dg("en-US", "One"), dg("en", "First")]},
+            {"code": "a2", "display": "Ikki", "designation": [dg("uz-Cyrl", "Икки"), dg("uz-Cyrl-UZ", "Иккинчи")]},
+            {"code": "a3", "display": "Uch", "designation": [dg("uz-Cyrl", "Уч")]}]))
+        f = self.findings(out)
+        self.assertTrue(any(x.startswith("error 2.3 #a1: 2 preferred terms in 'en'") for x in f), f)
+        self.assertTrue(any(x.startswith("error 2.3 #a2: 2 preferred terms in 'uz-cyrl'") for x in f), f)
+        self.assertFalse(any("#a3" in x for x in f), f)
+
+    def test_codesystem_language_ignores_case_and_region(self):
+        upper = original("a-cs", [{"code": "a1", "display": "Bir", "designation": [dg("uz", "Birinchi")]}], language="UZ")
+        self.assertTrue(any(x.startswith("error 2.3 #a1: 2 preferred terms in 'uz'")
+                            for x in self.findings(self.run_on(upper)[1])))
+        for lang in ("EN", "en-US"):
+            ext = original("icd-o-3", [{"code": "8000/0", "display": "Neoplasm,  benign"}],
+                           language=lang, url="http://terminology.hl7.org/CodeSystem/icd-o-3")
+            self.assertEqual(self.run_on(vocabulary=[ext])[:2], (0, "\nChecked 1 CodeSystem(s): 0 error(s), 0 warning(s).\n"))
+
+    def test_own_canonical_displays_checked_in_any_language(self):
+        for lang, url in ((None, OWN_URL + "a-cs"), ("en", OWN_URL + "a-cs"), ("en", "https://dhp.uz/fhir/core/CodeSystem/a-cs")):
+            code, out, _ = self.run_on(original("a-cs", [{"code": "a 1", "display": "First  one"}], language=lang, url=url))
+            self.assertEqual(code, 1)
+            self.assertEqual(self.findings(out), ["error 2.8 #a 1: display: double space: 'First  one'"], (lang, url))
 
     def test_2_2_not_for_supplement(self):
         code, out, _ = self.run_on(supplement("s-cs", [{"code": "mg"}]))
@@ -148,13 +195,14 @@ class CheckConcepts(unittest.TestCase):
 
     def test_2_4_ignores_inactive_concepts(self):
         code, out, _ = self.run_on(original("a-cs", [
-            {"code": "a1", "display": "Yiring"},
+            {"code": "a1", "display": "Yiring", "property": [{"code": "status", "valueCode": "active"}]},
             {"code": "a2", "display": "Yiring", "property": [{"code": "status", "valueCode": "retired"}]},
             {"code": "a3", "display": "Yiring", "property": [{"code": "inactive", "valueBoolean": True}]},
             {"code": "a4", "display": "Yiring", "property": [{"code": "status", "valueCode": "deprecated"}]},
             {"code": "a5", "display": "Yiring", "property": [{"code": "status", "valueCode": "inactive"}]},
+            {"code": "a6", "display": "yiring", "property": [{"code": "inactive", "valueBoolean": False}]},
         ]))
-        self.assertEqual((code, self.findings(out)), (0, []))
+        self.assertEqual((code, self.findings(out)), (0, ["warning 2.4 #a1, #a6: share the 'uz' term 'yiring'"]))
 
     def test_2_4_not_for_supplement(self):
         code, out, _ = self.run_on(supplement("s-cs", [
@@ -172,6 +220,7 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a2", "display": "Ikki  nchi"},
             {"code": "a3", "display": "Uch  inchi"},
             {"code": "a4", "display": "To\x07rt"},
+            {"code": "a7", "display": "Yetti\x1f"},
             {"code": "a`5", "display": "Besh"},
             {"code": " a6", "display": "Olti"},
         ]))
@@ -183,6 +232,7 @@ class CheckConcepts(unittest.TestCase):
         self.assertIn("error 2.8 #a4: display: control character: 'To\\x07rt'", f)
         self.assertIn("error 2.8 #a`5: code: grave accent in code: 'a`5'", f)
         self.assertIn("error 2.8 # a6: code: leading or trailing whitespace: ' a6'", f)
+        self.assertIn("error 2.8 #a7: display: control character: 'Yetti\\x1f'", f)
 
     def test_2_8_warnings_only(self):
         code, out, _ = self.run_on(original("a-cs", [
@@ -190,18 +240,27 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a2", "display": "Ikki\r\nnchi"},
             {"code": "a3", "display": "Cells [#/area]"},
             {"code": "a4", "display": "Grave ` in a term is fine"},
+            {"code": "a5", "display": "Mail@x $5 C:\\dir"},
+            {"code": "a6", "display": "Olti\rqator"},
         ]))
         self.assertEqual(code, 0)
         self.assertEqual(self.findings(out), [
             "warning 2.8 #a1: display: tab or newline: 'Bir\\tinchi'",
             "warning 2.8 #a2: display: tab or newline: 'Ikki\\r\\nnchi'",
             "warning 2.8 #a3: display: contains #: 'Cells [#/area]'",
+            "warning 2.8 #a5: display: contains $ @ \\: 'Mail@x $5 C:\\\\dir'",
+            "warning 2.8 #a6: display: tab or newline: 'Olti\\rqator'",
         ])
 
     def test_2_8_checks_designations(self):
         code, out, _ = self.run_on(original("a-cs", [
             {"code": "a1", "display": "Birinchi", "designation": [dg("ru", "Первый  раз")]}]))
         self.assertIn("error 2.8 #a1: designation (ru): double space: 'Первый  раз'", self.findings(out))
+
+    def test_2_8_skips_definitions(self):
+        code, out, _ = self.run_on(original("a-cs", [
+            {"code": "a1", "display": "Birinchi", "designation": [dg("ru", "Первый  по счёту ", DEFINITION)]}]))
+        self.assertEqual((code, self.findings(out)), (0, []))
 
     def test_supplement_checks_designations_not_codes(self):
         code, out, _ = self.run_on(supplement("s-cs", [
@@ -275,6 +334,11 @@ class CheckConcepts(unittest.TestCase):
     def test_unknown_id_exits_2(self):
         code, _, err = self.run_on(original("a-cs", [{"code": "a1", "display": "Bir"}]), ids=["a-cs", "typo-cs"])
         self.assertEqual(code, 2)
+        self.assertIn("typo-cs", err)
+
+    def test_errors_outrank_unknown_id(self):
+        code, _, err = self.run_on(original("a-cs", [{"code": "a1"}]), ids=["a-cs", "typo-cs"])
+        self.assertEqual(code, 1)
         self.assertIn("typo-cs", err)
 
     def test_other_resources_ignored(self):
