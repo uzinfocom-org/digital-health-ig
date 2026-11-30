@@ -92,7 +92,8 @@ python3 .claude/skills/create-dhp-pr/scripts/check-concepts.py <CodeSystem-id> .
 
 Pass `check-concepts.py` the ids of the CodeSystems the branch adds or changes;
 without ids it checks every CodeSystem in the IG, which reports problems that are
-not this branch's.
+not this branch's. If you change the script, run
+`python3 .claude/skills/create-dhp-pr/tests/test_check_concepts.py`.
 
 CI blocks the PR unless `output/qa.html` shows 0 errors and 0 warnings. Fix what
 the build reports rather than adding lines to `input/ignoreWarnings.txt`. If a
