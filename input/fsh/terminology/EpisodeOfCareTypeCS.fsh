@@ -4,6 +4,17 @@ Title: "EpisodeOfCare types"
 Description: "EpisodeOfCare types in Uzbekistan"
 * insert OriginalCodeSystemDraft(episode-of-care-type-cs)
 
+// Source: the project decision of 30 November 2026 defines the Russian label
+// "Диспансерное наблюдение". Uzbek and English are project translations of
+// that label, not quotations from an external terminology authority.
+* #chr-0130-0001 "Dispanser kuzatuvi" "A period of dispensary observation for an established condition, distinct from a general preventive-service episode."
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Диспансерное наблюдение"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Dispanser kuzatuvi"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Dispensary observation"
+
 * #mserv-0001-00001 "Profilaktik"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Профилактические"
