@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30T08:55:45+00:00",
+  "date": "2026-11-30T18:35:46+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -26,7 +26,7 @@
       "mode": "server",
       "resource": [
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -55,11 +55,6 @@
             }
           ],
           "searchParam": [
-            {
-              "documentation": "expression: (ActivityDefinition.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
-              "name": "context",
-              "type": "token"
-            },
             {
               "documentation": "expression: (ActivityDefinition.useContext.value.ofType(Quantity)) | (ActivityDefinition.useContext.value.ofType(Range))",
               "name": "context-quantity",
@@ -106,27 +101,27 @@
               "type": "string"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='composed-of').resource\nsubtype: canonical",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='composed-of').resource",
               "name": "composed-of",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='depends-on').resource | ActivityDefinition.library\nsubtype: canonical",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='depends-on').resource | ActivityDefinition.library",
               "name": "depends-on",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='derived-from').resource",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='predecessor').resource",
               "name": "predecessor",
               "type": "reference"
             },
             {
-              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='successor').resource\nsubtype: canonical",
+              "documentation": "expression: ActivityDefinition.relatedArtifact.where(type='successor').resource",
               "name": "successor",
               "type": "reference"
             },
@@ -153,6 +148,11 @@
             {
               "documentation": "expression: ActivityDefinition.useContext.code\nsubtype: Coding",
               "name": "context-type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: ActivityDefinition.useContext.value.ofType(CodeableConcept)\nsubtype: CodeableConcept",
+              "name": "context",
               "type": "token"
             },
             {
