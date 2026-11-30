@@ -56,9 +56,11 @@ one right answer and applying it does not change what the model means.
 
 A few fixes need more than the rule says:
 - For checklist rules 2.2, 2.3 and 2.8, run `scripts/check-concepts.py` from this
-  skill (stage 4) and fix every error it reports. Its warnings (shared terms,
-  `@ $ # \` characters) are often legitimate: fix the obvious slips, such as a
-  backslash where a slash was meant, and leave the rest.
+  skill (stage 4) and fix every error it reports. Its warnings are often
+  legitimate (a shared term, a `#` in a LOINC-style name) or need a translation
+  (a concept with no term in the CodeSystem's language): fix the obvious slips,
+  such as a backslash where a slash was meant, and list the rest as judgement
+  items.
 - After touching a CapabilityStatement link in a notes page, run
   `scripts/sync-capability-anchors.sh`.
 - Keep each file's existing line endings.

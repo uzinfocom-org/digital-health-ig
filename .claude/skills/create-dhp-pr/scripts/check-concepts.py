@@ -2,17 +2,22 @@
 """Check this IG's CodeSystem concepts against the rules of the terminology
 quality checklist that software can verify:
 
-  2.2  every concept has a display or a designation
-  2.3  at most one preferred term per language
+  2.2  every concept has a term: a display or a designation that is not a
+       definition
+  2.3  at most one preferred term per language; a concept with no term in the
+       CodeSystem's own language is a warning
   2.4  no two active concepts share a preferred term in the same language
        (warning)
   2.8  codes and terms have no leading, trailing or double spaces and no
        control characters, and codes have no grave accent (errors); tabs,
        newlines and @ $ # \\ are warnings
 
-A supplement, or a CodeSystem published here under another organisation's
-canonical (ICD-O-3, ICHI), takes its codes and displays from that source, so
-only its designations are checked (2.3 and 2.8).
+A supplement takes its codes and displays from the system it translates, so
+only its designations are checked, and its base display counts as the preferred
+term in the supplement's language. A CodeSystem published here under another
+organisation's canonical (ICD-O-3, ICHI) takes its codes from that source; its
+displays are ours unless they are English or have no language, and where they
+are not ours a missing term (2.2) is only a warning.
 
 Usage: check-concepts.py [CodeSystem-id ...]
 Run from the repository root after a build or `sushi .`. Reads
@@ -30,6 +35,7 @@ from collections import defaultdict
 DIRS = ["fsh-generated/resources", "input/vocabulary"]
 OWN = ("https://terminology.dhp.uz/", "https://dhp.uz/")
 PREFERRED_USES = {"preferredForLanguage"}
+DEFINITION_USES = {"900000000000550004"}
 INACTIVE_STATUS = {"retired", "inactive", "deprecated"}
 WARN_CHARS = "@$#\\"
 DOUBLE_SPACE = re.compile(r"[^\S\t\r\n]{2,}")
@@ -68,6 +74,10 @@ def is_active(concept):
     return True
 
 
+def lang_of(tag, default):
+    return tag.lower() if tag else default
+
+
 def walk(concepts):
     for c in concepts:
         yield c
@@ -76,16 +86,23 @@ def walk(concepts):
 
 for d in DIRS:
     for path in sorted(glob.glob(os.path.join(d, "CodeSystem-*.json"))):
-        with open(path, encoding="utf-8") as f:
-            cs = json.load(f)
-        if cs.get("resourceType") != "CodeSystem":
+        try:
+            with open(path, encoding="utf-8-sig") as f:
+                cs = json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"Skipped unreadable {path}: {e}", file=sys.stderr)
+            continue
+        if not isinstance(cs, dict) or cs.get("resourceType") != "CodeSystem":
             continue
         if wanted and cs.get("id") not in wanted:
             continue
         seen.add(cs.get("id"))
+        supplement = cs.get("content") == "supplement"
+        own_url = cs.get("url", "").startswith(OWN)
+        cs_lang = lang_of(cs.get("language"), NO_LANGUAGE)
         # Codes and displays that come from another source are not ours to fix
-        borrowed = cs.get("content") == "supplement" or not cs.get("url", "").startswith(OWN)
-        cs_lang = cs.get("language") or NO_LANGUAGE
+        own_codes = own_url and not supplement
+        own_displays = not supplement and (own_url or cs_lang not in ("en", NO_LANGUAGE))
         found = []
         terms = defaultdict(list)  # (language, term) -> codes
 
@@ -93,10 +110,14 @@ for d in DIRS:
             code = c.get("code", "")
             where = f"#{code}"
             designations = c.get("designation", [])
-            if not borrowed and not c.get("display") and not designations:
-                found.append(("E", "2.2", where, "no display or designation"))
+            terms_of_concept = [d for d in designations if (d.get("use") or {}).get("code") not in DEFINITION_USES]
+            if not supplement and not c.get("display") and not terms_of_concept:
+                # Where the source owns the displays, the missing term is the source's to supply
+                found.append(("E" if own_displays else "W", "2.2", where,
+                              "no display or designation other than a definition"))
 
-            own = [] if borrowed else [(code, "code", True), (c.get("display"), "display", False)]
+            own = ([(code, "code", True)] if own_codes else []) + (
+                [(c.get("display"), "display", False)] if own_displays else [])
             for value, label, is_code in own + [
                 (dg.get("value"), f"designation ({dg.get('language', '?')})", False) for dg in designations
             ]:
@@ -107,17 +128,21 @@ for d in DIRS:
                 found += [("W", "2.8", where, f"{label}: {w}: {value!r}") for w in warns]
 
             preferred = defaultdict(list)
-            if c.get("display") and not borrowed:
+            if c.get("display"):
                 preferred[cs_lang].append(c["display"])
+            elif supplement:
+                preferred[cs_lang].append("(base display)")
             for dg in designations:
                 use = (dg.get("use") or {}).get("code")
                 if use is None or use in PREFERRED_USES:
-                    preferred[dg.get("language") or cs_lang].append(dg.get("value", ""))
+                    preferred[lang_of(dg.get("language"), cs_lang)].append(dg.get("value", ""))
             for lang, values in preferred.items():
                 if len(values) > 1:
                     found.append(("E", "2.3", where, f"{len(values)} preferred terms in '{lang}': {values}"))
-                if is_active(c) and not borrowed:
+                if is_active(c) and own_displays:
                     terms[(lang, values[0].strip().casefold())].append(code)
+            if own_displays and cs_lang != NO_LANGUAGE and cs_lang not in preferred and terms_of_concept:
+                found.append(("W", "2.3", where, f"no term in the CodeSystem's language '{cs_lang}'"))
 
         for (lang, term), codes in sorted(terms.items()):
             if len(codes) > 1:

@@ -63,11 +63,39 @@ class CheckConcepts(unittest.TestCase):
     def test_2_2_no_designation(self):
         code, out, _ = self.run_on(original("a-cs", [{"code": "a1"}]))
         self.assertEqual(code, 1)
-        self.assertIn("error 2.2 #a1: no display or designation", self.findings(out))
+        self.assertIn("error 2.2 #a1: no display or designation other than a definition", self.findings(out))
 
     def test_2_2_designation_alone_is_enough(self):
-        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("ru", "Первый")]}]))
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("uz", "Birinchi")]}]))
         self.assertEqual((code, self.findings(out)), (0, []))
+
+    def test_2_2_definition_is_not_a_term(self):
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("ru", "Определение", DEFINITION)]}]))
+        self.assertEqual(code, 1)
+        self.assertIn("error 2.2 #a1: no display or designation other than a definition", self.findings(out))
+
+    def test_2_3_no_term_in_codesystem_language_is_a_warning(self):
+        code, out, _ = self.run_on(original("a-cs", [{"code": "a1", "designation": [dg("ru", "Первый")]}]))
+        self.assertEqual((code, self.findings(out)), (0, ["warning 2.3 #a1: no term in the CodeSystem's language 'uz'"]))
+
+    def test_2_3_supplement_designation_in_base_language(self):
+        code, out, _ = self.run_on(supplement("s-cs", [
+            {"code": "TPA", "designation": [dg("ru", "Администратор"), dg("uz", "Administrator"), dg("en", "Administrator")]}]))
+        self.assertEqual(code, 1)
+        self.assertIn("error 2.3 #TPA: 2 preferred terms in 'en': ['(base display)', 'Administrator']", self.findings(out))
+
+    def test_2_3_language_tags_ignore_case(self):
+        code, out, _ = self.run_on(supplement("s-cs", [{"code": "mg", "designation": [dg("RU", "миллиграмм"), dg("ru", "мг")]}]))
+        self.assertEqual(code, 1)
+
+    def test_designation_without_language_uses_codesystem_language(self):
+        no_lang = {"value": "Birinchisi"}
+        code, out, _ = self.run_on(original("a-cs", [
+            {"code": "a1", "display": "Birinchi", "designation": [no_lang]},
+            {"code": "a2", "designation": [{"value": "Ikki  nchi"}]}]))
+        f = self.findings(out)
+        self.assertTrue(any(x.startswith("error 2.3 #a1: 2 preferred terms in 'uz'") for x in f), f)
+        self.assertIn("error 2.8 #a2: designation (?): double space: 'Ikki  nchi'", f)
 
     def test_2_2_not_for_supplement(self):
         code, out, _ = self.run_on(supplement("s-cs", [{"code": "mg"}]))
@@ -124,6 +152,7 @@ class CheckConcepts(unittest.TestCase):
             {"code": "a2", "display": "Yiring", "property": [{"code": "status", "valueCode": "retired"}]},
             {"code": "a3", "display": "Yiring", "property": [{"code": "inactive", "valueBoolean": True}]},
             {"code": "a4", "display": "Yiring", "property": [{"code": "status", "valueCode": "deprecated"}]},
+            {"code": "a5", "display": "Yiring", "property": [{"code": "status", "valueCode": "inactive"}]},
         ]))
         self.assertEqual((code, self.findings(out)), (0, []))
 
@@ -190,6 +219,52 @@ class CheckConcepts(unittest.TestCase):
         self.assertEqual(self.findings(out), [
             "error 2.8 #8000/0: designation (ru): double space: 'Новообразование  доброкачественное'"])
         self.assertIn("input/vocabulary/CodeSystem-icd-o-3.json", out)
+
+    def test_external_canonical_in_uzbek_checks_displays(self):
+        ext = original("iccc-3-cs", [
+            {"code": "I", "display": "Limfoid  leykozlar", "designation": [dg("uz", "Leykozlar")]},
+            {"code": "II", "display": "Limfoid  leykozlar"},
+            {"code": "III"},
+            {"code": "IV `x", "display": "Boshqa"}],
+            language="uz", url="http://terminology.hl7.org/CodeSystem/iccc-3")
+        code, out, _ = self.run_on(vocabulary=[ext])
+        f = self.findings(out)
+        self.assertEqual(code, 1)
+        self.assertIn("error 2.8 #I: display: double space: 'Limfoid  leykozlar'", f)
+        self.assertTrue(any(x.startswith("error 2.3 #I: 2 preferred terms in 'uz'") for x in f), f)
+        self.assertIn("error 2.2 #III: no display or designation other than a definition", f)
+        self.assertIn("warning 2.4 #I, #II: share the 'uz' term 'limfoid  leykozlar'", f)
+        self.assertFalse(any("code:" in x for x in f), f)
+
+    def test_2_2_is_a_warning_where_the_source_owns_displays(self):
+        ext = original("who-ichi", [{"code": "VA1.ZY.ZZ"}], language=None, url="http://id.who.int/icd/release/11/ichi")
+        code, out, _ = self.run_on(vocabulary=[ext])
+        self.assertEqual((code, self.findings(out)),
+                         (0, ["warning 2.2 #VA1.ZY.ZZ: no display or designation other than a definition"]))
+
+    def test_fragment_and_empty_codesystems(self):
+        frag = original("frag-cs", [{"code": "34", "display": "Interventions"}], language=None,
+                        url="http://id.who.int/icd/release/11/ichi")
+        frag["content"] = "fragment"
+        empty = original("empty-cs", None)
+        del empty["concept"]
+        code, out, _ = self.run_on(frag, empty)
+        self.assertEqual((code, self.findings(out)), (0, []))
+        self.assertIn("Checked 2 CodeSystem(s)", out)
+
+    def test_unreadable_file_is_skipped(self):
+        good = original("good-cs", [{"code": "g1", "display": "Yaxshi"}])
+        with tempfile.TemporaryDirectory() as root:
+            res = os.path.join(root, "fsh-generated", "resources")
+            os.makedirs(res)
+            with open(os.path.join(res, "CodeSystem-good-cs.json"), "w", encoding="utf-8-sig") as f:
+                json.dump(good, f)
+            with open(os.path.join(res, "CodeSystem-broken.json"), "w", encoding="utf-8") as f:
+                f.write("{not json")
+            p = subprocess.run([sys.executable, "-I", SCRIPT, "good-cs"], cwd=root, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("Checked 1 CodeSystem(s)", p.stdout)
+        self.assertIn("Skipped unreadable", p.stderr)
 
     def test_ids_select_codesystems(self):
         bad = original("bad-cs", [{"code": "b1"}])
