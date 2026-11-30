@@ -21,3 +21,4 @@ Description: "Encounter types"
 * include codes from system encounter-type-ambulance-cs
 
 * include $sct#715537001 "Transportation by ambulance"
+* include $sct#82942009 "Hospital admission, blood donor"
