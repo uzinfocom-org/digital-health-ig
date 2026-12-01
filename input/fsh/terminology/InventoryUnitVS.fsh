@@ -20,5 +20,7 @@ Description: "Inventory units used in the Uzbekistan healthcare system"
 * include $sct#1681000175101 "Package - unit of product usage"
 * include $sct#419179001 "Kit - unit of product usage"
 
+* include $ucum#L "liter"
+
 * include $medication-total-volume-local-units-cs#piece
 * include $medication-total-volume-local-units-cs#dose
