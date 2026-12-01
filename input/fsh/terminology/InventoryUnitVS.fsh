@@ -7,6 +7,8 @@ Description: "Inventory units used in the Uzbekistan healthcare system"
 
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(InventoryUnitSnomedCS)
+* ^extension[+].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(UCUMUnitsSupplementCS)
 
 * include codes from system inventory-unit-cs
 
