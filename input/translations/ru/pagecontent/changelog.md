@@ -18,6 +18,8 @@
 
 [UZ Core Location](StructureDefinition-uz-core-location.html) теперь охватывает и территории, например махаллю, объявленную зоной риска для общественного здоровья.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) теперь допускает ImagingStudy в `target`, а также UZ Core Organization и Device в `agent.who` для записи происхождения метаданных визуализации. Пример связывает [маммографическое исследование](ImagingStudy-example-imaging-study.html) с направлением, процедурой и PACS Endpoint; PACS и RIS представлены примерами UZ Core Device. Наборы типов действия и ролей участника дополнены кодами `CREATE` и `enterer` для этого сценария, а у `CREATE` есть узбекское и русское название в [дополнении](CodeSystem-data-operation-cs.html).
+
 [Вид группы](ValueSet-group-kind-vs.html) дополнен группой работников организации.
 
 Все ссылки на Substance и SubstanceDefinition в профилях UZ Core теперь указывают на [UZ Core Substance](StructureDefinition-uz-core-substance.html) или [UZ Core SubstanceDefinition](StructureDefinition-uz-core-substancedefinition.html): Specimen, SupplyDelivery, AdverseEvent и PlanDefinition.
@@ -30,9 +32,13 @@
 
 [Тип Encounter](ValueSet-encounter-type-vs.html) дополнен кодом SNOMED CT `25179006` для донации цельной крови.
 
+[Типы EpisodeOfCare](CodeSystem-episode-of-care-type-cs.html) дополнены отдельным типом диспансерного наблюдения с названиями на узбекском, русском и английском языках. Добавлен [пример](EpisodeOfCare-example-dispensary-observation-episode.html). Существующий ValueSet типов автоматически включает этот код.
+
 [Типы документов Composition](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` теперь выписка из медицинской карты пациента - стационарного или амбулаторного, как уже было в узбекском названии; русское и английское названия больше не говорят о стационаре. Форма 027 использует этот код в обоих случаях, а различает их `Encounter.class` (`AMB` или `IMP`).
 
 #### Несовместимые изменения
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` должен ссылаться на UZ Core Practitioner, PractitionerRole, Organization или Patient либо на CareTeam. Ссылка на ресурс, не соответствующий своему профилю UZ Core, больше не проходит валидацию.
 
 [Номер регистрационного удостоверения](NamingSystem-registration-certificate-id.html) и [ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) меняют URI на `https://uzpharminfo.uz/registrationNumber` и `https://uzpharminfo.uz/boxGroupId` — те, что уже передаёт загрузчик реестра Фармкомитета. Идентификатор [UZ Core Medication](StructureDefinition-uz-core-medication.html) со старым URI `registration_number` или `box_group_id` больше не попадает в свой срез, а поиск по идентификатору должен использовать новые URI.
 

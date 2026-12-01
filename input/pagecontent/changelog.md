@@ -18,6 +18,8 @@
 
 [Encounter type](ValueSet-encounter-type-vs.html) includes SNOMED CT `25179006` for a whole blood donation.
 
+[EpisodeOfCare types](CodeSystem-episode-of-care-type-cs.html) adds a dedicated dispensary-observation type, with Uzbek, Russian and English labels. An [example](EpisodeOfCare-example-dispensary-observation-episode.html) demonstrates it. The existing type value set includes the code automatically.
+
 [Event status](ValueSet-procedure-event-status-vs.html), formerly Procedure event status, is now shared by UZ Core Procedure and UZ Core Communication.
 
 Every reference to a Substance or SubstanceDefinition in UZ Core profiles now targets [UZ Core Substance](StructureDefinition-uz-core-substance.html) or [UZ Core SubstanceDefinition](StructureDefinition-uz-core-substancedefinition.html): Specimen, SupplyDelivery, AdverseEvent and PlanDefinition.
@@ -32,9 +34,13 @@ The guide's pages use the look of the [DHP developer documentation](https://docs
 
 [UZ Core Location](StructureDefinition-uz-core-location.html) now also covers areas, such as a mahalla set as a public health risk zone.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now accepts ImagingStudy in `target` and UZ Core Organization and Device in `agent.who`, supporting provenance for imaging metadata. The example links a [mammography imaging study](ImagingStudy-example-imaging-study.html) to its order, procedure and PACS endpoint, with PACS and RIS represented as UZ Core Device examples. The activity and participant role value sets include `CREATE` and `enterer` for this scenario, and `CREATE` has Uzbek and Russian names in its [supplement](CodeSystem-data-operation-cs.html).
+
 #### Breaking changes
 
 [Registration certificate number](NamingSystem-registration-certificate-id.html) and [UzPharm box group ID](NamingSystem-uz-pharm-box-id.html) change their URIs to `https://uzpharminfo.uz/registrationNumber` and `https://uzpharminfo.uz/boxGroupId`, the ones the Pharmaceutical Committee registry loader already sends. A [UZ Core Medication](StructureDefinition-uz-core-medication.html) identifier with the old `registration_number` or `box_group_id` URI no longer falls into its slice, and searches by identifier must use the new URIs.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` must reference a UZ Core Practitioner, PractitionerRole, Organization or Patient, or a CareTeam. A reference to a resource that does not conform to its UZ Core profile no longer validates.
 
 ### Version 0.13.0
 

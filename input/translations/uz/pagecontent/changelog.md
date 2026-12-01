@@ -18,6 +18,8 @@
 
 [Encounter turi](ValueSet-encounter-type-vs.html) butun qon donorligi uchun SNOMED CT `25179006` kodi bilan to'ldirildi.
 
+[EpisodeOfCare turlari](CodeSystem-episode-of-care-type-cs.html) dispanser kuzatuvi uchun alohida tur, o'zbekcha, ruscha va inglizcha nomlar bilan to'ldirildi. [Misol](EpisodeOfCare-example-dispensary-observation-episode.html) qo'shildi. Mavjud turlar ValueSet to'plami ushbu kodni avtomatik ravishda o'z ichiga oladi.
+
 [Guruh turi](ValueSet-group-kind-vs.html) tashkilot xodimlari guruhi bilan to'ldirildi.
 
 [Hodisa holati](ValueSet-procedure-event-status-vs.html), avval Procedure hodisasi holati, endi UZ Core Procedure va UZ Core Communication da ishlatiladi.
@@ -32,9 +34,13 @@ Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslu
 
 UZ Core profillaridagi Substance va SubstanceDefinition ga barcha havolalar endi [UZ Core Substance](StructureDefinition-uz-core-substance.html) yoki [UZ Core SubstanceDefinition](StructureDefinition-uz-core-substancedefinition.html) ga yo'naltirilgan: Specimen, SupplyDelivery, AdverseEvent va PlanDefinition.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) endi tasvirlash metama'lumotlarining kelib chiqishini qayd etish uchun `target` da ImagingStudy ni, `agent.who` da esa UZ Core Organization va Device ni qabul qiladi. Namuna [mammografiya tekshiruvini](ImagingStudy-example-imaging-study.html) yo'llanma, muolaja va PACS Endpoint bilan bog'laydi; PACS va RIS UZ Core Device namunalari sifatida ko'rsatilgan. Ushbu holat uchun faoliyat va ishtirokchi roli qiymatlar to'plamlariga `CREATE` va `enterer` kodlari qo'shildi, `CREATE` ning o'zbekcha va ruscha nomlari uning [qo'shimchasida](CodeSystem-data-operation-cs.html) berilgan.
+
 #### Buzuvchi o'zgarishlar
 
 [Ro'yxatga olish guvohnomasi raqami](NamingSystem-registration-certificate-id.html) va [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) URI'lari `https://uzpharminfo.uz/registrationNumber` va `https://uzpharminfo.uz/boxGroupId` ga o'zgaradi — Farmatsevtika qo'mitasi reyestri yuklagichi allaqachon yuboradiganlari. Eski `registration_number` yoki `box_group_id` URI'li [UZ Core Medication](StructureDefinition-uz-core-medication.html) identifikatori endi o'z slice'iga tushmaydi, identifikator bo'yicha qidiruv yangi URI'lardan foydalanishi kerak.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` UZ Core Practitioner, PractitionerRole, Organization yoki Patient ga yoki CareTeam ga havola qilishi kerak. O'z UZ Core profiliga mos kelmaydigan resursga havola endi validatsiyadan o'tmaydi.
 
 ### Versiya 0.13.0
 
