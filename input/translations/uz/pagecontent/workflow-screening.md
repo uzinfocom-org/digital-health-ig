@@ -47,9 +47,32 @@ DHP Integrations IG dastur ta'rifiga ikkita element qo'shadi. Tizimi `https://dh
 
 ### 2. Skriningga muvofiqlikni baholash
 
-Platforma bemorning skriningga muvofiqligini Patient resursining `$screening-evaluate` operatsiyasi yordamida baholaydi. Ushbu operatsiya ishchi va test [serverlari](api-access.html#endpoints) CapabilityStatement'ida `https://dhp.uz/fhir/core/OperationDefinition/patient-screening-evaluate` kanonik manzili bilan e'lon qilingan.
+Platforma bemorning skriningga muvofiqligini Patient resursining `$screening-evaluate` operatsiyasi yordamida baholaydi. U serverlarning CapabilityStatement'ida e'lon qilinmagan va OperationDefinition hali nashr etilmagan; test [serveri](api-access.html#endpoints) quyidagi chaqiruvlarni qabul qiladi (faqat POST):
 
-> OperationDefinition hali ushbu qo'llanmada e'lon qilinmagan. Uning parametrlari, chaqiruv darajasi - tur (`Patient/$screening-evaluate`) yoki instance (`Patient/[id]/$screening-evaluate`) - va natija tuzilmasi keyinroq tavsiflanadi. Ungacha bemorning ochiq rejalarini to'g'ridan-to'g'ri o'qing (3-qadam).
+```
+# bitta bemor
+POST [base]/Patient/[id]/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } }
+  ]
+}
+
+# 20 tagacha bemor
+POST [base]/Patient/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } },
+    { "name": "patient", "valueReference": { "reference": "Patient/[id]" } }
+  ]
+}
+```
+
+`program` - faol skrining dasturiga (PlanDefinition) literal reference, bir marta yuboriladi; tur darajasida chaqirilganda `patient` 1 dan 20 martagacha takrorlanadi. PlanDefinition faol skrining dasturi bo'lmasa, server `404` qaytaradi, dastur o'z `effectivePeriod` oralig'idan tashqarida bo'lsa - `business-rule` bilan `409`. Noma'lum parametrlar `400` qaytaradi.
+
+> Muvaffaqiyatli natija tuzilmasi keyinroq tavsiflanadi. Ungacha bemorning ochiq rejalarini to'g'ridan-to'g'ri o'qing (3-qadam).
 
 ### 3. Bemorning skrining rejasi
 
@@ -77,6 +100,8 @@ Har qanday skrining ma'lumotini saqlashdan oldin TAT aynan shu dastur uchun ochi
 ```
 GET [base]/ServiceRequest?subject=Patient/[id]&intent=plan&status=draft,active&category=http://snomed.info/sct|310422005&identifier=https://dhp.uz/fhir/core/sid/prg/uz/program|171183004&_sort=-_lastUpdated
 ```
+
+Mos reja bo'lmasa, server `200` va yagona yozuvi OperationOutcome (`search.mode = outcome`, `not-found`) bo'lgan Bundle qaytaradi, shuning uchun barcha yozuvlarni emas, ServiceRequest yozuvlarini sanang.
 
 | Qidiruv natijasi | Amal |
 |---------------|--------|

@@ -51,7 +51,7 @@ GET [base]/Practitioner/[id]/$organizations
 - [Practitioner/$specializations](OperationDefinition-practitioner-specializations.html) returns the practitioner's active PractitionerRoles with `specialty`, `code` (job title) and `organization`, plus the referenced Organizations as `search.mode = include` entries. Use it to confirm the doctor is a family doctor at that polyclinic. It is not paged.
 - [Practitioner/$organizations](OperationDefinition-practitioner-organizations.html) is the reverse of $practitioners: the organizations a practitioner works at.
 
-The `[id]` must be a UUID, otherwise the server answers `400` with `invalid` (Invalid Content). When there is nothing to list, the answer is `200` with a Bundle holding one OperationOutcome with `not-found` (Not Found), not an empty Bundle. To find the organization's `id` from its tax ID, search `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]`.
+The `[id]` must be a UUID, otherwise the server answers `400` with a Bundle holding one OperationOutcome with `invalid` (Invalid Content). When there is nothing to list, the answer is `200` with a Bundle holding one OperationOutcome with `not-found` (Not Found), not an empty Bundle. To find the organization's `id` from its tax ID, search `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]`.
 
 ### 3. Attach the patient
 
@@ -149,12 +149,12 @@ Detaching only the polyclinic or only the doctor is not supported; use $attach t
 
 | Issue code | Where | Meaning and action |
 |------------|-------|--------------------|
-| `invalid` (Invalid Content) | $populate | unknown `system` or `code`; fix the request |
+| `invalid` (Invalid Content), HTTP `400` | $populate | unknown `code`, or a PINFL that fails the local check; fix the request |
 | `invalid` (Invalid Content), HTTP `400` | $practitioners, $organizations, $specializations | the `[id]` is not a UUID |
-| `invalid` (Invalid Content) | $attach | `patientIdentifier` sent at instance level |
-| `required` (Required element missing) | $attach; $detach with HTTP `400` | neither `organization` nor `practitioner`; no `reason` |
-| `value` (Element value invalid) | $attach; $detach with HTTP `400` | an absolute or non-Organization/Practitioner reference; an empty `reason` |
-| `structure` (Structural Issue) | $attach | both `valueReference` and `valueIdentifier` sent for one parameter |
+| `invalid` (Invalid Content), HTTP `400` | $attach | `patientIdentifier` sent at instance level; `attachmentDate` without `organization` |
+| `required` (Required element missing), HTTP `400` | $attach; $detach | neither `organization` nor `practitioner`; no `reason` |
+| `value` (Element value invalid), HTTP `400` | $attach; $detach | an absolute or non-Organization/Practitioner reference, or an `attachmentDate` in the future, earlier than the stored one or not a full date; an empty `reason` |
+| `structure` (Structural Issue), HTTP `400` | $attach; $detach | both `valueReference` and `valueIdentifier` sent for one parameter; a `reason` that is not a `valueCodeableConcept` |
 | `not-found` (Not Found), HTTP `422` | $attach | the organization or practitioner does not exist |
 | HTTP `412` | $attach, $detach | the Patient changed between read and write; read it again and retry |
 | severity `error`, HTTP `200` | $relate | the relation was refused; nothing was created |

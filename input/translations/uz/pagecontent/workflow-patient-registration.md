@@ -51,7 +51,7 @@ GET [base]/Practitioner/[id]/$organizations
 - [Practitioner/$specializations](OperationDefinition-practitioner-specializations.html) tibbiyot xodimining faol PractitionerRole larini `specialty`, `code` (lavozim) va `organization` bilan, shuningdek, ular havola qilgan Organization larni `search.mode = include` yozuvlari sifatida qaytaradi. Shifokor shu poliklinikada oilaviy shifokor ekanini tekshirish uchun undan foydalaning. Sahifalarga bo'lish qo'llab-quvvatlanmaydi.
 - [Practitioner/$organizations](OperationDefinition-practitioner-organizations.html) $practitioners ning teskarisi: tibbiyot xodimi ishlaydigan tashkilotlar.
 
-`[id]` UUID bo'lishi kerak, aks holda server `400` va `invalid` (noto'g'ri tarkib) bilan javob beradi. Agar chiqariladigan hech narsa bo'lmasa, javob bo'sh Bundle emas, balki `not-found` (topilmadi) kodli bitta OperationOutcome saqlovchi Bundle bilan `200` bo'ladi. Tashkilotning `id` sini uning STIR raqami bo'yicha topish uchun `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]` qidiruvini bajaring.
+`[id]` UUID bo'lishi kerak, aks holda server `400` va `invalid` (noto'g'ri tarkib) kodli bitta OperationOutcome saqlovchi Bundle bilan javob beradi. Agar chiqariladigan hech narsa bo'lmasa, javob bo'sh Bundle emas, balki `not-found` (topilmadi) kodli bitta OperationOutcome saqlovchi Bundle bilan `200` bo'ladi. Tashkilotning `id` sini uning STIR raqami bo'yicha topish uchun `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]` qidiruvini bajaring.
 
 ### 3. Bemorni biriktirish
 
@@ -149,12 +149,12 @@ Faqat poliklinikadan yoki faqat shifokordan chiqarish qo'llab-quvvatlanmaydi; bi
 
 | Issue kodi | Qayerda | Ma'nosi va harakat |
 |------------|---------|--------------------|
-| `invalid` (noto'g'ri tarkib) | $populate | noma'lum `system` yoki `code`; so'rovni tuzating |
+| `invalid` (noto'g'ri tarkib), HTTP `400` | $populate | noma'lum `code` yoki mahalliy tekshiruvdan o'tmagan PINFL; so'rovni tuzating |
 | `invalid` (noto'g'ri tarkib), HTTP `400` | $practitioners, $organizations, $specializations | `[id]` UUID emas |
-| `invalid` (noto'g'ri tarkib) | $attach | `patientIdentifier` nusxa darajasida yuborilgan |
-| `required` (majburiy element yo'q) | $attach; $detach da HTTP `400` | na `organization`, na `practitioner` yuborilgan; `reason` yo'q |
-| `value` (element qiymati noto'g'ri) | $attach; $detach da HTTP `400` | mutlaq havola yoki Organization/Practitioner ga emas havola; bo'sh `reason` |
-| `structure` (tuzilma xatosi) | $attach | bitta parametr uchun ham `valueReference`, ham `valueIdentifier` yuborilgan |
+| `invalid` (noto'g'ri tarkib), HTTP `400` | $attach | `patientIdentifier` nusxa darajasida yuborilgan; `attachmentDate` `organization` siz yuborilgan |
+| `required` (majburiy element yo'q), HTTP `400` | $attach; $detach | na `organization`, na `practitioner` yuborilgan; `reason` yo'q |
+| `value` (element qiymati noto'g'ri), HTTP `400` | $attach; $detach | mutlaq havola yoki Organization/Practitioner ga emas havola, yoki kelajakdagi, saqlangan sanadan oldingi yoki to'liq bo'lmagan `attachmentDate`; bo'sh `reason` |
+| `structure` (tuzilma xatosi), HTTP `400` | $attach; $detach | bitta parametr uchun ham `valueReference`, ham `valueIdentifier` yuborilgan; `reason` `valueCodeableConcept` sifatida yuborilmagan |
 | `not-found` (topilmadi), HTTP `422` | $attach | tashkilot yoki tibbiyot xodimi mavjud emas |
 | HTTP `412` | $attach, $detach | Patient o'qish va yozish orasida o'zgargan; uni qayta o'qing va takrorlang |
 | severity `error`, HTTP `200` | $relate | bog'lanish rad etilgan; hech narsa yaratilmagan |

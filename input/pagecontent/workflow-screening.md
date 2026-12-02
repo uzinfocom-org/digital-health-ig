@@ -47,9 +47,32 @@ The DHP Integrations IG adds two things to a program definition. A program `iden
 
 ### 2. Evaluate screening eligibility
 
-The platform evaluates a patient's screening eligibility with the Patient operation `$screening-evaluate`, declared in the CapabilityStatement of the production and sandbox [servers](api-access.html#endpoints) with the canonical `https://dhp.uz/fhir/core/OperationDefinition/patient-screening-evaluate`.
+The platform evaluates a patient's screening eligibility with the Patient operation `$screening-evaluate`. It is not declared in the servers' CapabilityStatement and no OperationDefinition is published yet; the sandbox [server](api-access.html#endpoints) accepts these calls (POST only):
 
-> The OperationDefinition is not yet published in this guide. Its parameters, whether it is called on the type (`Patient/$screening-evaluate`) or on an instance (`Patient/[id]/$screening-evaluate`), and the shape of its result are to be documented. Until then, read the patient's open plans directly (step 3).
+```
+# one patient
+POST [base]/Patient/[id]/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } }
+  ]
+}
+
+# up to 20 patients
+POST [base]/Patient/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } },
+    { "name": "patient", "valueReference": { "reference": "Patient/[id]" } }
+  ]
+}
+```
+
+`program` is a literal reference to an active screening PlanDefinition, sent once; on the type, `patient` is repeated 1 to 20 times. A PlanDefinition that is not an active screening program gives `404`, and a program outside its `effectivePeriod` gives `409` with `business-rule`. Unknown parameters give `400`.
+
+> The shape of a successful result is still to be documented. Until then, read the patient's open plans directly (step 3).
 
 ### 3. The patient's screening plan
 
@@ -77,6 +100,8 @@ Before saving any screening data, the MIS looks up the open plan for the exact p
 ```
 GET [base]/ServiceRequest?subject=Patient/[id]&intent=plan&status=draft,active&category=http://snomed.info/sct|310422005&identifier=https://dhp.uz/fhir/core/sid/prg/uz/program|171183004&_sort=-_lastUpdated
 ```
+
+When nothing matches, the answer is `200` with a Bundle whose only entry is an OperationOutcome (`search.mode = outcome`, `not-found`), so count the ServiceRequest entries, not all entries.
 
 | Lookup result | Action |
 |---------------|--------|

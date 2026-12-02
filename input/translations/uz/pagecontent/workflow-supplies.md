@@ -27,6 +27,7 @@ POST [base]/SupplyRequest
   "status": "active",
   "category": { "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs", "code": "req-type-0001-0002" }] },
   "priority": "urgent",
+  "authoredOn": "2026-12-02T10:00:00+05:00",
   "deliverFor": { "reference": "Patient/[id]" },
   "item": { "concept": { "coding": [{ "system": "http://snomed.info/sct", "code": "431069006", "display": "Packed red blood cells" }] } },
   "quantity": { "value": 2, "unit": "units", "system": "http://unitsofmeasure.org", "code": "1" },
@@ -54,7 +55,7 @@ SupplyRequest bitta buyumni o'z ichiga oladi. Shifoxonaga bir vaqtda bir nechta 
 
 Guruhlangan [eritrotsitlar](SupplyRequest-example-supply-request-group-red-cells.html) va [yangi muzlatilgan plazma](SupplyRequest-example-supply-request-group-plasma.html) misollariga qarang.
 
-> Qo'llanma butun guruhni topish uchun [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) qidiruv parametrini belgilaydi, biroq na sinov, na ishlab chiqarish serveri uni hali o'z CapabilityStatement ida ko'rsatmaydi. Shu vaqtgacha so'rovlarni so'rov raqami, `patient` yoki `supplier` bo'yicha qidiring.
+> Qo'llanma butun guruhni topish uchun [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) qidiruv parametrini belgilaydi, biroq na sinov, na ishlab chiqarish serveri uni hali o'z CapabilityStatement ida ko'rsatmaydi, sinov serveri esa u bilan qidiruvga `400` va `not-supported` bilan javob beradi. Shu vaqtgacha so'rovlarni so'rov raqami, `patient` yoki `supplier` bo'yicha qidiring.
 
 ### 3. So'rovlarni olish
 
@@ -65,7 +66,7 @@ GET [base]/SupplyRequest?supplier=Organization/[id]&status=active
 GET [base]/SupplyRequest?supplier=Organization/[id]&category=https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs|req-type-0001-0002
 ```
 
-Server `patient`, `requester`, `date` (so'rov yaratilgan sana) va `identifier` parametrlarini ham qo'llab-quvvatlaydi. `|` belgisi `%7C` sifatida kodlanadi.
+Server `patient`, `requester`, `date` (so'rovning `authoredOn` maydoni, shuning uchun usiz yaratilgan so'rov sana bo'yicha topilmaydi) va `identifier` parametrlarini ham qo'llab-quvvatlaydi. `|` belgisi `%7C` sifatida kodlanadi.
 
 ### 4. Yetkazib berish
 

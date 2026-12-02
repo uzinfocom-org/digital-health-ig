@@ -47,9 +47,32 @@ DHP Integrations IG добавляет к определению програм�
 
 ### 2. Оценка соответствия критериям скрининга
 
-Платформа оценивает соответствие пациента критериям скрининга с помощью операции Patient `$screening-evaluate`, объявленной в CapabilityStatement рабочего и тестового [серверов](api-access.html#endpoints) с каноническим адресом `https://dhp.uz/fhir/core/OperationDefinition/patient-screening-evaluate`.
+Платформа оценивает соответствие пациента критериям скрининга с помощью операции Patient `$screening-evaluate`. Она не объявлена в CapabilityStatement серверов, и OperationDefinition пока не опубликован; тестовый [сервер](api-access.html#endpoints) принимает такие вызовы (только POST):
 
-> OperationDefinition пока не опубликован в этом руководстве. Его параметры, уровень вызова - на типе (`Patient/$screening-evaluate`) или на экземпляре (`Patient/[id]/$screening-evaluate`) - и структура результата будут описаны позже. До этого читайте открытые планы пациента напрямую (шаг 3).
+```
+# один пациент
+POST [base]/Patient/[id]/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } }
+  ]
+}
+
+# до 20 пациентов
+POST [base]/Patient/$screening-evaluate
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "program", "valueReference": { "reference": "PlanDefinition/[program-id]" } },
+    { "name": "patient", "valueReference": { "reference": "Patient/[id]" } }
+  ]
+}
+```
+
+`program` - литеральная ссылка на активную программу скрининга (PlanDefinition), передаётся один раз; при вызове на типе `patient` повторяется от 1 до 20 раз. Если PlanDefinition не является активной программой скрининга, сервер отвечает `404`, а если программа вне своего `effectivePeriod` - `409` с `business-rule`. Неизвестные параметры дают `400`.
+
+> Структура успешного результата будет описана позже. До этого читайте открытые планы пациента напрямую (шаг 3).
 
 ### 3. План скрининга пациента
 
@@ -77,6 +100,8 @@ If-None-Exist: [полная идентификация плана]
 ```
 GET [base]/ServiceRequest?subject=Patient/[id]&intent=plan&status=draft,active&category=http://snomed.info/sct|310422005&identifier=https://dhp.uz/fhir/core/sid/prg/uz/program|171183004&_sort=-_lastUpdated
 ```
+
+Если подходящих планов нет, сервер отвечает `200` с Bundle, единственная запись которого - OperationOutcome (`search.mode = outcome`, `not-found`), поэтому считайте записи ServiceRequest, а не все записи.
 
 | Результат поиска | Действие |
 |---------------|--------|

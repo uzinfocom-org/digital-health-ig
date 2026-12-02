@@ -27,6 +27,7 @@ POST [base]/SupplyRequest
   "status": "active",
   "category": { "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs", "code": "req-type-0001-0002" }] },
   "priority": "urgent",
+  "authoredOn": "2026-12-02T10:00:00+05:00",
   "deliverFor": { "reference": "Patient/[id]" },
   "item": { "concept": { "coding": [{ "system": "http://snomed.info/sct", "code": "431069006", "display": "Packed red blood cells" }] } },
   "quantity": { "value": 2, "unit": "units", "system": "http://unitsofmeasure.org", "code": "1" },
@@ -54,7 +55,7 @@ SupplyRequest содержит один предмет. Если больниц�
 
 См. сгруппированные примеры [эритроцитов](SupplyRequest-example-supply-request-group-red-cells.html) и [свежезамороженной плазмы](SupplyRequest-example-supply-request-group-plasma.html).
 
-> Руководство определяет параметр поиска [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) для поиска всей группы, но ни тестовый, ни промышленный сервер пока не указывают его в своём CapabilityStatement. До тех пор ищите запросы по номеру запроса, `patient` или `supplier`.
+> Руководство определяет параметр поиска [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) для поиска всей группы, но ни тестовый, ни промышленный сервер пока не указывают его в своём CapabilityStatement, а тестовый сервер отвечает на поиск с ним `400` с `not-supported`. До тех пор ищите запросы по номеру запроса, `patient` или `supplier`.
 
 ### 3. Получение запросов
 
@@ -65,7 +66,7 @@ GET [base]/SupplyRequest?supplier=Organization/[id]&status=active
 GET [base]/SupplyRequest?supplier=Organization/[id]&category=https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs|req-type-0001-0002
 ```
 
-Сервер также поддерживает `patient`, `requester`, `date` (дата создания запроса) и `identifier`. Символ `|` кодируется как `%7C`.
+Сервер также поддерживает `patient`, `requester`, `date` (поле `authoredOn` запроса, поэтому запрос, созданный без него, по дате не найдётся) и `identifier`. Символ `|` кодируется как `%7C`.
 
 ### 4. Поставка
 

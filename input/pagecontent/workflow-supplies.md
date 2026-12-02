@@ -27,6 +27,7 @@ POST [base]/SupplyRequest
   "status": "active",
   "category": { "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs", "code": "req-type-0001-0002" }] },
   "priority": "urgent",
+  "authoredOn": "2026-12-02T10:00:00+05:00",
   "deliverFor": { "reference": "Patient/[id]" },
   "item": { "concept": { "coding": [{ "system": "http://snomed.info/sct", "code": "431069006", "display": "Packed red blood cells" }] } },
   "quantity": { "value": 2, "unit": "units", "system": "http://unitsofmeasure.org", "code": "1" },
@@ -54,7 +55,7 @@ A SupplyRequest holds one item. When a hospital needs several items together, su
 
 See the grouped [red blood cell](SupplyRequest-example-supply-request-group-red-cells.html) and [fresh frozen plasma](SupplyRequest-example-supply-request-group-plasma.html) examples.
 
-> The guide defines a [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) search parameter for finding a whole group, but neither the sandbox nor the production server lists it in its CapabilityStatement yet. Until it does, find the requests by request number, `patient` or `supplier`.
+> The guide defines a [`group-identifier`](SearchParameter-uz-core-supplyrequest-group-identifier.html) search parameter for finding a whole group, but neither the sandbox nor the production server lists it in its CapabilityStatement yet, and the sandbox answers a search with it with `400` and `not-supported`. Until it does, find the requests by request number, `patient` or `supplier`.
 
 ### 3. Pick up the requests
 
@@ -65,7 +66,7 @@ GET [base]/SupplyRequest?supplier=Organization/[id]&status=active
 GET [base]/SupplyRequest?supplier=Organization/[id]&category=https://terminology.dhp.uz/fhir/core/CodeSystem/request-type-cs|req-type-0001-0002
 ```
 
-The server also accepts `patient`, `requester`, `date` (when the request was made) and `identifier`. Encode `|` as `%7C`.
+The server also accepts `patient`, `requester`, `date` (the request's `authoredOn`, so a request created without it is not found by date) and `identifier`. Encode `|` as `%7C`.
 
 ### 4. Deliver
 

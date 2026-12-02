@@ -51,7 +51,7 @@ GET [base]/Practitioner/[id]/$organizations
 - [Practitioner/$specializations](OperationDefinition-practitioner-specializations.html) возвращает активные PractitionerRole медицинского работника со `specialty`, `code` (должность) и `organization`, а также связанные Organization как записи с `search.mode = include`. Используйте её, чтобы убедиться, что врач является семейным врачом в этой поликлинике. Постраничный вывод не поддерживается.
 - [Practitioner/$organizations](OperationDefinition-practitioner-organizations.html) обратна $practitioners: организации, в которых работает медицинский работник.
 
-`[id]` должен быть UUID, иначе сервер отвечает `400` с `invalid` (недопустимое содержимое). Если выводить нечего, ответ - `200` с Bundle, содержащим один OperationOutcome с `not-found` (не найдено), а не пустой Bundle. Чтобы найти `id` организации по её ИНН, выполните поиск `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]`.
+`[id]` должен быть UUID, иначе сервер отвечает `400` с Bundle, содержащим один OperationOutcome с `invalid` (недопустимое содержимое). Если выводить нечего, ответ - `200` с Bundle, содержащим один OperationOutcome с `not-found` (не найдено), а не пустой Bundle. Чтобы найти `id` организации по её ИНН, выполните поиск `GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|[tin]`.
 
 ### 3. Прикрепление пациента
 
@@ -149,12 +149,12 @@ POST [base]/Patient/[id]/$detach
 
 | Код issue | Где | Значение и действие |
 |-----------|-----|---------------------|
-| `invalid` (недопустимое содержимое) | $populate | неизвестный `system` или `code`; исправьте запрос |
+| `invalid` (недопустимое содержимое), HTTP `400` | $populate | неизвестный `code` или PINFL, не прошедший локальную проверку; исправьте запрос |
 | `invalid` (недопустимое содержимое), HTTP `400` | $practitioners, $organizations, $specializations | `[id]` не является UUID |
-| `invalid` (недопустимое содержимое) | $attach | `patientIdentifier` передан на уровне экземпляра |
-| `required` (отсутствует обязательный элемент) | $attach; $detach с HTTP `400` | не передан ни `organization`, ни `practitioner`; нет `reason` |
-| `value` (недопустимое значение элемента) | $attach; $detach с HTTP `400` | абсолютная ссылка или ссылка не на Organization/Practitioner; пустой `reason` |
-| `structure` (структурная ошибка) | $attach | для одного параметра переданы и `valueReference`, и `valueIdentifier` |
+| `invalid` (недопустимое содержимое), HTTP `400` | $attach | `patientIdentifier` передан на уровне экземпляра; `attachmentDate` передан без `organization` |
+| `required` (отсутствует обязательный элемент), HTTP `400` | $attach; $detach | не передан ни `organization`, ни `practitioner`; нет `reason` |
+| `value` (недопустимое значение элемента), HTTP `400` | $attach; $detach | абсолютная ссылка или ссылка не на Organization/Practitioner либо `attachmentDate` в будущем, раньше сохранённой даты или не полная дата; пустой `reason` |
+| `structure` (структурная ошибка), HTTP `400` | $attach; $detach | для одного параметра переданы и `valueReference`, и `valueIdentifier`; `reason` передан не как `valueCodeableConcept` |
 | `not-found` (не найдено), HTTP `422` | $attach | организация или медицинский работник не существует |
 | HTTP `412` | $attach, $detach | Patient изменился между чтением и записью; прочитайте его заново и повторите |
 | severity `error`, HTTP `200` | $relate | в создании связи отказано; ничего не создано |
