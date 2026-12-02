@@ -42,7 +42,7 @@ PUT [base]/Specimen/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Specimen1-14).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Specimen1-57).
 
 ### Связанные материалы
 
