@@ -2,6 +2,8 @@
 
 #### Added
 
+[Dispensary deregistration reasons](ValueSet-dispensary-deregistration-reason-vs.html) reuse existing discharge codes for death, relocation, imprisonment and other reasons. Two codes added to the [local discharge disposition codes](CodeSystem-encounter-discharge-disposition-home-cs.html) cover recovery or sustained improvement (`chr-0129-0002`) and refusal of dispensary observation (`chr-0129-0003`). The DMED ConceptMap covers all seven source values and leaves `unspecified` unmapped; the [Encounter discharge disposition](ValueSet-encounter-discharge-disposition-vs.html) value set includes the two new codes.
+
 [UZ Core Communication](StructureDefinition-uz-core-communication.html) records information conveyed to patients, practitioners or organizations, such as a public health alert that patients see in the Patient Portal: an alert to the residents of a risk zone, which carries the zone's alert level I-IV under the national alert regulation, or an alert from a manager to an organization employee group. Its `category` is the HL7 [communication category](ValueSet-communication-category-vs.html) `alert`, with Uzbek and Russian names in its [supplement](CodeSystem-communication-category-cs.html), and the alert level comes from the new local [Alert level](CodeSystem-alert-level-cs.html) code system, with Uzbek, Russian and English names.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) takes the registered model from the Pharmaceutical Committee registry, its [device item ID](NamingSystem-uz-pharm-device-item-id.html) and [device ID](NamingSystem-uz-pharm-device-id.html), in `type` slices, and the [registration certificate number](NamingSystem-registration-certificate-id.html) with its issue and expiry dates in an `identifier` slice. `identifier.use` and `identifier.type` have Uzbek and Russian names.
@@ -12,11 +14,19 @@
 
 [Composition types](CodeSystem-composition-type-cs.html) `emdoc-0010-0106` is now the extract from a patient's medical record, inpatient or outpatient, as its Uzbek name already said: the Russian and English names no longer say inpatient. Form 027 uses it for both settings, and `Encounter.class` (`AMB` or `IMP`) tells them apart.
 
+[Encounter type](ValueSet-encounter-type-vs.html) includes SNOMED CT `25179006` for a whole blood donation.
+
+[EpisodeOfCare types](CodeSystem-episode-of-care-type-cs.html) adds a dedicated dispensary-observation type, with Uzbek, Russian and English labels. An [example](EpisodeOfCare-example-dispensary-observation-episode.html) demonstrates it. The existing type value set includes the code automatically.
+
 [Event status](ValueSet-procedure-event-status-vs.html), formerly Procedure event status, is now shared by UZ Core Procedure and UZ Core Communication.
 
 [Group kind](ValueSet-group-kind-vs.html) adds the organization employee group.
 
+[Inventory unit](ValueSet-inventory-unit-vs.html) includes the UCUM litre (`L`) for reporting stock quantities by volume.
+
 [Medication total volume local units](CodeSystem-medication-total-volume-local-units-cs.html) has its English names back: the Russian name of each code had overwritten the English one. The `mserv-0004-00002` (Died) code in [Encounter discharge disposition](CodeSystem-encounter-discharge-disposition-home-cs.html) gets its English name back too.
+
+The [cross-component resource architecture](components.html#cross-component-resource-architecture) diagram adds Prescription, with MedicationRequest, MedicationDispense, Medication, MedicationKnowledge and MedicationAdministration, and Supplies, with SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport and Device. It also adds Ambulance, with the Encounter, Observation, Condition, Procedure, ServiceRequest, MedicationRequest and MedicationAdministration it passes on to other components, and Appointment and Scheduling, whose Appointment, Schedule and Slot are named but not yet defined in this IG. It shows the newer profiles where they are used: DeviceRequest and DeviceUsage in Clinical Health Records, ChargeItem in Reimbursement, BiologicallyDerivedProductDispense and Flag in Blood Management, and CarePlan in Nursing. CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport and BiologicallyDerivedProduct now have UZ Core profiles, so they are marked as defined in this IG rather than named, not yet defined. Buttons in the top right corner of the diagram open or close every component at once and fit the diagram back into view.
 
 The [cross-component resource architecture](components.html#cross-component-resource-architecture) diagram adds Prescription, with MedicationRequest, MedicationDispense, Medication, MedicationKnowledge and MedicationAdministration, and Supplies, with SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport and Device. It shows the newer profiles where they are used: DeviceRequest and DeviceUsage in Clinical Health Records, ChargeItem in Reimbursement, BiologicallyDerivedProductDispense and Flag in Blood Management, and CarePlan in Nursing. CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport and BiologicallyDerivedProduct now have UZ Core profiles, so they are marked as defined in this IG rather than named, not yet defined. Buttons in the top right corner of the diagram open or close every component at once and fit the diagram back into view.
 
@@ -26,9 +36,17 @@ The guide's pages use the look of the [DHP developer documentation](https://docs
 
 [UZ Core Location](StructureDefinition-uz-core-location.html) now also covers areas, such as a mahalla set as a public health risk zone.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now accepts ImagingStudy in `target` and UZ Core Organization and Device in `agent.who`, supporting provenance for imaging metadata. The example links a [mammography imaging study](ImagingStudy-example-imaging-study.html) to its order, procedure and PACS endpoint, with PACS and RIS represented as UZ Core Device examples. The activity and participant role value sets include `CREATE` and `enterer` for this scenario, and `CREATE` has Uzbek and Russian names in its [supplement](CodeSystem-data-operation-cs.html).
+
 #### Breaking changes
 
 [Registration certificate number](NamingSystem-registration-certificate-id.html) and [UzPharm box group ID](NamingSystem-uz-pharm-box-id.html) change their URIs to `https://uzpharminfo.uz/registrationNumber` and `https://uzpharminfo.uz/boxGroupId`, the ones the Pharmaceutical Committee registry loader already sends. A [UZ Core Medication](StructureDefinition-uz-core-medication.html) identifier with the old `registration_number` or `box_group_id` URI no longer falls into its slice, and searches by identifier must use the new URIs.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` must reference a UZ Core Practitioner, PractitionerRole, Organization or Patient, or a CareTeam. A reference to a resource that does not conform to its UZ Core profile no longer validates.
+
+#### Documentation
+
+The [Components](components.html) page now describes Ambulance and Appointment and Scheduling, following their Technical Projects.
 
 ### Version 0.13.0
 
