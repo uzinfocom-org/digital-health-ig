@@ -7,6 +7,8 @@ Description: "Inventory units used in the Uzbekistan healthcare system"
 
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(InventoryUnitSnomedCS)
+* ^extension[+].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(UCUMUnitsSupplementCS)
 
 * include codes from system inventory-unit-cs
 
@@ -19,6 +21,8 @@ Description: "Inventory units used in the Uzbekistan healthcare system"
 * include $sct#418445004 "Box - unit of product usage"
 * include $sct#1681000175101 "Package - unit of product usage"
 * include $sct#419179001 "Kit - unit of product usage"
+
+* include $ucum#L "liter"
 
 * include $medication-total-volume-local-units-cs#piece
 * include $medication-total-volume-local-units-cs#dose

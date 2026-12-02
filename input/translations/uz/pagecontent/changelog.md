@@ -2,6 +2,8 @@
 
 #### Qo'shildi
 
+[Dispanser hisobidan chiqarish sabablari](ValueSet-dispensary-deregistration-reason-vs.html) o'lim, yashash joyini o'zgartirish, ozodlikdan mahrum qilish va boshqa sabablar uchun mavjud kodlardan foydalanadi. [Mahalliy yakun kodlari](CodeSystem-encounter-discharge-disposition-home-cs.html) ga faqat ikkita kod qo'shildi: sog'ayish yoki barqaror yaxshilanish (`chr-0129-0002`) va dispanser kuzatuvidan bosh tortish (`chr-0129-0003`). DMED ConceptMap barcha yetti manba qiymatini qamrab oladi va `unspecified` ni moslashtirmaydi; [Encounter yakuni](ValueSet-encounter-discharge-disposition-vs.html) ikkita yangi kodni qabul qiladi.
+
 [UZ Core Communication](StructureDefinition-uz-core-communication.html) bemorlar, tibbiyot xodimlari yoki tashkilotlarga yetkaziladigan ma'lumotni, masalan bemorlar Bemor portalida ko'radigan jamoat salomatligi ogohlantirishini qayd etadi: milliy ogohlantirishlar reglamenti bo'yicha hududning I-IV darajasi bilan xavfli hudud aholisiga ogohlantirish yoki menejerning tashkilot xodimlari guruhiga ogohlantirishi. Uning `category` si - HL7 [xabar toifasi](ValueSet-communication-category-vs.html) `alert`, o'zbekcha va ruscha nomlari [supplement](CodeSystem-communication-category-cs.html) da, ogohlantirish darajasi esa o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Alert level](CodeSystem-alert-level-cs.html) kod tizimidan olinadi.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) Farmatsevtika qo'mitasi reyestridagi ro'yxatdan o'tgan modelni, uning [buyum yozuvi identifikatori](NamingSystem-uz-pharm-device-item-id.html) va [buyum identifikatori](NamingSystem-uz-pharm-device-id.html) ni `type` slice'larida, [ro'yxatga olish guvohnomasi raqami](NamingSystem-registration-certificate-id.html) ni esa berilgan va amal qilish muddati tugaydigan sanalari bilan `identifier` slice'ida qabul qiladi. `identifier.use` va `identifier.type` ning o'zbekcha va ruscha nomlari bor.
@@ -12,11 +14,17 @@
 
 [Composition hujjat turlari](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` endi bemorning tibbiy kartasidan ko'chirma - statsionar yoki ambulator, o'zbekcha nomida bo'lgani kabi; ruscha va inglizcha nomlari endi statsionar haqida gapirmaydi. 027-shakl bu kodni ikkala holatda ham ishlatadi, ularni `Encounter.class` (`AMB` yoki `IMP`) farqlaydi.
 
+[Encounter turi](ValueSet-encounter-type-vs.html) butun qon donorligi uchun SNOMED CT `25179006` kodi bilan to'ldirildi.
+
+[EpisodeOfCare turlari](CodeSystem-episode-of-care-type-cs.html) dispanser kuzatuvi uchun alohida tur, o'zbekcha, ruscha va inglizcha nomlar bilan to'ldirildi. [Misol](EpisodeOfCare-example-dispensary-observation-episode.html) qo'shildi. Mavjud turlar ValueSet to'plami ushbu kodni avtomatik ravishda o'z ichiga oladi.
+
 [Guruh turi](ValueSet-group-kind-vs.html) tashkilot xodimlari guruhi bilan to'ldirildi.
 
 [Hodisa holati](ValueSet-procedure-event-status-vs.html), avval Procedure hodisasi holati, endi UZ Core Procedure va UZ Core Communication da ishlatiladi.
 
-[Komponentlararo resurs arxitekturasi](components.html#komponentlararo-resurs-arxitekturasi) diagrammasiga MedicationRequest, MedicationDispense, Medication, MedicationKnowledge va MedicationAdministration bilan "Retseptlar" hamda SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport va Device bilan "Ta'minot" komponentlari qo'shildi. Yangi profillar ular ishlatiladigan joyda ko'rsatiladi: DeviceRequest va DeviceUsage - elektron tibbiy yozuvlarda (CHR), ChargeItem - reimbursatsiyada, BiologicallyDerivedProductDispense va Flag - qon resurslarini boshqarishda, CarePlan - hamshiralik ishida. CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport va BiologicallyDerivedProduct endi UZ Core profillariga ega, shuning uchun ular "nomlangan, lekin hali belgilanmagan" emas, balki ushbu qo'llanmada belgilangan deb belgilanadi. Diagrammaning yuqori o'ng burchagidagi tugmalar barcha komponentlarni birdaniga ochadi yoki yopadi va diagrammani ko'rinishga qaytadan moslaydi.
+[Inventarizatsiya birliklari](ValueSet-inventory-unit-vs.html) zaxiralar miqdorini hajm bo'yicha ko'rsatish uchun UCUM litri (`L`) bilan to'ldirildi.
+
+[Komponentlararo resurs arxitekturasi](components.html#komponentlararo-resurs-arxitekturasi) diagrammasiga MedicationRequest, MedicationDispense, Medication, MedicationKnowledge va MedicationAdministration bilan "Retseptlar" hamda SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport va Device bilan "Ta'minot" komponentlari qo'shildi. Shuningdek, boshqa komponentlarga uzatadigan Encounter, Observation, Condition, Procedure, ServiceRequest, MedicationRequest va MedicationAdministration bilan "Tez tibbiy yordam" hamda Appointment, Schedule va Slot resurslari nomlangan, lekin ushbu qo'llanmada hali belgilanmagan "Qabulga yozish va jadvalni boshqarish" komponentlari qo'shildi. Yangi profillar ular ishlatiladigan joyda ko'rsatiladi: DeviceRequest va DeviceUsage - elektron tibbiy yozuvlarda (CHR), ChargeItem - reimbursatsiyada, BiologicallyDerivedProductDispense va Flag - qon resurslarini boshqarishda, CarePlan - hamshiralik ishida. CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport va BiologicallyDerivedProduct endi UZ Core profillariga ega, shuning uchun ular "nomlangan, lekin hali belgilanmagan" emas, balki ushbu qo'llanmada belgilangan deb belgilanadi. Diagrammaning yuqori o'ng burchagidagi tugmalar barcha komponentlarni birdaniga ochadi yoki yopadi va diagrammani ko'rinishga qaytadan moslaydi.
 
 Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslubida bezatilgan: Onest va JetBrains Mono shriftlari, DHP yashil ranglari va logotipi, yangilangan sarlavha, menyu, jadvallar, eslatmalar va nusxa olish tugmasi bilan kod bloklari. Sarlavhadagi mavzu menyusi yorug', qorong'i yoki tizimdagidek mavzuni tanlaydi.
 
@@ -24,11 +32,19 @@ Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslu
 
 [UZ Core Location](StructureDefinition-uz-core-location.html) endi hududlarni ham qamrab oladi, masalan jamoat salomatligi uchun xavfli hudud deb belgilangan mahalla.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) endi tasvirlash metama'lumotlarining kelib chiqishini qayd etish uchun `target` da ImagingStudy ni, `agent.who` da esa UZ Core Organization va Device ni qabul qiladi. Namuna [mammografiya tekshiruvini](ImagingStudy-example-imaging-study.html) yo'llanma, muolaja va PACS Endpoint bilan bog'laydi; PACS va RIS UZ Core Device namunalari sifatida ko'rsatilgan. Ushbu holat uchun faoliyat va ishtirokchi roli qiymatlar to'plamlariga `CREATE` va `enterer` kodlari qo'shildi, `CREATE` ning o'zbekcha va ruscha nomlari uning [qo'shimchasida](CodeSystem-data-operation-cs.html) berilgan.
+
 [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) endi [UZ Core Medication](StructureDefinition-uz-core-medication.html) da aytilganidek Farmatsevtika qo'mitasi reyestridagi ro'yxatdan o'tgan mahsulot identifikatori sifatida tavsiflanadi, kuzatuv tizimidagi quti identifikatori sifatida emas; Medication identifikatorlar jadvali ham shuni aytadi.
 
 #### Buzuvchi o'zgarishlar
 
 [Ro'yxatga olish guvohnomasi raqami](NamingSystem-registration-certificate-id.html) va [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) URI'lari `https://uzpharminfo.uz/registrationNumber` va `https://uzpharminfo.uz/boxGroupId` ga o'zgaradi — Farmatsevtika qo'mitasi reyestri yuklagichi allaqachon yuboradiganlari. Eski `registration_number` yoki `box_group_id` URI'li [UZ Core Medication](StructureDefinition-uz-core-medication.html) identifikatori endi o'z slice'iga tushmaydi, identifikator bo'yicha qidiruv yangi URI'lardan foydalanishi kerak.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` UZ Core Practitioner, PractitionerRole, Organization yoki Patient ga yoki CareTeam ga havola qilishi kerak. O'z UZ Core profiliga mos kelmaydigan resursga havola endi validatsiyadan o'tmaydi.
+
+#### Hujjatlashtirish
+
+[Komponentlar](components.html) sahifasi endi Tez tibbiy yordam hamda Qabulga yozish va jadvalni boshqarish komponentlarini ularning texnik loyihalari asosida tavsiflaydi.
 
 ### Versiya 0.13.0
 
