@@ -14,6 +14,8 @@
 
 [Composition hujjat turlari](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` endi bemorning tibbiy kartasidan ko'chirma - statsionar yoki ambulator, o'zbekcha nomida bo'lgani kabi; ruscha va inglizcha nomlari endi statsionar haqida gapirmaydi. 027-shakl bu kodni ikkala holatda ham ishlatadi, ularni `Encounter.class` (`AMB` yoki `IMP`) farqlaydi.
 
+[Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
+
 [Encounter turi](ValueSet-encounter-type-vs.html) butun qon donorligi uchun SNOMED CT `25179006` kodi bilan to'ldirildi.
 
 [EpisodeOfCare turlari](CodeSystem-episode-of-care-type-cs.html) dispanser kuzatuvi uchun alohida tur, o'zbekcha, ruscha va inglizcha nomlar bilan to'ldirildi. [Misol](EpisodeOfCare-example-dispensary-observation-episode.html) qo'shildi. Mavjud turlar ValueSet to'plami ushbu kodni avtomatik ravishda o'z ichiga oladi.
