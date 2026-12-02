@@ -1,9 +1,41 @@
 See how these components relate to each other in the [cross-component resource architecture](#cross-component-resource-architecture) diagram at the end of this page.
 
 ### Ambulance
-\< add one paragraph description of the service here \>
+
+The Ambulance component integrates, standardizes, stores, and exchanges data on cases of emergency medical care within the Digital Health Platform. It receives case data from the state medical information system "Ambulance" (EMS MIS) through an API, transforms it into FHIR resources, links it to the patient, the healthcare professional, and the healthcare organization, and passes it on to other DHP components and external systems.
+
+The component provides:
+
+- a single record of each emergency medical care case that the rest of the case data links to, including whether the patient was transported, the receiving organization, and the arrival time (Encounter);
+- identification of the patient by PINFL or demographic data, and linkage to the patient's health record (Patient);
+- identification of the healthcare professional, the organizations providing and receiving care, and the place of the call (Practitioner, PractitionerRole, Organization, Location);
+- recording of the patient's condition, such as temperature, pulse, oxygen saturation, and blood pressure (Observation);
+- preliminary diagnoses coded in ICD (Condition);
+- the procedures and interventions performed, and the examinations and procedures ordered (Procedure, ServiceRequest);
+- the medications ordered and actually administered, which are also passed to the Prescription component (MedicationRequest, MedicationAdministration);
+- auditing of access to case data (AuditEvent);
+- data for operational and national analytics on emergency medical care.
+
+Call intake, dispatching, crew assignment, and the management of transport stay in the EMS MIS, which the component does not replace: DHP only receives the outcome of a transport. Accounting for ambulance services and the eligibility for them follow the general rules of the Reimbursement component.
 
 ### Appointment and Scheduling
+
+The Appointment and Scheduling component provides standardized exchange of healthcare organization schedules, the time slots available for booking, and patient appointments between healthcare organizations, their medical information systems (MIS), the Digital Health Platform, and other authorized participants. A schedule belongs to the healthcare organization and its MIS: DHP does not create working schedules or manage the internal patient queue, and any change in the availability of a slot is confirmed by the MIS that manages the schedule.
+
+The component provides:
+
+- receipt of healthcare organization schedules from their MIS, and their deactivation when they are no longer used (Schedule);
+- receipt of the time slots available for advance booking, including overbooked slots (Slot);
+- creation, viewing, rescheduling, and cancellation of patient appointments, and changes to their status, within the established authority and business rules (Appointment);
+- linking of an appointment to the healthcare organization, healthcare service, practitioner, location, and other participants (PractitionerRole, HealthcareService, Location);
+- patient self-booking through the patient portal;
+- linking of an appointment to the referral it is booked for, where creating or cancelling the appointment does not fulfil or cancel the referral (ServiceRequest);
+- use of the appointment when the actual visit is registered, after which the appointment is marked as fulfilled or as a no-show (Encounter);
+- auditing of changes to schedules and appointments (AuditEvent);
+- operational and analytical reporting on slot use, cancellations, rescheduling, and no-shows.
+
+An appointment plans a healthcare service rather than guaranteeing that it starts at the booked time, so walk-in queues and combined models are supported too. Where a patient needs transport to the visit, the provider's MIS issues a transport referral, a ServiceRequest of the transport category, and the appointment refers to it; booking or rescheduling an appointment does not create one. This guide does not profile Appointment, Schedule, and Slot yet.
+
 ### Blood Management
 
 The Blood Management component is created for standardized management of blood and blood components within the Digital Health Platform. It addresses inconsistent stock data, the difficulty of managing requests and distribution between facilities, and the limited ability to trace how a unit of blood was used.
