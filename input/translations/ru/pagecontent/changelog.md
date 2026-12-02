@@ -30,7 +30,7 @@
 
 [Тип Encounter](ValueSet-encounter-type-vs.html) дополнен кодом SNOMED CT `25179006` для донации цельной крови.
 
-[Типы EpisodeOfCare](CodeSystem-episode-of-care-type-cs.html) дополнены отдельным типом диспансерного наблюдения с названиями на узбекском, русском и английском языках. Добавлен [пример](EpisodeOfCare-example-dispensary-observation-episode.html). Существующий ValueSet типов автоматически включает этот код.
+[Типы EpisodeOfCare](CodeSystem-episode-of-care-type-cs.html) дополнены отдельным типом диспансерного наблюдения с названиями на узбекском, русском и английском языках. Добавлен [пример](EpisodeOfCare-example-dispensary-observation-episode.html). Существующий ValueSet типов автоматически включает этот код. Пример эпизода ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
 [Типы документов Composition](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` теперь выписка из медицинской карты пациента - стационарного или амбулаторного, как уже было в узбекском названии; русское и английское названия больше не говорят о стационаре. Форма 027 использует этот код в обоих случаях, а различает их `Encounter.class` (`AMB` или `IMP`).
 
