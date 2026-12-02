@@ -4,6 +4,8 @@ Title: "Example UZ Core EpisodeOfCare - Dispensary Observation"
 Description: "An active period of dispensary observation, identified by its dedicated episode type rather than a general preventive-service classification."
 Usage: #example
 * language = #uz
+* identifier.system = $dispensary-registration-number
+* identifier.value = "72518"
 * status = #active
 * type[serviceType] = episode-of-care-type-cs#chr-0130-0001 "Dispanser kuzatuvi"
 * reason[0].use = episode-of-care-reason-use-cs#mserv-0002-00001 "Kasallik"
