@@ -52,7 +52,10 @@ jobs:
       - name: Check QA report
         run: |
           # Configuration
-          MAX_ALLOWED_ERRORS=0
+          # 2 known errors: the template adds path-image-source, which hl7.fhir.uv.tools#1.3.0 lacks.
+          # Set back to 0 once https://github.com/HL7/ig-template-base2/issues/59 or
+          # https://github.com/FHIR/fhir-tools-ig/issues/19 is fixed.
+          MAX_ALLOWED_ERRORS=2
           MAX_ALLOWED_WARNINGS=0
 
           if [ ! -f "output/qa.json" ]; then
@@ -106,11 +109,27 @@ jobs:
       #     chmod +x ./.github/scripts/wait-for-deployment.sh
       #     ./.github/scripts/wait-for-deployment.sh https://dhp.uz/fhir/core/en/index.html 3600
 
+      - name: Upload QA report
+        if: always() && hashFiles('output/qa.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ig-qa-${{ github.run_number }}
+          path: output/qa*
+          retention-days: 30
+
+      # Skip the download bundles (full-ig.zip, package tarballs, expansions, package.db):
+      # they are rebuilt by release.yml and make up most of the artifact's size.
       - name: Upload output folder
         if: always() && hashFiles('output/**/*') != ''
         uses: actions/upload-artifact@v7
         with:
           name: ig-output-${{ github.run_number }}
-          path: output/
-          retention-days: 30
+          path: |
+            output/
+            !output/**/*.zip
+            !output/**/*.tgz
+            !output/**/*.pack
+            !output/**/*.db
+            !output/**/expansions.*
+          retention-days: 7
           if-no-files-found: warn
