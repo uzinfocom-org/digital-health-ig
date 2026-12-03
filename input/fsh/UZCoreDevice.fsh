@@ -7,7 +7,7 @@ Description: "Uzbekistan Core Device profile, used to record the identity, statu
 
 * identifier MS
 * identifier.use from IdentifierUseVS (required)
-* identifier.type from IdentifierTypeVS (required)
+* identifier.type from IdentifierTypeVS (extensible)
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
