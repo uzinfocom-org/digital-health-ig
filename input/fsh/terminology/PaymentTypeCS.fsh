@@ -33,3 +33,9 @@ Description: "List of payment types used in Uzbekistan healthcare system"
   * ^designation[=].value = "Другие"
   * ^designation[+].language = #en
   * ^designation[=].value = "Other"
+
+* #paytype-0001-0008 "Davlat tibbiy sug'urtasi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Государственное страхование"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "State health insurance"

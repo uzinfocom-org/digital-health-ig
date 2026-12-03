@@ -24,6 +24,10 @@
 
 [Inventory unit](ValueSet-inventory-unit-vs.html) includes the UCUM litre (`L`) for reporting stock quantities by volume.
 
+[Payment type](ValueSet-payment-type-vs.html) adds state health insurance (`paytype-0001-0008`), with Uzbek, Russian and English names.
+
+[ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) includes SNOMED CT `310449005` referral to hospital, with Uzbek and Russian names in its [supplement](CodeSystem-screening-sct-cs.html).
+
 The [cross-component resource architecture](components.html#cross-component-resource-architecture) diagram adds Prescription, with MedicationRequest, MedicationDispense, Medication, MedicationKnowledge and MedicationAdministration, and Supplies, with SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport and Device. It also adds Ambulance, with the Encounter, Observation, Condition, Procedure, ServiceRequest, MedicationRequest and MedicationAdministration it passes on to other components, and Appointment and Scheduling, whose Appointment, Schedule and Slot are named but not yet defined in this IG. It shows the newer profiles where they are used: DeviceRequest and DeviceUsage in Clinical Health Records, ChargeItem in Reimbursement, BiologicallyDerivedProductDispense and Flag in Blood Management, and CarePlan in Nursing. CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport and BiologicallyDerivedProduct now have UZ Core profiles, so they are marked as defined in this IG rather than named, not yet defined. Buttons in the top right corner of the diagram open or close every component at once and fit the diagram back into view.
 
 The guide's pages use the look of the [DHP developer documentation](https://docs.dhp.uz/): Onest and JetBrains Mono fonts, DHP green colours and logo, and a restyled header, menu, tables, notes and code blocks, which now have a copy button. A theme menu in the header switches between light, dark and the system setting.
