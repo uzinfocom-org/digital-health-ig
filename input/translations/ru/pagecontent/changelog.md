@@ -8,6 +8,8 @@
 
 [UZ Core DeviceUsage](StructureDefinition-uz-core-deviceusage.html) ссылается на исполняемый [UZ Core DeviceRequest](StructureDefinition-uz-core-devicerequest.html) расширением [Основание - запрос на изделие](StructureDefinition-deviceusage-based-on.html), как в примере [медной ВМС](DeviceUsage-example-deviceusage-iud.html).
 
+Идентификаторы [программы здравоохранения](NamingSystem-uzb-health-program.html) в системе `https://dhp.uz/fhir/core/sid/prg/uz/program` указывают, в рамках какой программы здравоохранения - скрининга, вакцинации, диспансерного наблюдения - создан ресурс, будь она национальной или проводимой частным поставщиком. Это одна система для всех программ, значение которой - идентификатор программы, присвоенный Министерством здравоохранения, поэтому новой программе не нужна новая система идентификаторов. На странице [идентификаторов](identifiers.html) описано новое пространство имён `prg`, а [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) включает его.
+
 [Причины снятия с диспансерного учёта](ValueSet-dispensary-deregistration-reason-vs.html) переиспользуют существующие коды исхода для смерти, смены места жительства, лишения свободы и прочих причин. В [локальные коды исхода](CodeSystem-encounter-discharge-disposition-home-cs.html) добавлены только два кода: выздоровление или стойкое улучшение (`chr-0129-0002`) и отказ от диспансерного наблюдения (`chr-0129-0003`). ConceptMap DMED охватывает все семь исходных значений и оставляет `unspecified` без соответствия; [исход Encounter](ValueSet-encounter-discharge-disposition-vs.html) допускает два новых кода.
 
 #### Изменено
