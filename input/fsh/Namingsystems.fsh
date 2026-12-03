@@ -900,3 +900,21 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number
 * uniqueId[=].preferred = true
+
+Instance: uzb-health-program
+InstanceOf: NamingSystem
+Description: "Health program a resource was created under"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-health-program"
+* name = "UzbekistanHealthProgram"
+* status = #active
+* kind = #identifier
+* date = "2026-11-25"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the health program - screening, vaccination, dispensary follow-up and so on, national or run by a private provider - under which a resource was created. One system serves every program. The value is a program id that the Ministry of Health assigns, unique and never reused. It identifies the program and is not a code: values already in use that match a SNOMED CT concept or a ScreeningCodeCS code are ids only, and the program's PlanDefinition describes what it covers. The values of national screening programs are listed in ScreeningProgramTypeVS."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used on the PlanDefinition and ActivityDefinition of a program and on the clinical and workflow resources created under it, repeated when a resource belongs to several programs. Programs that screen for the same condition but are run by different systems are different programs with different values. Not used on Patient, Practitioner, PractitionerRole or Organization. Every resource in a program carries the same value, so it does not replace the resource's own business identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = "https://dhp.uz/fhir/core/sid/prg/uz/program"
+* uniqueId[=].preferred = true
