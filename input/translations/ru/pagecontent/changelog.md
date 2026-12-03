@@ -22,15 +22,19 @@
 
 [Вид группы](ValueSet-group-kind-vs.html) дополнен группой работников организации.
 
-Диаграмма [межкомпонентной архитектуры ресурсов](components.html#межкомпонентная-архитектура-ресурсов) добавляет компоненты "Рецепты" с MedicationRequest, MedicationDispense, Medication, MedicationKnowledge и MedicationAdministration и "Поставки" с SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport и Device. Новые профили показаны там, где они используются: DeviceRequest и DeviceUsage - в электронных медицинских записях (CHR), ChargeItem - в реимбурсации, BiologicallyDerivedProductDispense и Flag - в управлении кровью, CarePlan - в сестринском деле. У CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport и BiologicallyDerivedProduct теперь есть профили UZ Core, поэтому они отмечены как определённые в этом руководстве, а не как упомянутые, но ещё не определённые. Кнопки в правом верхнем углу диаграммы раскрывают или сворачивают все компоненты сразу и вписывают диаграмму в область просмотра.
+Диаграмма [межкомпонентной архитектуры ресурсов](components.html#межкомпонентная-архитектура-ресурсов) добавляет компоненты "Рецепты" с MedicationRequest, MedicationDispense, Medication, MedicationKnowledge и MedicationAdministration и "Поставки" с SupplyRequest, SupplyDelivery, InventoryItem, InventoryReport и Device. Также добавлены компонент "Скорая медицинская помощь" с Encounter, Observation, Condition, Procedure, ServiceRequest, MedicationRequest и MedicationAdministration, которые он передаёт другим компонентам, и компонент "Запись на приём и управление расписанием", ресурсы которого Appointment, Schedule и Slot упомянуты, но ещё не определены в этом руководстве. Новые профили показаны там, где они используются: DeviceRequest и DeviceUsage - в электронных медицинских записях (CHR), ChargeItem - в реимбурсации, BiologicallyDerivedProductDispense и Flag - в управлении кровью, CarePlan - в сестринском деле. У CarePlan, MedicationRequest, SupplyRequest, InventoryItem, InventoryReport и BiologicallyDerivedProduct теперь есть профили UZ Core, поэтому они отмечены как определённые в этом руководстве, а не как упомянутые, но ещё не определённые. Кнопки в правом верхнем углу диаграммы раскрывают или сворачивают все компоненты сразу и вписывают диаграмму в область просмотра.
 
 [Единицы инвентаризации](ValueSet-inventory-unit-vs.html) дополнены литром UCUM (`L`) для указания количества запасов по объёму.
+
+[Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `310449005` для направления в больницу с узбекским и русским названиями в [дополнении](CodeSystem-screening-sct-cs.html).
 
 [Статус события](ValueSet-procedure-event-status-vs.html), ранее Статус события Procedure, теперь используется в UZ Core Procedure и UZ Core Communication.
 
 Страницы руководства оформлены в стиле [документации DHP для разработчиков](https://docs.dhp.uz/ru/): шрифты Onest и JetBrains Mono, зелёные цвета и логотип DHP, обновлённые шапка, меню, таблицы, примечания и блоки кода с кнопкой копирования. Меню темы в шапке переключает светлую, тёмную тему или тему как в системе.
 
 [Тип Encounter](ValueSet-encounter-type-vs.html) дополнен кодом SNOMED CT `25179006` для донации цельной крови.
+
+[Тип оплаты](ValueSet-payment-type-vs.html) дополнен государственным медицинским страхованием (`paytype-0001-0008`) с названиями на узбекском, русском и английском языках.
 
 [Типы EpisodeOfCare](CodeSystem-episode-of-care-type-cs.html) дополнены отдельным типом диспансерного наблюдения с названиями на узбекском, русском и английском языках. Добавлен [пример](EpisodeOfCare-example-dispensary-observation-episode.html). Существующий ValueSet типов автоматически включает этот код. Пример эпизода ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
@@ -43,6 +47,10 @@
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` должен ссылаться на UZ Core Practitioner, PractitionerRole, Organization или Patient либо на CareTeam. Ссылка на ресурс, не соответствующий своему профилю UZ Core, больше не проходит валидацию.
 
 [Номер регистрационного удостоверения](NamingSystem-registration-certificate-id.html) и [ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) меняют URI на `https://uzpharminfo.uz/registrationNumber` и `https://uzpharminfo.uz/boxGroupId` — те, что уже передаёт загрузчик реестра Фармкомитета. Идентификатор [UZ Core Medication](StructureDefinition-uz-core-medication.html) со старым URI `registration_number` или `box_group_id` больше не попадает в свой срез, а поиск по идентификатору должен использовать новые URI.
+
+#### Документация
+
+На странице [Компоненты](components.html) теперь описаны компоненты "Скорая медицинская помощь" и "Запись на приём и управление расписанием" по их техническим проектам.
 
 ### Версия 0.13.0
 
