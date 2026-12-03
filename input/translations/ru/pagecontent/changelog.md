@@ -36,6 +36,8 @@
 
 [Типы документов Composition](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` теперь выписка из медицинской карты пациента - стационарного или амбулаторного, как уже было в узбекском названии; русское и английское названия больше не говорят о стационаре. Форма 027 использует этот код в обоих случаях, а различает их `Encounter.class` (`AMB` или `IMP`).
 
+[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены общим кодом финансирования по УП-17 `covtp-0001-00015` для DMED `insurance_17_decree`, который не определяет конкретный фонд. Три существующих кода отдельных фондов не изменены.
+
 #### Несовместимые изменения
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` должен ссылаться на UZ Core Practitioner, PractitionerRole, Organization или Patient либо на CareTeam. Ссылка на ресурс, не соответствующий своему профилю UZ Core, больше не проходит валидацию.

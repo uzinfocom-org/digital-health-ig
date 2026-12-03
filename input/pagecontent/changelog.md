@@ -16,6 +16,8 @@
 
 [Composition types](CodeSystem-composition-type-cs.html) `emdoc-0010-0106` is now the extract from a patient's medical record, inpatient or outpatient, as its Uzbek name already said: the Russian and English names no longer say inpatient. Form 027 uses it for both settings, and `Encounter.class` (`AMB` or `IMP`) tells them apart.
 
+[Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are unchanged.
+
 [Encounter type](ValueSet-encounter-type-vs.html) includes SNOMED CT `25179006` for a whole blood donation.
 
 [EpisodeOfCare types](CodeSystem-episode-of-care-type-cs.html) adds a dedicated dispensary-observation type, with Uzbek, Russian and English labels. An [example](EpisodeOfCare-example-dispensary-observation-episode.html) demonstrates it. The existing type value set includes the code automatically. The episode example links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.

@@ -88,3 +88,14 @@ Description: "Local coverage type codes for financing source of treatment"
   * ^designation[=].value = "Vaqf Fund"
   * ^designation[+].language = #ru
   * ^designation[=].value = "Благотворительный общественный фонд «Вакф»"
+// Source: DMED Form 066 payment_type insurance_17_decree,
+// "Фонд страхования по УП-17 от 30.01.2025"; a general code was agreed on 2026-12-03.
+// Russian wording follows that source; Uzbek and English are editorial translations.
+* #covtp-0001-00015 "PF-17-son Farmon bo'yicha davlat tibbiy sug'urtasi"
+  * ^definition = "State health insurance financing under Decree No. PF-17, without identifying a specific contributing fund."
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "PF-17-son Farmon bo'yicha davlat tibbiy sug'urtasi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Государственное медицинское страхование по Указу № УП-17"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "State Health Insurance under Decree No. PF-17"
