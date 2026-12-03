@@ -60,9 +60,10 @@ jobs:
 
       - name: Build IG
         env:
-          JAVA_TOOL_OPTIONS: "-Xmx8g -Dfile.encoding=UTF-8"
+          JAVA_TOOL_OPTIONS: "-Xmx10g -Dfile.encoding=UTF-8"
         run: |
-          # Run the publisher directly: scripts/_genonce.sh forces a 12 GB heap, which
+          # Run the publisher directly with the 10 GB heap the PR build uses: 8 GB runs out
+          # in the HTML checks, and scripts/_genonce.sh forces a 12 GB heap, which
           # leaves Jekyll too little memory on the runner and gets the job killed, and
           # falls back to `-tx n/a` when the tx.fhir.org landing page is down.
           # -publish makes this a publication build. Without it the publisher marks
