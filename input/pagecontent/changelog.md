@@ -4,7 +4,7 @@
 
 [Dispensary deregistration reasons](ValueSet-dispensary-deregistration-reason-vs.html) reuse existing discharge codes for death, relocation, imprisonment and other reasons. Two codes added to the [local discharge disposition codes](CodeSystem-encounter-discharge-disposition-home-cs.html) cover recovery or sustained improvement (`chr-0129-0002`) and refusal of dispensary observation (`chr-0129-0003`), and the [Encounter discharge disposition](ValueSet-encounter-discharge-disposition-vs.html) value set includes them. The [DMED deregistration reason](CodeSystem-dmed-dispensary-deregistration-reason-cs.html) code system holds the seven values DMED sends, which a [ConceptMap](ConceptMap-dmed-dispensary-deregistration-reason-to-dhp-cm.html) maps to DHP codes, leaving `unspecified` unmapped, and [another ConceptMap](ConceptMap-dispensary-deregistration-reason-to-dhp-sct-cm.html) maps the two new codes to SNOMED CT.
 
-[Health program](NamingSystem-uzb-health-program.html) identifiers, in the system `https://dhp.uz/fhir/core/sid/prg/uz/program`, record which health program - screening, vaccination, dispensary follow-up - a resource was created under, whether national or run by a private provider. It is one system for every program, with a program id assigned by the Ministry of Health as the value, so a new program needs no new identifier system. The [identifiers](identifiers.html) page documents the new `prg` namespace, and the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists it.
+[Health program](NamingSystem-uzb-health-program.html) identifiers, in the system `https://dhp.uz/fhir/core/sid/prg/uz/program`, record which national health program - screening, vaccination, dispensary follow-up - a resource was created under. It is one system for every national program, with a program id assigned by the Ministry of Health as the value, so a new program needs no new identifier system. The [identifiers](identifiers.html) page documents the new `prg` namespace, and the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists it.
 
 [UZ Core Communication](StructureDefinition-uz-core-communication.html) records information conveyed to patients, practitioners or organizations, such as a public health alert that patients see in the Patient Portal: an alert to the residents of a risk zone, which carries the zone's alert level I-IV under the national alert regulation, or an alert from a manager to an organization employee group. Its `category` is the HL7 [communication category](ValueSet-communication-category-vs.html) `alert`, with Uzbek and Russian names in its [supplement](CodeSystem-communication-category-cs.html), and the alert level comes from the new local [Alert level](CodeSystem-alert-level-cs.html) code system, with Uzbek, Russian and English names.
 
@@ -53,6 +53,8 @@ The [DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) n
 #### Documentation
 
 The [Components](components.html) page now describes Ambulance and Appointment and Scheduling, following their Technical Projects.
+
+The [home page](index.html) no longer says the guide is a work in progress that is not ready for production use.
 
 ### Version 0.13.0
 

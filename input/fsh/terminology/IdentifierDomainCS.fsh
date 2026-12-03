@@ -196,7 +196,7 @@ Description: """
     * ^property[=].valueBoolean = true
     * ^property[+].code = #country
     * ^property[=].valueCoding = $iso-3166#UZ
-    * #https://dhp.uz/fhir/core/sid/prg/uz/program "Health program a resource was created under in Uzbekistan"
+    * #https://dhp.uz/fhir/core/sid/prg/uz/program "National health program a resource was created under in Uzbekistan"
       * ^property[0].code = #country
       * ^property[=].valueCoding = $iso-3166#UZ
       * ^property[+].code = #naming-system

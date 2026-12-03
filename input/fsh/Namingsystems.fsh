@@ -884,7 +884,7 @@ Usage: #definition
 
 Instance: uzb-health-program
 InstanceOf: NamingSystem
-Description: "Health program a resource was created under"
+Description: "National health program a resource was created under"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-health-program"
 * name = "UzbekistanHealthProgram"
@@ -893,7 +893,7 @@ Usage: #definition
 * date = "2026-11-25"
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
-* description = "Naming system for the health program - screening, vaccination, dispensary follow-up and so on, national or run by a private provider - under which a resource was created. One system serves every program. The value is a program id that the Ministry of Health assigns, unique and never reused. It identifies the program and is not a code: values already in use that match a SNOMED CT concept or a ScreeningCodeCS code are ids only, and the program's PlanDefinition describes what it covers. The values of national screening programs are listed in ScreeningProgramTypeVS."
+* description = "Naming system for the national health program - screening, vaccination, dispensary follow-up and so on - under which a resource was created. One system serves every national program; programs run by private providers are not in it. The value is a program id that the Ministry of Health assigns, unique and never reused. It identifies the program and is not a code: values already in use that match a SNOMED CT concept or a ScreeningCodeCS code are ids only, and the program's PlanDefinition describes what it covers. The values of national screening programs are listed in ScreeningProgramTypeVS."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * usage = "Used on the PlanDefinition and ActivityDefinition of a program and on the clinical and workflow resources created under it, repeated when a resource belongs to several programs. Programs that screen for the same condition but are run by different systems are different programs with different values. Not used on Patient, Practitioner, PractitionerRole or Organization. Every resource in a program carries the same value, so it does not replace the resource's own business identifier."
 * uniqueId[0].type = #uri
