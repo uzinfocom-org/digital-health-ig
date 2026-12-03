@@ -28,9 +28,9 @@
 
 Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslubida bezatilgan: Onest va JetBrains Mono shriftlari, DHP yashil ranglari va logotipi, yangilangan sarlavha, menyu, jadvallar, eslatmalar va nusxa olish tugmasi bilan kod bloklari. Sarlavhadagi mavzu menyusi yorug', qorong'i yoki tizimdagidek mavzuni tanlaydi.
 
-[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) kasalxonaga yo‘llash uchun SNOMED CT `310449005` kodini o‘z ichiga oladi, uning o‘zbekcha va ruscha nomlari [to‘ldiruvchida](CodeSystem-screening-sct-cs.html) berilgan.
+[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) shifoxonaga yo'llash uchun SNOMED CT `310449005` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-screening-sct-cs.html) berilgan.
 
-[To‘lov turi](ValueSet-payment-type-vs.html) davlat tibbiy sug‘urtasi (`paytype-0001-0008`) va mustaqil to‘lov (`paytype-0001-0009`) bilan to‘ldirildi; nomlari o‘zbek, rus va ingliz tillarida berilgan.
+[To'lov turi](ValueSet-payment-type-vs.html) davlat tibbiy sug'urtasi (`paytype-0001-0008`) bilan to'ldirildi; nomlari o'zbek, rus va ingliz tillarida berilgan.
 
 [UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) `agent.who` endi [UZ Core Device](StructureDefinition-uz-core-device.html) yoki [UZ Core Organization](StructureDefinition-uz-core-organization.html) ga ham havola qilishi mumkin, inson ishtirokisiz hodisalar uchun, masalan, rejalashtirilgan vazifa yoki tizimning kirishi.
 

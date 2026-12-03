@@ -92,6 +92,6 @@ Description: "Screening and home visit supplement with translations in Uzbek and
 
 * #310449005 "Referral to hospital"
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Направление на госпитализацию"
+  * ^designation[=].value = "Направление в больницу"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "davolanishga yo‘llanma"
+  * ^designation[=].value = "Shifoxonaga yo'llanma"

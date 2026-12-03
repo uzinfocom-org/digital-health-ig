@@ -24,7 +24,7 @@
 
 [Единицы инвентаризации](ValueSet-inventory-unit-vs.html) дополнены литром UCUM (`L`) для указания количества запасов по объёму.
 
-[Направления ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `310449005` для направления на госпитализацию с узбекским и русским названиями в [дополнении](CodeSystem-screening-sct-cs.html).
+[Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `310449005` для направления в больницу с узбекским и русским названиями в [дополнении](CodeSystem-screening-sct-cs.html).
 
 [Статус события](ValueSet-procedure-event-status-vs.html), ранее Статус события Procedure, теперь используется в UZ Core Procedure и UZ Core Communication.
 
@@ -32,7 +32,7 @@
 
 [Тип Encounter](ValueSet-encounter-type-vs.html) дополнен кодом SNOMED CT `25179006` для донации цельной крови.
 
-[Тип оплаты](ValueSet-payment-type-vs.html) дополнен государственным медицинским страхованием (`paytype-0001-0008`) и самостоятельной оплатой (`paytype-0001-0009`) с названиями на узбекском, русском и английском языках.
+[Тип оплаты](ValueSet-payment-type-vs.html) дополнен государственным медицинским страхованием (`paytype-0001-0008`) с названиями на узбекском, русском и английском языках.
 
 [Типы EpisodeOfCare](CodeSystem-episode-of-care-type-cs.html) дополнены отдельным типом диспансерного наблюдения с названиями на узбекском, русском и английском языках. Добавлен [пример](EpisodeOfCare-example-dispensary-observation-episode.html). Существующий ValueSet типов автоматически включает этот код.
 

@@ -24,7 +24,7 @@
 
 [Inventory unit](ValueSet-inventory-unit-vs.html) includes the UCUM litre (`L`) for reporting stock quantities by volume.
 
-[Payment type](ValueSet-payment-type-vs.html) adds state health insurance (`paytype-0001-0008`) and out-of-pocket payment (`paytype-0001-0009`), with Uzbek, Russian and English names.
+[Payment type](ValueSet-payment-type-vs.html) adds state health insurance (`paytype-0001-0008`), with Uzbek, Russian and English names.
 
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) includes SNOMED CT `310449005` referral to hospital, with Uzbek and Russian names in its [supplement](CodeSystem-screening-sct-cs.html).
 
