@@ -320,11 +320,11 @@ Products are identified using the `prd` namespace. It is for numbers whose names
 
 ### Program identifiers
 
-The `prg` namespace records which national health program a resource was created under - a screening program, a vaccination campaign, dispensary follow-up of a chronic condition, and so on. There is one [system](NamingSystem-uzb-health-program.html) for every program: the program is the identifier value, so a new program needs a new value, not a new identifier system.
+The `prg` namespace records which health program a resource was created under, whether national or run by a private provider - a screening program, a vaccination campaign, dispensary follow-up of a chronic condition, and so on. There is one [system](NamingSystem-uzb-health-program.html) for every program: the program is the identifier value, so a new program needs a new value, not a new identifier system.
 
 **System URI**: `https://dhp.uz/fhir/core/sid/prg/uz/program`
 
-The value is the program's SNOMED CT concept id where SNOMED CT has a suitable concept - for example `171183004` (Diabetes mellitus screening) or `300007000` (Screening for cardiovascular system disease). Where it has none, use the program's code from a DHP code system, such as `mserv-0007-00007` (DMED breast cancer screening program) from [ScreeningCodeCS](CodeSystem-screening-code-cs.html). [Screening and home visit program types](ValueSet-screening-program-type-vs.html) lists the values for screening programs.
+The value identifies the program and is not a code: what the program covers is described on its PlanDefinition. The Ministry of Health assigns a value to every program, national or run by a private provider, so values are unique and never reused. Values already in use stay valid even where they match a SNOMED CT concept or a [ScreeningCodeCS](CodeSystem-screening-code-cs.html) code - for example `171183004` (diabetes mellitus screening), `300007000` (cardiovascular system disease screening) or `mserv-0007-00007` (DMED breast cancer screening program) - but don't read the value as that code. [Screening and home visit program types](ValueSet-screening-program-type-vs.html) lists the values of the national screening programs.
 
 - Put it on the PlanDefinition and ActivityDefinition of the program and on the clinical and workflow resources recorded under it: Observation, DiagnosticReport, ServiceRequest, Condition, Procedure, Immunization, Consent, Specimen, Composition, Questionnaire and QuestionnaireResponse.
 - Leave it off Patient, Practitioner, PractitionerRole and Organization, which are shared across programs. A patient's participation in a program is recorded by the resources created under it.
