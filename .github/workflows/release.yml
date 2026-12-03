@@ -59,12 +59,16 @@ jobs:
           scripts/_updatePublisher.sh -y
 
       - name: Build IG
+        env:
+          JAVA_TOOL_OPTIONS: "-Xmx8g -Dfile.encoding=UTF-8"
         run: |
-          chmod +x scripts/_genonce.sh
+          # Run the publisher directly: scripts/_genonce.sh forces a 12 GB heap, which
+          # leaves Jekyll too little memory on the runner and gets the job killed, and
+          # falls back to `-tx n/a` when the tx.fhir.org landing page is down.
           # -publish makes this a publication build. Without it the publisher marks
           # the package notForPublication with a file:// url, which packages2.fhir.org
           # rejects and which turns links from dependent guides into file:// links.
-          scripts/_genonce.sh -publish https://dhp.uz/fhir/core
+          java -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/core
 
       - name: Verify built package
         run: |
