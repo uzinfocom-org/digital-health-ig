@@ -1,3 +1,13 @@
+### In development
+
+#### Added
+
+[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 402 product types and 46 property types, with Uzbek and Russian names; [UZ Core Device](StructureDefinition-uz-core-device.html) takes them in `type` and `property.type`. The [manufacturer country](StructureDefinition-device-manufacturer-country.html) extension and search parameter hold the ISO 3166 country of the manufacturer, and [Contraceptive device product type](ValueSet-device-contraceptive-type-vs.html) lists contraceptive product types. [UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` allows MedicationRequest, MedicationDispense and MedicationAdministration.
+
+#### Changed
+
+[Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece.
+
 ### Version 0.14.0
 
 #### Added
