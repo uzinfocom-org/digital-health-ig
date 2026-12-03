@@ -26,6 +26,8 @@
 
 [Статус события](ValueSet-procedure-event-status-vs.html), ранее Статус события Procedure, теперь используется в UZ Core Procedure и UZ Core Communication.
 
+[Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [supplement](CodeSystem-blood-product-type-snomed-cs.html).
+
 Страницы руководства оформлены в стиле [документации DHP для разработчиков](https://docs.dhp.uz/ru/): шрифты Onest и JetBrains Mono, зелёные цвета и логотип DHP, обновлённые шапка, меню, таблицы, примечания и блоки кода с кнопкой копирования. Меню темы в шапке переключает светлую, тёмную тему или тему как в системе.
 
 [Тип Encounter](ValueSet-encounter-type-vs.html) дополнен кодом SNOMED CT `25179006` для донации цельной крови.
