@@ -12,6 +12,8 @@
 
 #### Изменено
 
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) использует [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как пример набора значений для `code`.
+
 [UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html): `agent.who` может также ссылаться на [UZ Core Device](StructureDefinition-uz-core-device.html) или [UZ Core Organization](StructureDefinition-uz-core-organization.html), для событий без участия человека, например задания по расписанию или входа системы.
 
 [UZ Core Location](StructureDefinition-uz-core-location.html) теперь охватывает и территории, например махаллю, объявленную зоной риска для общественного здоровья.

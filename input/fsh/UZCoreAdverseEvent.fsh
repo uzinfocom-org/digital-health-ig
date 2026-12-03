@@ -14,6 +14,8 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 * actuality MS
 * actuality from AdverseEventActualityVS (required)
 
+* code from BloodTransfusionComplicationVS (example)
+
 * subject MS
 * subject only Reference(UZCorePatient or Group or UZCorePractitioner or UZCoreRelatedPerson or ResearchSubject)
 
