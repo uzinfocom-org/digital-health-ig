@@ -1,3 +1,15 @@
+### В разработке
+
+#### Добавлено
+
+[Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
+
+#### Изменено
+
+[Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
+
+[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены общим кодом финансирования по УП-17 `covtp-0001-00015` для DMED `insurance_17_decree`, который не определяет конкретный фонд. Три существующих кода отдельных фондов не изменены.
+
 ### Версия 0.14.0
 
 #### Добавлено

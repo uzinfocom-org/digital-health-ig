@@ -1,3 +1,15 @@
+### In development
+
+#### Added
+
+[Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
+
+#### Changed
+
+[Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are unchanged.
+
+[Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
+
 ### Version 0.14.0
 
 #### Added
