@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
+
 ### Version 0.14.0
 
 #### Added
@@ -9,6 +15,8 @@
 [UZ Core Communication](StructureDefinition-uz-core-communication.html) records information conveyed to patients, practitioners or organizations, such as a public health alert that patients see in the Patient Portal: an alert to the residents of a risk zone, which carries the zone's alert level I-IV under the national alert regulation, or an alert from a manager to an organization employee group. Its `category` is the HL7 [communication category](ValueSet-communication-category-vs.html) `alert`, with Uzbek and Russian names in its [supplement](CodeSystem-communication-category-cs.html), and the alert level comes from the new local [Alert level](CodeSystem-alert-level-cs.html) code system, with Uzbek, Russian and English names.
 
 #### Changed
+
+[Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
 
 [Composition types](CodeSystem-composition-type-cs.html) `emdoc-0010-0106` is now the extract from a patient's medical record, inpatient or outpatient, as its Uzbek name already said: the Russian and English names no longer say inpatient. Form 027 uses it for both settings, and `Encounter.class` (`AMB` or `IMP`) tells them apart.
 
