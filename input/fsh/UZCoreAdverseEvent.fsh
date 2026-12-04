@@ -164,3 +164,115 @@ Usage: #example
 * subject = Reference(example-david)
 * onsetDateTime = "2026-04-30T10:40:00+05:00"
 * recordedDate = "2026-04-30T11:00:00+05:00"
+
+// A shared transfusion for the alternative adverse event examples below.
+Instance: example-transfusion-for-adverse-event
+InstanceOf: UZCoreProcedure
+Usage: #example
+Title: "Example UZ Core Procedure - Blood Transfusion"
+Description: "A transfusion used as the suspected procedure in alternative adverse event examples."
+* status = $event-status#completed "Completed"
+* code = $sct#116859006 "Transfusion of blood product"
+* subject = Reference(example-patient)
+* used[0].reference = Reference(example-blood-component-product)
+
+Instance: example-allergic-transfusion-reaction
+InstanceOf: UZCoreAdverseEvent
+Usage: #example
+Title: "Example UZ Core AdverseEvent - Allergic Transfusion Reaction"
+Description: "An alternative example of an adverse event associated with a blood transfusion."
+* language = #en
+* status = $event-status#completed "Completed"
+* actuality = $adverse-event-actuality#actual "Adverse Event"
+* code = $sct#361098001 "Allergic transfusion reaction"
+* subject = Reference(example-patient)
+* occurrenceDateTime = "2026-03-10T10:25:00+05:00"
+* detected = "2026-03-10T10:25:00+05:00"
+* recordedDate = "2026-03-10T10:40:00+05:00"
+* location = Reference(example-location)
+* seriousness = $adverse-event-seriousness#non-serious
+* recorder = Reference(example-practitioner)
+* suspectEntity[0].instanceReference = Reference(example-transfusion-for-adverse-event)
+* suspectEntity[1].instanceReference = Reference(example-blood-component-product)
+* note[0].text = "Rash and itching; transfusion stopped and antihistamines administered."
+
+Instance: example-hemolytic-transfusion-reaction
+InstanceOf: UZCoreAdverseEvent
+Usage: #example
+Title: "Example UZ Core AdverseEvent - Immediate Hemolytic Transfusion Reaction"
+Description: "An alternative example of an adverse event associated with a blood transfusion."
+* language = #en
+* status = $event-status#completed "Completed"
+* actuality = $adverse-event-actuality#actual "Adverse Event"
+* code = $sct#36617002 "Immediate hemolytic transfusion reaction"
+* subject = Reference(example-patient)
+* occurrenceDateTime = "2026-03-10T10:25:00+05:00"
+* detected = "2026-03-10T10:25:00+05:00"
+* recordedDate = "2026-03-10T10:40:00+05:00"
+* location = Reference(example-location)
+* seriousness = $adverse-event-seriousness#serious
+* recorder = Reference(example-practitioner)
+* suspectEntity[0].instanceReference = Reference(example-transfusion-for-adverse-event)
+* suspectEntity[1].instanceReference = Reference(example-blood-component-product)
+* note[0].text = "Chills, lower back pain and hemoglobinuria."
+
+Instance: example-anaphylactic-transfusion-reaction
+InstanceOf: UZCoreAdverseEvent
+Usage: #example
+Title: "Example UZ Core AdverseEvent - Anaphylactic Transfusion Reaction"
+Description: "An alternative example of an adverse event associated with a blood transfusion."
+* language = #en
+* status = $event-status#completed "Completed"
+* actuality = $adverse-event-actuality#actual "Adverse Event"
+* code = $sct#79337003 "Anaphylactic transfusion reaction"
+* subject = Reference(example-patient)
+* occurrenceDateTime = "2026-03-10T10:25:00+05:00"
+* detected = "2026-03-10T10:25:00+05:00"
+* recordedDate = "2026-03-10T10:40:00+05:00"
+* location = Reference(example-location)
+* seriousness = $adverse-event-seriousness#serious
+* recorder = Reference(example-practitioner)
+* suspectEntity[0].instanceReference = Reference(example-transfusion-for-adverse-event)
+* suspectEntity[1].instanceReference = Reference(example-blood-component-product)
+* note[0].text = "Low blood pressure and bronchospasm."
+
+Instance: example-transfusion-circulatory-overload
+InstanceOf: UZCoreAdverseEvent
+Usage: #example
+Title: "Example UZ Core AdverseEvent - Transfusion Reaction Due to Excess Volume"
+Description: "An alternative example of an adverse event associated with a blood transfusion."
+* language = #en
+* status = $event-status#completed "Completed"
+* actuality = $adverse-event-actuality#actual "Adverse Event"
+* code = $sct#35633007 "Transfusion reaction due to excess volume"
+* subject = Reference(example-patient)
+* occurrenceDateTime = "2026-03-10T10:25:00+05:00"
+* detected = "2026-03-10T10:25:00+05:00"
+* recordedDate = "2026-03-10T10:40:00+05:00"
+* location = Reference(example-location)
+* seriousness = $adverse-event-seriousness#serious
+* recorder = Reference(example-practitioner)
+* suspectEntity[0].instanceReference = Reference(example-transfusion-for-adverse-event)
+* suspectEntity[1].instanceReference = Reference(example-blood-component-product)
+* note[0].text = "Shortness of breath, elevated blood pressure and crackles in the lungs."
+
+Instance: example-febrile-transfusion-reaction
+InstanceOf: UZCoreAdverseEvent
+Usage: #example
+Title: "Example UZ Core AdverseEvent - Febrile Transfusion Reaction Without Hemolysis"
+Description: "An alternative example of an adverse event associated with a blood transfusion."
+* language = #en
+* status = $event-status#completed "Completed"
+* actuality = $adverse-event-actuality#actual "Adverse Event"
+* code = $sct#435001000124103 "Febrile transfusion reaction without hemolysis"
+* code.coding[0].version = "http://snomed.info/sct/731000124108/version/20250901"
+* subject = Reference(example-patient)
+* occurrenceDateTime = "2026-03-10T10:25:00+05:00"
+* detected = "2026-03-10T10:25:00+05:00"
+* recordedDate = "2026-03-10T10:40:00+05:00"
+* location = Reference(example-location)
+* seriousness = $adverse-event-seriousness#non-serious
+* recorder = Reference(example-practitioner)
+* suspectEntity[0].instanceReference = Reference(example-transfusion-for-adverse-event)
+* suspectEntity[1].instanceReference = Reference(example-blood-component-product)
+* note[0].text = "Temperature increased to 38.6 degrees Celsius."
