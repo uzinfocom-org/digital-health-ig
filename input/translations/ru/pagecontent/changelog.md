@@ -1,3 +1,9 @@
+### В разработке
+
+#### Изменено
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) использует [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как пример набора значений для `code`; добавлены пять примеров реакций на переливание крови.
+
 ### Версия 0.14.0
 
 #### Добавлено

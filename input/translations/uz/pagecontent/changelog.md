@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### O'zgartirildi
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni misol sifatida ishlatadi; qon quyishga beshta reaksiya namunasi qo'shildi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi

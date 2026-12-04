@@ -1,3 +1,9 @@
+### In development
+
+#### Changed
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) uses [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an example value set for `code`, with five examples of transfusion reactions.
+
 ### Version 0.14.0
 
 #### Added
