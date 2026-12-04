@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[DMED fizioterapiya xizmatlari kodlari](CodeSystem-dmed-physiotherapy-service-cs.html) va [DHP kodlari](CodeSystem-dhp-physiotherapy-service-cs.html) 560 tadan kodni o'z ichiga oladi. [Fizioterapiya xizmatlari moslik xaritasi](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) har bir DMED kodini unga mos DHP kodi bilan bog'laydi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi
