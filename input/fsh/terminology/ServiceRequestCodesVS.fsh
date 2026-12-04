@@ -115,4 +115,4 @@ Description: "Defines the set of codes that may be used in ServiceRequest to spe
 * include physiotherapy-procedure-cs#proce-0001-00069 "Flyuktuorizatsiya"
 * include physiotherapy-procedure-cs#proce-0001-00071 "Elektrosuyqu terapiyasi"
 * include physiotherapy-procedure-cs#proce-0001-00072 "Elektrotrankvilizatsiya"
-* include codes from codesystem DHPPhysiotherapyServiceCS
+* include codes from system DHPPhysiotherapyServiceCS

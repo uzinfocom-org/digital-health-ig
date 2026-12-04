@@ -65,7 +65,7 @@ Description: "Procedure codes used in the Uzbekistan Digital Health Platform: SN
 * include physiotherapy-procedure-cs#proce-0001-00071 "Elektrosuyqu terapiyasi"
 * include physiotherapy-procedure-cs#proce-0001-00072 "Elektrotrankvilizatsiya"
 * include codes from valueset TXMKRadiologyVS
-* include codes from codesystem DHPPhysiotherapyServiceCS
+* include codes from system DHPPhysiotherapyServiceCS
 // * include $sct#33879002
 // * include $sct#20135006
 // * include $sct#25179006
