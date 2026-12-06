@@ -91,6 +91,7 @@ Alias: $location-physical-type = http://terminology.hl7.org/CodeSystem/location-
 Alias: $location-status = http://hl7.org/fhir/location-status
 Alias: $location-unit = https://dhp.uz/fhir/core/NamingSystem/location-unit
 Alias: $loinc = http://loinc.org
+Alias: $loinc-supplement-uz = https://terminology.dhp.uz/fhir/CodeSystem/loinc-supplement-uz
 Alias: $loinc-vs = http://loinc.org/vs
 Alias: $markingID = https://mobile-api.aslbelgisi.uz/marking
 Alias: $medical-product-classification = http://www.whocc.no/atc
