@@ -175,13 +175,13 @@ Description: "A unit of packed red blood cells prepared from a whole blood donat
 * biologicalSourceEvent.system = $blood-donation-number
 * biologicalSourceEvent.value = "DON-2025-0088231"
 * productCategory = $product-category#cells "Cells"
-* productCode = $sct#431069006 "Packed red blood cells"
+* productCode = $sct#431069006
 * parent = Reference(example-blood-donation-product)
 * productStatus = $biologicallyderived-product-status#available "Available"
 * property[aboGroup].type = $sct#63915006 "ABO blood group system"
-* property[aboGroup].valueCodeableConcept = $sct#112144000 "Blood group A"
+* property[aboGroup].valueCodeableConcept = $sct#112144000
 * property[rhdType].type = $sct#115678000
-* property[rhdType].valueCodeableConcept = $sct#165747007 "RhD positive"
+* property[rhdType].valueCodeableConcept = $sct#165747007
 * property[volume].type = $sct#118565006 "Volume"
 * property[volume].valueQuantity = 280 'mL' "mL"
 * property[hematocrit].type = $loinc#4544-3
