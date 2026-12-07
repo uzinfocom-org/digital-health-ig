@@ -11,7 +11,7 @@ Usage: #example
 * reason[0].use = episode-of-care-reason-use-cs#mserv-0002-00001 "Kasallik"
 * reason[0].value[icd10].concept = $icd-10#I10
 * diagnosis[0].condition = Reference(example-dispensary-observation-condition)
-* diagnosis[0].use = http://hl7.org/fhir/encounter-diagnosis-use#final "Final"
+* diagnosis[0].use = $encounter-diagnosis-use#final "Final"
 * patient = Reference(example-salim)
 * managingOrganization = Reference(example-organization)
 * period.start = "2026-06-17"

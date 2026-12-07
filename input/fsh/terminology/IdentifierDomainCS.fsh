@@ -106,7 +106,7 @@ Description: """
       * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration "Dispensary registration record numbers assigned by medical information systems in Uzbekistan"
       * ^property[0].code = #idtype
-      * ^property[=].valueCoding = $identifier-type#PLAC
+      * ^property[=].valueCoding = $identifier-type#FILL
       * ^property[+].code = #country
       * ^property[=].valueCoding = $iso-3166#UZ
       * ^property[+].code = #naming-system

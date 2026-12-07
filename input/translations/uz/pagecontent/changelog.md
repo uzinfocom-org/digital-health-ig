@@ -8,7 +8,7 @@
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
-[Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi o'zgarmadi.
+[Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
 
 ### Versiya 0.14.0
 

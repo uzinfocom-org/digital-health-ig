@@ -21,19 +21,19 @@ Description: "Local coverage type codes for financing source of treatment"
   * ^designation[0].language = #en
   * ^designation[=].value = "Sakhovat and Support Fund through State Health Insurance (Decree No. PF-17, Resolution No. 462)"
   * ^designation[+].language = #ru
-  * ^designation[=].value = "Фонд «Саховат ва кумак» через ГМС (Указ № ПФ-17, Постановление № 462)"
+  * ^designation[=].value = "Фонд «Саховат ва кумак» через ГМС (Указ № УП-17, Постановление № 462)"
 
 * #covtp-0001-00004 "Ayollar daftari jamg'armasi DTSJ orqali (PF-17-son, VMQ 462-son)"
   * ^designation[0].language = #en
   * ^designation[=].value = "Women's Notebook Fund through State Health Insurance (Decree No. PF-17, Resolution No. 462)"
   * ^designation[+].language = #ru
-  * ^designation[=].value = "Фонд «Женская тетрадь» через ГМС (Указ № ПФ-17, Постановление № 462)"
+  * ^designation[=].value = "Фонд «Женская тетрадь» через ГМС (Указ № УП-17, Постановление № 462)"
 
 * #covtp-0001-00005 "Yoshlar daftari jamg'armasi DTSJ orqali (PF-17-son, VMQ 462-son)"
   * ^designation[0].language = #en
   * ^designation[=].value = "Youth Notebook Fund through State Health Insurance (Decree No. PF-17, Resolution No. 462)"
   * ^designation[+].language = #ru
-  * ^designation[=].value = "Фонд «Молодежная тетрадь» через ГМС (Указ № ПФ-17, Постановление № 462)"
+  * ^designation[=].value = "Фонд «Молодежная тетрадь» через ГМС (Указ № УП-17, Постановление № 462)"
 
 * #covtp-0001-00006 "Ijtimoiy himoya davlat jamg'armasi DTSJ orqali (VMQ 294-son)"
   * ^designation[0].language = #en

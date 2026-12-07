@@ -893,10 +893,10 @@ Usage: #definition
 * date = "2026-12-02"
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
-* type = $identifier-type#PLAC "Placer Identifier"
+* type = $identifier-type#FILL "Filler Identifier"
 * description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in EpisodeOfCare.identifier for the period of dispensary observation, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones. Resources created from one record, such as its Condition and the registration and deregistration Encounters, may carry the record number with a resource-specific suffix so that each value stays unique within this system; the integration guide of the sending system defines the suffixes. Values must be unique across information systems that keep dispensary registers, using coordinated allocation or an issuer-qualified value."
+* usage = "Used in EpisodeOfCare.identifier for the period of dispensary observation, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones. Values must be unique across information systems that keep dispensary registers, using coordinated allocation or an issuer-qualified value."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number
 * uniqueId[=].preferred = true
