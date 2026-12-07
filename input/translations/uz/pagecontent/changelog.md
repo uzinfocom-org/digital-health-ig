@@ -8,6 +8,8 @@
 
 [Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
 
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi
