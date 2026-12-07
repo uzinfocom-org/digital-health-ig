@@ -1,8 +1,14 @@
 ### В разработке
 
+#### Добавлено
+
+Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
+
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
 ### Версия 0.14.0
 

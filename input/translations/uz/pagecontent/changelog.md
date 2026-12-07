@@ -1,6 +1,12 @@
 ### Ishlab chiqilmoqda
 
+#### Qo'shildi
+
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
+
 #### O'zgartirildi
+
+[Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
 
