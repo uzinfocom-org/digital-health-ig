@@ -92,7 +92,7 @@ Description: "Blood product type supplement with translations in Uzbek and Russi
   * ^designation[0].language = #ru
   * ^designation[=].value = "Замороженные эритроциты человека"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "Muzlatilgan eritrotsitlar"
+  * ^designation[=].value = "Muzlatilgan inson eritrotsitlari"
 
 * #256392007
   * ^designation[0].language = #ru

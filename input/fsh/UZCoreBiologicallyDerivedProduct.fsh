@@ -126,10 +126,32 @@ Description: "A processed red blood cell component with its own unit number and 
 * property[hematocrit].type = $loinc#4544-3
 * property[hematocrit].valueQuantity = 60 '%' "%"
 
+Instance: example-packed-red-blood-cells
+InstanceOf: UZCoreBiologicallyDerivedProduct
+Usage: #example
+Title: "Example UZ Core BiologicallyDerivedProduct - Packed Red Blood Cells"
+Description: "A unit of packed red blood cells prepared from a whole blood donation."
+* language = #uz
+* identifier[unitNumber].value = "BB-COMP-2026-0103"
+* biologicalSourceEvent.system = $blood-donation-number
+* biologicalSourceEvent.value = "DON-2025-0088231"
+* productCategory = $product-category#cells "Cells"
+* productCode = $sct#431069006 "Eritrotsitar massa"
+* parent = Reference(example-blood-donation-product)
+* productStatus = $biologicallyderived-product-status#available "Available"
+* property[aboGroup].type = $sct#63915006
+* property[aboGroup].valueCodeableConcept = $sct#112144000
+* property[rhdType].type = $sct#115678000
+* property[rhdType].valueCodeableConcept = $sct#165747007
+* property[volume].type = $sct#118565006
+* property[volume].valueQuantity = 280 'mL' "mL"
+* property[hematocrit].type = $loinc#4544-3
+* property[hematocrit].valueQuantity = 60 '%' "%"
+
 Instance: example-washed-red-cells
 InstanceOf: UZCoreBiologicallyDerivedProduct
 Usage: #example
-Title: "Washed red blood cells"
+Title: "Example UZ Core BiologicallyDerivedProduct - Washed Red Blood Cells"
 Description: "A red blood cell component after washing, linked to its source component and donation, for storage in the dispatch department."
 * identifier[unitNumber].value = "BB-COMP-2026-0101"
 * biologicalSourceEvent.system = $blood-donation-number
@@ -148,7 +170,7 @@ Description: "A red blood cell component after washing, linked to its source com
 Instance: example-washed-irradiated-red-cells
 InstanceOf: UZCoreBiologicallyDerivedProduct
 Usage: #example
-Title: "Washed and irradiated red blood cells"
+Title: "Example UZ Core BiologicallyDerivedProduct - Washed Irradiated Red Blood Cells"
 Description: "A washed and irradiated red blood cell component linked to its source component and donation, for storage in the dispatch department."
 * identifier[unitNumber].value = "BB-COMP-2026-0102"
 * biologicalSourceEvent.system = $blood-donation-number
@@ -163,26 +185,3 @@ Description: "A washed and irradiated red blood cell component linked to its sou
 * property[rhdType].valueCodeableConcept = $sct#165747007 "RhD positive"
 * property[volume].type = $sct#118565006 "Volume"
 * property[volume].valueQuantity = 230 'mL' "mL"
-
-
-Instance: example-packed-red-blood-cells
-InstanceOf: UZCoreBiologicallyDerivedProduct
-Usage: #example
-Title: "Example UZ Core BiologicallyDerivedProduct - Packed Red Blood Cells"
-Description: "A unit of packed red blood cells prepared from a whole blood donation."
-* language = #uz
-* identifier[unitNumber].value = "BB-COMP-2026-0103"
-* biologicalSourceEvent.system = $blood-donation-number
-* biologicalSourceEvent.value = "DON-2025-0088231"
-* productCategory = $product-category#cells "Cells"
-* productCode = $sct#431069006
-* parent = Reference(example-blood-donation-product)
-* productStatus = $biologicallyderived-product-status#available "Available"
-* property[aboGroup].type = $sct#63915006 "ABO blood group system"
-* property[aboGroup].valueCodeableConcept = $sct#112144000
-* property[rhdType].type = $sct#115678000
-* property[rhdType].valueCodeableConcept = $sct#165747007
-* property[volume].type = $sct#118565006 "Volume"
-* property[volume].valueQuantity = 280 'mL' "mL"
-* property[hematocrit].type = $loinc#4544-3
-* property[hematocrit].valueQuantity = 60 '%' "%"
