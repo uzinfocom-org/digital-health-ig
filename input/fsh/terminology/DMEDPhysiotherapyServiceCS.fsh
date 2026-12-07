@@ -32,13 +32,13 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #7052 "Elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #16085 "Fizioterapiya"
   * ^designation[0].language = #ru
@@ -200,7 +200,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #21378 "Darsonval"
   * ^designation[0].language = #ru
@@ -218,7 +218,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #22158 "Tubus-kvars"
   * ^designation[0].language = #ru
@@ -290,7 +290,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #21086 "Solluks"
   * ^designation[0].language = #ru
@@ -374,7 +374,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #10399 "Yuzning RF-liftingi"
   * ^designation[0].language = #ru
@@ -686,13 +686,13 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #6543 "Elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #11231 "Orqa massaji"
   * ^designation[0].language = #ru
@@ -704,7 +704,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #9515 "Bo'yin umurtqalarini tortish (traksiya)"
   * ^designation[0].language = #ru
@@ -722,7 +722,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #13264 "Magnitoterapiya (Magnitor)"
   * ^designation[0].language = #ru
@@ -818,7 +818,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Физиотерапия: электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy: electrophoresis"
+  * ^designation[=].value = "Physiotherapy: drug electrophoresis"
 
 * #13369 "Fizioterapiya: darsonval"
   * ^designation[0].language = #ru
@@ -866,13 +866,13 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Физиотерапия: электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy: electrophoresis"
+  * ^designation[=].value = "Physiotherapy: drug electrophoresis"
 
 * #6754 "Elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #6755 "IRT (igna-refleksoterapiya)"
   * ^designation[0].language = #ru
@@ -902,7 +902,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #13519 "Lazer terapiyasi"
   * ^designation[0].language = #ru
@@ -1208,7 +1208,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #10429 "ULTRA FEMME 360° vulvovaginal remodellash (nasadkalar bilan)"
   * ^designation[0].language = #ru
@@ -1310,7 +1310,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #22185 "Ultratovush terapiyasi"
   * ^designation[0].language = #ru
@@ -1370,7 +1370,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #22698 "UZT (ultratovush terapiyasi)"
   * ^designation[0].language = #ru
@@ -1472,7 +1472,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #35879 "Dush (Sharko, aylanma, ko'tariluvchi, Vishi)"
   * ^designation[0].language = #ru
@@ -1526,7 +1526,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #23903 "Ultra terapiya"
   * ^designation[0].language = #ru
@@ -1676,7 +1676,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #24379 "Kontrast vanna"
   * ^designation[0].language = #ru
@@ -1988,7 +1988,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #25259 "UVCh-terapiya"
   * ^designation[0].language = #ru
@@ -2228,7 +2228,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез (1 процедура)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis (1 procedure)"
+  * ^designation[=].value = "Drug electrophoresis (1 procedure)"
 
 * #25702 "Darsonval muolajasi (1 dona muolaja)"
   * ^designation[0].language = #ru
@@ -2336,7 +2336,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #26248 "UVCh-terapiya"
   * ^designation[0].language = #ru
@@ -2408,7 +2408,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #26268 "Ingalyatsiya"
   * ^designation[0].language = #ru
@@ -2474,7 +2474,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #35914 "Limfodrenaj"
   * ^designation[0].language = #ru
@@ -2510,7 +2510,7 @@ Description: "Physiotherapy service codes from the DMED catalog for mapping betw
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis"
+  * ^designation[=].value = "Drug electrophoresis"
 
 * #36967 "Bosh massaji"
   * ^designation[0].language = #ru
