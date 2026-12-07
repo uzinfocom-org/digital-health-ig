@@ -385,6 +385,35 @@ Description: "Diagnosis types in Uzbekistan"
   * ^designation[=].value = "Diagnosis of the referring institution"
 ```
 
+**Вывод кодов из употребления:**
+
+Код, который уже вошёл в релиз, нельзя удалять или переиспользовать с другим значением, так как системы уже хранят и передают его. Вместо этого выводите его из употребления в два шага:
+
+1. Пометьте код как устаревший: задайте свойству `status` значение `deprecated`, укажите дату в `deprecationDate`, а если код заменяется другим, назовите заменяющий код в свойстве `comment`. Устаревший код остаётся допустимым, поэтому существующие данные по-прежнему проходят валидацию (с предупреждением), пока отправители переходят на замену. Запишите изменение в changelog в категорию *Changed*.
+2. В одном из следующих релизов, после переходного периода, задайте `status` значение `retired` и укажите дату в `retirementDate`. Код остаётся в CodeSystem, чтобы сохранённые данные можно было прочитать, но в новых данных он использоваться не должен. Запишите это в категорию *Breaking changes*.
+
+Код, который ещё не входил ни в один релиз, можно просто удалить.
+
+```fsh
+* ^property[0].code = #status
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
+* ^property[=].type = #code
+* ^property[+].code = #deprecationDate
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#deprecationDate"
+* ^property[=].type = #dateTime
+* ^property[+].code = #comment
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#comment"
+* ^property[=].type = #string
+
+* #gencl-0001-00002 "Eskirgan tashxis turi"
+  * ^property[0].code = #status
+  * ^property[=].valueCode = #deprecated
+  * ^property[+].code = #deprecationDate
+  * ^property[=].valueDateTime = "2026-12-07"
+  * ^property[+].code = #comment
+  * ^property[=].valueString = "Replaced by gencl-0001-00003"
+```
+
 ### 5.2 Пример FSH для ClinicalStatusCS (на примере Condition)
 
 ```fsh

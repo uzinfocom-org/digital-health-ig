@@ -385,6 +385,35 @@ Description: "Diagnosis types in Uzbekistan"
   * ^designation[=].value = "Diagnosis of the referring institution"
 ```
 
+**Taking codes out of use:**
+
+Once a code has been in a release, never delete it or reuse it for another meaning, since systems already store and send it. Take it out of use in two steps instead:
+
+1. Mark the code as deprecated: set its `status` property to `deprecated`, record the date in `deprecationDate`, and if another code replaces it, name that code in the `comment` property. A deprecated code stays valid, so existing data still validates (with a warning) while senders move to the replacement. List the change under *Changed* in the changelog.
+2. In a later release, once the transition period is over, set `status` to `retired` and record the date in `retirementDate`. The code stays in the CodeSystem so stored data can still be read, but new data must not use it. List this under *Breaking changes*.
+
+A code that has never been in a release can simply be removed.
+
+```fsh
+* ^property[0].code = #status
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
+* ^property[=].type = #code
+* ^property[+].code = #deprecationDate
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#deprecationDate"
+* ^property[=].type = #dateTime
+* ^property[+].code = #comment
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#comment"
+* ^property[=].type = #string
+
+* #gencl-0001-00002 "Eskirgan tashxis turi"
+  * ^property[0].code = #status
+  * ^property[=].valueCode = #deprecated
+  * ^property[+].code = #deprecationDate
+  * ^property[=].valueDateTime = "2026-12-07"
+  * ^property[+].code = #comment
+  * ^property[=].valueString = "Replaced by gencl-0001-00003"
+```
+
 ### 5.2 FSH example for ClinicalStatusCS (using Condition as an example)
 
 ```fsh
