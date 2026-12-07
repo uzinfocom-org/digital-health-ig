@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi

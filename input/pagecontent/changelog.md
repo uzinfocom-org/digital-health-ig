@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
 ### Version 0.14.0
 
 #### Added
