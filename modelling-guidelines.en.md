@@ -419,7 +419,7 @@ If another code replaces it, name that code in the `comment` property. List a re
   * ^property[=].valueString = "Replaced by gencl-0001-00003"
 ```
 
-A retired code is only rejected if the ValueSet leaves inactive codes out with `compose.inactive = false`; otherwise terminology servers still include it and the validator only warns. SUSHI drops that element, so write such a ValueSet as JSON in `input/vocabulary/` and bind it by canonical through an alias:
+A retired code is only rejected if the ValueSet leaves inactive codes out with `compose.inactive = false`; otherwise terminology servers still include it and the validator only warns. SUSHI drops that element, so write such a ValueSet as JSON in `input/vocabulary/`; FSH still refers to it by name, since SUSHI loads those files:
 
 ```json
 "compose": {
