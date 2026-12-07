@@ -4,6 +4,12 @@
 
 [DMED fizioterapiya xizmatlari kodlari](CodeSystem-dmed-physiotherapy-service-cs.html) va [DHP kodlari](CodeSystem-dhp-physiotherapy-service-cs.html) 560 tadan kodni o'z ichiga oladi. [Fizioterapiya xizmatlari moslik xaritasi](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) har bir DMED kodini unga mos DHP kodi bilan bog'laydi, DHP kodlari esa endi [muolaja kodlari](ValueSet-procedure-code-vs.html) va [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tarkibida mavjud.
 
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
+
+#### O'zgartirildi
+
+[Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi

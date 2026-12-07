@@ -2,7 +2,13 @@
 
 #### Добавлено
 
+Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
+
 [Коды физиотерапевтических услуг DMED](CodeSystem-dmed-physiotherapy-service-cs.html) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) содержат по 560 кодов. [Карта соответствия физиотерапевтических услуг](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет каждый код DMED с эквивалентным кодом DHP, а коды DHP теперь доступны в [кодах процедур](ValueSet-procedure-code-vs.html) и [процедурах и исследованиях ServiceRequest](ValueSet-service-request-code-vs.html).
+
+#### Изменено
+
+[Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
 ### Версия 0.14.0
 

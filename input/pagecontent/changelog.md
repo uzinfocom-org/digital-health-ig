@@ -4,6 +4,12 @@
 
 [Physiotherapy service codes from DMED](CodeSystem-dmed-physiotherapy-service-cs.html) and [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) contain 560 codes each. The [physiotherapy service ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) maps each DMED code to its DHP equivalent, and the DHP codes are now available in [procedure codes](ValueSet-procedure-code-vs.html) and [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html).
 
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
+
+#### Changed
+
+[Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
+
 ### Version 0.14.0
 
 #### Added
