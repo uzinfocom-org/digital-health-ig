@@ -899,3 +899,21 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/prg/uz/program"
 * uniqueId[=].preferred = true
+
+Instance: uzb-sanitary-sample-number
+InstanceOf: NamingSystem
+Description: "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-sanitary-sample-number"
+* name = "UzbekistanSanitarySampleNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-07"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the numbers that the laboratory information system of the sanitary-epidemiological service assigns to the samples it takes, such as a sample of a food product."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Substance.identifier for the sampled product. Sending a Substance again with the same number updates the existing resource instead of creating a new one."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $sanitary-sample-number
+* uniqueId[=].preferred = true

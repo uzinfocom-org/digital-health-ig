@@ -288,3 +288,7 @@ Alias: $inventoryreport-status = http://hl7.org/fhir/inventoryreport-status
 Alias: $inventory-operation-type-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-type-cs
 Alias: $inventory-operation-reason-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventory-operation-reason-cs
 Alias: $inventory-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/inventoryitem-inventory-status-cs
+Alias: $substance-status = http://hl7.org/fhir/substance-status
+Alias: $substance-category = http://terminology.hl7.org/CodeSystem/substance-category
+Alias: $medication-manufacturingBatch = http://hl7.org/fhir/StructureDefinition/medication-manufacturingBatch
+Alias: $sanitary-sample-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample

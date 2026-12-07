@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[UZ Core Substance](StructureDefinition-uz-core-substance.html) moddani yoki mahsulotning muayyan birligi yoxud partiyasini qayd etadi, masalan sanitariya-epidemiologiya laboratoriyasi olgan oziq-ovqat namunasini, ishlab chiqaruvchisi va ishlab chiqarilgan sanasi bilan HL7 `manufacturingBatch` kengaytmasida. Uni `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` tizimidagi [sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) identifikatsiya qiladi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [holati](ValueSet-substance-status-vs.html) va [toifasi](ValueSet-substance-category-vs.html) HL7 kodlaridan foydalanadi, o'zbekcha va ruscha nomlari qo'shimchalarda.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi
