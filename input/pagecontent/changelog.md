@@ -4,11 +4,17 @@
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
 
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
+
 #### Changed
+
+[Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
 
 [Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
 
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
 
 ### Version 0.14.0
 
