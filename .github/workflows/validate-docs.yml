@@ -55,8 +55,13 @@ jobs:
           # 2 known errors: the template adds path-image-source, which hl7.fhir.uv.tools#1.3.0 lacks.
           # Set back to 0 once https://github.com/HL7/ig-template-base2/issues/59 or
           # https://github.com/FHIR/fhir-tools-ig/issues/19 is fixed.
-          MAX_ALLOWED_ERRORS=2
-          MAX_ALLOWED_WARNINGS=0
+          # 10 more errors and 2 warnings: since FHIRsmith v1.1.1 (2026-12-06) tx.fhir.org refuses
+          # code systems it hosts itself (TX_SPECIAL_CODE_SYSTEM_SENT), and IG Publisher 3.0.9 still
+          # sends ICD-10 2019-covid-expanded and AIR vaccine codes, so condition-code-vs and
+          # vaccine-code-vs and the examples using them can't be checked. Take these back out
+          # once a publisher release stops sending them.
+          MAX_ALLOWED_ERRORS=12
+          MAX_ALLOWED_WARNINGS=2
 
           if [ ! -f "output/qa.json" ]; then
             echo "❌ QA file not found: output/qa.json"
