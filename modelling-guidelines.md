@@ -387,19 +387,22 @@ Description: "Diagnosis types in Uzbekistan"
 
 **Вывод кодов из употребления:**
 
-Код, который уже вошёл в релиз, нельзя удалять или переиспользовать с другим значением, так как системы уже хранят и передают его. Вместо этого выводите его из употребления в два шага:
+Код, который уже вошёл в релиз, нельзя удалять или переиспользовать с другим значением, так как системы уже хранят и передают его. Вместо этого задайте его свойство `status`, выбрав значение в зависимости от того, можно ли ещё использовать код в новых данных:
 
-1. Пометьте код как устаревший: задайте свойству `status` значение `deprecated`, укажите дату в `deprecationDate`, а если код заменяется другим, назовите заменяющий код в свойстве `comment`. Устаревший код остаётся допустимым, поэтому существующие данные по-прежнему проходят валидацию (с предупреждением), пока отправители переходят на замену. Запишите изменение в changelog в категорию *Changed*.
-2. В одном из следующих релизов, после переходного периода, задайте `status` значение `retired` и укажите дату в `retirementDate`. Код остаётся в CodeSystem, чтобы сохранённые данные можно было прочитать, но в новых данных он использоваться не должен. Запишите это в категорию *Breaking changes*.
+- `retired` - в новых данных код использовать нельзя. Также задайте свойству `inactive` значение `true` и укажите дату в `retirementDate`. Код остаётся в CodeSystem, чтобы сохранённые данные можно было прочитать.
+- `deprecated` - код ещё можно использовать в переходный период, например пока отправители переходят на замену. Укажите дату в `deprecationDate`; код остаётся допустимым и проходит валидацию с предупреждением, а в одном из следующих релизов выводится из употребления.
 
-Код, который ещё не входил ни в один релиз, можно просто удалить.
+Если код заменяется другим, назовите заменяющий код в свойстве `comment`. Вывод из употребления кода, который системы уже передают, записывайте в changelog в категорию *Breaking changes*, остальные изменения - в *Changed*. Код, который ещё не входил ни в один релиз, можно просто удалить.
 
 ```fsh
 * ^property[0].code = #status
 * ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
 * ^property[=].type = #code
-* ^property[+].code = #deprecationDate
-* ^property[=].uri = "http://hl7.org/fhir/concept-properties#deprecationDate"
+* ^property[+].code = #inactive
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#inactive"
+* ^property[=].type = #boolean
+* ^property[+].code = #retirementDate
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#retirementDate"
 * ^property[=].type = #dateTime
 * ^property[+].code = #comment
 * ^property[=].uri = "http://hl7.org/fhir/concept-properties#comment"
@@ -407,11 +410,22 @@ Description: "Diagnosis types in Uzbekistan"
 
 * #gencl-0001-00002 "Eskirgan tashxis turi"
   * ^property[0].code = #status
-  * ^property[=].valueCode = #deprecated
-  * ^property[+].code = #deprecationDate
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #retirementDate
   * ^property[=].valueDateTime = "2026-12-07"
   * ^property[+].code = #comment
   * ^property[=].valueString = "Replaced by gencl-0001-00003"
+```
+
+Выведенный из употребления код отклоняется, только если ValueSet исключает неактивные коды через `compose.inactive = false`; иначе терминологические серверы по-прежнему включают его, а валидатор выдаёт лишь предупреждение. SUSHI отбрасывает этот элемент, поэтому такой ValueSet пишется в JSON в `input/vocabulary/` и привязывается по каноническому URL через алиас:
+
+```json
+"compose": {
+  "inactive": false,
+  "include": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/diagnosis-type-cs" }]
+}
 ```
 
 ### 5.2 Пример FSH для ClinicalStatusCS (на примере Condition)
