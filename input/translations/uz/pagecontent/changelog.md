@@ -16,6 +16,8 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
 
+[Yuborish yo'li](ValueSet-route-code-vs.html) 34 ta SNOMED CT yo'li uchun, [UCUM birliklari](CodeSystem-ucum-units-supp-cs.html) 35 ta birlik uchun o'zbekcha va ruscha nomlar bilan to'ldirildi, [o'lchov birliklari xaritasi](ConceptMap-unit-of-measurement-cm.html) reyestrning yana 18 birligini UCUM ga o'tkazadi. [Qarindoshlik turi](ValueSet-relationship-type-vs.html) `FAMMEMB` oila a'zosi bilan to'ldirildi. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` [dori vositalari birliklarini](ValueSet-medication-total-volume-units-vs.html), masalan donani qabul qiladi. Ilgari "Dori vositasi umumiy hajmi birligi" deb nomlangan bu qiymatlar to'plami o'z [qo'shimchasida](CodeSystem-medication-total-volume-ucum-units-cs.html) yana 31 ta UCUM birligi, masalan `mg/{dose}` uchun o'zbekcha va ruscha nomlarni beradi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi

@@ -164,6 +164,7 @@ Alias: $temp-medical-record-pattern = https://dhp.uz/fhir/core/sid/pid/uz/prn/00
 Alias: $translation-extension = http://hl7.org/fhir/StructureDefinition/translation
 Alias: $triggered-by-type = http://hl7.org/fhir/observation-triggeredbytype
 Alias: $ucum = http://unitsofmeasure.org
+Alias: $ucum-units = http://hl7.org/fhir/ValueSet/ucum-units
 Alias: $ucum-vs = http://terminology.hl7.org/ValueSet/ucum-common
 Alias: $unknownpatient = https://dhp.uz/fhir/core/sid/pid/uz/mrt
 Alias: $usage-context-type = http://terminology.hl7.org/CodeSystem/usage-context-type
