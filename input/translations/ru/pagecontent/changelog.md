@@ -6,11 +6,13 @@
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
-Системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) содержат классы риска, 402 типа продукции и 47 типов свойств из реестра изделий Фармкомитета с узбекскими и русскими названиями; [UZ Core Device](StructureDefinition-uz-core-device.html) принимает их в `type` и `property.type`. Свойство `manufacturerCountry` и параметр поиска [страна производителя](SearchParameter-uz-core-device-manufacturer-country.html) хранят страну производителя по ISO 3166, [тип продукции контрацептивов](ValueSet-device-contraceptive-type-vs.html) перечисляет типы контрацептивных изделий.
+Системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) содержат классы риска, 402 типа продукции и 48 типов свойств из реестра изделий Фармкомитета с узбекскими и русскими названиями. Параметр поиска [страна производителя](SearchParameter-uz-core-device-manufacturer-country.html) находит изделия по стране производителя по ISO 3166, [тип продукции контрацептивов](ValueSet-device-contraceptive-type-vs.html) перечисляет типы контрацептивных изделий.
 
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 

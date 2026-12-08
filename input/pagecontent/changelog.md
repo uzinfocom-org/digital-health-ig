@@ -2,7 +2,7 @@
 
 #### Added
 
-[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 402 product types and 47 property types, with Uzbek and Russian names; [UZ Core Device](StructureDefinition-uz-core-device.html) takes them in `type` and `property.type`. Its `manufacturerCountry` property and the [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter hold the ISO 3166 country of the manufacturer, and [Contraceptive device product type](ValueSet-device-contraceptive-type-vs.html) lists contraceptive product types.
+[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 402 product types and 48 property types, with Uzbek and Russian names. The [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter finds devices by the ISO 3166 country of their manufacturer, and [Contraceptive device product type](ValueSet-device-contraceptive-type-vs.html) lists contraceptive product types.
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
 
@@ -17,6 +17,8 @@
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) takes the registry product type in `type` and the registry property types in `property.type`, with `manufacturerCountry` (an ISO 3166 country) and `riskClass` (the registry risk class) property slices; the CT scanner and copper IUD examples carry them.
 
 ### Version 0.14.0
 

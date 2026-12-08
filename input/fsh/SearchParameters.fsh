@@ -80,3 +80,4 @@ Usage: #definition
 * type = #token
 * expression = "Device.property.where(type.coding.where(system = 'https://terminology.dhp.uz/fhir/core/CodeSystem/device-property-type-cs' and code = 'manufacturer-country').exists()).value.ofType(CodeableConcept)"
 * processingMode = #normal
+* multipleOr = true
