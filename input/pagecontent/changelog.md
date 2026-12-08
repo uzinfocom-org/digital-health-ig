@@ -6,6 +6,8 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` allows MedicationRequest, MedicationDispense and MedicationAdministration.
+
 #### Changed
 
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
