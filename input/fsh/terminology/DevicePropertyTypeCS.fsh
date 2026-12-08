@@ -1,7 +1,7 @@
 CodeSystem: DevicePropertyTypeCS
 Id: device-property-type-cs
 Title: "Device property type"
-Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life and physical properties (physical_properties.property_id)"
+Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, manufacturer country and physical properties (physical_properties.property_id)"
 
 * insert OriginalCodeSystemDraft(device-property-type-cs)
 
@@ -34,6 +34,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[=].value = "Срок годности"
   * ^designation[+].language = #en
   * ^designation[=].value = "Shelf life"
+
+* #manufacturer-country "Ishlab chiqaruvchi mamlakati"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Страна производителя"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Manufacturer country"
 
 * #21 "O'lcham"
   * ^designation[0].language = #ru

@@ -74,9 +74,9 @@ Usage: #definition
 * date = "2026-11-24"
 * publisher = "Uzinfocom"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* description = "Search for Device resources by the country of the manufacturer (`device-manufacturer-country` extension). Base FHIR R5 has no search parameter for it."
+* description = "Search for Device resources by the country of the manufacturer (`property` with type `manufacturer-country`). Base FHIR R5 has no search parameter for device properties."
 * code = #manufacturer-country
 * base = #Device
 * type = #token
-* expression = "Device.extension('https://dhp.uz/fhir/core/StructureDefinition/device-manufacturer-country').value"
+* expression = "Device.property.where(type.coding.where(system = 'https://terminology.dhp.uz/fhir/core/CodeSystem/device-property-type-cs' and code = 'manufacturer-country').exists()).value.ofType(CodeableConcept)"
 * processingMode = #normal
