@@ -71,6 +71,6 @@ Description: "Role code supplement with translations in Uzbek and Russian"
 
 * #FAMMEMB
   * ^designation[0].language = #ru
-  * ^designation[=].value = "член семьи"
+  * ^designation[=].value = "Член семьи"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "oila a'zosi"
+  * ^designation[=].value = "Oila a'zosi"

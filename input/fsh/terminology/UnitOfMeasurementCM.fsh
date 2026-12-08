@@ -8,6 +8,8 @@ Description: "Maps local UZ unit codes to UCUM standards."
 * status = #draft
 * experimental = true
 * publisher = "Uzinfocom"
+* sourceScopeCanonical = Canonical(UnitOfMeasurementVS)
+* targetScopeCanonical = $ucum-units
 
 * group.source = Canonical(UnitOfMeasurementCS)
 * group.target = $ucum
