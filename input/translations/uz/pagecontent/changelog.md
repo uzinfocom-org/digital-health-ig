@@ -6,8 +6,6 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
 
-[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` [giyohvandlik vositasi va psixotrop modda](CodeSystem-medication-regulatory-schedule-cs.html) kodlarini qabul qiladi. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` MedicationRequest, MedicationDispense va MedicationAdministration ga ruxsat beradi.
-
 #### O'zgartirildi
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
@@ -17,6 +15,10 @@
 [Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` dori vositalari reyestridagi [giyohvandlik vositasi va psixotrop modda](CodeSystem-medication-regulatory-schedule-cs.html) kodlarini qabul qiladi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html) va [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) ga ham havola qila oladi.
 
 ### Versiya 0.14.0
 

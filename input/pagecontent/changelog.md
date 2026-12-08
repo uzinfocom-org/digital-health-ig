@@ -6,8 +6,6 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
-[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` allows MedicationRequest, MedicationDispense and MedicationAdministration.
-
 #### Changed
 
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
@@ -17,6 +15,10 @@
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes from the medicinal product registry.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` allows [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html) and [DeviceRequest](StructureDefinition-uz-core-devicerequest.html).
 
 ### Version 0.14.0
 
