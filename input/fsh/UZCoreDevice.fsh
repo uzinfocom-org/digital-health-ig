@@ -80,6 +80,18 @@ Description: "Uzbekistan Core Device profile, used to record the identity, statu
   * coding.system = $uzpharmDeviceID
   * coding.code 1..1 MS
 
+* property.type from DevicePropertyTypeVS (extensible)
+* property ^slicing.discriminator.type = #value
+* property ^slicing.discriminator.path = "type"
+* property ^slicing.rules = #open
+* property ^slicing.description = "Device properties; the manufacturer country is fixed to ISO 3166 country codes"
+* property ^slicing.ordered = false
+* property contains manufacturerCountry 0..1 MS
+* property[manufacturerCountry] ^short = "Country of the device manufacturer"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country
+* property[manufacturerCountry].value[x] only CodeableConcept
+* property[manufacturerCountry].valueCodeableConcept from ISO3166_2 (required)
+
 * owner MS
 * owner only Reference(UZCoreOrganization)
 
@@ -102,6 +114,8 @@ Description: "Example of a CT scanner installed at a hospital"
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Siemens Healthineers"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#DE "Germany"
 * manufactureDate = "2023-05-15"
 * serialNumber = "SN-2023-001456"
 * identifier[registrationCertificateID].value = "TB/M 00024/09/15"
@@ -137,6 +151,8 @@ Description: "Example of a single copper intrauterine contraceptive device track
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Pregna International"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#IN "India"
 * manufactureDate = "2025-04-10"
 * expirationDate = "2030-03-31"
 * lotNumber = "CU-2025-0412"
@@ -190,6 +206,8 @@ Description: "Example of a drug-eluting subdermal contraceptive implant tracked 
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Bayer AG"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#DE "Germany"
 * manufactureDate = "2025-01-20"
 * expirationDate = "2029-12-31"
 * lotNumber = "LNG-2025-0117"

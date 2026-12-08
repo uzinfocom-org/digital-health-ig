@@ -2,6 +2,8 @@
 
 #### Added
 
+[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 402 product types and 47 property types, with Uzbek and Russian names; [UZ Core Device](StructureDefinition-uz-core-device.html) takes them in `type` and `property.type`. Its `manufacturerCountry` property and the [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter hold the ISO 3166 country of the manufacturer, and [Contraceptive device product type](ValueSet-device-contraceptive-type-vs.html) lists contraceptive product types.
+
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
