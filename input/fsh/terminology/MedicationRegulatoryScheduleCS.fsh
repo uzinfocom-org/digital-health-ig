@@ -1,7 +1,7 @@
 CodeSystem: MedicationRegulatoryScheduleCS
 Id: medication-regulatory-schedule-cs
 Title: "Medication regulatory schedule"
-Description: "Control schedules of medicinal products from the Pharmaceutical Committee medicinal product registry (is_narcotic, is_psychotropic)"
+Description: "Control schedules of medicinal products from the Pharmaceutical Committee medicinal product registry"
 
 * insert OriginalCodeSystemDraft(medication-regulatory-schedule-cs)
 
