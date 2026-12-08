@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Provenance Must Have
 
-This profile adds no mandatory cardinality of its own. The required elements are the ones inherited from the base resource: at least one target (the resource this Provenance describes) and at least one agent with a who (the actor responsible). Here the target is constrained to a [DocumentReference](https://hl7.org/fhir/R5/documentreference.html) or Medication, and the agent's who to a [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html).
+This profile adds no mandatory cardinality of its own. The required elements are the ones inherited from the base resource: at least one target (the resource this Provenance describes) and at least one agent with a who (the actor responsible). Here the target is constrained to a UZ Core [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) or [Medication](StructureDefinition-uz-core-medication.html), or to a [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), [Bundle](https://hl7.org/fhir/R5/bundle.html) or [ImagingStudy](https://hl7.org/fhir/R5/imagingstudy.html), and the agent's who to a UZ Core [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html) or [Device](StructureDefinition-uz-core-device.html).
 
 #### Each UZ Core Provenance Must Support
 
@@ -28,7 +28,7 @@ You build a Provenance when you submit clinically significant data - to record w
 
 #### The smallest Provenance you should send
 
-A Provenance needs at least one `target` (the record it is about) and at least one `agent` with a `who` (the actor responsible). Here `target` is constrained to a [DocumentReference](https://hl7.org/fhir/R5/documentreference.html) or Medication, and `agent.who` to a [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html). Both `target` and `agent.who` are plain References. In practice you also send `occurredDateTime` (when the activity happened), the `activity` performed, and the `patient` it involved:
+A Provenance needs at least one `target` (the record it is about) and at least one `agent` with a `who` (the actor responsible). Here `target` is constrained to a UZ Core [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) or [Medication](StructureDefinition-uz-core-medication.html), or to a [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), [Bundle](https://hl7.org/fhir/R5/bundle.html) or [ImagingStudy](https://hl7.org/fhir/R5/imagingstudy.html), and `agent.who` to a UZ Core [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html) or [Device](StructureDefinition-uz-core-device.html). Both `target` and `agent.who` are plain References. In practice you also send `occurredDateTime` (when the activity happened), the `activity` performed, and the `patient` it involved:
 
 ```json
 {
