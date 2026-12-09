@@ -805,6 +805,59 @@
         {
           "interaction": [
             {
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/BiologicallyDerivedProductDispense-identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/BiologicallyDerivedProductDispense-patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/BiologicallyDerivedProductDispense-performer",
+              "name": "performer",
+              "type": "reference"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/BiologicallyDerivedProductDispense-product",
+              "name": "product",
+              "type": "reference"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/BiologicallyDerivedProductDispense-status",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-profile",
+              "name": "_profile",
+              "type": "reference"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-biologicallyderivedproductdispense"
+          ],
+          "type": "BiologicallyDerivedProductDispense"
+        },
+        {
+          "interaction": [
+            {
               "code": "create"
             },
             {
@@ -4157,6 +4210,54 @@
             }
           ],
           "type": "InventoryItem"
+        },
+        {
+          "interaction": [
+            {
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/InventoryReport-identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/InventoryReport-item-reference",
+              "name": "item-reference",
+              "type": "reference"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/InventoryReport-item",
+              "name": "item",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/InventoryReport-status",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-profile",
+              "name": "_profile",
+              "type": "reference"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-inventoryreport"
+          ],
+          "type": "InventoryReport"
         },
         {
           "conditionalCreate": true,

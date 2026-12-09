@@ -24,6 +24,10 @@
 
 [Elektron retsept va dori vositasini berish](workflow-prescription.html), [Elektron yo'llanmaning hayot sikli](workflow-referral.html) va [Laboratoriya tekshiruvini tayinlashdan natijani olishgacha](workflow-lab.html) jarayonlari joriy profillarga moslashtirildi. Elektron retsept jarayoni dori vositasi qanday ko'rsatilishini (DMED retseptlari uchun faqat INN kodli Medication, berilgan mahsulot uchun Farmatsevtika qo'mitasi reyestri identifikatorlari) ko'rsatadi hamda MedicationAdministration, DMED retseptini bekor qilish sababi, Claim va ClaimResponse orqali qoplash va MedicationKnowledge narx modelini qo'shadi. Yo'llanma va laboratoriya sahifalari `ServiceRequest.code` ni `concept` ichida kodlaydi, R5 dagi `reason` dan foydalanadi, haqiqiy to'lov turi kodlari va to'rtala ustuvorlikni sanab o'tadi, TXMK bilan kodlangan tasviriy xizmatni ko'rsatadi, yo'llanma bekor qilinganda ochiq Task larni `cancelled` ga o'tkazadi, Integrations IG dagi [Buyurtmalar](https://dhp.uz/fhir/integrations/uz/orders.html) sahifasiga havola beradi va platforma qo'llab-quvvatlamaydigan qidiruvlarni olib tashlaydi.
 
+#### Hujjatlar
+
+[DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) InventoryReport va BiologicallyDerivedProductDispense uchun standart FHIR R5 qidiruv parametrlarini ko'rsatadi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi

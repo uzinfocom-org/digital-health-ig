@@ -39,7 +39,7 @@ POST [base]/CarePlan
 
 **Обновление** (например, добавление мероприятия или завершение плана): отправьте полный ресурс методом `PUT [base]/CarePlan/[id]` с заголовком `If-Match`, содержащим прочитанную версию, чтобы не перезаписать параллельное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-7).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-8).
 
 ### Связанные материалы
 

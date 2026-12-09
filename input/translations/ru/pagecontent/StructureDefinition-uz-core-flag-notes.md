@@ -48,7 +48,7 @@ POST [base]/Flag
 
 **Обновление** (например, чтобы завершить медицинский отвод): отправьте полный ресурс методом `PUT [base]/Flag/[id]`, установите `status` в `inactive`, а `period.end` - на время окончания, и добавьте заголовок `If-Match`, содержащий прочитанную версию, чтобы не перезаписать параллельное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Flag1-19).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Flag1-20).
 
 ### Связанные материалы
 

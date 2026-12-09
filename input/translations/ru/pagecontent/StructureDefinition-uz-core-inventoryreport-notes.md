@@ -39,7 +39,7 @@ POST [base]/InventoryReport
 
 **Обновление** (например, чтобы пометить отчёт как `entered-in-error`): отправьте полный ресурс методом `PUT [base]/InventoryReport/[id]` с заголовком `If-Match`, содержащим прочитанную версию, чтобы не перезаписать параллельное изменение.
 
-[CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) пока не включает InventoryReport; поддерживаемые взаимодействия и параметры поиска будут описаны здесь, когда сервер его добавит.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-29).
 
 ### Связанные материалы
 
