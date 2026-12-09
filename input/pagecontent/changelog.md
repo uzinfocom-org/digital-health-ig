@@ -22,6 +22,8 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
 
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
+
 The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
 
 ### Version 0.14.0
