@@ -13,8 +13,8 @@ opt national invitation
   DHP -> DHP : create [[StructureDefinition-uz-core-servicerequest.html ServiceRequest]] plan\n(intent = plan, status = draft,\ninstantiatesCanonical = PlanDefinition)
 end
 
-MIS -> DHP : Patient $screening-evaluate
-DHP --> MIS : screening eligibility\n(parameters to be documented)
+MIS -> DHP : POST Patient/[id]/$screening-evaluate\n(program = PlanDefinition)
+DHP --> MIS : screening eligibility\n(result shape to be documented)
 
 MIS -> DHP : GET ServiceRequest?intent=plan\n&category=310422005&identifier=[program]
 alt one open plan
