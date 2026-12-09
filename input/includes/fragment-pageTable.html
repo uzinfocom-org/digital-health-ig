@@ -1,0 +1,27 @@
+{% if site.data.pages[localPage].status or site.data.pages[localPage].fmm %}
+  <table class="{{site.data.pages[localPage].statusclass | escape}}" data-fhir="generated">
+    <tr>
+  {% if site.data.pages[localPage].status %}
+      <td>
+        <i>{{site.data.stringsBase[include.lang]['PageStandardsStatus'] | escape_once}}:</i> <a href="{{site.data.fhir.path | escape}}versions.html#std-process" title="{{site.data.stringsBase[include.lang]['StandardsStatus'] | escape_once}}">{{site.data.pages[localPage].status|capitalize | escape}}</a>
+        {% if site.data.pages[localPage].normativeVersion %}
+          ({{site.data.stringsBase[include.lang]['FromNormative'] | replace: "%NORMVER%", site.data.pages[localPage].normativeVersion | escape_once}})
+        {% endif %}
+      </td>
+  {% endif %}
+  {% if site.data.pages[localPage].fmm %}
+      <td>
+        <a href="{{site.data.info.fmm-definition | escape}}">{{site.data.stringsBase[include.lang]['MaturityLevel'] | escape_once}}</a>: {{site.data.pages[localPage].fmm | escape}}
+      </td>
+  {% endif %}
+      <td id="toggle-change-display" style="text-align: right;border-left-style: hidden" title="{{site.data.stringsBase[include.lang]['HighlightChangesHelp'] | escape_once}}">
+        <label style="margin:0;font-weight:normal" for="showChanges">{{site.data.stringsBase[include.lang]['HighlightChanges'] | escape_once}}</label>
+  {% if site.data.info.togglechanges == 'y' %}
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked"/>
+  {% else %}
+        <input style="margin:0" type="checkbox" id="showChanges"/>
+  {% endif %}
+      </td>
+    </tr>
+  </table>
+{% endif %}
