@@ -53,7 +53,6 @@ jobs:
               "CodeSystem-validate-code", "ConceptMap-translate", "ValueSet-expand",
               "ValueSet-validate-code", "Patient-everything", "Patient-match",
               "Patient-merge", "Encounter-everything", "Resource-validate"]' \
-            --slurpfile documented input/vocabulary/CapabilityStatement-DHPCapabilityStatement.json \
             '. + {id: "DHPCapabilityStatement"}
             | del(.rest[0].resource[] | select(.type == "Observation" and .supportedProfile == null))
             | del(.rest[0].resource[].operation[]? | select(
@@ -65,14 +64,6 @@ jobs:
             | del(.rest[0].resource[].supportedProfile[]? | select(. == "https://dhp.uz/fhir/core/StructureDefinition/uz-core-clinical-condition"))
             | walk(if type == "object" then with_entries(select(.value != [])) else . end)
             | walk(if type == "array" then sort else . end)
-            # Keep documented search support until Playground advertises these resources.
-            | (.rest[0].resource | map(.type)) as $advertised
-            | .rest[0].resource += [
-                $documented[0].rest[0].resource[]
-                | select(.type == "InventoryReport" or .type == "BiologicallyDerivedProductDispense")
-                | .type as $type
-                | select(($advertised | index($type)) == null)
-              ]
             | .rest[0].resource |= sort_by(.type)' raw.json > \
             CapabilityStatement-DHPCapabilityStatement.json
 
