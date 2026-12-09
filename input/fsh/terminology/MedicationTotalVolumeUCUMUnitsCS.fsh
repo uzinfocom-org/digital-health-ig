@@ -1,7 +1,7 @@
 CodeSystem: MedicationTotalVolumeUCUMUnitsCS
 Id: medication-total-volume-ucum-units-cs
-Title: "Medication total volume UCUM unit translations"
-Description: "Medication total volume UCUM unit supplement with translations in Uzbek and Russian"
+Title: "Medication UCUM unit translations"
+Description: "Medication UCUM unit supplement with translations in Uzbek and Russian"
 * insert SupplementCodeSystemDraft(medication-total-volume-ucum-units-cs, $ucum, 1.0.0)
 * #%
   * ^designation[0].language = #uz
@@ -272,3 +272,189 @@ Description: "Medication total volume UCUM unit supplement with translations in 
   * ^designation[=].value = "mlrd hujayra"
   * ^designation[+].language = #ru
   * ^designation[=].value = "млрд клеток"
+
+* #%{mass}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "massa foizi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "массовый процент"
+
+* #10*6.[arb'U]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "million ta'sir birligi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллион единиц действия"
+
+* #10*9.[arb'U]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milliard ta'sir birligi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиард единиц действия"
+
+* #10*9.{spore}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milliard spora"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиард спор"
+
+* #[CCID_50]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "hujayra madaniyati uchun 50% infeksion doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "50% инфекционная доза для клеточной культуры"
+
+* #[EID_50]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "embrion uchun 50% infeksion doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "50% эмбриональная инфекционная доза"
+
+* #[FFU]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "fokus hosil qiluvchi birlik"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "фокусобразующая единица"
+
+* #[IR]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "reaktivlik indeksi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "индекс реактивности"
+
+* #[IR]/mL
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "reaktivlik indeksi/millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "индекс реактивности на миллилитр"
+
+* #[NTU]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "loyqalik birligi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "единица мутности"
+
+* #[PNU]/mL
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "oqsil azot birligi/millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "единица белкового азота на миллилитр"
+
+* #[TCID_50]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "to'qima madaniyati uchun 50% infeksion doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "50% тканевая цитопатическая доза"
+
+* #[anti'Xa'U]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "anti-Xa birligi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "единица анти-Xa"
+
+* #[iU]
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "xalqaro birlik"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "международная единица"
+
+* #[iU]/g
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "xalqaro birlik/gramm"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "международная единица на грамм"
+
+* #[iU]/mL
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "xalqaro birlik/millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "международная единица на миллилитр"
+
+* #[iU]/mg
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "xalqaro birlik/milligramm"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "международная единица на миллиграмм"
+
+* #g/(5.mL)
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "gramm/5 millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "грамм на 5 миллилитров"
+
+* #g/mol
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "gramm/mol"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "грамм на моль"
+
+* #kJ
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "kilojoul"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "килоджоуль"
+
+* #mL/{dose}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "millilitr/doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллилитр на дозу"
+
+* #mg/(10.mL)
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milligramm/10 millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиграмм на 10 миллилитров"
+
+* #mg/(100.mL)
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milligramm/100 millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиграмм на 100 миллилитров"
+
+* #mg/(2.mL)
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milligramm/2 millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиграмм на 2 миллилитра"
+
+* #mg/(5.mL)
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milligramm/5 millilitr"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиграмм на 5 миллилитров"
+
+* #mg/{dose}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "milligramm/doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "миллиграмм на дозу"
+
+* #ug/{dose}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "mikrogramm/doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "микрограмм на дозу"
+
+* #{Cells}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "hujayra"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "клетка"
+
+* #{KIU}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "kallikreinni faolsizlantiruvchi birlik"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "калликреин-инактивирующая единица"
+
+* #{LD_50}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "yarim letal doza birligi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "единица полулетальной дозы"
+
+* #{dose}
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "doza"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "доза"
