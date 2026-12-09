@@ -40,3 +40,15 @@ Description: "Uzbekistan national codes for different types of tasks in the heal
   * ^designation[=].value = "Утверждение фондом страхования"
   * ^designation[+].language = #en
   * ^designation[=].value = "Approval by insurance fund"
+
+* #evidence-request "Dalil yig'ish so'rovi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Запрос на сбор доказательств"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Evidence collection request"
+
+* #evidence-basis "Dalil yig'ish so'rovining asosi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Основание запроса на сбор доказательств"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Basis of the evidence collection request"

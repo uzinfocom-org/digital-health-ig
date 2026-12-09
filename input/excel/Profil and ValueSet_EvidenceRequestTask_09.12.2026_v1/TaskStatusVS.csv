@@ -1,0 +1,13 @@
+CODE,UZ,RU,EN,Definition,https://terminology.dhp.uz/fhir/core/ValueSet/task-status-vs
+draft,Qoralama,Черновик,Draft,https://hl7.org/fhir/R5/codesystem-task-status.html,
+requested,So'ralgan,Запрошено,Requested,,
+received,Qabul qilingan,Получено,Received,,
+accepted,Qabul qilingan,Принято,Accepted,,
+rejected,Rad etilgan,Отклонено,Rejected,,
+ready,Tayyor,Готово,Ready,,
+cancelled,Bekor qilingan,Отменено,Cancelled,,
+in-progress,Jarayonda,В процессе,In Progress,,
+on-hold,Kutishda,Приостановлено,On Hold,,
+failed,Muvaffaqiyatsiz,Неудачно,Failed,,
+completed,Bajarildi,Завершено,Completed,,
+entered-in-error,Xatolik bilan kiritilgan,Введено с ошибкой,Entered in Error,,
