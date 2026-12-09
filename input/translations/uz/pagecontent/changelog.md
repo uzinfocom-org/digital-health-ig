@@ -20,6 +20,8 @@
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
 
+[Yuborish yo'li](ValueSet-route-code-vs.html) 34 ta SNOMED CT yo'li uchun, [UCUM birliklari](CodeSystem-ucum-units-supp-cs.html) 35 ta birlik uchun o'zbekcha va ruscha nomlar bilan to'ldirildi, [o'lchov birliklari xaritasi](ConceptMap-unit-of-measurement-cm.html) reyestrning yana 18 birligini UCUM ga o'tkazadi. [Qarindoshlik turi](ValueSet-relationship-type-vs.html) `FAMMEMB` oila a'zosi bilan to'ldirildi. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` [dori vositalari birliklarini](ValueSet-medication-total-volume-units-vs.html), masalan donani qabul qiladi. Ilgari "Dori vositasi umumiy hajmi birligi" deb nomlangan bu qiymatlar to'plami o'z [qo'shimchasida](CodeSystem-medication-total-volume-ucum-units-cs.html) yana 31 ta UCUM birligi, masalan `mg/{dose}` uchun o'zbekcha va ruscha nomlarni beradi.
+
 ### Versiya 0.14.0
 
 #### Qo'shildi
