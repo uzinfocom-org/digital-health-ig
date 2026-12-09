@@ -75,3 +75,33 @@ Description: "Blood product type supplement with translations in Uzbek and Russi
   * ^designation[=].value = "Альбумин человека"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Inson albumini"
+
+* #256388000
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отмытые эритроциты"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Yuvilgan eritrotsitlar"
+
+* #256390004
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отмытые облучённые эритроциты"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Yuvilgan nurlantirilgan eritrotsitlar"
+
+* #88579006
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Замороженные эритроциты человека"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Muzlatilgan inson eritrotsitlari"
+
+* #256392007
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Размороженные и отмытые эритроциты"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Eritilgan va yuvilgan eritrotsitlar"
+
+* #256394008
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Размороженные, отмытые и облучённые эритроциты"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Eritilgan, yuvilgan va nurlantirilgan eritrotsitlar"
