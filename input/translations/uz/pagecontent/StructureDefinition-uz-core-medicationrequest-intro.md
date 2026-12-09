@@ -109,7 +109,7 @@ Oilaviy shifokor bosh og'rig'i uchun parasetamol 500 mg ni kuniga ikki marta bes
 }
 ```
 
-`status`, `intent` va `category` HL7 kodlaridan foydalanadi. Ularning inglizcha ko'rsatiladigan nomlari bazaviy kod tizimlaridan, o'zbekcha va ruscha nomlari esa DHP qo'shimchalaridan olinadi, shuning uchun `display` ni yozmasangiz ham bo'ladi. `reason` ham `CodeableReference`: bemorning Condition i qayd etilgan bo'lsa, unga havola qiling yoki tashxis kodini `concept` ga joylashtiring. `dispenseRequest.validityPeriod` retsept yozilgan sanadan uning amal qilish muddati tugaydigan sanagacha davom etadi. `dispenseRequest.quantity` - dorixona berishi mumkin bo'lgan umumiy miqdor, [umumiy hajm birliklarida](ValueSet-medication-total-volume-units-vs.html): massa va hajm uchun UCUM, `piece` kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
+`status`, `intent` va `category` HL7 kodlaridan foydalanadi. Ularning inglizcha ko'rsatiladigan nomlari bazaviy kod tizimlaridan, o'zbekcha va ruscha nomlari esa DHP qo'shimchalaridan olinadi, shuning uchun `display` ni yozmasangiz ham bo'ladi. `reason` ham `CodeableReference`: bemorning Condition i qayd etilgan bo'lsa, unga havola qiling yoki tashxis kodini `concept` ga joylashtiring. `dispenseRequest.validityPeriod` retsept yozilgan sanadan uning amal qilish muddati tugaydigan sanagacha davom etadi. `dispenseRequest.quantity` - dorixona berishi mumkin bo'lgan umumiy miqdor, [dori vositalari birliklarida](ValueSet-medication-total-volume-units-vs.html): massa va hajm uchun UCUM, `piece` kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
 
 #### Qabul qilish tartibini yozish
 

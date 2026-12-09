@@ -74,7 +74,7 @@ The pharmacist scans the QR code on the prescription, retrieves the [MedicationR
 }
 ```
 
-`quantity.code` is a required binding to the [total volume units](ValueSet-medication-total-volume-units-vs.html): UCUM for mass and volume, the local units code system for countable units such as a `piece`. Always send `system` and `code`, not only the human-readable `unit` (see [Units and quantities](general-guidance.html#units-and-quantities)). A pharmacy may dispense a prescription in parts: each part is its own `completed` dispense for the quantity handed over, and the prescription stays `active` until the whole quantity has been supplied.
+`quantity.code` is a required binding to the [medication units](ValueSet-medication-total-volume-units-vs.html): UCUM for mass and volume, the local units code system for countable units such as a `piece`. Always send `system` and `code`, not only the human-readable `unit` (see [Units and quantities](general-guidance.html#units-and-quantities)). A pharmacy may dispense a prescription in parts: each part is its own `completed` dispense for the quantity handed over, and the prescription stays `active` until the whole quantity has been supplied.
 
 #### A medicine collected by a relative
 
