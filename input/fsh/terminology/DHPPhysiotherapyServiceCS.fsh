@@ -34,18 +34,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Drug electrophoresis"
 
-* #proce-0002-00006 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00007 "Fizioterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Физиотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy"
-
 * #proce-0002-00008 "VTES"
   * ^designation[0].language = #ru
   * ^designation[=].value = "ВТЭС"
@@ -178,12 +166,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "TENS currents (transcutaneous electrical nerve stimulation)"
 
-* #proce-0002-00030 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
 * #proce-0002-00031 "Sport massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Спортивный массаж"
@@ -196,12 +178,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "PUVA-01 ultraviolet irradiation device"
 
-* #proce-0002-00033 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00034 "Darsonval"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Дарсонваль"
@@ -213,18 +189,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Ультразвук (УЗТ)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Ultrasound therapy (UST)"
-
-* #proce-0002-00036 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00037 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
 
 * #proce-0002-00038 "UVCh-66"
   * ^designation[0].language = #ru
@@ -274,29 +238,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Chamomile flowers"
 
-* #proce-0002-00046 "Yorug'lik vannasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Световая ванна"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Light bath"
-
 * #proce-0002-00047 "Amplipuls"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Амплипульс"
   * ^designation[+].language = #en
   * ^designation[=].value = "Amplipulse therapy"
-
-* #proce-0002-00048 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00049 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
 
 * #proce-0002-00050 "Sutkalik siydik elektroforezi"
   * ^designation[0].language = #ru
@@ -322,12 +268,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Vulvar remodeling ULTRA FEMME 360° without nozzle"
 
-* #proce-0002-00054 "Ultratovush terapiyasi (UZT)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук (УЗТ)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
-
 * #proce-0002-00055 "Dori vositalari bilan elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез с лекарствами"
@@ -339,12 +279,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Теплотерапия"
   * ^designation[+].language = #en
   * ^designation[=].value = "Heat therapy"
-
-* #proce-0002-00057 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
 
 * #proce-0002-00058 "«NUGA BEST» massaj karavoti"
   * ^designation[0].language = #ru
@@ -364,18 +298,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Ozone therapy, IV"
 
-* #proce-0002-00061 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse therapy"
-
-* #proce-0002-00062 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00063 "Yuzning RF-liftingi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "RF-лифтинг лица"
@@ -394,12 +316,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Cryotherapy"
 
-* #proce-0002-00066 "Fizioterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Физиотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy"
-
 * #proce-0002-00067 "Magnitoterapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Магнитотерапия"
@@ -411,12 +327,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Парафино-озокеритовое лечение"
   * ^designation[+].language = #en
   * ^designation[=].value = "Paraffin-ozokerite therapy"
-
-* #proce-0002-00069 "Lazer terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лазеротерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laser therapy"
 
 * #proce-0002-00070 "SMV-terapiya («Luch-3» apparati)"
   * ^designation[0].language = #ru
@@ -430,12 +340,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Manual lymphatic drainage (Hivamat)"
 
-* #proce-0002-00072 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
 * #proce-0002-00073 "Hiqildoqni stimulyatsiya qilish (Vokastim)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Стимуляция гортани (Вокастим)"
@@ -448,23 +352,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Shock wave therapy"
 
-* #proce-0002-00075 "Krioterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Криотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Cryotherapy"
-
 * #proce-0002-00076 "Pressoterapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Прессотерапия"
   * ^designation[+].language = #en
   * ^designation[=].value = "Pressotherapy"
-
-* #proce-0002-00077 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
 
 * #proce-0002-00078 "Yuz massaji"
   * ^designation[0].language = #ru
@@ -562,23 +454,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Paraffin-ozokerite applications"
 
-* #proce-0002-00094 "Lazer terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лазеротерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laser therapy"
-
 * #proce-0002-00095 "Bosh, bo'yin, yoqa sohasi va yuz massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж головы, шеи, воротниковой зоны, лица"
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the head, neck, collar zone and face"
-
-* #proce-0002-00096 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
 
 * #proce-0002-00097 "Kislorodli ko'pik"
   * ^designation[0].language = #ru
@@ -604,29 +484,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Manual therapy"
 
-* #proce-0002-00101 "Zarba to'lqinli terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ударно-волновая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Shock wave therapy"
-
-* #proce-0002-00102 "Fizioterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Физиотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy"
-
 * #proce-0002-00103 "Reoensefalografiya (REG)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Реоэнцефалография (РЭГ)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Rheoencephalography (REG)"
-
-* #proce-0002-00104 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
 
 * #proce-0002-00105 "Vakuum massaj"
   * ^designation[0].language = #ru
@@ -664,12 +526,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Radiofrequency thermotherapy of chronic prostatitis, TERMU (complicated forms of chronic prostatitis refractory to conventional treatment)"
 
-* #proce-0002-00111 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвуковая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
 * #proce-0002-00112 "Bo'yinni cho'zish"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Растяжка шеи"
@@ -682,29 +538,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Hirudotherapy"
 
-* #proce-0002-00114 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00115 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00116 "Orqa massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж спины"
   * ^designation[+].language = #en
   * ^designation[=].value = "Back massage"
-
-* #proce-0002-00117 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
 
 * #proce-0002-00118 "Bo'yin umurtqalarini tortish (traksiya)"
   * ^designation[0].language = #ru
@@ -712,47 +550,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Cervical spine traction"
 
-* #proce-0002-00119 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00120 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00121 "Magnitoterapiya (Magnitor)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Магнитор"
   * ^designation[+].language = #en
   * ^designation[=].value = "Magnetotherapy (Magnitor)"
-
-* #proce-0002-00122 "Zinda"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Зинда"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Zinda"
-
-* #proce-0002-00123 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00124 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00125 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
 
 * #proce-0002-00126 "Elektromassaj"
   * ^designation[0].language = #ru
@@ -760,59 +562,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Electromassage"
 
-* #proce-0002-00127 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00128 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00129 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
-
-* #proce-0002-00130 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00131 "Elektromassaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электромассаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electromassage"
-
-* #proce-0002-00132 "Magnitoterapiya (Magnitor)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитор"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetotherapy (Magnitor)"
-
-* #proce-0002-00133 "Zinda"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Зинда"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Zinda"
-
 * #proce-0002-00134 "Belni cho'zish"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Растяжка талии"
   * ^designation[+].language = #en
   * ^designation[=].value = "Lumbar stretching (traction)"
-
-* #proce-0002-00135 "Parafin"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Парафин"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Paraffin"
 
 * #proce-0002-00136 "Fizioterapiya: elektroforez"
   * ^designation[0].language = #ru
@@ -862,18 +616,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Physiotherapy: ultrasound therapy"
 
-* #proce-0002-00144 "Fizioterapiya: elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Физиотерапия: электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy: drug electrophoresis"
-
-* #proce-0002-00145 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00146 "IRT (igna-refleksoterapiya)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "ИРТ (иглорефлексотерапия)"
@@ -885,30 +627,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Гимнастическая физиотерапия"
   * ^designation[+].language = #en
   * ^designation[=].value = "Therapeutic gymnastics"
-
-* #proce-0002-00148 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00149 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
-
-* #proce-0002-00150 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00151 "Lazer terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лазеротерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laser therapy"
 
 * #proce-0002-00152 "Suv osti massaji"
   * ^designation[0].language = #ru
@@ -994,18 +712,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Disposable needles + disposable tubes"
 
-* #proce-0002-00166 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00167 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00168 "Pressoterapiya (3-qavat)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Прессотерапия (3-й этаж)"
@@ -1024,23 +730,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Pressotherapy (SPA)"
 
-* #proce-0002-00171 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
 * #proce-0002-00172 "Fokuslangan zarba to'lqinli terapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Фокусная УВТ (ударно-волновая терапия)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Focused shock wave therapy (ESWT)"
-
-* #proce-0002-00173 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
 
 * #proce-0002-00174 "Statdush"
   * ^designation[0].language = #ru
@@ -1186,29 +880,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Complex: radio-ultrasonic thermolipolysis and lifting of the lateral abdomen + anterior abdominal wall"
 
-* #proce-0002-00198 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00199 "Yuz va iyak sohasining RF-liftingi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "RF-лифтинг области лица и подбородка"
   * ^designation[+].language = #en
   * ^designation[=].value = "RF lifting of the face and chin"
-
-* #proce-0002-00200 "Suv osti massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Подводный массаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Underwater massage"
-
-* #proce-0002-00201 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
 
 * #proce-0002-00202 "ULTRA FEMME 360° vulvovaginal remodellash (nasadkalar bilan)"
   * ^designation[0].language = #ru
@@ -1246,12 +922,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Periorbital (eye) massage, lymphatic drainage"
 
-* #proce-0002-00208 "Elektromassaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электромассаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electromassage"
-
 * #proce-0002-00209 "Magnitolazer terapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Магнитолазер"
@@ -1276,83 +946,17 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Knee joint massage"
 
-* #proce-0002-00213 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse therapy"
-
 * #proce-0002-00214 "Kattalarga parafin (1 list)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Парафин для взрослых (1 лист)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Paraffin for adults (1 sheet)"
 
-* #proce-0002-00215 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00216 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
-* #proce-0002-00217 "Zarba to'lqinli terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ударно-волновая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Shock wave therapy"
-
-* #proce-0002-00218 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00219 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвуковая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00220 "Magnit terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнит"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnet therapy"
-
-* #proce-0002-00221 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00222 "UFO (tubus)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "УФО (тубус)"
   * ^designation[+].language = #en
   * ^designation[=].value = "UV irradiation (tube)"
-
-* #proce-0002-00223 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00224 "Yorug'lik vannasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Световая ванна"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Light bath"
-
-* #proce-0002-00225 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
 
 * #proce-0002-00226 "Maydalagich"
   * ^designation[0].language = #ru
@@ -1366,42 +970,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "UHF and microwave therapy"
 
-* #proce-0002-00228 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00229 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
-
-* #proce-0002-00230 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00231 "UFO (tubus)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО (тубус)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (tube)"
-
-* #proce-0002-00232 "UFO (ultrabinafsha nurlantirish)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (UVI)"
-
-* #proce-0002-00233 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
-
 * #proce-0002-00234 "Elektroson"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электросон"
@@ -1414,47 +982,17 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Laser therapy"
 
-* #proce-0002-00236 "PUVA-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "ПУВА"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "PUVA therapy"
-
-* #proce-0002-00237 "UFO (ultrabinafsha nurlantirish)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (UVI)"
-
 * #proce-0002-00238 "Ingalyatsiya (dorisiz)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ингаляция (без лекарств)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Inhalation (without medication)"
 
-* #proce-0002-00239 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00240 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00241 "Elektrouyqu terapiyasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электросон"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrosleep therapy"
-
-* #proce-0002-00242 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
 
 * #proce-0002-00243 "Bioptron lampasi"
   * ^designation[0].language = #ru
@@ -1468,65 +1006,17 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Excimer laser (1 unit)"
 
-* #proce-0002-00245 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
 * #proce-0002-00246 "Dush (Sharko, aylanma, ko'tariluvchi, Vishi)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Душ (Шарко, циркулярный, восходящий, Виши)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Shower (Charcot, circular, ascending, Vichy)"
 
-* #proce-0002-00247 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
-
-* #proce-0002-00248 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00249 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse therapy"
-
 * #proce-0002-00250 "Interdin"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Интердин"
   * ^designation[+].language = #en
   * ^designation[=].value = "Interdyn therapy"
-
-* #proce-0002-00251 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00252 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
-
-* #proce-0002-00253 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00254 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
 
 * #proce-0002-00255 "Ultra terapiya"
   * ^designation[0].language = #ru
@@ -1540,65 +1030,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Ozokerite-paraffin"
 
-* #proce-0002-00257 "Yorug'lik vannasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Световая ванна"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Light bath"
-
-* #proce-0002-00258 "Statdush"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Статдуш"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Statdush"
-
-* #proce-0002-00259 "UZT (ultratovush terapiyasi)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УЗТ (ультразвуковая терапия)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy (UST)"
-
-* #proce-0002-00260 "Davolash badantarbiyasi (LFK)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "ЛФК (лечебная физкультура)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Therapeutic exercise"
-
-* #proce-0002-00261 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвуковая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00262 "Lazeroterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лазерная терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laser therapy"
-
-* #proce-0002-00263 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetotherapy"
-
-* #proce-0002-00264 "Ozonoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Озонотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ozone therapy"
-
 * #proce-0002-00265 "Bo'yin massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж шеи"
   * ^designation[+].language = #en
   * ^designation[=].value = "Neck massage"
-
-* #proce-0002-00266 "Yuz massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж лица"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Facial massage"
 
 * #proce-0002-00267 "Yoqa sohasi massaji"
   * ^designation[0].language = #ru
@@ -1612,12 +1048,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Hand massage"
 
-* #proce-0002-00269 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
 * #proce-0002-00270 "To'piq bo'g'imi massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж голеностопного сустава"
@@ -1629,12 +1059,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Озокеритолечение"
   * ^designation[+].language = #en
   * ^designation[=].value = "Ozokerite treatment"
-
-* #proce-0002-00272 "Oyoq panjasi va boldir massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж стопы и голени"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Foot and calf massage"
 
 * #proce-0002-00273 "Parafin applikatsiyasi"
   * ^designation[0].language = #ru
@@ -1654,29 +1078,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Short-wave UV irradiation (KUFO, tube)"
 
-* #proce-0002-00276 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00277 "DMV-terapiya (BTL)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "ДМВ-терапия (BTL)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Decimeter-wave therapy (DMW, BTL)"
-
-* #proce-0002-00278 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00279 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
 
 * #proce-0002-00280 "Kontrast vanna"
   * ^designation[0].language = #ru
@@ -1726,23 +1132,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Colon hydrotherapy"
 
-* #proce-0002-00288 "Limfodrenaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лимфодренаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Lymphatic drainage"
-
 * #proce-0002-00289 "Parafin va ozokerit applikatsiyalari"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Аппликации парафиновые и озокеритовые"
   * ^designation[+].language = #en
   * ^designation[=].value = "Paraffin and ozokerite applications"
-
-* #proce-0002-00290 "Vibromassaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Вибромассаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Vibromassage"
 
 * #proce-0002-00291 "Bosh massaji (peshona-chakka va ensa-tepa sohalari)"
   * ^designation[0].language = #ru
@@ -1768,18 +1162,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Neck muscle massage"
 
-* #proce-0002-00295 "Yoqa sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж воротниковой зоны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Collar zone massage"
-
-* #proce-0002-00296 "Yuqori muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж верхней конечности"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Upper limb massage"
-
 * #proce-0002-00297 "Yuqori muchcha, bilak va kurak sohasi massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж верхней конечности, предплечья и области лопатки"
@@ -1791,12 +1173,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Массаж плечевого сустава"
   * ^designation[+].language = #en
   * ^designation[=].value = "Shoulder joint massage"
-
-* #proce-0002-00299 "Qo'l va bilak massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж кисти и предплечья"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Hand and forearm massage"
 
 * #proce-0002-00300 "Umurtqa pog'onasi sohasi massaji"
   * ^designation[0].language = #ru
@@ -1816,23 +1192,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the wrist joint"
 
-* #proce-0002-00303 "Orqa massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж спины"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Back massage"
-
 * #proce-0002-00304 "Qorin old devorining mushaklarini massaj qilish"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж мышц передней брюшной стенки"
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the muscles of the anterior abdominal wall"
-
-* #proce-0002-00305 "Bel-dumg'aza sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж пояснично-крестцовой области"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the lumbosacral region"
 
 * #proce-0002-00306 "Bel-dumg'aza sohasining segmentar massaji"
   * ^designation[0].language = #ru
@@ -1894,23 +1258,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Decimeter-wave (DMW) therapy"
 
-* #proce-0002-00316 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ-терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
 * #proce-0002-00317 "SMT-terapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "СМТ-терапия"
   * ^designation[+].language = #en
   * ^designation[=].value = "Sinusoidal modulated current (SMC) therapy"
-
-* #proce-0002-00318 "Elektroson"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электросон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrosleep therapy"
 
 * #proce-0002-00319 "Dorisiz vannali elektroforez"
   * ^designation[0].language = #ru
@@ -1924,12 +1276,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "General UV irradiation"
 
-* #proce-0002-00321 "Ozonoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Озонотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ozone therapy"
-
 * #proce-0002-00322 "Ozokerit bilan parafin terapiyasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Парафинотерапия с озокеритом"
@@ -1941,84 +1287,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Массаж одного тазобедренного сустава"
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of one hip joint"
-
-* #proce-0002-00324 "Davolash badantarbiyasi (LFK)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "ЛФК (лечебная физкультура)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Therapeutic exercise"
-
-* #proce-0002-00325 "UFO (tubus)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО (тубус)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (tube)"
-
-* #proce-0002-00326 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00327 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00328 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00329 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00330 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
-* #proce-0002-00331 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00332 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00333 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse therapy"
-
-* #proce-0002-00334 "Zarba to'lqinli terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ударно-волновая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Shock wave therapy"
-
-* #proce-0002-00335 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetotherapy"
-
-* #proce-0002-00336 "UFO (ultrabinafsha nurlantirish)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (UVI)"
 
 * #proce-0002-00337 "Amplipulsterapiya"
   * ^designation[0].language = #ru
@@ -2037,24 +1305,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Электрофорез с никотиновой кислотой"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrophoresis with nicotinic acid"
-
-* #proce-0002-00340 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00341 "Fizioterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Физиотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Physiotherapy"
-
-* #proce-0002-00342 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
 
 * #proce-0002-00343 "Novokain bilan elektroforez"
   * ^designation[0].language = #ru
@@ -2103,18 +1353,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Чистка гиперкератоза в области стоп и ладоней"
   * ^designation[+].language = #en
   * ^designation[=].value = "Removal of hyperkeratosis on the feet and palms"
-
-* #proce-0002-00351 "UFO (ultrabinafsha nurlantirish)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УФО"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UV irradiation (UVI)"
-
-* #proce-0002-00352 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
 
 * #proce-0002-00353 "Elektrotortish"
   * ^designation[0].language = #ru
@@ -2248,30 +1486,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Inductothermy (ICV)"
 
-* #proce-0002-00375 "Bosh massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж головы"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Head massage"
-
-* #proce-0002-00376 "Yuz massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж лица"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Face massage"
-
-* #proce-0002-00377 "Yoqa sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж воротниковой зоны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the collar zone"
-
-* #proce-0002-00378 "Bo'yin-ko'krak umurtqalari massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж шейно-грудной зоны позвоночника"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the cervical-thoracic spine area"
-
 * #proce-0002-00379 "Bel qismi bilan orqa massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж спины с поясничным отделом позвоночника"
@@ -2302,18 +1516,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of one knee joint"
 
-* #proce-0002-00384 "Umumiy massaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж общий"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "General massage"
-
-* #proce-0002-00385 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
 * #proce-0002-00386 "Sharko dushi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Душ Шарко"
@@ -2326,101 +1528,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Treadmill 30 min"
 
-* #proce-0002-00388 "Elektroson"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электросон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrosleep therapy"
-
-* #proce-0002-00389 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00390 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
-
-* #proce-0002-00391 "Zinda"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Зинда"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Zinda"
-
-* #proce-0002-00392 "Yorug'lik vannasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Световая ванна"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Light bath"
-
-* #proce-0002-00393 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
 * #proce-0002-00394 "Marvarid vannasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Жемчужная ванна"
   * ^designation[+].language = #en
   * ^designation[=].value = "Pearl Bath"
-
-* #proce-0002-00395 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00396 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetotherapy"
-
-* #proce-0002-00397 "Parafin"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Парафин"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Paraffin"
-
-* #proce-0002-00398 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00399 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00400 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00401 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00402 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
-* #proce-0002-00403 "Zarba to'lqinli terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ударно-волновая терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Shock wave therapy"
 
 * #proce-0002-00404 "Nebulayzer (dorisiz)"
   * ^designation[0].language = #ru
@@ -2434,66 +1546,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "General massage (for infants and young children)"
 
-* #proce-0002-00406 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
-
-* #proce-0002-00407 "Eksimer lazer (1 birlik)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Эксимерный лазер (1 ед.)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Excimer laser (1 unit)"
-
-* #proce-0002-00408 "Bioptron lampasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лампа Биоптрон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Bioptron lamp"
-
-* #proce-0002-00409 "Lazeroterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лазерная терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laser therapy"
-
-* #proce-0002-00410 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00411 "Elektroson"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электросон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrosleep therapy"
-
-* #proce-0002-00412 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00413 "Limfodrenaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лимфодренаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Lymphatic drainage"
-
-* #proce-0002-00414 "Yuqori muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж верхних конечностей"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Upper limb massage"
-
-* #proce-0002-00415 "Bir tizza bo'g'imini massaj qilish"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж одного коленного сустава"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of one knee joint"
-
 * #proce-0002-00416 "Darsonvalizatsiya (pullik)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Дарсонвализация (платная)"
@@ -2506,47 +1558,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Compression massager"
 
-* #proce-0002-00418 "Elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Drug electrophoresis"
-
-* #proce-0002-00419 "Bosh massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж головы"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Head massage"
-
-* #proce-0002-00420 "Bo'yin massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж шеи"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Neck massage"
-
-* #proce-0002-00421 "Yuz massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж лица"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Facial massage"
-
-* #proce-0002-00422 "Yoqa sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж воротниковой зоны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Collar zone massage"
-
 * #proce-0002-00423 "Oyoqlar limfodrenaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Лимфодренаж ног"
   * ^designation[+].language = #en
   * ^designation[=].value = "Lymphatic drainage of legs"
-
-* #proce-0002-00424 "Bir elka bo'g'imini massaj qilish"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж одного плечевого сустава"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of one shoulder joint"
 
 * #proce-0002-00425 "Bilak-kaft bo'g'imi va bilak massaji"
   * ^designation[0].language = #ru
@@ -2560,29 +1576,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Ultrasound therapy of the thigh area"
 
-* #proce-0002-00427 "Qo'l va bilak massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж кисти и предплечья"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the hand and forearm"
-
 * #proce-0002-00428 "Yelka bo'g'imi sohasiga ultratovush terapiyasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ультразвук на область плечевого сустава"
   * ^designation[+].language = #en
   * ^designation[=].value = "Ultrasound therapy of the shoulder joint"
-
-* #proce-0002-00429 "Umumiy massaj"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Общий массаж"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "General massage"
-
-* #proce-0002-00430 "Tirsak bo'g'imi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж локтевого сустава"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Elbow joint massage"
 
 * #proce-0002-00431 "Bel sohasiga amplipuls"
   * ^designation[0].language = #ru
@@ -2596,12 +1594,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Chest massage"
 
-* #proce-0002-00433 "Orqa massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж спины"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Back massage"
-
 * #proce-0002-00434 "Qorin old devori mushaklari massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж мышц передней брюшной стенки"
@@ -2614,35 +1606,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Lumbar massage"
 
-* #proce-0002-00436 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse"
-
 * #proce-0002-00437 "Ultratovush"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ультразвук"
   * ^designation[+].language = #en
   * ^designation[=].value = "Ultrasound"
-
-* #proce-0002-00438 "Zarba to'lqinli terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ударные волны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Shock wave therapy"
-
-* #proce-0002-00439 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
-* #proce-0002-00440 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
 
 * #proce-0002-00441 "SVCh-terapiya"
   * ^designation[0].language = #ru
@@ -2650,29 +1618,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Microwave therapy"
 
-* #proce-0002-00442 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
 * #proce-0002-00443 "UFO-lazer"
   * ^designation[0].language = #ru
   * ^designation[=].value = "УФО-лазер"
   * ^designation[+].language = #en
   * ^designation[=].value = "UV laser therapy"
-
-* #proce-0002-00444 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
-
-* #proce-0002-00445 "Elektroson"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электросон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrosleep therapy"
 
 * #proce-0002-00446 "Induktotermiya"
   * ^designation[0].language = #ru
@@ -2685,30 +1635,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Светолечение: тубус-кварц"
   * ^designation[+].language = #en
   * ^designation[=].value = "Light therapy: tube quartz"
-
-* #proce-0002-00448 "Yorug'lik vannasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Световая ванна"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Light bath"
-
-* #proce-0002-00449 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00450 "Bel-dumg'aza sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж пояснично-крестцовой области"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the lumbosacral region"
-
-* #proce-0002-00451 "Orqa va bel massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж спины и поясницы"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Back and lower back massage"
 
 * #proce-0002-00452 "Boldir sohasiga ultratovush terapiyasi"
   * ^designation[0].language = #ru
@@ -2734,18 +1660,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the lower extremities (areas of the foot, lower leg, thigh, gluteal and lumbar region, as well as the corresponding joints)"
 
-* #proce-0002-00456 "Novokain bilan elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез с новокаином"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis with novocaine"
-
-* #proce-0002-00457 "Pastki muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж нижних конечностей"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Lower limb massage"
-
 * #proce-0002-00458 "Chanoq-son bo'g'imlari massaji"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж тазобедренных суставов"
@@ -2770,12 +1684,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Ultrasound therapy of the cervical collar area"
 
-* #proce-0002-00462 "Oyoq panjasi va boldir massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж стопы и голени"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Foot and calf massage"
-
 * #proce-0002-00463 "Dumba sohasiga ultratovush terapiyasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ультразвук на область ягодиц"
@@ -2793,12 +1701,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Дарсонваль головы"
   * ^designation[+].language = #en
   * ^designation[=].value = "Darsonvalization of the scalp"
-
-* #proce-0002-00466 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
 
 * #proce-0002-00467 "Oyoqlarga darsonval"
   * ^designation[0].language = #ru
@@ -2824,12 +1726,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Amplipulse therapy of the lower limbs"
 
-* #proce-0002-00471 "Bosh massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж головы"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Head massage"
-
 * #proce-0002-00472 "Bo'yin-yoqa sohasiga amplipuls"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Амплипульс шейно-воротниковой зоны"
@@ -2847,12 +1743,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Лазер на коленный сустав"
   * ^designation[+].language = #en
   * ^designation[=].value = "Laser for the knee joint"
-
-* #proce-0002-00475 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
 
 * #proce-0002-00476 "To'piq bo'g'imiga lazer"
   * ^designation[0].language = #ru
@@ -2878,12 +1768,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Laser therapy of the hip area"
 
-* #proce-0002-00480 "Orqa massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж спины"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Back massage"
-
 * #proce-0002-00481 "Uch shoxli nervga lazer"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Лазер на тройничный нерв"
@@ -2895,12 +1779,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Магнитотерапия на область поджелудочной железы"
   * ^designation[+].language = #en
   * ^designation[=].value = "Magnetotherapy of the pancreatic area"
-
-* #proce-0002-00483 "Galvanizatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Гальванизация"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Galvanization"
 
 * #proce-0002-00484 "Pastki muchchalarga magnitoterapiya"
   * ^designation[0].language = #ru
@@ -2914,29 +1792,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Magnetotherapy of the lumbar region"
 
-* #proce-0002-00486 "CaCl₂ bilan elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез с CaCl₂"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis with calcium chloride (CaCl₂)"
-
 * #proce-0002-00487 "Bo'g'imlar sohasiga magnitoterapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Магнитотерапия на область суставов"
   * ^designation[+].language = #en
   * ^designation[=].value = "Magnetotherapy of the joint area"
-
-* #proce-0002-00488 "Galvanizatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Гальванизация"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Galvanization"
-
-* #proce-0002-00489 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse"
 
 * #proce-0002-00490 "Inyeksiya sohasiga UVCh"
   * ^designation[0].language = #ru
@@ -2950,24 +1810,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Facial massage (frontal, periorbital, upper and lower jaw area)"
 
-* #proce-0002-00492 "Yoqa sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж воротниковой зоны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Collar zone massage"
-
-* #proce-0002-00493 "Parafin"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Парафин"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Paraffin"
-
-* #proce-0002-00494 "Qo'l va bilak massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж кисти и предплечья"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the hand and forearm"
-
 * #proce-0002-00495 "Tizza bo'g'imi massaji (boldirning yuqori uchdan bir qismi, tizza bo'g'imi va sonning pastki uchdan bir qismi)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж коленного сустава ( верхней трети голени, коленного сустава и нижней трети бедра)"
@@ -2980,29 +1822,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Lumbar massage"
 
-* #proce-0002-00497 "Bosh massaji (peshona-chakka va ensa-tepa sohalari)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж головы (лобно-височной и затылочно-теменной области)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Head massage (frontal-temporal and occipital-parietal region)"
-
 * #proce-0002-00498 "Magnetoterapiya"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Магнитотерапия"
   * ^designation[+].language = #en
   * ^designation[=].value = "Magnetotherapy"
-
-* #proce-0002-00499 "Pastki muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж нижней конечности"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Lower limb massage"
-
-* #proce-0002-00500 "Bo'yin massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж шеи"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Neck massage"
 
 * #proce-0002-00501 "Yoqa sohasini massaj qilish (bo'yin orqasi, orqa 4-ko'krak umurtqasi darajasiga, ko'krakning old yuzasi 2-qovurg'agacha)"
   * ^designation[0].language = #ru
@@ -3015,18 +1839,6 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[=].value = "Массаж плечевого сустава (верхней трети плеча, области плечевого сустава, надплечья)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the shoulder joint (upper third of the shoulder, shoulder joint area, shoulder girdle)"
-
-* #proce-0002-00503 "Yuqori muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж верхней конечности"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Upper limb massage"
-
-* #proce-0002-00504 "Yuqori muchcha massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж верхней конечности"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Upper limb massage"
 
 * #proce-0002-00505 "Yuqori muchcha, yelka usti va kurak sohasi massaji"
   * ^designation[0].language = #ru
@@ -3058,35 +1870,17 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Back massage (from the 7th cervical to the 1st lumbar vertebra and from the left to the right mid-axillary line, in children including the lumbosacral region)"
 
-* #proce-0002-00510 "Qorin old devorining mushaklarini massaj qilish"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж мышц передней брюшной стенки"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the muscles of the anterior abdominal wall"
-
 * #proce-0002-00511 "Bel-dumg'aza sohasi massaji (1-bel umurtqasidan pastki dumba burmalarigacha)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж пояснично-крестцовой области (от 1 поясничного позвонка до нижних ягодичных складок)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the lumbosacral region (from the 1st lumbar vertebra to the lower gluteal folds)"
 
-* #proce-0002-00512 "Bel-dumg'aza sohasining segmentar massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж сегментарный пояснично-крестцовой области"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Segmental massage of the lumbosacral region"
-
 * #proce-0002-00513 "Orqa va bel massaji (7-bo'yin umurtqasidan dumg'aza asosigacha va chapdan o'ngga o'rta qo'ltiq osti chizig'igacha)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Массаж спины и поясницы ( от 7 шейного позвонка до основания крестца и от левой до правой средней подмышечной линии)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Back and lumbar massage (from the 7th cervical vertebra to the base of the sacrum and from the left to the right mid-axillary line)"
-
-* #proce-0002-00514 "Bo'yin-ko'krak umurtqalarining segmentar massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж сегментарный шейно-грудного отдела позвоночника"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Segmental massage of the cervicothoracic spine"
 
 * #proce-0002-00515 "Bo'yin-ko'krak umurtqalari massaji (bo'yinning orqa yuzasi va orqa sohasi 1-bel umurtqasigacha, chapdan o'ngga orqa qo'ltiq osti chizig'igacha)"
   * ^designation[0].language = #ru
@@ -3118,59 +1912,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Massage of the ankle joint (proximal foot, ankle joint and lower third of the leg)"
 
-* #proce-0002-00520 "Oyoq panjasi va boldir massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж стопы и голени"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Foot and calf massage"
-
-* #proce-0002-00521 "Tubus-kvars"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Тубус-кварц"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Tube quartz (local UV irradiation)"
-
-* #proce-0002-00522 "Ingalyatsiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ингаляция"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Inhalation"
-
 * #proce-0002-00523 "Maslahat"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Консультация"
   * ^designation[+].language = #en
   * ^designation[=].value = "Consultation"
-
-* #proce-0002-00524 "Igna bilan davolash (akupunktura)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Иглотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Acupuncture"
-
-* #proce-0002-00525 "Bioptron lampasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Лампа Биоптрон"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Bioptron lamp"
-
-* #proce-0002-00526 "Eksimer lazer (1 birlik)"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Эксимерный лазер (1 ед.)"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Excimer laser (1 unit)"
-
-* #proce-0002-00527 "Solluks"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Соллюкс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sollux lamp"
-
-* #proce-0002-00528 "UVCh-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "УВЧ"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "UHF therapy"
 
 * #proce-0002-00529 "Parafin, ozokerit"
   * ^designation[0].language = #ru
@@ -3232,47 +1978,17 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Bath electrophoresis for the eyes (with medicinal mixture)"
 
-* #proce-0002-00539 "Amplipuls"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Амплипульс"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Amplipulse"
-
-* #proce-0002-00540 "Manual terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Мануальная терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Manual therapy"
-
-* #proce-0002-00541 "Yoqa sohasi massaji"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Массаж воротниковой зоны"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Massage of the collar area"
-
 * #proce-0002-00542 "Velosiped ergometri 30 daqiqa"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Велоэргометр 30 мин"
   * ^designation[+].language = #en
   * ^designation[=].value = "Bicycle ergometer 30 min"
 
-* #proce-0002-00543 "Darsonval"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Дарсонваль"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Darsonval"
-
 * #proce-0002-00544 "Kaltsiy xlorid bilan elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез с хлоридом кальция"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrophoresis with calcium chloride"
-
-* #proce-0002-00545 "Novokain bilan elektroforez"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Электрофорез с новокаином"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Electrophoresis with novocaine"
 
 * #proce-0002-00546 "Natriy xlorid 3% bilan ingalyatsiya"
   * ^designation[0].language = #ru
@@ -3334,29 +2050,11 @@ Description: "Physiotherapy service codes from the DHP catalog for mapping betwe
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrophoresis with proserin of the abdomen, legs, arms, shoulders, neck"
 
-* #proce-0002-00556 "Magnitoterapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Магнитотерапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Magnetic therapy"
-
-* #proce-0002-00557 "SMT-terapiya"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "СМТ терапия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Sinusoidal modulated current (SMC) therapy"
-
 * #proce-0002-00558 "Qorin, oyoq, qo'l, yelka, bo'yin sohalariga pamilil bilan elektroforez"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрофорез с памилилом на область живота, ног, рук, плеч, шеи"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrophoresis with pamilil of the abdomen, legs, arms, shoulders, neck"
-
-* #proce-0002-00559 "Ultratovush terapiyasi"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Ультразвук"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Ultrasound therapy"
 
 * #proce-0002-00560 "Doplerografiya (BSA)"
   * ^designation[0].language = #ru

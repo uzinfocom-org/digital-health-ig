@@ -33,11 +33,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #7052
-* group.element[=].target[0].code = #proce-0002-00006
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #16085
-* group.element[=].target[0].code = #proce-0002-00007
+* group.element[=].target[0].code = #proce-0002-00001
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #7096
@@ -129,7 +129,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #7347
-* group.element[=].target[0].code = #proce-0002-00030
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #5150
@@ -141,7 +141,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21377
-* group.element[=].target[0].code = #proce-0002-00033
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21378
@@ -153,11 +153,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22155
-* group.element[=].target[0].code = #proce-0002-00036
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22158
-* group.element[=].target[0].code = #proce-0002-00037
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21380
@@ -193,7 +193,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21069
-* group.element[=].target[0].code = #proce-0002-00046
+* group.element[=].target[0].code = #proce-0002-00041
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21077
@@ -201,11 +201,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21079
-* group.element[=].target[0].code = #proce-0002-00048
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21086
-* group.element[=].target[0].code = #proce-0002-00049
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #8143
@@ -225,7 +225,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9731
-* group.element[=].target[0].code = #proce-0002-00054
+* group.element[=].target[0].code = #proce-0002-00035
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9728
@@ -237,7 +237,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9732
-* group.element[=].target[0].code = #proce-0002-00057
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9733
@@ -253,11 +253,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #16092
-* group.element[=].target[0].code = #proce-0002-00061
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10894
-* group.element[=].target[0].code = #proce-0002-00062
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10399
@@ -273,7 +273,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #15940
-* group.element[=].target[0].code = #proce-0002-00066
+* group.element[=].target[0].code = #proce-0002-00001
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10893
@@ -285,7 +285,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10896
-* group.element[=].target[0].code = #proce-0002-00069
+* group.element[=].target[0].code = #proce-0002-00019
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10892
@@ -297,7 +297,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10898
-* group.element[=].target[0].code = #proce-0002-00072
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10907
@@ -309,7 +309,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10900
-* group.element[=].target[0].code = #proce-0002-00075
+* group.element[=].target[0].code = #proce-0002-00065
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10904
@@ -317,7 +317,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10897
-* group.element[=].target[0].code = #proce-0002-00077
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10912
@@ -385,7 +385,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11229
-* group.element[=].target[0].code = #proce-0002-00094
+* group.element[=].target[0].code = #proce-0002-00019
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11230
@@ -393,7 +393,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11226
-* group.element[=].target[0].code = #proce-0002-00096
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11225
@@ -413,11 +413,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11241
-* group.element[=].target[0].code = #proce-0002-00101
+* group.element[=].target[0].code = #proce-0002-00074
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11574
-* group.element[=].target[0].code = #proce-0002-00102
+* group.element[=].target[0].code = #proce-0002-00001
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11579
@@ -425,7 +425,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10630
-* group.element[=].target[0].code = #proce-0002-00104
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10906
@@ -453,7 +453,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11636
-* group.element[=].target[0].code = #proce-0002-00111
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #16162
@@ -465,11 +465,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11227
-* group.element[=].target[0].code = #proce-0002-00114
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #6543
-* group.element[=].target[0].code = #proce-0002-00115
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11231
@@ -477,7 +477,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #6
-* group.element[=].target[0].code = #proce-0002-00117
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9515
@@ -485,11 +485,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13262
-* group.element[=].target[0].code = #proce-0002-00119
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13261
-* group.element[=].target[0].code = #proce-0002-00120
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13264
@@ -497,19 +497,19 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13263
-* group.element[=].target[0].code = #proce-0002-00122
+* group.element[=].target[0].code = #proce-0002-00017
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13265
-* group.element[=].target[0].code = #proce-0002-00123
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13269
-* group.element[=].target[0].code = #proce-0002-00124
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13270
-* group.element[=].target[0].code = #proce-0002-00125
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13273
@@ -517,31 +517,31 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13266
-* group.element[=].target[0].code = #proce-0002-00127
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13268
-* group.element[=].target[0].code = #proce-0002-00128
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13272
-* group.element[=].target[0].code = #proce-0002-00129
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13271
-* group.element[=].target[0].code = #proce-0002-00130
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13274
-* group.element[=].target[0].code = #proce-0002-00131
+* group.element[=].target[0].code = #proce-0002-00126
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13267
-* group.element[=].target[0].code = #proce-0002-00132
+* group.element[=].target[0].code = #proce-0002-00121
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13275
-* group.element[=].target[0].code = #proce-0002-00133
+* group.element[=].target[0].code = #proce-0002-00017
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #16163
@@ -549,7 +549,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #5
-* group.element[=].target[0].code = #proce-0002-00135
+* group.element[=].target[0].code = #proce-0002-00018
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13368
@@ -585,11 +585,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13376
-* group.element[=].target[0].code = #proce-0002-00144
+* group.element[=].target[0].code = #proce-0002-00136
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #6754
-* group.element[=].target[0].code = #proce-0002-00145
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #6755
@@ -601,19 +601,19 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13515
-* group.element[=].target[0].code = #proce-0002-00148
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13513
-* group.element[=].target[0].code = #proce-0002-00149
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13517
-* group.element[=].target[0].code = #proce-0002-00150
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13519
-* group.element[=].target[0].code = #proce-0002-00151
+* group.element[=].target[0].code = #proce-0002-00019
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10953
@@ -673,11 +673,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21065
-* group.element[=].target[0].code = #proce-0002-00166
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21067
-* group.element[=].target[0].code = #proce-0002-00167
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #1955
@@ -693,7 +693,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21075
-* group.element[=].target[0].code = #proce-0002-00171
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #9516
@@ -701,7 +701,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21081
-* group.element[=].target[0].code = #proce-0002-00173
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #21083
@@ -801,7 +801,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35844
-* group.element[=].target[0].code = #proce-0002-00198
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10405
@@ -809,11 +809,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35881
-* group.element[=].target[0].code = #proce-0002-00200
+* group.element[=].target[0].code = #proce-0002-00152
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35847
-* group.element[=].target[0].code = #proce-0002-00201
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10429
@@ -841,7 +841,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #18348
-* group.element[=].target[0].code = #proce-0002-00208
+* group.element[=].target[0].code = #proce-0002-00126
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35852
@@ -861,7 +861,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35861
-* group.element[=].target[0].code = #proce-0002-00213
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #20292
@@ -869,31 +869,31 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22162
-* group.element[=].target[0].code = #proce-0002-00215
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22163
-* group.element[=].target[0].code = #proce-0002-00216
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22164
-* group.element[=].target[0].code = #proce-0002-00217
+* group.element[=].target[0].code = #proce-0002-00074
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22183
-* group.element[=].target[0].code = #proce-0002-00218
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22185
-* group.element[=].target[0].code = #proce-0002-00219
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22189
-* group.element[=].target[0].code = #proce-0002-00220
+* group.element[=].target[0].code = #proce-0002-00014
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22192
-* group.element[=].target[0].code = #proce-0002-00221
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22194
@@ -901,15 +901,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22197
-* group.element[=].target[0].code = #proce-0002-00223
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22200
-* group.element[=].target[0].code = #proce-0002-00224
+* group.element[=].target[0].code = #proce-0002-00041
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22202
-* group.element[=].target[0].code = #proce-0002-00225
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22204
@@ -921,27 +921,27 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22697
-* group.element[=].target[0].code = #proce-0002-00228
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22698
-* group.element[=].target[0].code = #proce-0002-00229
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22700
-* group.element[=].target[0].code = #proce-0002-00230
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #22701
-* group.element[=].target[0].code = #proce-0002-00231
+* group.element[=].target[0].code = #proce-0002-00222
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28982
-* group.element[=].target[0].code = #proce-0002-00232
+* group.element[=].target[0].code = #proce-0002-00040
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35875
-* group.element[=].target[0].code = #proce-0002-00233
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35876
@@ -953,11 +953,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23738
-* group.element[=].target[0].code = #proce-0002-00236
+* group.element[=].target[0].code = #proce-0002-00211
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23739
-* group.element[=].target[0].code = #proce-0002-00237
+* group.element[=].target[0].code = #proce-0002-00040
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35877
@@ -965,11 +965,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23747
-* group.element[=].target[0].code = #proce-0002-00239
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23753
-* group.element[=].target[0].code = #proce-0002-00240
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23757
@@ -977,7 +977,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23750
-* group.element[=].target[0].code = #proce-0002-00242
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23755
@@ -989,7 +989,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23761
-* group.element[=].target[0].code = #proce-0002-00245
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35879
@@ -997,15 +997,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28984
-* group.element[=].target[0].code = #proce-0002-00247
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23882
-* group.element[=].target[0].code = #proce-0002-00248
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23885
-* group.element[=].target[0].code = #proce-0002-00249
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23887
@@ -1013,19 +1013,19 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23890
-* group.element[=].target[0].code = #proce-0002-00251
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23891
-* group.element[=].target[0].code = #proce-0002-00252
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23895
-* group.element[=].target[0].code = #proce-0002-00253
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23898
-* group.element[=].target[0].code = #proce-0002-00254
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23903
@@ -1037,35 +1037,35 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23908
-* group.element[=].target[0].code = #proce-0002-00257
+* group.element[=].target[0].code = #proce-0002-00041
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23910
-* group.element[=].target[0].code = #proce-0002-00258
+* group.element[=].target[0].code = #proce-0002-00174
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23912
-* group.element[=].target[0].code = #proce-0002-00259
+* group.element[=].target[0].code = #proce-0002-00012
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23914
-* group.element[=].target[0].code = #proce-0002-00260
+* group.element[=].target[0].code = #proce-0002-00023
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23915
-* group.element[=].target[0].code = #proce-0002-00261
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23917
-* group.element[=].target[0].code = #proce-0002-00262
+* group.element[=].target[0].code = #proce-0002-00235
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23919
-* group.element[=].target[0].code = #proce-0002-00263
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23920
-* group.element[=].target[0].code = #proce-0002-00264
+* group.element[=].target[0].code = #proce-0002-00098
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23925
@@ -1073,7 +1073,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23927
-* group.element[=].target[0].code = #proce-0002-00266
+* group.element[=].target[0].code = #proce-0002-00078
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #23928
@@ -1085,7 +1085,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28986
-* group.element[=].target[0].code = #proce-0002-00269
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24451
@@ -1097,7 +1097,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24452
-* group.element[=].target[0].code = #proce-0002-00272
+* group.element[=].target[0].code = #proce-0002-00205
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28018
@@ -1113,7 +1113,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10832
-* group.element[=].target[0].code = #proce-0002-00276
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10890
@@ -1121,11 +1121,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10880
-* group.element[=].target[0].code = #proce-0002-00278
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #13752
-* group.element[=].target[0].code = #proce-0002-00279
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24379
@@ -1161,7 +1161,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10901
-* group.element[=].target[0].code = #proce-0002-00288
+* group.element[=].target[0].code = #proce-0002-00004
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24382
@@ -1169,7 +1169,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10908
-* group.element[=].target[0].code = #proce-0002-00290
+* group.element[=].target[0].code = #proce-0002-00011
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24416
@@ -1189,11 +1189,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24421
-* group.element[=].target[0].code = #proce-0002-00295
+* group.element[=].target[0].code = #proce-0002-00267
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24422
-* group.element[=].target[0].code = #proce-0002-00296
+* group.element[=].target[0].code = #proce-0002-00083
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24424
@@ -1205,7 +1205,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24431
-* group.element[=].target[0].code = #proce-0002-00299
+* group.element[=].target[0].code = #proce-0002-00084
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24446
@@ -1221,7 +1221,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24434
-* group.element[=].target[0].code = #proce-0002-00303
+* group.element[=].target[0].code = #proce-0002-00116
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24436
@@ -1229,7 +1229,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24437
-* group.element[=].target[0].code = #proce-0002-00305
+* group.element[=].target[0].code = #proce-0002-00081
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #24439
@@ -1273,7 +1273,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28050
-* group.element[=].target[0].code = #proce-0002-00316
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28054
@@ -1281,7 +1281,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28055
-* group.element[=].target[0].code = #proce-0002-00318
+* group.element[=].target[0].code = #proce-0002-00234
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28057
@@ -1293,7 +1293,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28459
-* group.element[=].target[0].code = #proce-0002-00321
+* group.element[=].target[0].code = #proce-0002-00098
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27702
@@ -1305,55 +1305,55 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27703
-* group.element[=].target[0].code = #proce-0002-00324
+* group.element[=].target[0].code = #proce-0002-00023
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35889
-* group.element[=].target[0].code = #proce-0002-00325
+* group.element[=].target[0].code = #proce-0002-00222
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35892
-* group.element[=].target[0].code = #proce-0002-00326
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25246
-* group.element[=].target[0].code = #proce-0002-00327
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25247
-* group.element[=].target[0].code = #proce-0002-00328
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25248
-* group.element[=].target[0].code = #proce-0002-00329
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25249
-* group.element[=].target[0].code = #proce-0002-00330
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25253
-* group.element[=].target[0].code = #proce-0002-00331
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25259
-* group.element[=].target[0].code = #proce-0002-00332
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25262
-* group.element[=].target[0].code = #proce-0002-00333
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25269
-* group.element[=].target[0].code = #proce-0002-00334
+* group.element[=].target[0].code = #proce-0002-00074
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25273
-* group.element[=].target[0].code = #proce-0002-00335
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #25274
-* group.element[=].target[0].code = #proce-0002-00336
+* group.element[=].target[0].code = #proce-0002-00040
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27669
@@ -1369,15 +1369,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27686
-* group.element[=].target[0].code = #proce-0002-00340
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28128
-* group.element[=].target[0].code = #proce-0002-00341
+* group.element[=].target[0].code = #proce-0002-00001
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27654
-* group.element[=].target[0].code = #proce-0002-00342
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27659
@@ -1413,11 +1413,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27684
-* group.element[=].target[0].code = #proce-0002-00351
+* group.element[=].target[0].code = #proce-0002-00040
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27687
-* group.element[=].target[0].code = #proce-0002-00352
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35898
@@ -1509,19 +1509,19 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27704
-* group.element[=].target[0].code = #proce-0002-00375
+* group.element[=].target[0].code = #proce-0002-00079
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27705
-* group.element[=].target[0].code = #proce-0002-00376
+* group.element[=].target[0].code = #proce-0002-00078
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27706
-* group.element[=].target[0].code = #proce-0002-00377
+* group.element[=].target[0].code = #proce-0002-00267
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27707
-* group.element[=].target[0].code = #proce-0002-00378
+* group.element[=].target[0].code = #proce-0002-00309
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27708
@@ -1545,11 +1545,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #27715
-* group.element[=].target[0].code = #proce-0002-00384
+* group.element[=].target[0].code = #proce-0002-00312
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10891
-* group.element[=].target[0].code = #proce-0002-00385
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10945
@@ -1561,27 +1561,27 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26266
-* group.element[=].target[0].code = #proce-0002-00388
+* group.element[=].target[0].code = #proce-0002-00234
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26223
-* group.element[=].target[0].code = #proce-0002-00389
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26248
-* group.element[=].target[0].code = #proce-0002-00390
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26263
-* group.element[=].target[0].code = #proce-0002-00391
+* group.element[=].target[0].code = #proce-0002-00017
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35895
-* group.element[=].target[0].code = #proce-0002-00392
+* group.element[=].target[0].code = #proce-0002-00041
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26232
-* group.element[=].target[0].code = #proce-0002-00393
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35896
@@ -1589,39 +1589,39 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26237
-* group.element[=].target[0].code = #proce-0002-00395
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26243
-* group.element[=].target[0].code = #proce-0002-00396
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26252
-* group.element[=].target[0].code = #proce-0002-00397
+* group.element[=].target[0].code = #proce-0002-00018
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26256
-* group.element[=].target[0].code = #proce-0002-00398
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26260
-* group.element[=].target[0].code = #proce-0002-00399
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26262
-* group.element[=].target[0].code = #proce-0002-00400
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28059
-* group.element[=].target[0].code = #proce-0002-00401
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26268
-* group.element[=].target[0].code = #proce-0002-00402
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #26269
-* group.element[=].target[0].code = #proce-0002-00403
+* group.element[=].target[0].code = #proce-0002-00074
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35904
@@ -1633,43 +1633,43 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37023
-* group.element[=].target[0].code = #proce-0002-00406
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28977
-* group.element[=].target[0].code = #proce-0002-00407
+* group.element[=].target[0].code = #proce-0002-00244
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28979
-* group.element[=].target[0].code = #proce-0002-00408
+* group.element[=].target[0].code = #proce-0002-00243
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28983
-* group.element[=].target[0].code = #proce-0002-00409
+* group.element[=].target[0].code = #proce-0002-00235
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28985
-* group.element[=].target[0].code = #proce-0002-00410
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28987
-* group.element[=].target[0].code = #proce-0002-00411
+* group.element[=].target[0].code = #proce-0002-00234
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28988
-* group.element[=].target[0].code = #proce-0002-00412
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35914
-* group.element[=].target[0].code = #proce-0002-00413
+* group.element[=].target[0].code = #proce-0002-00004
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36988
-* group.element[=].target[0].code = #proce-0002-00414
+* group.element[=].target[0].code = #proce-0002-00083
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37015
-* group.element[=].target[0].code = #proce-0002-00415
+* group.element[=].target[0].code = #proce-0002-00383
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #28052
@@ -1681,23 +1681,23 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29260
-* group.element[=].target[0].code = #proce-0002-00418
+* group.element[=].target[0].code = #proce-0002-00005
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36967
-* group.element[=].target[0].code = #proce-0002-00419
+* group.element[=].target[0].code = #proce-0002-00079
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36969
-* group.element[=].target[0].code = #proce-0002-00420
+* group.element[=].target[0].code = #proce-0002-00265
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36971
-* group.element[=].target[0].code = #proce-0002-00421
+* group.element[=].target[0].code = #proce-0002-00078
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36974
-* group.element[=].target[0].code = #proce-0002-00422
+* group.element[=].target[0].code = #proce-0002-00267
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37723
@@ -1705,7 +1705,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36975
-* group.element[=].target[0].code = #proce-0002-00424
+* group.element[=].target[0].code = #proce-0002-00381
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36978
@@ -1717,7 +1717,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36981
-* group.element[=].target[0].code = #proce-0002-00427
+* group.element[=].target[0].code = #proce-0002-00084
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37698
@@ -1725,11 +1725,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36983
-* group.element[=].target[0].code = #proce-0002-00429
+* group.element[=].target[0].code = #proce-0002-00312
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36984
-* group.element[=].target[0].code = #proce-0002-00430
+* group.element[=].target[0].code = #proce-0002-00301
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37708
@@ -1741,7 +1741,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36991
-* group.element[=].target[0].code = #proce-0002-00433
+* group.element[=].target[0].code = #proce-0002-00116
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36995
@@ -1753,7 +1753,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29680
-* group.element[=].target[0].code = #proce-0002-00436
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29681
@@ -1761,15 +1761,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29683
-* group.element[=].target[0].code = #proce-0002-00438
+* group.element[=].target[0].code = #proce-0002-00074
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29684
-* group.element[=].target[0].code = #proce-0002-00439
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29685
-* group.element[=].target[0].code = #proce-0002-00440
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29686
@@ -1777,7 +1777,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29688
-* group.element[=].target[0].code = #proce-0002-00442
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29698
@@ -1785,11 +1785,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29691
-* group.element[=].target[0].code = #proce-0002-00444
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29692
-* group.element[=].target[0].code = #proce-0002-00445
+* group.element[=].target[0].code = #proce-0002-00234
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29695
@@ -1801,19 +1801,19 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29699
-* group.element[=].target[0].code = #proce-0002-00448
+* group.element[=].target[0].code = #proce-0002-00041
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #29701
-* group.element[=].target[0].code = #proce-0002-00449
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37001
-* group.element[=].target[0].code = #proce-0002-00450
+* group.element[=].target[0].code = #proce-0002-00081
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37002
-* group.element[=].target[0].code = #proce-0002-00451
+* group.element[=].target[0].code = #proce-0002-00307
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37697
@@ -1833,11 +1833,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37040
-* group.element[=].target[0].code = #proce-0002-00456
+* group.element[=].target[0].code = #proce-0002-00343
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37010
-* group.element[=].target[0].code = #proce-0002-00457
+* group.element[=].target[0].code = #proce-0002-00310
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37012
@@ -1857,7 +1857,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37018
-* group.element[=].target[0].code = #proce-0002-00462
+* group.element[=].target[0].code = #proce-0002-00205
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37703
@@ -1873,7 +1873,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37022
-* group.element[=].target[0].code = #proce-0002-00466
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37705
@@ -1893,7 +1893,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37724
-* group.element[=].target[0].code = #proce-0002-00471
+* group.element[=].target[0].code = #proce-0002-00079
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37710
@@ -1909,7 +1909,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37030
-* group.element[=].target[0].code = #proce-0002-00475
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37712
@@ -1929,7 +1929,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37726
-* group.element[=].target[0].code = #proce-0002-00480
+* group.element[=].target[0].code = #proce-0002-00116
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37715
@@ -1941,7 +1941,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37035
-* group.element[=].target[0].code = #proce-0002-00483
+* group.element[=].target[0].code = #proce-0002-00156
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37717
@@ -1953,7 +1953,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37039
-* group.element[=].target[0].code = #proce-0002-00486
+* group.element[=].target[0].code = #proce-0002-00346
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37719
@@ -1961,11 +1961,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37721
-* group.element[=].target[0].code = #proce-0002-00488
+* group.element[=].target[0].code = #proce-0002-00156
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37044
-* group.element[=].target[0].code = #proce-0002-00489
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37722
@@ -1977,15 +1977,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37725
-* group.element[=].target[0].code = #proce-0002-00492
+* group.element[=].target[0].code = #proce-0002-00267
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37045
-* group.element[=].target[0].code = #proce-0002-00493
+* group.element[=].target[0].code = #proce-0002-00018
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30065
-* group.element[=].target[0].code = #proce-0002-00494
+* group.element[=].target[0].code = #proce-0002-00084
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30078
@@ -1997,7 +1997,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30056
-* group.element[=].target[0].code = #proce-0002-00497
+* group.element[=].target[0].code = #proce-0002-00291
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37049
@@ -2005,11 +2005,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37728
-* group.element[=].target[0].code = #proce-0002-00499
+* group.element[=].target[0].code = #proce-0002-00310
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30058
-* group.element[=].target[0].code = #proce-0002-00500
+* group.element[=].target[0].code = #proce-0002-00265
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30059
@@ -2021,11 +2021,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37729
-* group.element[=].target[0].code = #proce-0002-00503
+* group.element[=].target[0].code = #proce-0002-00083
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30060
-* group.element[=].target[0].code = #proce-0002-00504
+* group.element[=].target[0].code = #proce-0002-00083
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30061
@@ -2049,7 +2049,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30068
-* group.element[=].target[0].code = #proce-0002-00510
+* group.element[=].target[0].code = #proce-0002-00304
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30069
@@ -2057,7 +2057,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30070
-* group.element[=].target[0].code = #proce-0002-00512
+* group.element[=].target[0].code = #proce-0002-00306
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30071
@@ -2065,7 +2065,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30072
-* group.element[=].target[0].code = #proce-0002-00514
+* group.element[=].target[0].code = #proce-0002-00308
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30073
@@ -2089,15 +2089,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #30080
-* group.element[=].target[0].code = #proce-0002-00520
+* group.element[=].target[0].code = #proce-0002-00205
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37056
-* group.element[=].target[0].code = #proce-0002-00521
+* group.element[=].target[0].code = #proce-0002-00015
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37060
-* group.element[=].target[0].code = #proce-0002-00522
+* group.element[=].target[0].code = #proce-0002-00010
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36529
@@ -2105,23 +2105,23 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #37879
-* group.element[=].target[0].code = #proce-0002-00524
+* group.element[=].target[0].code = #proce-0002-00024
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #34990
-* group.element[=].target[0].code = #proce-0002-00525
+* group.element[=].target[0].code = #proce-0002-00243
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #34993
-* group.element[=].target[0].code = #proce-0002-00526
+* group.element[=].target[0].code = #proce-0002-00244
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36674
-* group.element[=].target[0].code = #proce-0002-00527
+* group.element[=].target[0].code = #proce-0002-00042
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36672
-* group.element[=].target[0].code = #proce-0002-00528
+* group.element[=].target[0].code = #proce-0002-00043
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36673
@@ -2165,15 +2165,15 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10895
-* group.element[=].target[0].code = #proce-0002-00539
+* group.element[=].target[0].code = #proce-0002-00047
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10909
-* group.element[=].target[0].code = #proce-0002-00540
+* group.element[=].target[0].code = #proce-0002-00100
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10911
-* group.element[=].target[0].code = #proce-0002-00541
+* group.element[=].target[0].code = #proce-0002-00267
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #10961
@@ -2181,7 +2181,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36689
-* group.element[=].target[0].code = #proce-0002-00543
+* group.element[=].target[0].code = #proce-0002-00034
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36690
@@ -2189,7 +2189,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36691
-* group.element[=].target[0].code = #proce-0002-00545
+* group.element[=].target[0].code = #proce-0002-00343
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36702
@@ -2233,11 +2233,11 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36707
-* group.element[=].target[0].code = #proce-0002-00556
+* group.element[=].target[0].code = #proce-0002-00067
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36708
-* group.element[=].target[0].code = #proce-0002-00557
+* group.element[=].target[0].code = #proce-0002-00317
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #36711
@@ -2245,7 +2245,7 @@ Description: "Maps DMED physiotherapy service codes to DHP physiotherapy service
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #35860
-* group.element[=].target[0].code = #proce-0002-00559
+* group.element[=].target[0].code = #proce-0002-00039
 * group.element[=].target[0].relationship = #equivalent
 
 * group.element[+].code = #11580
