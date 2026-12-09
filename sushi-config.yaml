@@ -136,6 +136,10 @@ parameters:
 
   produce-jekyll-data: true # resources in _data feed search-index.json for search.html
 
+  # DHP is published at dhp.uz, not on the HL7 ci-build: don't report what only the ci-build
+  # forbids, such as the theme's own scripts (IG Publisher 3.0.10+ checks every page for them)
+  no-cibuild-issues: true
+
   # openehr: true
 
   # multi-lingual support
