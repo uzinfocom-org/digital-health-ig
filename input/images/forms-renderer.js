@@ -380,7 +380,8 @@
       picker.appendChild(o);
     });
     picker.addEventListener('change', function () {
-      render(currentLang, picker.value, false);
+      // currentLang stays null until a form has rendered, so fall back to the page's.
+      render(currentLang || lang, picker.value, false);
     });
 
     var box = el('form-langs');
@@ -393,7 +394,7 @@
       b.addEventListener('click', function () {
         if (l.code === currentLang) return;
         var lang = l.code;
-        render(lang, currentId, true).then(function () { relabelPicker(lang); });
+        render(lang, picker.value, true).then(function () { relabelPicker(lang); });
       });
       box.appendChild(b);
     });
