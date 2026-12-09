@@ -2,13 +2,27 @@
 
 #### Added
 
+[Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
+
 [Physiotherapy service codes from DMED](CodeSystem-dmed-physiotherapy-service-cs.html) and [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) contain 560 codes each. The [physiotherapy service ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) maps each DMED code to its DHP equivalent, and the DHP codes are now available in [procedure codes](ValueSet-procedure-code-vs.html) and [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html).
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
+[Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches, relates and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, including grouped requests, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) goes from the program PlanDefinition through the `$screening-evaluate` eligibility operation to the patient's plan as a ServiceRequest with `intent = plan`, the questionnaires and results linked to it, and a follow-up order when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
+
 #### Changed
 
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
+
+[Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
+
+[Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
+
+[Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece. The value set, formerly Medication total volume unit, now gives Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}`, in its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html).
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+
+The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
 
 ### Version 0.14.0
 
