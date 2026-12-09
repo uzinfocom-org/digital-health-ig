@@ -69,7 +69,10 @@ jobs:
           # -publish makes this a publication build. Without it the publisher marks
           # the package notForPublication with a file:// url, which packages2.fhir.org
           # rejects and which turns links from dependent guides into file:// links.
-          java -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/core
+          # -publish-allow-active-content: since IG Publisher 3.0.10 a publication build
+          # stops on scripts that aren't from an HL7-trusted template, as the HL7 ci-build
+          # does, which would stop on the DHP theme's scripts.
+          java -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org -publish https://dhp.uz/fhir/core -publish-allow-active-content
 
       - name: Verify built package
         run: |
