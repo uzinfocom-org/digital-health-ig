@@ -20,7 +20,9 @@
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает ссылку на UZ Core Flag в `target`. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 

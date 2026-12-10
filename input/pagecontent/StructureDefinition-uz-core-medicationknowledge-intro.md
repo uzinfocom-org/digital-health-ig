@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core MedicationKnowledge Must Have
 
-The base MedicationKnowledge resource has no mandatory elements at the top level. This profile adds one: exactly one `associatedMedication`, a reference to the [UZ Core Medication](StructureDefinition-uz-core-medication.html) the entry is about. Each `cost` that is sent must have one `effectiveDate` period, a `type` saying which price it is, and the price itself as `costMoney`. When the DHP identifier is sent, both its `system` and its `value` are required.
+The base MedicationKnowledge resource has no mandatory elements at the top level. This profile adds one: exactly one `associatedMedication`, a reference to the [UZ Core Medication](StructureDefinition-uz-core-medication.html) the entry is about. Each `cost` that is sent must have one `effectiveDate` period, a `type` saying which price it is, and the price itself as `costMoney`. Each `regulatory` that is sent must have one `regulatoryAuthority`, the [UZ Core Organization](StructureDefinition-uz-core-organization.html) that regulates the product. When the DHP identifier is sent, both its `system` and its `value` are required.
 
 #### Each UZ Core MedicationKnowledge Must Support
 
@@ -14,6 +14,7 @@ The base MedicationKnowledge resource has no mandatory elements at the top level
 - the `status` - whether the entry is in use ([active / inactive / entered-in-error](ValueSet-medicationknowledge-status-vs.html));
 - the `associatedMedication` - the [UZ Core Medication](StructureDefinition-uz-core-medication.html) the entry is about;
 - the `author` - the [UZ Core Organization](StructureDefinition-uz-core-organization.html) that publishes or maintains the entry;
+- `regulatory` - whether the product is under narcotic or psychotropic control (`schedule`, from the [regulatory schedule value set](ValueSet-medication-regulatory-schedule-vs.html)), with the authority that regulates it;
 - each `cost` - which price it is (`type`, from the [cost type value set](ValueSet-medicationknowledge-cost-type-vs.html)), the period it applies to (`effectiveDate`) and the amount.
 
 ### Finding an existing MedicationKnowledge {#finding}

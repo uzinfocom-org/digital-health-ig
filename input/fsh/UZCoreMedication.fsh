@@ -113,6 +113,25 @@ Usage: #example
   * lotNumber = "LOT20241201"
   * expirationDate = "2027-12-01"
 
+Instance: example-medication-diazepam
+InstanceOf: UZCoreMedication
+Title: "Example UZ Core Medication - Diazepam"
+Description: "Example instance of diazepam tablets registered in Uzbekistan, a psychotropic medicinal product"
+Usage: #example
+* language = #en
+* identifier[registrationCertificateID]
+  * system = $registrationCertificateID
+  * use = #official
+  * value = "UZ/MED/2024/00456"
+* code = inn-medication-name-cs#002142 "diazepam"
+* status = $medication-status#active
+* doseForm = medication-doseform-cs#TAB101 "tablets"
+* totalVolume
+  * value = 5
+  * unit = "mg"
+  * system = $ucum
+  * code = #mg
+
 Instance: example-neomycin-atc-medication
 InstanceOf: UZCoreMedication
 Title: "Example UZ Core Medication - Neomycin"
