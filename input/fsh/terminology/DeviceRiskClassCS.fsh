@@ -17,13 +17,13 @@ Description: "Medical device risk classes used in the Pharmaceutical Committee m
   * ^designation[+].language = #en
   * ^designation[=].value = "Class IIa (medium risk)"
 
-* #IIb "IIb sinf (yuqori xavf)"
+* #IIb "IIb sinf (oshirilgan xavf)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Класс IIб (повышенный риск)"
   * ^designation[+].language = #en
   * ^designation[=].value = "Class IIb (elevated risk)"
 
-* #III "III sinf (eng yuqori xavf)"
+* #III "III sinf (yuqori xavf)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Класс III (высокий риск)"
   * ^designation[+].language = #en
