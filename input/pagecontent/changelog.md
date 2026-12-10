@@ -6,6 +6,12 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) has an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html).
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) have examples of an [internist](Practitioner-example-internist.html) and [their role](PractitionerRole-example-internist-role.html).
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) has an [example of a Flag amendment](Provenance-example-flag-amendment-provenance.html) recording who lifted a deferral and when.
+
 [Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches, relates and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, including grouped requests, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) goes from the program PlanDefinition through the `$screening-evaluate` eligibility operation to the patient's plan as a ServiceRequest with `intent = plan`, the questionnaires and results linked to it, and a follow-up order when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
 
 #### Changed
@@ -24,7 +30,13 @@
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
 
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) accepts UZ Core Flag in `target`. The [activity value set](ValueSet-provenance-activity-types-vs.html) includes `amend`, with Uzbek and Russian names in the [ISO 21089 supplement](CodeSystem-record-lifecycle-event-cs.html).
+
 The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
+
+#### Breaking changes
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) marks the [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as Must Support. A system that lifts a blood donor deferral sends the practitioner's justification in it, and a system that receives Flags must store it and show it with the flag.
 
 #### Documentation
 
