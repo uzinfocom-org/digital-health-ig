@@ -12,7 +12,7 @@ This profile's only mandatory elements are a status (planned \| in-progress \| c
 
 
 
-- an identifier (0..1);
+- identifiers;
 - the status, class, priority, and type (each a required binding);
 - a serviceType (referencing a HealthcareService);
 - the subject (the patient) and the subjectStatus (required binding);

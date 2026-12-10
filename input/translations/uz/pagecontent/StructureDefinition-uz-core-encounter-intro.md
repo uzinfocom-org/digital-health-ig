@@ -12,7 +12,7 @@ Ushbu profilning yagona shartsiz majburiy elementi - bazaviy resursdan required 
 
 
 
-- `identifier` (0..1);
+- `identifier`;
 - `status`, `class`, `priority` va `type` (har biri required bog'lanishga ega);
 - HealthcareService ga reference beruvchi `serviceType`;
 - `subject` (bemor) va `subjectStatus` (required bog'lanish);

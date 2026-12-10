@@ -84,3 +84,14 @@ Usage: #example
 * active = true
 * practitioner = Reference(Practitioner/example-physiotherapist)
 * code = position-and-profession-cs#2264.1 "Vrach fizioterapevt"
+
+Instance: example-internist-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Internist"
+Description: "The internist role of a doctor who examines blood donors and lifts their medical deferrals"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-internist)
+* code = position-and-profession-cs#2212.113 "Vrach terapevt"
+* specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"
