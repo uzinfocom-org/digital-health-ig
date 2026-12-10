@@ -5,6 +5,8 @@ Title: "UZ Core ResearchSubject"
 Description: "Uzbekistan Core ResearchSubject profile, used to record the participation of a patient in a research study, such as a patient who joins a voluntary research group in the Patient Portal after giving consent and answering the study questionnaire"
 * ^experimental = true
 * ^status = #active
+* ^date = "2026-12-10"
+* ^publisher = "Uzinfocom"
 
 * status MS
 * status from PublicationStatusVS (required)
