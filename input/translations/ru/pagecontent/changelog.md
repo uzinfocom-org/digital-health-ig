@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+[UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
+
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
