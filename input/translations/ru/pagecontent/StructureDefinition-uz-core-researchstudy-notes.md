@@ -13,11 +13,11 @@ GET [base]/ResearchStudy/[id]
 **Поиск исследований**
 
 ```
-GET [base]/ResearchStudy?status=active
+GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/research-study-status%7Crecruiting
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-Первый запрос возвращает исследования, которые Портал пациента показывает пациентам.
+Первый запрос возвращает исследования, которые Портал пациента показывает пациентам: активные и с открытым набором. Он использует параметр поиска UZ Core [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), так как в базовом FHIR R5 нет параметра поиска по `progressStatus.state`.
 
 **Создание**
 
@@ -31,6 +31,14 @@ POST [base]/ResearchStudy
   "language": "uz",
   "title": "[study name]",
   "status": "active",
+  "progressStatus": [{
+    "state": {
+      "coding": [{
+        "system": "http://hl7.org/fhir/research-study-status",
+        "code": "recruiting"
+      }]
+    }
+  }],
   "description": "[who the study is for and what participation gives]",
   "relatedArtifact": [{
     "type": "depends-on",
@@ -44,7 +52,7 @@ POST [base]/ResearchStudy
 
 **Обновление** (например, чтобы исправить описание): отправьте полный ресурс через `PUT [base]/ResearchStudy/[id]` и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
-ResearchStudy пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
+ResearchStudy пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5 и параметр поиска UZ Core `progress-state`.
 
 ### Связанные разделы
 

@@ -1,4 +1,4 @@
-UZ Core ResearchStudy describes a research study that patients can take part in, such as a voluntary research group. A manager creates the group in the PHR administration panel: the name, a short description of who the study is for and what participation gives, the versioned text of the consent to participate and the study questionnaire. Active studies are shown to patients in the Patient Portal. A patient who gives consent and answers the questionnaire becomes a participant, recorded as a ResearchSubject; the questionnaire is a [UZ Core Questionnaire](StructureDefinition-uz-core-questionnaire.html) and the consent text is a DocumentReference.
+UZ Core ResearchStudy describes a research study that patients can take part in, such as a voluntary research group. A manager creates the group in the PHR administration panel: the name, a short description of who the study is for and what participation gives, the versioned text of the consent to participate and the study questionnaire. Active studies that are recruiting are shown to patients in the Patient Portal. A patient who gives consent and answers the questionnaire becomes a participant, recorded as a ResearchSubject; the questionnaire is a [UZ Core Questionnaire](StructureDefinition-uz-core-questionnaire.html) and the consent text is a DocumentReference.
 
 ### Mandatory and Must Support data elements
 
@@ -12,6 +12,7 @@ Every ResearchStudy must carry a `status` (mandatory in base FHIR R5).
 
 - the `title` of the study that patients see;
 - the `status` of the study (active studies are shown to patients);
+- the recruitment state in `progressStatus.state`: `recruiting` while patients can join, `closed-to-accrual` when the study no longer accepts patients;
 - the `description` - who the study is for and what participation gives;
 - the artifacts the study uses in `relatedArtifact`, such as the study questionnaire by its canonical URL and version and the consent text by a reference.
 
@@ -35,7 +36,7 @@ The smallest valid ResearchStudy carries its `status`:
 
 #### A voluntary research group
 
-A manager gives the group a `title` and a `description`, and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. The text is in Uzbek, so the resource sets `language` to `uz`:
+A manager gives the group a `title` and a `description`, sets the recruitment state `recruiting` in `progressStatus.state` and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. The text is in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -46,6 +47,14 @@ A manager gives the group a `title` and a `description`, and links the questionn
   "language": "uz",
   "title": "Yurak-qon tomir kasalliklari tadqiqoti",
   "status": "active",
+  "progressStatus": [{
+    "state": {
+      "coding": [{
+        "system": "http://hl7.org/fhir/research-study-status",
+        "code": "recruiting"
+      }]
+    }
+  }],
   "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",

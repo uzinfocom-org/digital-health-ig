@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core ResearchStudy bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan ixtiyoriy tadqiqot guruhini. Menejer guruhni PHR boshqaruv panelida yaratadi: nomi, tadqiqot kim uchun ekanligi va ishtirok nima berishi haqida qisqa tavsif, versiyali ishtirok etishga rozilik matni va tadqiqot so'rovnomasi. Faol tadqiqotlar bemorlarga Bemor portalida ko'rsatiladi. Rozilik bergan va so'rovnomaga javob bergan bemor ishtirokchiga aylanadi - bu ResearchSubject da qayd etiladi; so'rovnoma - [UZ Core so'rovnomasi](StructureDefinition-uz-core-questionnaire.html), rozilik matni - DocumentReference resursi.
+UZ Core ResearchStudy bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan ixtiyoriy tadqiqot guruhini. Menejer guruhni PHR boshqaruv panelida yaratadi: nomi, tadqiqot kim uchun ekanligi va ishtirok nima berishi haqida qisqa tavsif, versiyali ishtirok etishga rozilik matni va tadqiqot so'rovnomasi. Qabul ochiq bo'lgan faol tadqiqotlar bemorlarga Bemor portalida ko'rsatiladi. Rozilik bergan va so'rovnomaga javob bergan bemor ishtirokchiga aylanadi - bu ResearchSubject da qayd etiladi; so'rovnoma - [UZ Core so'rovnomasi](StructureDefinition-uz-core-questionnaire.html), rozilik matni - DocumentReference resursi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -14,6 +14,7 @@ Har bir ResearchStudy da `status` bo'ladi (asosiy FHIR R5 da majburiy).
 
 - bemorlar ko'radigan tadqiqot nomi `title`;
 - tadqiqot holati `status` (faol tadqiqotlar bemorlarga ko'rsatiladi);
+- `progressStatus.state` dagi qabul holati: bemorlar qo'shila olganda `recruiting`, tadqiqot boshqa bemor qabul qilmaganda `closed-to-accrual`;
 - tavsif `description` - tadqiqot kim uchun va ishtirok nima beradi;
 - tadqiqot foydalanadigan resurslar `relatedArtifact` da, masalan kanonik URL va versiya bo'yicha tadqiqot so'rovnomasi va havola bo'yicha rozilik matni.
 
@@ -37,7 +38,7 @@ Eng kichik yaroqli ResearchStudy da `status` bo'ladi:
 
 #### Ixtiyoriy tadqiqot guruhi
 
-Menejer guruhga `title` nomi va `description` tavsifini beradi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.state` da `recruiting` qabul holatini qo'yadi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
@@ -48,6 +49,14 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi hamda `relatedArt
   "language": "uz",
   "title": "Yurak-qon tomir kasalliklari tadqiqoti",
   "status": "active",
+  "progressStatus": [{
+    "state": {
+      "coding": [{
+        "system": "http://hl7.org/fhir/research-study-status",
+        "code": "recruiting"
+      }]
+    }
+  }],
   "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",

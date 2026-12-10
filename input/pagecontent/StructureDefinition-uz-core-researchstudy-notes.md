@@ -11,11 +11,11 @@ GET [base]/ResearchStudy/[id]
 **Search studies**
 
 ```
-GET [base]/ResearchStudy?status=active
+GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/research-study-status%7Crecruiting
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-The first query lists the studies the Patient Portal shows to patients.
+The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 has no search parameter on `progressStatus.state`.
 
 **Create**
 
@@ -29,6 +29,14 @@ POST [base]/ResearchStudy
   "language": "uz",
   "title": "[study name]",
   "status": "active",
+  "progressStatus": [{
+    "state": {
+      "coding": [{
+        "system": "http://hl7.org/fhir/research-study-status",
+        "code": "recruiting"
+      }]
+    }
+  }],
   "description": "[who the study is for and what participation gives]",
   "relatedArtifact": [{
     "type": "depends-on",
@@ -42,7 +50,7 @@ POST [base]/ResearchStudy
 
 **Update** (for example, to correct the description): send the complete resource with `PUT [base]/ResearchStudy/[id]` and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-ResearchStudy is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
+ResearchStudy is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters and the UZ Core search parameter `progress-state`.
 
 ### Related
 

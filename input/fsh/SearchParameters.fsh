@@ -61,3 +61,23 @@ Usage: #definition
 * expression = "SupplyRequest.extension('https://dhp.uz/fhir/core/StructureDefinition/supplyrequest-group-identifier').value.ofType(Identifier)"
 * processingMode = #normal
 * multipleOr = true
+
+Instance: uz-core-researchstudy-progress-state
+InstanceOf: SearchParameter
+Description: "Search for research studies by their recruitment state"
+Usage: #definition
+* url = "https://dhp.uz/fhir/core/SearchParameter/uz-core-researchstudy-progress-state"
+* name = "UZResearchStudyProgressState"
+* title = "ResearchStudy progress state"
+* status = #active
+* experimental = true
+* date = "2026-12-10"
+* publisher = "Uzinfocom"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* description = "Search for ResearchStudy resources by the recruitment state in `progressStatus.state`, for example `recruiting` to find the voluntary research groups patients can still join in the Patient Portal. Base FHIR R5 has no search parameter on this element."
+* code = #progress-state
+* base = #ResearchStudy
+* type = #token
+* expression = "ResearchStudy.progressStatus.state"
+* processingMode = #normal
+* multipleOr = true

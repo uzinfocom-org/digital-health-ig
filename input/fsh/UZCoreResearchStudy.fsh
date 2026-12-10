@@ -13,6 +13,11 @@ Description: "Uzbekistan Core ResearchStudy profile, used to describe a research
 * status from PublicationStatusVS (required)
 * status ^short = "Status of the study; active studies are shown to patients in the Patient Portal"
 
+* progressStatus MS
+* progressStatus ^short = "Recruitment status of the study"
+* progressStatus.state MS
+* progressStatus.state ^short = "Recruitment state, such as recruiting while patients can join the study and closed-to-accrual when the study no longer accepts patients"
+
 * description MS
 * description ^short = "Short description of the study: who it is for and what participation gives"
 
@@ -33,6 +38,7 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * language = #uz
 * title = "Yurak-qon tomir kasalliklari tadqiqoti"
 * status = #active
+* progressStatus[0].state = http://hl7.org/fhir/research-study-status#recruiting
 * description = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
 * relatedArtifact[0].type = #depends-on
 * relatedArtifact[=].display = "Tadqiqot so'rovnomasi"
