@@ -94,7 +94,7 @@ Usage: #example
 * associatedMedication = Reference(Medication/example-medication-diazepam)
 
 * regulatory[0].regulatoryAuthority = Reference(Organization/example-organization-pharmaceutical-committee)
-* regulatory[0].schedule[controlSchedule] = medication-regulatory-schedule-cs#psychotropic "Psixotrop modda"
+* regulatory[0].schedule[controlSchedule] = medication-regulatory-schedule-cs#medication-regulatory-schedule-0001-00002 "Psixotrop modda"
 
 Instance: example-organization-pharmaceutical-committee
 InstanceOf: UZCoreOrganization

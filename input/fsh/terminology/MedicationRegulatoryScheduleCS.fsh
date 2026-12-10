@@ -5,13 +5,13 @@ Description: "Control schedules of medicinal products from the Pharmaceutical Co
 
 * insert OriginalCodeSystemDraft(medication-regulatory-schedule-cs)
 
-* #narcotic "Giyohvandlik vositasi"
+* #medication-regulatory-schedule-0001-00001 "Giyohvandlik vositasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Наркотическое средство"
   * ^designation[+].language = #en
   * ^designation[=].value = "Narcotic drug"
 
-* #psychotropic "Psixotrop modda"
+* #medication-regulatory-schedule-0001-00002 "Psixotrop modda"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Психотропное вещество"
   * ^designation[+].language = #en
