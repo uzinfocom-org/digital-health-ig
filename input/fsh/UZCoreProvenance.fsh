@@ -10,7 +10,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
 
 * target and occurredDateTime and activity and patient and agent and entity and signature MS
 
-* target only Reference(UZCoreMedication or DocumentReference or Bundle or ImagingStudy)
+* target only Reference(UZCoreMedication or DocumentReference or Bundle or ImagingStudy or UZCoreFlag)
 * activity from ProvenanceActivityTypesVS (required)
 * agent
   * type and who MS
@@ -83,3 +83,18 @@ Description: "An example of recording the source of imaging study metadata regis
 * agent[1].who = Reference(Device/example-ris)
 * agent[1].who.display = "Radiology Information System"
 * agent[1].onBehalfOf = Reference(Organization/example-organization)
+
+Instance: example-flag-amendment-provenance
+InstanceOf: UZCoreProvenance
+Title: "Example UZ Core Provenance - Flag Amendment"
+Description: "Records an internist's amendment of a blood donor eligibility Flag to lift a medical deferral."
+Usage: #example
+* language = #en
+* target = Reference(Flag/example-blood-donor-temporary-deferral)
+* occurredDateTime = "2026-11-23T10:30:00+05:00"
+* activity = $iso-21089-lifecycle#amend "Amend (Update) Record Lifecycle Event"
+* patient = Reference(Patient/example-salim)
+* agent
+  * type = $provenance-participant-type#author
+  * who = Reference(PractitionerRole/example-internist-role)
+* authorization.concept.text = "Medical basis for lifting the blood donation deferral"

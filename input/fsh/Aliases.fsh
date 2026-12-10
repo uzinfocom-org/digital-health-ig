@@ -84,6 +84,7 @@ Alias: $immunization-program-eligibility = http://terminology.hl7.org/CodeSystem
 Alias: $immunization-subpotent-reason = http://terminology.hl7.org/CodeSystem/immunization-subpotent-reason
 Alias: $imposeProfile = http://hl7.org/fhir/StructureDefinition/structuredefinition-imposeProfile
 Alias: $iso-3166 = urn:iso:std:iso:3166
+Alias: $iso-21089-lifecycle = http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle
 Alias: $iso3166-1-2 = http://hl7.org/fhir/ValueSet/iso3166-1-2
 Alias: $iso3166-1-3 = http://hl7.org/fhir/ValueSet/iso3166-1-3
 Alias: $issue-severity = http://hl7.org/fhir/issue-severity
