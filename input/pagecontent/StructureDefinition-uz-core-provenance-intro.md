@@ -28,7 +28,7 @@ You build a Provenance when you submit clinically significant data - to record w
 
 #### The smallest Provenance you should send
 
-A Provenance needs at least one `target` (the record it is about) and at least one `agent` with a `who` (the actor responsible). Here `target` is constrained to a UZ Core Medication, [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), Bundle, ImagingStudy or [UZ Core Flag](StructureDefinition-uz-core-flag.html), and `agent.who` to a [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Organization](StructureDefinition-uz-core-organization.html) or [UZ Core Device](StructureDefinition-uz-core-device.html). Both `target` and `agent.who` are plain References. In practice you also send `occurredDateTime` (when the activity happened), the `activity` performed, and the `patient` it involved:
+A Provenance needs at least one `target` (the record it is about) and at least one `agent` with a `who` (the actor responsible). Both `target` and `agent.who` are plain References. In practice you also send `occurredDateTime` (when the activity happened), the `activity` performed, and the `patient` it involved:
 
 ```json
 {
@@ -53,7 +53,7 @@ A Provenance needs at least one `target` (the record it is about) and at least o
 }
 ```
 
-`activity` and `agent.type` each use a required binding - the value must come from the bound value set (the Snapshot view below lists each one). `agent.who` must reference a PractitionerRole, Organization or Device.
+`activity` and `agent.type` each use a required binding - the value must come from the bound value set (the Snapshot view below lists each one).
 
 #### Adding the digital signature
 

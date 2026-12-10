@@ -30,7 +30,7 @@ UZ Core Provenance фиксирует происхождение, авторст
 
 #### Наименьший Provenance, который вам следует отправлять
 
-Provenance требует хотя бы один `target` (запись, к которой он относится) и хотя бы один `agent` с `who` (ответственный участник). Здесь `target` ограничен значениями UZ Core Medication, [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), Bundle, ImagingStudy или [UZ Core Flag](StructureDefinition-uz-core-flag.html), а `agent.who` - значениями [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Organization](StructureDefinition-uz-core-organization.html) или [UZ Core Device](StructureDefinition-uz-core-device.html). И `target`, и `agent.who` являются обычными ссылками (References). На практике вы также отправляете `occurredDateTime` (когда произошло действие), выполненное `activity` и `patient`, которого оно касалось:
+Provenance требует хотя бы один `target` (запись, к которой он относится) и хотя бы один `agent` с `who` (ответственный участник). И `target`, и `agent.who` являются обычными ссылками (References). На практике вы также отправляете `occurredDateTime` (когда произошло действие), выполненное `activity` и `patient`, которого оно касалось:
 
 ```json
 {
@@ -55,7 +55,7 @@ Provenance требует хотя бы один `target` (запись, к ко
 }
 ```
 
-`activity` и `agent.type` используют обязательную связку - значение должно браться из связанного набора значений (представление Snapshot ниже перечисляет каждое из них). `agent.who` должен ссылаться на PractitionerRole, Organization или Device.
+`activity` и `agent.type` используют обязательную связку - значение должно браться из связанного набора значений (представление Snapshot ниже перечисляет каждое из них).
 
 #### Добавление цифровой подписи
 

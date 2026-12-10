@@ -30,7 +30,7 @@ Siz klinik jihatdan muhim ma'lumotlarni yuborganingizda Provenance quring - uni 
 
 #### Siz yuborishingiz kerak bo'lgan eng kichik Provenance
 
-Provenance ga kamida bitta `target` (u tegishli bo'lgan yozuv) va `who` ga ega kamida bitta `agent` (mas'ul aktor) kerak. Bu yerda `target` UZ Core Medication, [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), Bundle, ImagingStudy yoki [UZ Core Flag](StructureDefinition-uz-core-flag.html) bilan, `agent.who` esa [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Organization](StructureDefinition-uz-core-organization.html) yoki [UZ Core Device](StructureDefinition-uz-core-device.html) bilan cheklangan. Ham `target`, ham `agent.who` oddiy References hisoblanadi. Amalda siz shuningdek `occurredDateTime` (faoliyat qachon sodir bo'lgani), bajarilgan `activity` va u tegishli bo'lgan `patient` ni ham yuborasiz:
+Provenance ga kamida bitta `target` (u tegishli bo'lgan yozuv) va `who` ga ega kamida bitta `agent` (mas'ul aktor) kerak. Ham `target`, ham `agent.who` oddiy References hisoblanadi. Amalda siz shuningdek `occurredDateTime` (faoliyat qachon sodir bo'lgani), bajarilgan `activity` va u tegishli bo'lgan `patient` ni ham yuborasiz:
 
 ```json
 {
@@ -55,7 +55,7 @@ Provenance ga kamida bitta `target` (u tegishli bo'lgan yozuv) va `who` ga ega k
 }
 ```
 
-`activity` va `agent.type` ning har biri required bog'lanishdan foydalanadi - qiymat bog'langan qiymatlar to'plamidan kelishi kerak (quyidagi Snapshot ko'rinishi har birini sanab o'tadi). `agent.who` PractitionerRole, Organization yoki Device ga havola qilishi kerak.
+`activity` va `agent.type` ning har biri required bog'lanishdan foydalanadi - qiymat bog'langan qiymatlar to'plamidan kelishi kerak (quyidagi Snapshot ko'rinishi har birini sanab o'tadi).
 
 #### Raqamli imzoni qo'shish
 
