@@ -12,7 +12,7 @@ UZ Core Encounter представляет отдельное взаимодей
 
 
 
-- элемент `identifier` (0..1);
+- элемент `identifier`;
 - элементы `status`, `class`, `priority` и `type` (каждый с обязательной терминологической привязкой);
 - элемент `serviceType`, содержащий reference на HealthcareService;
 - элементы `subject` (Patient) и `subjectStatus` (обязательная терминологическая привязка);
