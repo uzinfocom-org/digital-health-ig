@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента после согласия на участие и ответов на опросник исследования; состояние участия (on-study, ineligible, withdrawn) берётся из набора [состояний участника исследования](ValueSet-research-subject-state-vs.html) с узбекскими и русскими [переводами](CodeSystem-research-subject-state-cs.html). В UZ Core Consent добавлен пример [согласия на участие в исследовании](Consent-example-research-consent.html).
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента после согласия на участие и ответов на опросник исследования; состояние участия (on-study, ineligible, off-study) берётся из набора [состояний участника исследования](ValueSet-research-subject-state-vs.html) с узбекскими и русскими [переводами](CodeSystem-research-subject-state-cs.html). В UZ Core Consent добавлен пример [согласия на участие в исследовании](Consent-example-research-consent.html).
 
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 

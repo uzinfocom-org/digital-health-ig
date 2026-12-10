@@ -43,7 +43,7 @@ POST [base]/ResearchSubject
 }
 ```
 
-**Update** (for example, when the patient leaves the group): send the complete resource with `PUT [base]/ResearchSubject/[id]`, set `progress.subjectState` to `withdrawn` and `period.end` to the date of leaving, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
+**Update** (for example, when the patient leaves the group): send the complete resource with `PUT [base]/ResearchSubject/[id]`, set `progress.subjectState` to `off-study` and `period.end` to the date of leaving, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
 ResearchSubject is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
 

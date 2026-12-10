@@ -13,7 +13,7 @@ Har bir ResearchSubject da `status`, tadqiqot `study` va ishtirokchi `subject` b
 #### Har bir UZ Core ResearchSubject qo'llab-quvvatlashi shart
 
 - ishtirok yozuvining holati `status` (yozuv ishlatilayotganda active);
-- `progress.subjectState` dagi ishtirok holati (on-study / ineligible / withdrawn);
+- `progress.subjectState` dagi ishtirok holati (on-study / ineligible / off-study);
 - ishtirok davri `period` - bemorning qo'shilgan va chiqqan sanasi;
 - bemor ishtirok etayotgan tadqiqot `study`;
 - ishtirokchi `subject` - bemor;
@@ -74,7 +74,7 @@ Bemor rozilik beradi va so'rovnomaga javob beradi, hech bir javob ishtirokni ist
 
 #### Bemor guruhdan chiqadi
 
-Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `withdrawn` ga o'zgaradi, `period.end` esa chiqish sanasini saqlaydi. Rozilik o'zining Consent resursida faol emas holatiga o'tadi:
+Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `off-study` ga o'zgaradi, `period.end` esa chiqish sanasini saqlaydi. Rozilik o'zining Consent resursida faol emas holatiga o'tadi:
 
 ```json
 {
@@ -93,7 +93,7 @@ Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `with
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
-        "code": "withdrawn"
+        "code": "off-study"
       }]
     },
     "startDate": "2027-03-01"
@@ -105,6 +105,6 @@ Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `with
 }
 ```
 
-To'liq FSH misollari: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-withdrawn.html) bemor ishtiroki, shuningdek [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
+To'liq FSH misollari: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-off-study.html) bemor ishtiroki, shuningdek [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

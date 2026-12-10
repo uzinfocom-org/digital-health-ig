@@ -11,7 +11,7 @@ Every ResearchSubject must carry a `status`, the `study` and the `subject` (all 
 #### Each UZ Core ResearchSubject Must Support
 
 - the `status` of the participation record (active while it is in use);
-- the state of the participation in `progress.subjectState` (on-study / ineligible / withdrawn);
+- the state of the participation in `progress.subjectState` (on-study / ineligible / off-study);
 - the `period` of participation - the date the patient joined and the date the patient left;
 - the `study` the patient participates in;
 - the `subject` - the patient;
@@ -72,7 +72,7 @@ The patient gives consent and answers the questionnaire, and no answer excludes 
 
 #### A patient leaves the group
 
-When the patient leaves, the same ResearchSubject is updated: `progress.subjectState` becomes `withdrawn` and `period.end` keeps the date of leaving. The consent becomes inactive in its own Consent resource:
+When the patient leaves, the same ResearchSubject is updated: `progress.subjectState` becomes `off-study` and `period.end` keeps the date of leaving. The consent becomes inactive in its own Consent resource:
 
 ```json
 {
@@ -91,7 +91,7 @@ When the patient leaves, the same ResearchSubject is updated: `progress.subjectS
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
-        "code": "withdrawn"
+        "code": "off-study"
       }]
     },
     "startDate": "2027-03-01"
@@ -103,6 +103,6 @@ When the patient leaves, the same ResearchSubject is updated: `progress.subjectS
 }
 ```
 
-The complete FSH examples are the [joined](ResearchSubject-example-research-subject-on-study.html), [ineligible](ResearchSubject-example-research-subject-ineligible.html) and [withdrawn](ResearchSubject-example-research-subject-withdrawn.html) participations, and the [research participation consent](Consent-example-research-consent.html).
+The complete FSH examples are the [joined](ResearchSubject-example-research-subject-on-study.html), [ineligible](ResearchSubject-example-research-subject-ineligible.html) and [off-study](ResearchSubject-example-research-subject-off-study.html) participations, and the [research participation consent](Consent-example-research-consent.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

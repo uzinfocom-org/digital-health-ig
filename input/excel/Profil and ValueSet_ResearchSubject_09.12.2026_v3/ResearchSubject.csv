@@ -6,7 +6,7 @@ Binding: PublicationStatusVS (Required)"
 progress,,,S,D,0..*,,,BackboneElement,Ход участия пациента в исследовании
 ,type,,,,0..1,Enrollment,,CodeableConcept,"Вид записи: состояние участия (Enrollment) или этап исследования (Milestone)
 Binding: http://hl7.org/fhir/ValueSet/research-subject-state-type (Example)"
-,subjectState,,S,D,0..1,on-study,,CodeableConcept,"Состояние участия, например: on-study — пациент включён в группу; ineligible — по ответам опросника пациент не подходит; withdrawn — пациент вышел из группы
+,subjectState,,S,D,0..1,on-study,,CodeableConcept,"Состояние участия, например: on-study — пациент включён в группу; ineligible — по ответам опросника пациент не подходит; off-study — пациент вышел из группы
 Binding: ResearchSubjectStateVS (Required)"
 ,startDate,,,,0..1,2026-12-09,,dateTime,"Дата, с которой действует это состояние"
 period,,,Σ S,D,0..1,,,Period,Период участия в исследовании

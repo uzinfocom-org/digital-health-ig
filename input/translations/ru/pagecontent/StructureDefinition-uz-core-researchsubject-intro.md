@@ -13,7 +13,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 #### Каждый UZ Core ResearchSubject должен поддерживать
 
 - статус записи об участии `status` (active, пока запись используется);
-- состояние участия в `progress.subjectState` (on-study / ineligible / withdrawn);
+- состояние участия в `progress.subjectState` (on-study / ineligible / off-study);
 - период участия `period` - дату вступления и дату выхода пациента;
 - исследование `study`, в котором участвует пациент;
 - участника `subject` - пациента;
@@ -74,7 +74,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 
 #### Пациент выходит из группы
 
-Когда пациент выходит, обновляется тот же ResearchSubject: `progress.subjectState` становится `withdrawn`, а `period.end` хранит дату выхода. Согласие становится неактивным в своём ресурсе Consent:
+Когда пациент выходит, обновляется тот же ResearchSubject: `progress.subjectState` становится `off-study`, а `period.end` хранит дату выхода. Согласие становится неактивным в своём ресурсе Consent:
 
 ```json
 {
@@ -93,7 +93,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
-        "code": "withdrawn"
+        "code": "off-study"
       }]
     },
     "startDate": "2027-03-01"
@@ -105,6 +105,6 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 }
 ```
 
-Полные примеры FSH: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-withdrawn.html), а также [согласие на участие в исследовании](Consent-example-research-consent.html).
+Полные примеры FSH: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-off-study.html), а также [согласие на участие в исследовании](Consent-example-research-consent.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

@@ -16,7 +16,7 @@ Description: "Uzbekistan Core ResearchSubject profile, used to record the partic
 * progress ^short = "Course of the participation of the patient in the study"
 * progress.subjectState MS
 * progress.subjectState from ResearchSubjectStateVS (required)
-* progress.subjectState ^short = "State of the participation, such as on-study when the patient has joined, ineligible when the questionnaire answers exclude participation, withdrawn when the patient has left"
+* progress.subjectState ^short = "State of the participation, such as on-study when the patient has joined, ineligible when the questionnaire answers exclude participation, off-study when the patient has left"
 
 * period MS
 * period ^short = "Period of participation in the study"
@@ -64,15 +64,15 @@ Description: "A patient whose questionnaire answers exclude participation in a v
 * study = Reference(ResearchStudy/example-voluntary-research-study)
 * subject = Reference(Patient/example-salim)
 
-Instance: example-research-subject-withdrawn
+Instance: example-research-subject-off-study
 InstanceOf: UZCoreResearchSubject
 Usage: #example
-Title: "Example UZ Core ResearchSubject - Withdrawn"
+Title: "Example UZ Core ResearchSubject - Off-study"
 Description: "A patient who left a voluntary research group in the Patient Portal; the participation keeps the dates of joining and leaving."
 * language = #uz
 * status = #active
 * progress.type = $research-subject-state-type#Enrollment
-* progress.subjectState = $research-subject-state#withdrawn
+* progress.subjectState = $research-subject-state#off-study
 * progress.startDate = "2027-03-01"
 * period.start = "2026-12-09"
 * period.end = "2027-03-01"
