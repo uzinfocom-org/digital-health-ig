@@ -15,7 +15,8 @@ Har bir Flag da `status`, belgi nima haqida ekanini ko'rsatuvchi `code` va `subj
 - manba tizim bersa, `system` i bilan biznes-`identifier`;
 - belgining `status` i (active / inactive / entered-in-error) - u belgi qayd etgan narsani emas, belgining o'zini tavsiflaydi, shuning uchun amaldagi tibbiy chetlatish `active` holatidagi belgidir;
 - `code` - belgi nima haqida (qon donorligiga ruxsat / vaqtincha yoki doimiy tibbiy chetlatish);
-- `subject` - belgi tegishli bo'lgan bemor.
+- `subject` - belgi tegishli bo'lgan bemor;
+- `statusReason` kengaytmasi - belgi nima uchun joriy holatda ekanligi, masalan, chetlatishni bekor qilish asosi.
 
 `category` (ma'muriy, klinik va hokazo), belgining amal qilish `period` i, u qo'yilgan [tashrif](StructureDefinition-uz-core-encounter.html) va uning `author` i ([Practitioner](StructureDefinition-uz-core-practitioner.html), [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html), [Device](StructureDefinition-uz-core-device.html), [Patient](StructureDefinition-uz-core-patient.html) yoki [RelatedPerson](StructureDefinition-uz-core-relatedperson.html)) ixtiyoriy; ma'lum bo'lsa, ularni yuboring.
 
@@ -114,6 +115,8 @@ Tibbiy chetlatish vaqtincha yoki doimiy bo'ladi. Vaqtincha chetlatishda `blood-d
 }
 ```
 
-To'liq FSH misollari: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html) va [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html).
+Belgining `author` i o'zgarmaydi - bu chetlatishni qayd etgan shifokor, belgida esa chetlatishni kim bekor qilganini saqlaydigan element yo'q. Shifokor kiritgan asosni [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasiga `valueCodeableConcept.text` sifatida yozing, chetlatishni kim va qachon bekor qilganini esa `target` i shu belgi bo'lgan [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) da qayd eting: `activity` = `amend`, shu shifokorning PractitionerRole i `agent.who` da, [chetlatish bekor qilingani haqidagi Provenance](Provenance-example-flag-amendment-provenance.html) dagi kabi.
+
+To'liq FSH misollari: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html), [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html) va [bekor qilingan tibbiy chetlatish belgisi](Flag-example-donation-deferral-lifted-flag.html).
 
 API chaqiruvlari misollari uchun ushbu sahifaning pastidagi [Tez boshlash](#quick-start) bo'limiga qarang.

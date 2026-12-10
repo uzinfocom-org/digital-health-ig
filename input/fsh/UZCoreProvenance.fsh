@@ -2,7 +2,7 @@ Profile: UZCoreProvenance
 Parent: Provenance
 Id: uz-core-provenance
 Title: "UZ Core Provenance"
-Description: "Uzbekistan Core Provenance profile, used to record the origin and history of resources, such as document signatures and imaging study metadata"
+Description: "Uzbekistan Core Provenance profile, used to record the origin and history of resources, such as document signatures, imaging study metadata and the lifting of a blood donor deferral"
 * ^experimental = true
 * ^status = #active
 * ^date = "2025-03-13"
@@ -87,14 +87,14 @@ Description: "An example of recording the source of imaging study metadata regis
 Instance: example-flag-amendment-provenance
 InstanceOf: UZCoreProvenance
 Title: "Example UZ Core Provenance - Flag Amendment"
-Description: "Records an internist's amendment of a blood donor eligibility Flag to lift a medical deferral."
+Description: "Records which internist lifted a temporary blood donor deferral and when; the justification is on the Flag in its statusReason extension."
 Usage: #example
-* language = #en
-* target = Reference(Flag/example-blood-donor-temporary-deferral)
-* occurredDateTime = "2026-11-23T10:30:00+05:00"
-* activity = $iso-21089-lifecycle#amend "Amend (Update) Record Lifecycle Event"
-* patient = Reference(Patient/example-salim)
+* language = #uz
+* target = Reference(Flag/example-donation-deferral-lifted-flag)
+* patient = Reference(Patient/example-jasur)
+* occurredDateTime = "2026-12-10T11:30:00+05:00"
+* recorded = "2026-12-10T11:30:02+05:00"
+* activity = $iso-21089-lifecycle#amend
 * agent
   * type = $provenance-participant-type#author
   * who = Reference(PractitionerRole/example-internist-role)
-* authorization.concept.text = "Medical basis for lifting the blood donation deferral"

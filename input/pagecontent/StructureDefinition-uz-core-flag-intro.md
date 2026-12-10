@@ -13,7 +13,8 @@ Every Flag must carry a `status`, a `code` saying what the flag is about, and a 
 - a business `identifier` with its `system`, when the source system assigns one;
 - the `status` of the flag (active / inactive / entered-in-error) - it describes the flag itself, not what the flag records, so a medical deferral that still applies is an `active` flag;
 - the `code` - what the flag is about (eligible for blood donation / temporary or permanent medical deferral);
-- the `subject` - the patient the flag is about.
+- the `subject` - the patient the flag is about;
+- the `statusReason` extension - why the flag has its current status, such as the justification for lifting a deferral.
 
 The `category` (administrative, clinical and so on), the `period` the flag applies to, the [Encounter](StructureDefinition-uz-core-encounter.html) in which it was raised and its `author` ([Practitioner](StructureDefinition-uz-core-practitioner.html), [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html), [Device](StructureDefinition-uz-core-device.html), [Patient](StructureDefinition-uz-core-patient.html) or [RelatedPerson](StructureDefinition-uz-core-relatedperson.html)) are optional; send them when known.
 
@@ -112,6 +113,8 @@ A medical deferral is temporary or permanent. A temporary deferral uses `blood-d
 }
 ```
 
-The complete FSH examples are the [minimal flag](Flag-example-donation-minimal-flag.html), the [eligible donor flag](Flag-example-donation-eligible-flag.html) and the [temporary medical deferral flag](Flag-example-donation-deferred-flag.html).
+The flag keeps its `author`, the practitioner who recorded the deferral, and has no element for who lifted it. Put the justification the practitioner entered in the [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as `valueCodeableConcept.text`, and record who lifted the deferral and when in a [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) whose `target` is the flag, with `activity` = `amend` and that practitioner's PractitionerRole in `agent.who`, as in the [lifted deferral Provenance](Provenance-example-flag-amendment-provenance.html).
+
+The complete FSH examples are the [minimal flag](Flag-example-donation-minimal-flag.html), the [eligible donor flag](Flag-example-donation-eligible-flag.html), the [temporary medical deferral flag](Flag-example-donation-deferred-flag.html) and the [lifted medical deferral flag](Flag-example-donation-deferral-lifted-flag.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

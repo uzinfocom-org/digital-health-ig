@@ -616,22 +616,3 @@ Description: "Illustrative cold storage shelf at the Andijan blood station, refe
 * name = "Cold storage, shelf 3"
 * description = "Shelf 3 in the blood station's refrigerated blood product storage area."
 * managingOrganization = Reference(andijan-station)
-
-Instance: example-blood-donor-temporary-deferral
-InstanceOf: UZCoreFlag
-Title: "Example Blood Donor Eligibility Flag - Temporary Deferral"
-Description: "Synthetic temporary deferral after a tattoo: the period ends 180 days after it starts. The duration is example data, not a clinical recommendation."
-Usage: #example
-// The derived profile is defined in the Integrations IG, which depends on UZ Core.
-* meta.profile[+] = "https://dhp.uz/fhir/integrations/StructureDefinition/blood-donor-eligibility-flag"
-* language = #uz
-* status = #active
-* category = $flag-category#clinical
-* extension[0].url = "http://hl7.org/fhir/StructureDefinition/workflow-reason"
-* extension[0].valueCodeableReference.concept = https://terminology.dhp.uz/fhir/integrations/CodeSystem/donor-deferral-reason-cs#donrsn-0001-00001 "Tatuirovka, piercing yoki akupunktura"
-* code = BloodDonorEligibilityCS#blood-donation-deferred-temporary "Tibbiy sabablarga ko'ra qon donorligidan vaqtincha chetlatilgan"
-* subject = Reference(Patient/example-salim)
-* encounter = Reference(Encounter/example-blood-donation-encounter)
-* author = Reference(PractitionerRole/example-internist-role)
-* period.start = "2026-11-10T10:00:00+05:00"
-* period.end = "2027-05-09T10:00:00+05:00"

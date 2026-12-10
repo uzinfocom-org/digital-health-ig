@@ -88,11 +88,11 @@ Usage: #example
 Instance: example-internist-role
 InstanceOf: UZCorePractitionerRole
 Title: "Example UZ Core PractitionerRole - Internist"
-Description: "An active internal medicine physician role."
+Description: "The internist role of a blood service doctor who examines donors and lifts their medical deferrals"
 Usage: #example
 * language = #uz
 * active = true
-* practitioner = Reference(Practitioner/example-practitioner)
+* practitioner = Reference(Practitioner/example-internist)
 * organization = Reference(Organization/example-organization)
 * code = position-and-profession-cs#2212.113 "Vrach terapevt"
 * specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"
