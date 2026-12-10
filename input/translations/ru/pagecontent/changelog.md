@@ -8,9 +8,13 @@
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
+[Рабочие процессы](workflows.html) дополнены тремя сценариями. [Регистрация и прикрепление пациента](workflow-patient-registration.html): поиск или создание пациента по PINFL через `Patient/$populate`, выбор врача через `Organization/$practitioners` и `Practitioner/$specializations`, прикрепление, связь родителя и ребёнка и открепление через `Patient/$attach`, `$relate` и `$detach`. [Поставки и запасы](workflow-supplies.html): запрос предметов снабжения через SupplyRequest, включая сгруппированные запросы, фиксация SupplyDelivery, учёт и подсчёт запасов в InventoryItem и InventoryReport. [Популяционный скрининг](workflow-screening.html): от программы в PlanDefinition через операцию оценки `$screening-evaluate` к плану пациента в виде ServiceRequest с `intent = plan`, связанным с ним опросникам и результатам и назначению дальнейшего обследования при положительной находке. Обзор также ссылается на процессы Службы крови, Листка нетрудоспособности, Заказов и скрининга в DHP Integrations IG.
+
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
@@ -19,6 +23,12 @@
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
 [Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены общим кодом финансирования по УП-17 `covtp-0001-00015` для DMED `insurance_17_decree`, который не определяет конкретный фонд. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
+
+Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования кодируют `ServiceRequest.code` внутри `concept`, используют `reason` из R5, перечисляют реальные коды видов оплаты и все четыре приоритета, показывают услугу визуализации в кодах TXMK, переводят открытые Task в `cancelled` при отзыве направления, ссылаются на страницу [Заказы](https://dhp.uz/fhir/integrations/ru/orders.html) в Integrations IG и больше не показывают поиски, которые платформа не поддерживает.
+
+#### Документация
+
+Страница [Опросники](forms.html) больше не выдаёт ошибку HTTP 404 для `../null/...`, если выбрать форму или язык до того, как загрузится первая форма.
 
 ### Версия 0.14.0
 
