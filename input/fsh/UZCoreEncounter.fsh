@@ -8,7 +8,7 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * ^date = "2025-08-01"
 * ^publisher = "Uzinfocom"
 
-* identifier 0..1 MS
+* identifier MS
 * identifier ^short = "Идентификатор, по которым известна эта встреча"
 
 * status MS

@@ -6,6 +6,8 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) records the participation of a patient in a research study, such as a voluntary research group the patient joins in the Patient Portal after giving consent and answering the study questionnaire, with the state of participation (on-study, ineligible, withdrawn) from the [research subject state](ValueSet-research-subject-state-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-research-subject-state-cs.html). A [research participation consent](Consent-example-research-consent.html) example is added to UZ Core Consent.
+
 [Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches, relates and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, including grouped requests, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) goes from the program PlanDefinition through the `$screening-evaluate` eligibility operation to the patient's plan as a ServiceRequest with `intent = plan`, the questionnaires and results linked to it, and a follow-up order when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
 
 #### Changed
@@ -20,7 +22,13 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
 
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
+
 The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
+
+#### Documentation
+
+The [Questionnaires](forms.html) page no longer fails with HTTP 404 for `../null/...` when a form or language is picked before the first form has finished loading.
 
 ### Version 0.14.0
 

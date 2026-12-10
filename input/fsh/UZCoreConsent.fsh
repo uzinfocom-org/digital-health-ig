@@ -60,3 +60,15 @@ Usage: #example
   * period 
     * start = "2025-02-15T14:02:52+05:00"
     * end = "2026-02-15T14:02:52+05:00"
+
+Instance: example-research-consent
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation"
+Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group, before answering the study questionnaire."
+* language = #uz
+* status = #active
+* subject = Reference(Patient/example-salim)
+* date = "2026-12-09"
+* grantor = Reference(Patient/example-salim)
+* decision = $consent-provision-type#permit
