@@ -115,7 +115,47 @@ UZ Core Flag фиксирует предупреждение или уведом
 }
 ```
 
+#### Досрочное снятие отвода
+
 У отметки остаётся прежний `author` - врач, записавший отвод, - и в ней нет элемента для того, кто снял отвод. Обоснование, введённое врачом, запишите в расширение [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) как `valueCodeableConcept.text`, а кто и когда снял отвод - в [UZ Core Provenance](StructureDefinition-uz-core-provenance.html), у которого `target` - эта отметка, `activity` = `amend`, а PractitionerRole этого врача указан в `agent.who`, как в [Provenance о снятии отвода](Provenance-example-flag-amendment-provenance.html).
+
+Этот временный отвод снят до запланированного окончания, поэтому его `period.end` - время снятия:
+
+```json
+{
+  "resourceType": "Flag",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-flag"]
+  },
+  "language": "uz",
+  "extension": [{
+    "url": "http://hl7.org/fhir/StructureDefinition/workflow-statusReason",
+    "valueCodeableConcept": {
+      "text": "Takroriy tekshiruvda gemoglobin darajasi me'yorga qaytdi, donorlikka qarshi ko'rsatma yo'q."
+    }
+  }],
+  "status": "inactive",
+  "category": [{
+    "coding": [{
+      "system": "http://terminology.hl7.org/CodeSystem/flag-category",
+      "code": "clinical"
+    }]
+  }],
+  "code": {
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/blood-donor-eligibility-cs",
+      "code": "blood-donation-deferred-temporary",
+      "display": "Tibbiy sabablarga ko'ra qon donorligidan vaqtincha chetlatilgan"
+    }]
+  },
+  "subject": { "reference": "Patient/example-nodira" },
+  "period": {
+    "start": "2026-11-02T10:00:00+05:00",
+    "end": "2026-12-10T11:30:00+05:00"
+  },
+  "author": { "reference": "Practitioner/example-practitioner" }
+}
+```
 
 Полные FSH-примеры: [минимальная отметка](Flag-example-donation-minimal-flag.html), [отметка о допуске](Flag-example-donation-eligible-flag.html), [отметка о временном медицинском отводе](Flag-example-donation-deferred-flag.html) и [отметка о снятом медицинском отводе](Flag-example-donation-deferral-lifted-flag.html).
 
