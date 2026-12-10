@@ -22,7 +22,7 @@ Har bir Flag da `status`, belgi nima haqida ekanini ko'rsatuvchi `code` va `subj
 
 ### JSON ni bosqichma-bosqich qurish
 
-Quyidagi misollar minimal qon donorligi qaroridan bemorning avvalgi ruxsat belgisiga va uning o'rnini egallagan tibbiy chetlatishga boradi. Har bir misol `meta.profile` da ushbu profilni ko'rsatadi.
+Quyidagi misollar minimal qon donorligi qaroridan bemorning avvalgi ruxsat belgisiga va uning o'rnini egallagan tibbiy chetlatishga, so'ngra chetlatishni muddatidan oldin bekor qilishga boradi. Har bir misol `meta.profile` da ushbu profilni ko'rsatadi.
 
 #### Yuborish mumkin bo'lgan eng kichik Flag
 

@@ -20,7 +20,7 @@ The `category` (administrative, clinical and so on), the `period` the flag appli
 
 ### Building the JSON, step by step
 
-The examples below go from a minimal blood donation decision to one patient's earlier eligibility flag and the medical deferral that replaced it. Each example names this profile in `meta.profile`.
+The examples below go from a minimal blood donation decision to one patient's earlier eligibility flag and the medical deferral that replaced it, and then to lifting a deferral early. Each example names this profile in `meta.profile`.
 
 #### The smallest Flag you should send
 
