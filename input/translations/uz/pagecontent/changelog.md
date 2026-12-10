@@ -6,7 +6,9 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
 
-[UZ Core Flag](StructureDefinition-uz-core-flag.html) uchun [qon donorligidan vaqtincha chetlatish bekor qilingani misoli](Flag-example-donation-deferral-lifted-flag.html) qo'shildi. [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [terapevt roli misoli](PractitionerRole-example-internist-role.html) qo'shildi.
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) uchun [qon donorligidan vaqtincha chetlatish bekor qilingani misoli](Flag-example-donation-deferral-lifted-flag.html) qo'shildi.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [terapevt](Practitioner-example-internist.html) va [uning roli](PractitionerRole-example-internist-role.html) misollari qo'shildi.
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) uchun chetlatishni kim va qachon bekor qilganini qayd etuvchi [Flag yozuvini o'zgartirish misoli](Provenance-example-flag-amendment-provenance.html) qo'shildi.
 

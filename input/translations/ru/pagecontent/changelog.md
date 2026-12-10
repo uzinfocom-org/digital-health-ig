@@ -4,7 +4,9 @@
 
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
-Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html). Для [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлен [пример роли терапевта](PractitionerRole-example-internist-role.html).
+Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
+
+Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [терапевта](Practitioner-example-internist.html) и [его роли](PractitionerRole-example-internist-role.html).
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
 

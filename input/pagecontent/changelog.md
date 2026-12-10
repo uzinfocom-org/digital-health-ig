@@ -6,7 +6,9 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
-[UZ Core Flag](StructureDefinition-uz-core-flag.html) has an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html). [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) has an [internist example](PractitionerRole-example-internist-role.html).
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) has an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html).
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) have examples of an [internist](Practitioner-example-internist.html) and [their role](PractitionerRole-example-internist-role.html).
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) has an [example of a Flag amendment](Provenance-example-flag-amendment-provenance.html) recording who lifted a deferral and when.
 

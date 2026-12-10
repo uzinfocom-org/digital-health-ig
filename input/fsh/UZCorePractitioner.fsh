@@ -173,7 +173,7 @@ Usage: #example
 Instance: example-internist
 InstanceOf: UZCorePractitioner
 Title: "Example UZ Core Practitioner - Internist"
-Description: "An internist at a blood service who examines donors and lifts their medical deferrals"
+Description: "An internist who examines blood donors and lifts their medical deferrals"
 Usage: #example
 * language = #uz
 * identifier[nationalId]

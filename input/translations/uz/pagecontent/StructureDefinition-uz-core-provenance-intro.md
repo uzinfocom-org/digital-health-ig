@@ -26,7 +26,7 @@ Ushbu profil o'zining hech qanday majburiy kardinalligini qo'shmaydi. Talab qili
 
 ### JSON ni bosqichma-bosqich qurish
 
-Siz klinik jihatdan muhim ma'lumotlarni yuborganingizda Provenance quring - uni kim yaratganini qayd etish va imzolangan hujjatlar uchun imzoni olib borish uchun. Quyidagi misollar server qabul qiladigan eng kichik yozuvdan to'liq imzolangan hujjat hodisasigacha boradi. Bittasini nusxalab oling va moslang - ko'rsatilgan har bir qiymat ushbu profilga muvofiq validatsiyadan o'tadi. To'liq nusxa - bu [misol Provenance](Provenance-example-provenance.html).
+Siz klinik jihatdan muhim ma'lumotlarni yuborganingizda Provenance quring - uni kim yaratganini qayd etish va imzolangan hujjatlar uchun imzoni olib borish uchun. Quyidagi misollar server qabul qiladigan eng kichik yozuvdan to'liq imzolangan hujjat hodisasigacha, so'ngra yozuvni o'zgartirishgacha boradi. Bittasini nusxalab oling va moslang - ko'rsatilgan har bir qiymat ushbu profilga muvofiq validatsiyadan o'tadi. To'liq nusxa - bu [misol Provenance](Provenance-example-provenance.html).
 
 #### Siz yuborishingiz kerak bo'lgan eng kichik Provenance
 
@@ -114,7 +114,7 @@ Tizimingiz yozuvni o'zgartirganda, masalan, terapevt qon donorining chetlatishin
   "activity": {
     "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle", "code": "amend" }]
   },
-  "patient": { "reference": "Patient/example-jasur" },
+  "patient": { "reference": "Patient/example-nodira" },
   "agent": [
     {
       "type": {

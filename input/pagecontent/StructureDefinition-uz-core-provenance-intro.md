@@ -24,7 +24,7 @@ This profile adds no mandatory cardinality of its own. The required elements are
 
 ### Building the JSON, step by step
 
-You build a Provenance when you submit clinically significant data - to record who authored it and, for signed documents, to carry the signature. The examples below go from the smallest record the server will accept to a fully signed document event. Copy one and adapt it - every value shown validates against this profile. The full reference instance is the [example Provenance](Provenance-example-provenance.html).
+You build a Provenance when you submit clinically significant data - to record who authored it and, for signed documents, to carry the signature. The examples below go from the smallest record the server will accept to a fully signed document event, and then to a change to a record. Copy one and adapt it - every value shown validates against this profile. The full reference instance is the [example Provenance](Provenance-example-provenance.html).
 
 #### The smallest Provenance you should send
 
@@ -112,7 +112,7 @@ When your system changes a record, such as an internist lifting a blood donor de
   "activity": {
     "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle", "code": "amend" }]
   },
-  "patient": { "reference": "Patient/example-jasur" },
+  "patient": { "reference": "Patient/example-nodira" },
   "agent": [
     {
       "type": {

@@ -91,7 +91,7 @@ Description: "Records which internist lifted a temporary blood donor deferral an
 Usage: #example
 * language = #uz
 * target = Reference(Flag/example-donation-deferral-lifted-flag)
-* patient = Reference(Patient/example-jasur)
+* patient = Reference(Patient/example-nodira)
 * occurredDateTime = "2026-12-10T11:30:00+05:00"
 * recorded = "2026-12-10T11:30:02+05:00"
 * activity = $iso-21089-lifecycle#amend

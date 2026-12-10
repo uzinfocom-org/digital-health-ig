@@ -86,7 +86,7 @@ Description: "A temporary medical deferral that an internist lifted before its p
 * status = #inactive
 * category = $flag-category#clinical
 * code = BloodDonorEligibilityCS#blood-donation-deferred-temporary "Tibbiy sabablarga ko'ra qon donorligidan vaqtincha chetlatilgan"
-* subject = Reference(Patient/example-jasur)
+* subject = Reference(Patient/example-nodira)
 * author = Reference(Practitioner/example-practitioner)
 * period.start = "2026-11-02T10:00:00+05:00"
 * period.end = "2026-12-10T11:30:00+05:00"
