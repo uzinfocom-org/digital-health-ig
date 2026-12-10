@@ -32,7 +32,7 @@ Usage: #example
 Title: "Example UZ Core DocumentReference - Research Consent Text"
 Description: "Versioned text of the consent to participate in a voluntary research group, which a manager enters in the PHR administration panel and a patient reads in the Patient Portal before joining."
 * language = #uz
-* version = "1"
+* version = "1.0.0"
 * status = #current
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
