@@ -15,13 +15,14 @@ Har bir Flag da `status`, belgi nima haqida ekanini ko'rsatuvchi `code` va `subj
 - manba tizim bersa, `system` i bilan biznes-`identifier`;
 - belgining `status` i (active / inactive / entered-in-error) - u belgi qayd etgan narsani emas, belgining o'zini tavsiflaydi, shuning uchun amaldagi tibbiy chetlatish `active` holatidagi belgidir;
 - `code` - belgi nima haqida (qon donorligiga ruxsat / vaqtincha yoki doimiy tibbiy chetlatish);
-- `subject` - belgi tegishli bo'lgan bemor.
+- `subject` - belgi tegishli bo'lgan bemor;
+- `statusReason` kengaytmasi - belgi nima uchun joriy holatda ekanligi, masalan, chetlatishni bekor qilish asosi.
 
 `category` (ma'muriy, klinik va hokazo), belgining amal qilish `period` i, u qo'yilgan [tashrif](StructureDefinition-uz-core-encounter.html) va uning `author` i ([Practitioner](StructureDefinition-uz-core-practitioner.html), [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html), [Device](StructureDefinition-uz-core-device.html), [Patient](StructureDefinition-uz-core-patient.html) yoki [RelatedPerson](StructureDefinition-uz-core-relatedperson.html)) ixtiyoriy; ma'lum bo'lsa, ularni yuboring.
 
 ### JSON ni bosqichma-bosqich qurish
 
-Quyidagi misollar minimal qon donorligi qaroridan bemorning avvalgi ruxsat belgisiga va uning o'rnini egallagan tibbiy chetlatishga boradi. Har bir misol `meta.profile` da ushbu profilni ko'rsatadi.
+Quyidagi misollar minimal qon donorligi qaroridan bemorning avvalgi ruxsat belgisiga va uning o'rnini egallagan tibbiy chetlatishga, so'ngra chetlatishni muddatidan oldin bekor qilishga boradi. Har bir misol `meta.profile` da ushbu profilni ko'rsatadi.
 
 #### Yuborish mumkin bo'lgan eng kichik Flag
 
@@ -114,6 +115,48 @@ Tibbiy chetlatish vaqtincha yoki doimiy bo'ladi. Vaqtincha chetlatishda `blood-d
 }
 ```
 
-To'liq FSH misollari: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html) va [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html).
+#### Chetlatishni muddatidan oldin bekor qilish
+
+Belgining `author` i o'zgarmaydi - bu chetlatishni qayd etgan shifokor, belgida esa chetlatishni kim bekor qilganini saqlaydigan element yo'q. Shifokor kiritgan asosni [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasiga `valueCodeableConcept.text` sifatida yozing, chetlatishni kim va qachon bekor qilganini esa `target` i shu belgi bo'lgan [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) da qayd eting: `activity` = `amend`, shu shifokorning PractitionerRole i `agent.who` da, [chetlatish bekor qilingani haqidagi Provenance](Provenance-example-flag-amendment-provenance.html) dagi kabi.
+
+Bu vaqtincha chetlatish rejalashtirilgan muddatidan oldin bekor qilingan, shuning uchun uning `period.end` i bekor qilingan vaqtdir:
+
+```json
+{
+  "resourceType": "Flag",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-flag"]
+  },
+  "language": "uz",
+  "extension": [{
+    "url": "http://hl7.org/fhir/StructureDefinition/workflow-statusReason",
+    "valueCodeableConcept": {
+      "text": "Takroriy tekshiruvda gemoglobin darajasi me'yorga qaytdi, donorlikka qarshi ko'rsatma yo'q."
+    }
+  }],
+  "status": "inactive",
+  "category": [{
+    "coding": [{
+      "system": "http://terminology.hl7.org/CodeSystem/flag-category",
+      "code": "clinical"
+    }]
+  }],
+  "code": {
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/blood-donor-eligibility-cs",
+      "code": "blood-donation-deferred-temporary",
+      "display": "Tibbiy sabablarga ko'ra qon donorligidan vaqtincha chetlatilgan"
+    }]
+  },
+  "subject": { "reference": "Patient/example-nodira" },
+  "period": {
+    "start": "2026-11-02T10:00:00+05:00",
+    "end": "2026-12-10T11:30:00+05:00"
+  },
+  "author": { "reference": "Practitioner/example-practitioner" }
+}
+```
+
+To'liq FSH misollari: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html), [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html) va [bekor qilingan tibbiy chetlatish belgisi](Flag-example-donation-deferral-lifted-flag.html).
 
 API chaqiruvlari misollari uchun ushbu sahifaning pastidagi [Tez boshlash](#quick-start) bo'limiga qarang.

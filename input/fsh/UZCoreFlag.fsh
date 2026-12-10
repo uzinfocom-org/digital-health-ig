@@ -24,6 +24,8 @@ Description: "Uzbekistan Core Flag profile, used to record a prospective warning
 * encounter ^short = "Encounter during which the flag was raised"
 * author only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCoreDevice or UZCorePatient or UZCoreRelatedPerson)
 * author ^short = "Person, organization or device responsible for the flag"
+* extension contains $workflow-statusReason named statusReason 0..1 MS
+* extension[statusReason] ^short = "Why the flag has its current status, such as the justification for lifting a deferral"
 * period.start ^short = "When the flag became active"
 * period.end ^short = "When the flag was deactivated, or when a temporary deferral ends; otherwise empty while the flag is active"
 
@@ -74,3 +76,18 @@ Description: "The mandatory data needed to record a blood donor eligibility deci
 * status = #active
 * code = BloodDonorEligibilityCS#blood-donation-eligible "Qon donorligiga ruxsat berilgan"
 * subject = Reference(Patient/example-nodira)
+
+Instance: example-donation-deferral-lifted-flag
+InstanceOf: UZCoreFlag
+Usage: #example
+Title: "Example UZ Core Flag - Lifted Medical Deferral"
+Description: "A temporary medical deferral that an internist lifted before its planned end, so the flag is inactive and period.end is the time it was lifted. The statusReason extension holds the justification, and the Provenance example-flag-amendment-provenance records who lifted it and when."
+* language = #uz
+* status = #inactive
+* category = $flag-category#clinical
+* code = BloodDonorEligibilityCS#blood-donation-deferred-temporary "Tibbiy sabablarga ko'ra qon donorligidan vaqtincha chetlatilgan"
+* subject = Reference(Patient/example-nodira)
+* author = Reference(Practitioner/example-practitioner)
+* period.start = "2026-11-02T10:00:00+05:00"
+* period.end = "2026-12-10T11:30:00+05:00"
+* extension[statusReason].valueCodeableConcept.text = "Takroriy tekshiruvda gemoglobin darajasi me'yorga qaytdi, donorlikka qarshi ko'rsatma yo'q."
