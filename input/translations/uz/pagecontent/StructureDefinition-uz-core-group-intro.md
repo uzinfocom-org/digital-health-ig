@@ -19,7 +19,7 @@ Profil o'zidan majburiy elementlar qo'shmaydi; majburiy elementlar bazaviy resur
 - nomi `name`, tavsifi `description` va a'zolar soni (`quantity`);
 - guruhni boshqaradigan tashkilot yoki shaxs (`managingEntity`);
 - a'zolarni kiritadigan yoki chiqarib tashlaydigan xususiyatlar (`characteristic`, uning `code` i, qiymati, `exclude` belgisi va `period` i bilan);
-- sanab o'tilgan a'zolar (`member`, `entity`, a'zolik davri `period` va `inactive` belgisi bilan).
+- sanab o'tilgan a'zolar (`member`, `entity`, a'zolik davri `period`, `inactive` belgisi va `exclusionReason` kengaytmasidagi chiqarish sababi bilan).
 
 ### Belgilanadigan va sanab o'tiladigan guruhlar
 
@@ -134,7 +134,21 @@ Majburiy elementlar bazaviy resursdan keladi. Har bir UZ Core resursi o'z profil
 }
 ```
 
-Biror kishini tarixni yo'qotmasdan kogortadan chiqarish uchun yozuvni o'chirmang, balki `inactive` ni `true` ga o'rnating va uning `period` ini yoping. `quantity` ni faol a'zolar soniga teng saqlang. `managingEntity` - guruh uchun mas'ul Organization, Practitioner, PractitionerRole yoki RelatedPerson.
+Biror kishini tarixni yo'qotmasdan kogortadan chiqarish uchun yozuvni o'chirmang, balki `inactive` ni `true` ga o'rnating va uning `period` ini yoping. Sababini a'zodagi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida kod va matn bilan ko'rsating:
+
+```json
+{
+  "extension": [{
+    "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+    "valueCodeableConcept": { "text": "Diagnosis not confirmed" }
+  }],
+  "entity": { "reference": "Patient/example-emma" },
+  "period": { "start": "2026-02-03", "end": "2026-03-10" },
+  "inactive": true
+}
+```
+
+`quantity` ni faol a'zolar soniga teng saqlang. `managingEntity` - guruh uchun mas'ul Organization, Practitioner, PractitionerRole yoki RelatedPerson.
 
 Bulk Data Access dagi [Group eksporti](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) orqali barcha a'zolarning ma'lumotlarini bitta so'rov bilan olish (`GET [base]/Group/[id]/$export`) rejalashtirilgan, lekin hozircha mavjud emas.
 

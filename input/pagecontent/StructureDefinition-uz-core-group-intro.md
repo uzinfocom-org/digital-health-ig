@@ -17,7 +17,7 @@ The profile adds no mandatory elements of its own; the required ones come from t
 - the `name`, a `description` and the number of members (`quantity`);
 - the organization or person who manages the group (`managingEntity`);
 - the characteristics that include or exclude members (`characteristic`, with its `code`, value, `exclude` flag and `period`);
-- the listed members (`member`, with the `entity`, the `period` of membership and the `inactive` flag).
+- the listed members (`member`, with the `entity`, the `period` of membership, the `inactive` flag and the reason for exclusion in the `exclusionReason` extension).
 
 ### Definitional and enumerated groups
 
@@ -132,7 +132,21 @@ Patients who received a measles-containing vaccine at the polyclinic in the firs
 }
 ```
 
-To take someone out of the cohort without losing the history, set `inactive` to `true` and close their `period` rather than removing the entry. Keep `quantity` equal to the number of active members. `managingEntity` is the Organization, Practitioner, PractitionerRole or RelatedPerson responsible for the group.
+To take someone out of the cohort without losing the history, set `inactive` to `true` and close their `period` rather than removing the entry. Record why in the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member, as a code and text:
+
+```json
+{
+  "extension": [{
+    "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+    "valueCodeableConcept": { "text": "Diagnosis not confirmed" }
+  }],
+  "entity": { "reference": "Patient/example-emma" },
+  "period": { "start": "2026-02-03", "end": "2026-03-10" },
+  "inactive": true
+}
+```
+
+Keep `quantity` equal to the number of active members. `managingEntity` is the Organization, Practitioner, PractitionerRole or RelatedPerson responsible for the group.
 
 Retrieving the data of every member in one request through the Bulk Data Access [Group export](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) (`GET [base]/Group/[id]/$export`) is planned but not yet available.
 
