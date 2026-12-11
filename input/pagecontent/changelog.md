@@ -2,6 +2,8 @@
 
 #### Added
 
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
 [Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 403 product types and 48 property types, with Uzbek, Russian and English names. The [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter finds devices by the ISO 3166 country of their manufacturer.
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
