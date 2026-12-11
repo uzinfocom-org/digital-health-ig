@@ -1,0 +1,9 @@
+CODE,UZ,RU,EN,Definition,https://terminology.dhp.uz/fhir/core/ValueSet/task-intent-vs
+unknown,Noma'lum,Неизвестно,Unknown,https://hl7.org/fhir/R5/codesystem-request-intent.html,
+proposal,Taklif,Предложение,Proposal,,
+plan,Reja,План,Plan,,
+order,Buyruq,Назначение,Order,,
+original-order,Birlamchi tayinlash,Первичное назначение,Original Order,,
+reflex-order,Refleks tayinlash,Рефлексное назначение,Reflex Order,,
+filler-order,Ijrochi tayinlashi,Назначение исполнителя,Filler Order,,
+instance-order,Aniq tayinlash,Конкретное назначение,Instance Order,,

@@ -8,6 +8,7 @@
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
 
+[UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tanlangan bemor holatlari yoki namunalar tahlili natijalari asosida yaratadigan dalil yig'ish so'rovini qayd etadi; [vazifa kodlari](CodeSystem-task-codes-cs.html) ga `evidence-request` va `evidence-basis` qo'shildi.
 [UZ Core Flag](StructureDefinition-uz-core-flag.html) uchun [qon donorligidan vaqtincha chetlatish bekor qilingani misoli](Flag-example-donation-deferral-lifted-flag.html) qo'shildi.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [terapevt](Practitioner-example-internist.html) va [uning roli](PractitionerRole-example-internist-role.html) misollari qo'shildi.
