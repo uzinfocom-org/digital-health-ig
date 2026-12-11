@@ -42,7 +42,7 @@ The abbreviated payload illustrates the resource shape; include the required bas
 
 **Update** (for example, to correct an event or change its status): send the complete resource with `PUT [base]/MedicationAdministration/[id]`. Use the server's version-aware update behavior where supported.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-33) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-36) for the full list of supported search parameters.
 
 ### Related
 

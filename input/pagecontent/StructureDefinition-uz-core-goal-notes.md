@@ -40,7 +40,7 @@ PUT [base]/Goal/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Goal1-20) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Goal1-22) for the full list of supported search parameters.
 
 ### Related
 

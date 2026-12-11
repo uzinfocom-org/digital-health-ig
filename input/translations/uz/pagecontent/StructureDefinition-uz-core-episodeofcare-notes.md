@@ -40,7 +40,7 @@ PUT [base]/EpisodeOfCare/[id]
 If-Match: W/"3"   # oxirgi o'qishda olingan ETag; shundan keyin o'zgargan bo'lsa 412 qaytariladi
 ```
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#EpisodeOfCare1-18) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#EpisodeOfCare1-20) da keltirilgan.
 
 ### Bog'liq materiallar
 

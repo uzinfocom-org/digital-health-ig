@@ -43,7 +43,7 @@ PUT [base]/Questionnaire/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-См. Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Questionnaire1-49).
+См. Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Questionnaire1-53).
 
 ### Связанные материалы
 
