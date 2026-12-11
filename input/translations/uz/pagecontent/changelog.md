@@ -2,11 +2,18 @@
 
 #### Qo'shildi
 
+[Buyum xavf sinfi](CodeSystem-device-risk-class-cs.html), [buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari Farmatsevtika qo'mitasi tibbiy buyumlar reyestridagi xavf sinflari, 403 mahsulot turi va 48 xususiyat turini o'zbekcha, ruscha va inglizcha nomlari bilan o'z ichiga oladi. [Ishlab chiqaruvchi mamlakati](SearchParameter-uz-core-device-manufacturer-country.html) qidiruv parametri buyumlarni ishlab chiqaruvchining ISO 3166 mamlakati bo'yicha topadi.
+
 [Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) bemor dispanser kuzatuvida bo'lgan davrda tibbiy axborot tizimi yuritadigan yozuvni aniqlaydi, shunda hisobdan chiqarish va uning tuzatishlari o'sha EpisodeOfCare'ni yangilaydi. U [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilgan.
 
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
 
 [UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tanlangan bemor holatlari yoki namunalar tahlili natijalari asosida yaratadigan dalil yig'ish so'rovini qayd etadi; [vazifa kodlari](CodeSystem-task-codes-cs.html) ga `evidence-request` va `evidence-basis` qo'shildi.
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) uchun [qon donorligidan vaqtincha chetlatish bekor qilingani misoli](Flag-example-donation-deferral-lifted-flag.html) qo'shildi.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [terapevt](Practitioner-example-internist.html) va [uning roli](PractitionerRole-example-internist-role.html) misollari qo'shildi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) uchun chetlatishni kim va qachon bekor qilganini qayd etuvchi [Flag yozuvini o'zgartirish misoli](Provenance-example-flag-amendment-provenance.html) qo'shildi.
 
 [Ish jarayonlari](workflows.html) uchta ssenariy bilan to'ldirildi. [Bemorni ro'yxatga olish va biriktirish](workflow-patient-registration.html): bemorni `Patient/$populate` orqali PINFL bo'yicha topish yoki yaratish, `Organization/$practitioners` va `Practitioner/$specializations` orqali shifokorni tanlash, `Patient/$attach`, `$relate` va `$detach` orqali biriktirish, ota-ona va bolani bog'lash va biriktirishdan chiqarish. [Ta'minot va zaxiralar](workflow-supplies.html): SupplyRequest orqali, jumladan guruhlangan so'rovlar bilan, ta'minot buyumlarini so'rash, SupplyDelivery ni qayd etish, zaxiralarni InventoryItem da hisobga olish va InventoryReport da sanash. [Aholini skriningdan o'tkazish](workflow-screening.html): PlanDefinition dagi dasturdan `$screening-evaluate` baholash operatsiyasi orqali `intent = plan` bo'lgan ServiceRequest ko'rinishidagi bemor rejasigacha, unga bog'langan so'rovnomalar va natijalar hamda ijobiy topilmada keyingi tekshiruv tayinlanishi. Umumiy sahifa DHP Integrations IG dagi Qon xizmati, Mehnatga layoqatsizlik varaqasi, Buyurtmalar va skrining jarayonlariga ham havola beradi.
 
@@ -20,11 +27,25 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
 
+[UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
+
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) va [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) bir nechta `identifier` ga ruxsat beradi, shunda ularga asoslangan profillar uni `system` bo'yicha slice larga ajrata oladi.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` dori vositalari reyestridagi [giyohvandlik vositasi va psixotrop modda](CodeSystem-medication-regulatory-schedule-cs.html) kodlarini qabul qiladi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) va UZ Core Flag ga havolani qabul qiladi. [Faoliyat turlari to'plamiga](ValueSet-provenance-activity-types-vs.html) `amend` kodi qo'shildi. Uning o'zbekcha va ruscha nomlari [ISO 21089 qo'shimchasida](CodeSystem-record-lifecycle-event-cs.html) berilgan.
 
 [Yuborish yo'li](ValueSet-route-code-vs.html) 34 ta SNOMED CT yo'li uchun, [UCUM birliklari](CodeSystem-ucum-units-supp-cs.html) 35 ta birlik uchun o'zbekcha va ruscha nomlar bilan to'ldirildi, [o'lchov birliklari xaritasi](ConceptMap-unit-of-measurement-cm.html) reyestrning yana 18 birligini UCUM ga o'tkazadi. [Qarindoshlik turi](ValueSet-relationship-type-vs.html) `FAMMEMB` oila a'zosi bilan to'ldirildi. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` [dori vositalari birliklarini](ValueSet-medication-total-volume-units-vs.html), masalan donani qabul qiladi. Ilgari "Dori vositasi umumiy hajmi birligi" deb nomlangan bu qiymatlar to'plami o'z [qo'shimchasida](CodeSystem-medication-total-volume-ucum-units-cs.html) yana 31 ta UCUM birligi, masalan `mg/{dose}` uchun o'zbekcha va ruscha nomlarni beradi.
 
 [Elektron retsept va dori vositasini berish](workflow-prescription.html), [Elektron yo'llanmaning hayot sikli](workflow-referral.html) va [Laboratoriya tekshiruvini tayinlashdan natijani olishgacha](workflow-lab.html) jarayonlari joriy profillarga moslashtirildi. Elektron retsept jarayoni dori vositasi qanday ko'rsatilishini (DMED retseptlari uchun faqat INN kodli Medication, berilgan mahsulot uchun Farmatsevtika qo'mitasi reyestri identifikatorlari) ko'rsatadi hamda MedicationAdministration, DMED retseptini bekor qilish sababi, Claim va ClaimResponse orqali qoplash va MedicationKnowledge narx modelini qo'shadi. Yo'llanma va laboratoriya sahifalari `ServiceRequest.code` ni `concept` ichida kodlaydi, R5 dagi `reason` dan foydalanadi, haqiqiy to'lov turi kodlari va to'rtala ustuvorlikni sanab o'tadi, TXMK bilan kodlangan tasviriy xizmatni ko'rsatadi, yo'llanma bekor qilinganda ochiq Task larni `cancelled` ga o'tkazadi, Integrations IG dagi [Buyurtmalar](https://dhp.uz/fhir/integrations/uz/orders.html) sahifasiga havola beradi va platforma qo'llab-quvvatlamaydigan qidiruvlarni olib tashlaydi.
+
+#### Buzuvchi o'zgarishlar
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) da [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasi Must Support deb belgilandi. Qon donorining chetlatishini bekor qiladigan tizim unda shifokorning asosini yuboradi, Flag qabul qiladigan tizim esa uni saqlashi va belgi bilan birga ko'rsatishi kerak.
+
+#### Hujjatlashtirish
+
+[So'rovnomalar](forms.html) sahifasi birinchi shakl yuklanib bo'lguncha shakl yoki til tanlanganda endi `../null/...` uchun HTTP 404 xatosini bermaydi.
 
 ### Versiya 0.14.0
 
