@@ -45,7 +45,7 @@ POST [base]/ResearchSubject
 }
 ```
 
-**Yangilash** (masalan, bemor guruhdan chiqqanda): to'liq resursni `PUT [base]/ResearchSubject/[id]` orqali yuboring, `progress.subjectState` ni `withdrawn` ga va `period.end` ni chiqish sanasiga o'zgartiring hamda bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
+**Yangilash** (masalan, bemor guruhdan chiqqanda): to'liq resursni `PUT [base]/ResearchSubject/[id]` orqali yuboring, `progress.subjectState` ni `off-study` ga va `period.end` ni chiqish sanasiga o'zgartiring hamda bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
 
 ResearchSubject hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
 

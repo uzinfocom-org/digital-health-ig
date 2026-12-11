@@ -45,7 +45,7 @@ POST [base]/ResearchSubject
 }
 ```
 
-**Обновление** (например, когда пациент выходит из группы): отправьте полный ресурс через `PUT [base]/ResearchSubject/[id]`, установите `progress.subjectState` в `withdrawn` и `period.end` в дату выхода и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
+**Обновление** (например, когда пациент выходит из группы): отправьте полный ресурс через `PUT [base]/ResearchSubject/[id]`, установите `progress.subjectState` в `off-study` и `period.end` в дату выхода и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
 ResearchSubject пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
 
