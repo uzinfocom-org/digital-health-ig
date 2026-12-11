@@ -1,6 +1,6 @@
 ### Quick Start
 
-Common API interactions for this profile. Requests require a JWT access token - see [Security and authentication](api-access.html#security). `[base]` is the [FHIR server base URL](api-access.html#endpoints); `|` separates a token system from its value and must be URL-encoded as `%7C`. See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#ImmunizationRecommendation1-26) for the full list of supported search parameters.
+Common API interactions for this profile. Requests require a JWT access token - see [Security and authentication](api-access.html#security). `[base]` is the [FHIR server base URL](api-access.html#endpoints); `|` separates a token system from its value and must be URL-encoded as `%7C`. See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#ImmunizationRecommendation1-28) for the full list of supported search parameters.
 
 **Read a recommendation by server id**
 

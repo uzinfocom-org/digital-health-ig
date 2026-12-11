@@ -40,7 +40,7 @@ Bu qisqartirilgan namuna resurs tuzilishini ko'rsatadi; bazaviy resursning majbu
 
 **Yangilash** (masalan, hodisani tuzatish yoki statusni o'zgartirish): to'liq resursni `PUT [base]/MedicationAdministration/[id]` orqali yuboring. Qo'llab-quvvatlansa, server versiyasiga asoslangan yangilashdan foydalaning.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-33) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-36) da keltirilgan.
 
 ### Bog'liq materiallar
 

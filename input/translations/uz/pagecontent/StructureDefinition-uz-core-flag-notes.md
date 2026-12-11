@@ -48,7 +48,7 @@ POST [base]/Flag
 
 **Yangilash** (masalan, tibbiy chetlatishni tugatish uchun): to'liq resursni `PUT [base]/Flag/[id]` orqali yuboring, `status` ni `inactive` ga o'zgartiring, `period.end` ga esa tugash vaqtini yozing va o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasini qo'shing, shunda parallel o'zgarish ustidan yozilmaydi. Shifokor chetlatishni bekor qilganda, uning asosini `statusReason` kengaytmasiga yozing va belgiga havola qiluvchi, `activity` = `amend` bo'lgan [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) yuboring.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Flag1-19) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Flag1-21) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

@@ -46,7 +46,7 @@ POST [base]/Communication
 
 **Update** (for example, to mark an alert created by mistake): send the complete resource with `PUT [base]/Communication/[id]`, set `status` to `entered-in-error`, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-11) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-12) for the full list of supported search parameters.
 
 ### Related
 

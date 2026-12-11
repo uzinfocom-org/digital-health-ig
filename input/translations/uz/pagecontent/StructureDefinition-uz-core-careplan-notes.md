@@ -39,7 +39,7 @@ POST [base]/CarePlan
 
 **Yangilash** (masalan, tadbir qo'shish yoki rejani yakunlash): to'liq resursni `PUT [base]/CarePlan/[id]` orqali, o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasi bilan yuboring, shunda parallel o'zgarish ustidan yozilmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-7) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-8) da keltirilgan.
 
 ### Bog'liq materiallar
 

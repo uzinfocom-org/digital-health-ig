@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T20:15:55+00:00",
+  "date": "2026-12-11T23:02:44+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -206,6 +206,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-activitydefinition"
+          ],
           "type": "ActivityDefinition"
         },
         {
@@ -349,6 +352,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-adverse-event"
           ],
           "type": "AdverseEvent"
         },
@@ -502,6 +508,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-allergy-intolerance"
           ],
           "type": "AllergyIntolerance"
         },
@@ -689,7 +698,7 @@
           "type": "Appointment"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -800,12 +809,120 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-biologically-derived-product"
+          ],
           "type": "BiologicallyDerivedProduct"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.performer.actor",
+              "name": "performer",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.product",
+              "name": "product",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-biologicallyderivedproductdispense"
+          ],
+          "type": "BiologicallyDerivedProductDispense"
         },
         {
           "interaction": [
             {
               "code": "create"
+            },
+            {
+              "code": "delete"
             },
             {
               "code": "read"
@@ -894,7 +1011,7 @@
           "type": "Bundle"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -969,7 +1086,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: CarePlan.instantiatesCanonical",
+              "documentation": "expression: CarePlan.instantiatesCanonical\nsubtype: canonical",
               "name": "instantiates-canonical",
               "type": "reference"
             },
@@ -1058,6 +1175,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careplan"
           ],
           "type": "CarePlan"
         },
@@ -1227,6 +1347,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-claim"
+          ],
           "type": "Claim"
         },
         {
@@ -1364,6 +1487,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-claim-response"
           ],
           "type": "ClaimResponse"
         },
@@ -1574,7 +1700,7 @@
           "type": "CodeSystem"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -1620,7 +1746,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: Communication.instantiatesCanonical",
+              "documentation": "expression: Communication.instantiatesCanonical\nsubtype: canonical",
               "name": "instantiates-canonical",
               "type": "reference"
             },
@@ -1724,6 +1850,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-communication"
           ],
           "type": "Communication"
         },
@@ -1897,6 +2026,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-composition"
           ],
           "type": "Composition"
         },
@@ -2476,6 +2608,184 @@
             }
           ],
           "type": "Coverage"
+        },
+        {
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: Device.biologicalSourceEvent\nsubtype: Identifier",
+              "name": "biological-source-event",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.conformsTo.specification\nsubtype: CodeableConcept",
+              "name": "specification",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.definition.concept\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.definition.reference",
+              "name": "definition",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.expirationDate\nsubtype: dateTime",
+              "name": "expiration-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Device.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.location",
+              "name": "location",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.lotNumber",
+              "name": "lot-number",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.manufactureDate\nsubtype: dateTime",
+              "name": "manufacture-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Device.manufacturer",
+              "name": "manufacturer",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.modelNumber",
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.name.value | Device.type.coding.display | Device.type.text",
+              "name": "device-name",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.owner",
+              "name": "organization",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.parent",
+              "name": "parent",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.serialNumber | Device.identifier.where(type='SNO')",
+              "name": "serial-number",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.type\nsubtype: CodeableConcept",
+              "name": "type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.udiCarrier.carrierHRF",
+              "name": "udi-carrier",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.udiCarrier.deviceIdentifier",
+              "name": "udi-di",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.url",
+              "name": "url",
+              "type": "uri"
+            },
+            {
+              "documentation": "expression: Device.version.value",
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-device"
+          ],
+          "type": "Device"
         },
         {
           "conditionalCreate": true,
@@ -3116,6 +3426,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-flag"
+          ],
           "type": "Flag"
         },
         {
@@ -3248,6 +3561,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-goal"
           ],
           "type": "Goal"
         },
@@ -3948,6 +4264,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-immunization"
+          ],
           "type": "Immunization"
         },
         {
@@ -4062,6 +4381,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-immunization-recommendation"
+          ],
           "type": "ImmunizationRecommendation"
         },
         {
@@ -4156,7 +4478,107 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-inventoryitem"
+          ],
           "type": "InventoryItem"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: InventoryReport.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryReport.inventoryListing.item.item.concept\nsubtype: CodeableConcept",
+              "name": "item",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryReport.inventoryListing.item.item.reference",
+              "name": "item-reference",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: InventoryReport.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-inventoryreport"
+          ],
+          "type": "InventoryReport"
         },
         {
           "conditionalCreate": true,
@@ -4944,6 +5366,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medication"
+          ],
           "type": "Medication"
         },
         {
@@ -5092,6 +5517,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medicationadministration"
           ],
           "type": "MedicationAdministration"
         },
@@ -5255,6 +5683,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medication-dispense"
           ],
           "type": "MedicationDispense"
         },
@@ -5428,6 +5859,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medicationrequest"
           ],
           "type": "MedicationRequest"
         },
@@ -6015,6 +6449,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-laboratory-observation-definition"
           ],
           "type": "ObservationDefinition"
         },
@@ -7678,7 +8115,142 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-procedure"
+          ],
           "type": "Procedure"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: (Provenance.occurred.ofType(dateTime))\nsubtype: dateTime",
+              "name": "when",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Provenance.activity\nsubtype: CodeableConcept",
+              "name": "activity",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.role\nsubtype: CodeableConcept",
+              "name": "agent-role",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.type\nsubtype: CodeableConcept",
+              "name": "agent-type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.who",
+              "name": "agent",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.basedOn",
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.encounter",
+              "name": "encounter",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.entity.what",
+              "name": "entity",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.location",
+              "name": "location",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.recorded\nsubtype: instant",
+              "name": "recorded",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Provenance.signature.type\nsubtype: Coding",
+              "name": "signature-type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.target",
+              "name": "target",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-provenance"
+          ],
+          "type": "Provenance"
         },
         {
           "conditionalCreate": true,
@@ -9364,6 +9936,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-supply-delivery"
+          ],
           "type": "SupplyDelivery"
         },
         {
@@ -9477,6 +10052,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-supply-request"
           ],
           "type": "SupplyRequest"
         },
@@ -9665,6 +10243,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-referral-approval-task"
           ],
           "type": "Task"
         },
