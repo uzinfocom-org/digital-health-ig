@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-research-consent-text.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html).
+
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
@@ -11,6 +13,8 @@
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
