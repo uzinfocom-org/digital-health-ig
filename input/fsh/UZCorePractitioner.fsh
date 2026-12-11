@@ -169,3 +169,20 @@ Usage: #example
   * given = "Pavel"
   * suffix = "Sergeyevich"
 * gender = #male
+
+Instance: example-internist
+InstanceOf: UZCorePractitioner
+Title: "Example UZ Core Practitioner - Internist"
+Description: "An internist who examines blood donors and lifts their medical deferrals"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000008"
+* active = true
+* name
+  * use = #official
+  * text = "Karimov Bobur Rustamovich"
+  * family = "Karimov"
+  * given = "Bobur"
+  * suffix = "Rustamovich"
+* gender = #male

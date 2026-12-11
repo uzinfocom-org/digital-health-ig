@@ -107,7 +107,7 @@ A family doctor prescribes paracetamol 500 mg twice a day for five days for a he
 }
 ```
 
-`status`, `intent` and `category` use HL7 codes. Their English displays come from the base code systems and their Uzbek and Russian ones from DHP supplements, so you can leave `display` out. `reason` is a `CodeableReference` too: point at the patient's Condition when it is recorded, or put a diagnosis code in `concept`. `dispenseRequest.validityPeriod` runs from the date the prescription was issued to the date it expires. `dispenseRequest.quantity` is the total the pharmacy may hand over, in the [total volume units](ValueSet-medication-total-volume-units-vs.html): UCUM for mass and volume, the local units code system for countable units such as a `piece`.
+`status`, `intent` and `category` use HL7 codes. Their English displays come from the base code systems and their Uzbek and Russian ones from DHP supplements, so you can leave `display` out. `reason` is a `CodeableReference` too: point at the patient's Condition when it is recorded, or put a diagnosis code in `concept`. `dispenseRequest.validityPeriod` runs from the date the prescription was issued to the date it expires. `dispenseRequest.quantity` is the total the pharmacy may hand over, in the [medication units](ValueSet-medication-total-volume-units-vs.html): UCUM for mass and volume, the local units code system for countable units such as a `piece`.
 
 #### Writing the dosage timing
 
