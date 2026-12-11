@@ -44,7 +44,7 @@ POST [base]/Flag
 }
 ```
 
-**Update** (for example, to end a medical deferral): send the complete resource with `PUT [base]/Flag/[id]`, set `status` to `inactive` and `period.end` to the time it ended, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
+**Update** (for example, to end a medical deferral): send the complete resource with `PUT [base]/Flag/[id]`, set `status` to `inactive` and `period.end` to the time it ended, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten. When a practitioner lifts a deferral, put their justification in the `statusReason` extension and send a [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) targeting the flag with `activity` = `amend`.
 
 See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Flag1-19) for the full list of supported search parameters.
 
