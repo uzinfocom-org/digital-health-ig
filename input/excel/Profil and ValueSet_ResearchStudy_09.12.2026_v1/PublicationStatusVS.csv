@@ -1,0 +1,5 @@
+CODE,UZ,RU,EN,Definition,http://hl7.org/fhir/publication-status
+draft,Qoralama,Черновик,Draft,https://hl7.org/fhir/R5/codesystem-publication-status.html,
+active,Faol,Активный,Active,,
+retired,Faol emas (yakunlangan),Выведен из эксплуатации,Retired,,
+unknown,Noma'lum,Неизвестно,Unknown,,
