@@ -15,8 +15,9 @@ UZ Core Device описывает одно физическое медицинс
 - идентификатор, всегда передаваемый вместе со своей `system` (см. [Идентификаторы](identifiers.html)), например номер регистрационного удостоверения с датами выдачи и окончания срока действия в `period`;
 - статус записи `status` (active / inactive / entered-in-error) и возможность использовать изделие `availabilityStatus` (available / lost / damaged / destroyed);
 - `displayName` и каждое `name` с его `value`, типом `type` (зарегистрированное, удобное для пользователя или указанное пациентом наименование) и признаком `display`;
-- вид изделия `type` (концепт SNOMED CT и зарегистрированную модель из реестра Фармкомитета, см. [таблицу ниже](#registry-codes)) и более общую категорию `category`;
+- вид изделия `type` (концепт SNOMED CT, тип продукции и зарегистрированную модель из реестра Фармкомитета, см. [таблицу ниже](#registry-codes)) и более общую категорию `category`;
 - `manufacturer`, `modelNumber` и `partNumber`;
+- страну производителя (`property` с типом `manufacturer-country`, код страны по ISO 3166) и класс риска из реестра (`property` с типом `risk-class`);
 - `serialNumber`, `lotNumber`, `manufactureDate` и `expirationDate`;
 - владельца `owner` - ссылку на [Organization](StructureDefinition-uz-core-organization.html) - и место `location` - ссылку на [Location](StructureDefinition-uz-core-location.html);
 - контактные данные `contact` для изделия и текстовые примечания `note`.
@@ -34,6 +35,9 @@ GET [base]/Device?type=http://snomed.info/sct|54953005&organization=Organization
 
 # by registered model in the Pharmaceutical Committee registry
 GET [base]/Device?type=https://uzpharminfo.uz/deviceItemId|10452
+
+# by manufacturer country (ISO 3166)
+GET [base]/Device?manufacturer-country=urn:iso:std:iso:3166|DE
 
 # by manufacturer and model, or by batch
 GET [base]/Device?manufacturer=Siemens Healthineers&model=SOMATOM Edge
