@@ -53,7 +53,7 @@ Usage: #definition
 Title: "Example UZ Core Questionnaire - Voluntary Research Group"
 Description: "Questionnaire of a voluntary research group; an answer that excludes participation makes the patient ineligible."
 * url = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire"
-* version = "1.0"
+* version = "1.0.0"
 * name = "ExampleResearchQuestionnaire"
 * language = #uz
 * status = #active
@@ -84,7 +84,7 @@ Title: "Example DocumentReference - Research Consent Text"
 Description: "Versioned text of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining."
 * language = #uz
 * status = #current
-* version = "1"
+* version = "1.0.0"
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
 * content[0].attachment.title = "Ishtirok etishga rozilik matni"
