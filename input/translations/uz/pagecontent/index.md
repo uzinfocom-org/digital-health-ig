@@ -1,11 +1,5 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-### O'zbekiston yagona raqamli sog'liqni saqlash platformasi
-
-Ushbu FHIR R5 joriy etish qo'llanmasi (IG) ishlab chiqish jarayonida bo'lib, hozircha production muhitida foydalanish uchun tayyor emas. U faqat [Raqamli sog'liqni saqlash platformasi](https://www.kfw.de/About-KfW/Newsroom/Latest-News/Pressemitteilungen-Details_723328.html) (DHP) doirasida testdan o'tkazish va fikr-mulohazalarni yig'ish uchun mo'ljallangan. IG takomillashtirilishi davomida uning mazmuni o'zgarib boradi.
-
-Joriy ustuvor vazifa — asosiy resurslar profillarini DHPda joriy etishni ta'minlash uchun ularni avvalo yakunlash. Shundan so'ng, modellashtirish imkoniyatlari yetarli bo'lganda, IGning matnli qismining qolgan qismi to'ldiriladi.
-
 ### Kirish qismi
 
 Ushbu qo'llanma O'zbekistonning Raqamli sog'liqni saqlash platformasi doirasida FHIRni joriy etish bo'yicha rasmiy hujjatlar manbai hisoblanadi hamda milliy sog'liqni saqlash tizimining real sharoitlari, ehtiyojlari va xususiyatlariga moslashtirilgan.

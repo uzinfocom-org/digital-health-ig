@@ -231,6 +231,6 @@ When the composition matters - a combination product, or a dispense that must ma
 }
 ```
 
-`ingredient.item` is a `CodeableReference` - its concept sits under `concept`, and a reference to another [Medication](StructureDefinition-uz-core-medication.html) would sit one level deeper (`{ "reference": { "reference": "Medication/id" } }`). See [References and CodeableReferences](how-to-read.html#references-and-codeablereferences) for the distinction. The numerator and denominator units come from the [total volume units value set](ValueSet-medication-total-volume-units-vs.html) - UCUM for mass and volume, and the local units code system for countable units such as a `piece` (one tablet, capsule or ampoule).
+`ingredient.item` is a `CodeableReference` - its concept sits under `concept`, and a reference to another [Medication](StructureDefinition-uz-core-medication.html) would sit one level deeper (`{ "reference": { "reference": "Medication/id" } }`). See [References and CodeableReferences](how-to-read.html#references-and-codeablereferences) for the distinction. The numerator and denominator units come from the [medication units value set](ValueSet-medication-total-volume-units-vs.html) - UCUM for mass and volume, and the local units code system for countable units such as a `piece` (one tablet, capsule or ampoule).
 
 For example API calls and the search-before-register flow, see the [Quick Start](#quick-start) at the bottom of this page.

@@ -1,9 +1,40 @@
 Ushbu komponentlar bir-biri bilan qanday bog'langanini sahifa oxiridagi [komponentlararo resurs arxitekturasi](#komponentlararo-resurs-arxitekturasi) diagrammasida ko'rishingiz mumkin.
 
 ### Tez tibbiy yordam {#ambulance}
-\< bu xizmat bo'yicha qisqacha tavsif keyinchalik qo'shiladi \\>
+
+"Tez tibbiy yordam" komponenti Digital Health Platform doirasida tez tibbiy yordam ko'rsatish holatlari to'g'risidagi ma'lumotlarni integratsiya qilish, standartlashtirish, saqlash va almashish uchun mo'ljallangan. U holatlar haqidagi ma'lumotlarni "Tez yordam" davlat tibbiy axborot tizimidan (TTY TAT) API orqali qabul qiladi, ularni FHIR resurslariga aylantiradi, bemor, tibbiyot xodimi va tibbiyot tashkiloti bilan bog'laydi hamda DHPning boshqa komponentlari va tashqi tizimlarga uzatadi.
+
+Komponent quyidagilarni ta'minlaydi:
+
+- har bir tez tibbiy yordam holati bo'yicha yagona yozuvni; holatning qolgan ma'lumotlari unga bog'lanadi, jumladan bemor tashilganmi, qabul qiluvchi tashkilot va yetib kelish vaqti (Encounter);
+- bemorni PINFL yoki demografik ma'lumotlar bo'yicha identifikatsiya qilish va uning tibbiy yozuvi bilan bog'lashni (Patient);
+- tibbiyot xodimi, yordam ko'rsatuvchi va qabul qiluvchi tashkilotlar hamda chaqiruv joyini identifikatsiya qilishni (Practitioner, PractitionerRole, Organization, Location);
+- bemor holatini, masalan harorat, puls, kislorod saturatsiyasi va arterial bosimni qayd etishni (Observation);
+- XKT bo'yicha kodlangan dastlabki tashxislarni (Condition);
+- bajarilgan protseduralar va aralashuvlarni hamda tayinlangan tekshiruvlar va protseduralarni (Procedure, ServiceRequest);
+- tayinlangan va amalda yuborilgan dori vositalarini; ular "Retseptlar" komponentiga ham uzatiladi (MedicationRequest, MedicationAdministration);
+- holat ma'lumotlariga kirishni audit qilishni (AuditEvent);
+- tez tibbiy yordam bo'yicha operativ va umummilliy tahlil uchun ma'lumotlarni.
+
+Chaqiruvlarni qabul qilish, dispetcherlik, brigadalarni tayinlash va tashishni boshqarish TTY TATda qoladi, komponent uning o'rnini bosmaydi: DHP faqat tashish natijasini qabul qiladi. Tez yordam xizmatlarini hisobga olish va ularga bo'lgan huquq "Reimbursatsiya" komponentining umumiy qoidalariga muvofiq belgilanadi.
 
 ### Qabulga yozish va jadvalni boshqarish {#appointment-and-scheduling}
+
+"Qabulga yozish va jadvalni boshqarish" komponenti tibbiyot tashkilotlari, ularning tibbiy axborot tizimlari (TAT), Digital Health Platform va boshqa vakolatli ishtirokchilar o'rtasida tibbiyot tashkilotlarining ish jadvallari, yozilish uchun bo'sh vaqt oraliqlari (slotlar) va bemorlarning qabulga yozuvlarini standartlashtirilgan tarzda almashishni ta'minlaydi. Jadval tibbiyot tashkiloti va uning TATiga tegishli: DHP ish jadvallarini tuzmaydi va bemorlarning ichki navbatini boshqarmaydi, slot bandligidagi har qanday o'zgarish esa jadvalni yurituvchi TAT tomonidan tasdiqlanadi.
+
+Komponent quyidagilarni ta'minlaydi:
+
+- tibbiyot tashkilotlarining jadvallarini ularning TATidan qabul qilishni va ular endi ishlatilmaganda faolsizlantirishni (Schedule);
+- oldindan yozilish uchun bo'sh vaqt oraliqlarini, jumladan limitdan ortiq yozilgan slotlarni qabul qilishni (Slot);
+- belgilangan vakolatlar va biznes qoidalari doirasida bemorlarning qabulga yozuvlarini yaratish, ko'rish, ko'chirish, bekor qilish va ularning holatini o'zgartirishni (Appointment);
+- yozuvni tibbiyot tashkiloti, tibbiy xizmat, tibbiyot xodimi, yordam ko'rsatish joyi va boshqa ishtirokchilar bilan bog'lashni (PractitionerRole, HealthcareService, Location);
+- bemorning bemor portali orqali mustaqil yozilishini;
+- yozuvni u qaysi yo'llanma bo'yicha qilingan bo'lsa, o'sha yo'llanma bilan bog'lashni; yozuvni yaratish yoki bekor qilish yo'llanmani bajarish yoki bekor qilishni anglatmaydi (ServiceRequest);
+- haqiqiy tashrifni ro'yxatga olishda yozuvdan foydalanishni, shundan so'ng yozuv bajarilgan yoki kelmagan deb belgilanadi (Encounter);
+- jadvallar va yozuvlardagi o'zgarishlarni audit qilishni (AuditEvent);
+- slotlardan foydalanish, bekor qilishlar, ko'chirishlar va kelmaganlar bo'yicha operativ va tahliliy hisobotlarni.
+
+Yozuv tibbiy xizmat olishni rejalashtiradi, lekin uning aynan belgilangan vaqtda boshlanishini kafolatlamaydi, shuning uchun jonli navbat va aralash modellar ham qo'llab-quvvatlanadi. Agar bemorni tashrif joyiga tashish kerak bo'lsa, xizmat ko'rsatuvchining TATi tashish uchun yo'llanma - tashish toifasidagi ServiceRequest - rasmiylashtiradi va yozuv unga havola qiladi; qabulga yozish yoki uni ko'chirish bunday yo'llanmani yaratmaydi. Ushbu qo'llanmada Appointment, Schedule va Slot profillari hozircha yo'q.
 ### Qon resurslarini boshqarish {#blood-management}
 
 "Qon resurslarini boshqarish" komponenti Digital Health Platform doirasida qon va qon komponentlarini standartlashtirilgan tarzda boshqarish uchun yaratilmoqda. U zaxiralar haqidagi ma'lumotlarning bir-biriga mos kelmasligi, muassasalar o'rtasida so'rovlar va taqsimotni boshqarishdagi qiyinchiliklar hamda qon dozasi qanday ishlatilganini kuzatish imkoniyatining cheklanganligi bilan bog'liq muammolarni hal qiladi.
