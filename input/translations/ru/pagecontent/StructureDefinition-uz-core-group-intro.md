@@ -19,7 +19,7 @@ UZ Core Group описывает набор людей или других су�
 - название `name`, описание `description` и число членов (`quantity`);
 - организацию или лицо, управляющее группой (`managingEntity`);
 - характеристики, которые включают или исключают членов (`characteristic`, с её `code`, значением, флагом `exclude` и периодом `period`);
-- перечисленных членов (`member`, с сущностью `entity`, периодом членства `period` и флагом `inactive`).
+- перечисленных членов (`member`, с сущностью `entity`, периодом членства `period`, флагом `inactive` и причиной исключения в расширении `exclusionReason`).
 
 ### Определяемые и перечисляемые группы
 
@@ -134,7 +134,21 @@ UZ Core Group описывает набор людей или других су�
 }
 ```
 
-Чтобы вывести человека из когорты, не теряя истории, установите `inactive` в `true` и закройте его `period`, а не удаляйте запись. Поддерживайте `quantity` равным числу активных членов. `managingEntity` - это Organization, Practitioner, PractitionerRole или RelatedPerson, ответственные за группу.
+Чтобы вывести человека из когорты, не теряя истории, установите `inactive` в `true` и закройте его `period`, а не удаляйте запись. Причину укажите в расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы - кодом и текстом:
+
+```json
+{
+  "extension": [{
+    "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+    "valueCodeableConcept": { "text": "Diagnosis not confirmed" }
+  }],
+  "entity": { "reference": "Patient/example-emma" },
+  "period": { "start": "2026-02-03", "end": "2026-03-10" },
+  "inactive": true
+}
+```
+
+Поддерживайте `quantity` равным числу активных членов. `managingEntity` - это Organization, Practitioner, PractitionerRole или RelatedPerson, ответственные за группу.
 
 Получение данных всех членов одним запросом через [экспорт Group](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) из Bulk Data Access (`GET [base]/Group/[id]/$export`) запланировано, но пока недоступно.
 

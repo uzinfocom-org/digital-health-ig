@@ -18,6 +18,8 @@
 
 #### O'zgartirildi
 
+[UZ Core Group](StructureDefinition-uz-core-group.html) a'zoning guruhdan chiqarilish sababini `member` dagi yangi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi.
+
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
 [Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.

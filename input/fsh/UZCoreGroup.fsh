@@ -45,6 +45,8 @@ Description: "Uzbekistan Core Group profile, used to represent a defined collect
 * member.entity only Reference(CareTeam or UZCoreDevice or UZCoreGroup or UZCoreHealthcareService or UZCoreLocation or UZCoreOrganization or UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or UZCoreSpecimen)
 * member.period MS
 * member.inactive MS
+* member.extension contains GroupMemberExclusionReason named exclusionReason 0..1 MS
+* member.extension[exclusionReason] ^short = "Reason the member was taken out of the group, as a code and text"
 
 
 Instance: example-diabetes-screening-target-group
