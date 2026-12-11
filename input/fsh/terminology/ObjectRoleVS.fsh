@@ -35,6 +35,16 @@ Description: "Defines object's role in Uzbek and Russian"
 * $object-role#9 ^designation[=].value = "Подписчик"
 * $object-role#9 ^designation[+].language = #uz
 * $object-role#9 ^designation[=].value = "Obunachi"
+* $object-role#11
+* $object-role#11 ^designation[0].language = #ru
+* $object-role#11 ^designation[=].value = "Пользователь системы безопасности"
+* $object-role#11 ^designation[+].language = #uz
+* $object-role#11 ^designation[=].value = "Xavfsizlik tizimi foydalanuvchisi"
+* $object-role#13
+* $object-role#13 ^designation[0].language = #ru
+* $object-role#13 ^designation[=].value = "Ресурс безопасности"
+* $object-role#13 ^designation[+].language = #uz
+* $object-role#13 ^designation[=].value = "Xavfsizlik resursi"
 * $object-role#15
 * $object-role#15 ^designation[0].language = #ru
 * $object-role#15 ^designation[=].value = "Медицинский работник"

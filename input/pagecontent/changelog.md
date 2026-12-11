@@ -4,6 +4,8 @@
 
 Added [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) and [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) (authentication method and failure reason values for `AuditEvent.entity.detail`).
 
+Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html), 110137 to [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html), 110113 to [AuditEventTypeVS](ValueSet-audit-event-type-vs.html), v3-ActReason PATADMIN to [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html), and object-role 11, 13 to [ObjectRoleVS](ValueSet-object-role-vs.html).
+
 [Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 403 product types and 48 property types, with Uzbek, Russian and English names. The [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter finds devices by the ISO 3166 country of their manufacturer.
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
