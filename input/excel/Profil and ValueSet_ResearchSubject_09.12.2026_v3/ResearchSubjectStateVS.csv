@@ -1,0 +1,17 @@
+CODE,UZ,RU,EN,Definition,http://terminology.hl7.org/CodeSystem/research-subject-state
+candidate,Nomzod,Кандидат,Candidate,https://terminology.hl7.org/CodeSystem-research-subject-state.html,
+in-prescreening,Dastlabki tekshiruvda,На предварительном отборе,In-Prescreening,,
+in-screening,Tekshiruvda,На отборе,In-Screening,,
+eligible,Mos keladi,Подходит,Eligible,,
+ineligible,Mos kelmaydi,Не подходит,Ineligible,,Используется в PHR
+on-study,Tadqiqotda ishtirok etmoqda,Участвует в исследовании,On-Study,,Используется в PHR
+on-study-intervention,Tadqiqotda: aralashuv bosqichi,Участвует: этап вмешательства,On-Study-Intervention,,
+in-follow-up,Keyingi kuzatuvda,На последующем наблюдении,In-Follow-Up,,
+off-study,Tadqiqotdan chiqarilgan,Вне исследования,Off-Study,,Используется в PHR
+follow-up,Kuzatuv,Наблюдение,Follow-up,,
+not-registered,Ro'yxatdan o'tmagan,Не зарегистрирован,Not Registered,,
+on-study-observation,Tadqiqotda: kuzatuv bosqichi,Участвует: этап наблюдения,On-study-observation,,
+pending-on-study,Tadqiqotga kiritilishi kutilmoqda,Ожидает включения в исследование,Pending on-study,,
+potential-candidate,Ehtimoliy nomzod,Потенциальный кандидат,Potential Candidate,,
+screening,Saralash,Отбор,Screening,,
+withdrawn,Tadqiqotdan chiqqan,Вышел из исследования,Withdrawn,,
