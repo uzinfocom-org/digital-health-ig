@@ -90,6 +90,12 @@ pages:
       title: Patient journey (Episode of Care)
     workflow-prescription.md:
       title: e-Prescription and dispensing
+    workflow-patient-registration.md:
+      title: Patient registration and attachment
+    workflow-supplies.md:
+      title: Supplies and stock
+    workflow-screening.md:
+      title: Population screening
   forms.md:
     title: Questionnaires
   search.md:
@@ -135,6 +141,10 @@ parameters:
   show-inherited-invariants: false # hide invariants inherited from the base resource in profile tables
 
   produce-jekyll-data: true # resources in _data feed search-index.json for search.html
+
+  # DHP is published at dhp.uz, not on the HL7 ci-build: don't report what only the ci-build
+  # forbids, such as the theme's own scripts (IG Publisher 3.0.10+ checks every page for them)
+  no-cibuild-issues: true
 
   # openehr: true
 
