@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+Добавлены [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) и [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) (значения метода и причины сбоя аутентификации для `AuditEvent.entity.detail`).
+
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
