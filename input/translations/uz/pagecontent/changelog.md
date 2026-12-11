@@ -2,6 +2,10 @@
 
 #### Qo'shildi
 
+[AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) va [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) qo'shildi (`AuditEvent.entity.detail` uchun autentifikatsiya usuli va xatosi sababi qiymatlari).
+
+[AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html) ga DICOM 110152, 110153, [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html) ga 110137, [AuditEventTypeVS](ValueSet-audit-event-type-vs.html) ga 110113, [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html) ga v3-ActReason PATADMIN, [ObjectRoleVS](ValueSet-object-role-vs.html) ga object-role 11, 13 qo'shildi.
+
 [Buyum xavf sinfi](CodeSystem-device-risk-class-cs.html), [buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari Farmatsevtika qo'mitasi tibbiy buyumlar reyestridagi xavf sinflari, 403 mahsulot turi va 48 xususiyat turini o'zbekcha, ruscha va inglizcha nomlari bilan o'z ichiga oladi. [Ishlab chiqaruvchi mamlakati](SearchParameter-uz-core-device-manufacturer-country.html) qidiruv parametri buyumlarni ishlab chiqaruvchining ISO 3166 mamlakati bo'yicha topadi.
 
 [Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) bemor dispanser kuzatuvida bo'lgan davrda tibbiy axborot tizimi yuritadigan yozuvni aniqlaydi, shunda hisobdan chiqarish va uning tuzatishlari o'sha EpisodeOfCare'ni yangilaydi. U [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilgan.

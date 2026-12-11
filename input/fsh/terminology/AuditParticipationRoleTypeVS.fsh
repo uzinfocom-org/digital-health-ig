@@ -12,3 +12,5 @@ Description: "AuditEvent role types"
 
 * include $extra-security-role-type#humanuser
 * include $dicom-dcm#110150
+* include $dicom-dcm#110152
+* include $dicom-dcm#110153
