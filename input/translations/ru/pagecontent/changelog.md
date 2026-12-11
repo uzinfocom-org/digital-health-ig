@@ -10,6 +10,8 @@
 
 #### Изменено
 
+[UZ Core Group](StructureDefinition-uz-core-group.html) хранит причину, по которой член группы выведен из неё, в новом расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member`, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`.
+
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.

@@ -33,3 +33,4 @@ member			Σ S	D	0..*			BackboneElement	Кто или что входит в гр
 	period		Σ S	D	0..1	"start: 2026-07-01T09:30:00
 end: 2026-12-01T11:30:00"		Period	Период, в течение которого участник принадлежал группе
 	inactive		Σ S	D	0..1			boolean	Если участник больше не входит в группу
+	exclusionReason		S	D	0..1	Diagnosis not confirmed		Extension (CodeableConcept)	Причина исключения участника из группы (код и текст), например когда менеджер исключает пациента из временной группы риска; участник не удаляется: inactive = true, period.end — дата исключения. Расширение https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason
