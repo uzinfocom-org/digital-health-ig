@@ -1,0 +1,107 @@
+UZ Core Task Evidence Request records a request to collect evidence. A Ministry of Health employee selects patient cases ([UZ Core Condition](StructureDefinition-uz-core-condition.html)) or specimen test results ([UZ Core Observation](StructureDefinition-uz-core-observation.html)) in the PHR administration panel, enters the subject and description of the request, and saves it with the status `requested`. The selected cases and results are attached to the request as its basis. Later the employee marks the request as completed, optionally with a comment, or cancels it. No notifications are sent, and execution (assignments, deadlines, performers) is not tracked.
+
+### Mandatory and Must Support data elements
+
+The elements below must always be present (mandatory) or must be supported when the data is available ([Must Support](must-support.html)) - not all are required, but your system must populate each Must Support element when it has the data and process it on receipt. This is the human-readable summary; the [formal views](#profile) below give the exact cardinalities, types, and terminology bindings.
+
+#### Each UZ Core Task Evidence Request Must Have
+
+- a `status` and an `intent`, which is always `order` (mandatory in base FHIR R5);
+- a `code`, which is always `evidence-request`;
+- a `description` - the subject and description of the request;
+- at least one `input` - a patient case or a specimen test result that is the basis of the request.
+
+#### Each UZ Core Task Evidence Request Must Support
+
+- the `statusReason` when the request is cancelled;
+- the date the request was created (`authoredOn`);
+- a `note` with a comment when the request is marked as completed.
+
+### Statuses
+
+| Status | When |
+|---|---|
+| `requested` | the request is created |
+| `completed` | the employee marks the request as completed |
+| `cancelled` | the request is no longer needed |
+| `entered-in-error` | the request was created by mistake (wrong basis, duplicate) |
+{:}
+
+Allowed transitions: `requested` → `completed`, `cancelled` or `entered-in-error`. Records are not deleted; the status changes instead.
+
+### Building the JSON, step by step
+
+The examples below go from a new request to a completed one. Each example names this profile in `meta.profile`.
+
+#### A new request
+
+A new request carries the status `requested`, the fixed `intent` and `code`, the `description` and at least one `input`:
+
+```json
+{
+  "resourceType": "Task",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-evidence-request-task"]
+  },
+  "status": "requested",
+  "intent": "order",
+  "code": {
+    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+  },
+  "description": "[subject and description]",
+  "input": [{
+    "type": {
+      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+    },
+    "valueReference": { "reference": "Condition/[id]" }
+  }]
+}
+```
+
+#### A completed request
+
+The request is based on a patient case and a test result. When the employee marks it as completed, the status becomes `completed` and the comment goes into `note`. The text is in Uzbek, so the resource sets `language` to `uz`:
+
+```json
+{
+  "resourceType": "Task",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-evidence-request-task"]
+  },
+  "language": "uz",
+  "status": "completed",
+  "intent": "order",
+  "code": {
+    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request", "display": "Dalil yig'ish so'rovi" }]
+  },
+  "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
+  "authoredOn": "2026-12-09",
+  "input": [{
+    "type": {
+      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+    },
+    "valueReference": { "reference": "Condition/example-headache" }
+  }, {
+    "type": {
+      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+    },
+    "valueReference": { "reference": "Observation/cbc-panel-example" }
+  }],
+  "note": [{ "text": "Dalillar yig'ildi" }]
+}
+```
+
+#### A cancelled request
+
+To cancel, the status becomes `cancelled` (or `entered-in-error`) and the reason goes into `statusReason`. Only the changed elements are shown:
+
+```json
+{
+  "status": "cancelled",
+  "statusReason": { "concept": { "text": "Dublikat" } }
+}
+```
+
+The complete FSH example is the [evidence request](Task-example-evidence-request.html).
+
+For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
