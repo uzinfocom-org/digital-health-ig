@@ -386,6 +386,49 @@ Description: "Diagnosis types in Uzbekistan"
   * ^designation[=].value = "Diagnosis of the referring institution"
 ```
 
+**Taking codes out of use:**
+
+Once a code has been in a release, never delete it or reuse it for another meaning, since systems already store and send it. Set its `status` property instead, choosing the status by whether new data may still use the code:
+
+- `retired` - new data must not use the code. Also set the `inactive` property to `true` and record the date in `retirementDate`. The code stays in the CodeSystem so stored data can still be read.
+- `deprecated` - the code may still be used for a transition period, for example while senders move to a replacement. Record the date in `deprecationDate`; the code stays valid and validates with a warning, and is retired in a later release.
+
+If another code replaces it, name that code in the `comment` property. List a retirement of a code that systems already send under *Breaking changes*, and any other change under *Changed*. A code that has never been in a release can simply be removed.
+
+```fsh
+* ^property[0].code = #status
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
+* ^property[=].type = #code
+* ^property[+].code = #inactive
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#inactive"
+* ^property[=].type = #boolean
+* ^property[+].code = #retirementDate
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#retirementDate"
+* ^property[=].type = #dateTime
+* ^property[+].code = #comment
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#comment"
+* ^property[=].type = #string
+
+* #gencl-0001-00002 "Eskirgan tashxis turi"
+  * ^property[0].code = #status
+  * ^property[=].valueCode = #retired
+  * ^property[+].code = #inactive
+  * ^property[=].valueBoolean = true
+  * ^property[+].code = #retirementDate
+  * ^property[=].valueDateTime = "2026-12-07"
+  * ^property[+].code = #comment
+  * ^property[=].valueString = "Replaced by gencl-0001-00003"
+```
+
+A retired code is only rejected if the ValueSet leaves inactive codes out with `compose.inactive = false`; otherwise terminology servers still include it and the validator only warns. SUSHI drops that element, so write such a ValueSet as JSON in `input/vocabulary/`; FSH still refers to it by name, since SUSHI loads those files:
+
+```json
+"compose": {
+  "inactive": false,
+  "include": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/diagnosis-type-cs" }]
+}
+```
+
 ### 5.2 FSH example for ClinicalStatusCS (using Condition as an example)
 
 ```fsh
