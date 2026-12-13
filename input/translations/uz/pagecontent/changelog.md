@@ -18,8 +18,6 @@
 
 #### O'zgartirildi
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) a'zoning guruhdan chiqarilish sababini `member` dagi yangi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi.
-
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
 [Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
@@ -31,6 +29,8 @@
 [UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) va [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) bir nechta `identifier` ga ruxsat beradi, shunda ularga asoslangan profillar uni `system` bo'yicha slice larga ajrata oladi.
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) a'zoning guruhdan chiqarilish sababini `member` dagi yangi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi.
 
 [UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` dori vositalari reyestridagi [giyohvandlik vositasi va psixotrop modda](CodeSystem-medication-regulatory-schedule-cs.html) kodlarini qabul qiladi.
 

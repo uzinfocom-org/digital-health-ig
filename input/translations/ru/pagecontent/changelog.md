@@ -18,13 +18,13 @@
 
 #### Изменено
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) хранит причину, по которой член группы выведен из неё, в новом расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member`, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`.
-
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) хранит причину, по которой член группы выведен из неё, в новом расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member`, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`.
 
 [UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств.
 

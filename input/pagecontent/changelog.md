@@ -18,8 +18,6 @@
 
 #### Changed
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) records why a member was taken out of the group in the new [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member`, for example when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`.
-
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
 
 [Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
@@ -33,6 +31,8 @@
 [UZ Core Device](StructureDefinition-uz-core-device.html) takes the registry product type in `type` and the registry property types in `property.type`, with `manufacturerCountry` (an ISO 3166 country) and `riskClass` (the registry risk class) property slices; the CT scanner and copper IUD examples carry them.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) records why a member was taken out of the group in the new [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member`, for example when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`.
 
 [UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes from the medicinal product registry.
 
