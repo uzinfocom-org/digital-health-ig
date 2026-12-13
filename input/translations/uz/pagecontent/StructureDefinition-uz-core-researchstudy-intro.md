@@ -61,7 +61,7 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.
   "relatedArtifact": [{
     "type": "depends-on",
     "display": "Tadqiqot so'rovnomasi",
-    "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0"
+    "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
   }, {
     "type": "depends-on",
     "display": "Ishtirok etishga rozilik matni",

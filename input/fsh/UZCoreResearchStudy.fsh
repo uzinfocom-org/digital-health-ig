@@ -42,7 +42,7 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * description = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
 * relatedArtifact[0].type = #depends-on
 * relatedArtifact[=].display = "Tadqiqot so'rovnomasi"
-* relatedArtifact[=].resource = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0"
+* relatedArtifact[=].resource = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
 * relatedArtifact[+].type = #depends-on
 * relatedArtifact[=].display = "Ishtirok etishga rozilik matni"
 * relatedArtifact[=].resourceReference = Reference(DocumentReference/example-research-consent-text)

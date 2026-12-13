@@ -61,7 +61,7 @@ UZ Core ResearchStudy описывает исследование, в котор
   "relatedArtifact": [{
     "type": "depends-on",
     "display": "Tadqiqot so'rovnomasi",
-    "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0"
+    "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
   }, {
     "type": "depends-on",
     "display": "Ishtirok etishga rozilik matni",
