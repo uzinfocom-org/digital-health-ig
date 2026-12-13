@@ -2,8 +2,6 @@
 
 #### Добавлено
 
-[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-research-consent-text.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html).
-
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
@@ -11,6 +9,8 @@
 Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [терапевта](Practitioner-example-internist.html) и [его роли](PractitionerRole-example-internist-role.html).
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
+
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-research-consent-text.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html).
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
