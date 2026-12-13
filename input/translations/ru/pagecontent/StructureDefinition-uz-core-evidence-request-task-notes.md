@@ -47,6 +47,8 @@ POST [base]/Task
 
 **Обновление** (чтобы отметить выполнение или отменить запрос): отправьте полный ресурс через `PUT [base]/Task/[id]` - установите `status` в `completed` и добавьте `note` либо установите `status` в `cancelled` или `entered-in-error` и добавьте `statusReason` - и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61).
+
 ### Связанные разделы
 
 - [UZ Core Condition](StructureDefinition-uz-core-condition.html) &middot; [UZ Core Observation](StructureDefinition-uz-core-observation.html)

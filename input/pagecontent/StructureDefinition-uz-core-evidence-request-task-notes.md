@@ -45,6 +45,8 @@ POST [base]/Task
 
 **Update** (to mark the request as completed or to cancel it): send the complete resource with `PUT [base]/Task/[id]` - set `status` to `completed` and add a `note`, or set `status` to `cancelled` or `entered-in-error` and add a `statusReason` - and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61) for the full list of supported search parameters.
+
 ### Related
 
 - [UZ Core Condition](StructureDefinition-uz-core-condition.html) &middot; [UZ Core Observation](StructureDefinition-uz-core-observation.html)

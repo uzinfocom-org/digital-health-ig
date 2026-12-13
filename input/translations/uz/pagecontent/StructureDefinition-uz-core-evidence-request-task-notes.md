@@ -47,6 +47,8 @@ POST [base]/Task
 
 **Yangilash** (so'rovni bajarilgan deb belgilash yoki bekor qilish uchun): to'liq resursni `PUT [base]/Task/[id]` orqali yuboring - `status` ni `completed` ga o'zgartirib `note` qo'shing yoki `status` ni `cancelled` yoki `entered-in-error` ga o'zgartirib `statusReason` qo'shing - va bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
 
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61) da keltirilgan.
+
 ### Bog'liq bo'limlar
 
 - [UZ Core Condition](StructureDefinition-uz-core-condition.html) &middot; [UZ Core Observation](StructureDefinition-uz-core-observation.html)
