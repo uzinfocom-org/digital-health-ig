@@ -28,7 +28,7 @@
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
-[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодом `fl`. В [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) ему сопоставлен код UCUM `fL` (фемтолитр) с отношением `related-to`.
+[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`. В [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) коду `fl` сопоставлен код UCUM `fL` (фемтолитр) с отношением `related-to`, коду `1` - код UCUM `1` с отношением `equivalent`.
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 

@@ -24,7 +24,7 @@
 
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
 
-[Laboratory source system units](CodeSystem-lab-units-cs.html) adds `fl`, which the [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) maps to UCUM `fL` (femtoliter) with `related-to`.
+[Laboratory source system units](CodeSystem-lab-units-cs.html) adds `fl` and `1`. The [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) maps `fl` to UCUM `fL` (femtoliter) with `related-to`, and `1` to UCUM `1` with `equivalent`.
 
 [Location types](CodeSystem-location-types-cs.html) adds codes for blood service and hospital departments, with Uzbek, Russian and English names.
 
