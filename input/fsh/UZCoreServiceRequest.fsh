@@ -102,10 +102,10 @@ Description: "Example ServiceRequest instance for UZCore."
 * specimen[0] = Reference(Specimen/example-specimen-blood-cbc)
 * note[0].text = "Please perform CBC urgently."
 
-Instance: UZCoreServiceRequest-Example02
+Instance: example-servicerequest-chest-xray
 InstanceOf: UZCoreServiceRequest
 Usage: #example
-Title: "UZCore ServiceRequest Example (Imaging)"
+Title: "Example UZ Core ServiceRequest - Chest X-ray"
 Description: "Example non-laboratory ServiceRequest instance for UZCore - a chest X-ray order."
 * status = $service-request-status#active
 * intent = $request-intent#order
