@@ -34,6 +34,8 @@
 
 [UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств.
 
+[UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) рекомендует для `medication` коды ATC и INN из [классификации лекарственных средств](ValueSet-medication-classification-vs.html) с привязкой preferred, как уже требуют UZ Core MedicationDispense и MedicationAdministration, вместо примерных кодов SNOMED CT, унаследованных из FHIR R5. Коды SNOMED CT остаются допустимыми.
+
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
 [Вид группы](ValueSet-group-kind-vs.html) дополнен группой риска с четырьмя подгруппами: экологического, профессионального, связанного с продукцией и инфекционного риска.
