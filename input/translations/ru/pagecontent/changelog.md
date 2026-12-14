@@ -28,9 +28,15 @@
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
+[Вид группы](ValueSet-group-kind-vs.html) дополнен группой риска с четырьмя подгруппами: экологического, профессионального, связанного с продукцией и инфекционного риска.
+
+[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`. В [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) коду `fl` сопоставлен код UCUM `fL` (фемтолитр) с отношением `related-to`, коду `1` - код UCUM `1` с отношением `equivalent`.
+
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
 [Путь введения](ValueSet-route-code-vs.html): узбекские и русские названия для 34 путей SNOMED CT, [единицы UCUM](CodeSystem-ucum-units-supp-cs.html) - для 35 единиц, [карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра. [Тип родства](ValueSet-relationship-type-vs.html) дополнен `FAMMEMB` «член семьи». `doseQuantity` в [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) принимает [единицы лекарственных средств](ValueSet-medication-total-volume-units-vs.html), например штуку. Этот набор значений, ранее «Единицы общего объёма лекарственного средства», даёт в своём [дополнении](CodeSystem-medication-total-volume-ucum-units-cs.html) узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}`.
+
+[Типы мест](CodeSystem-location-types-cs.html) дополнены кодами отделений службы крови и стационаров с узбекскими, русскими и английскими названиями.
 
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 

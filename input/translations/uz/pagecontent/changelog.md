@@ -20,6 +20,12 @@
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
+[Guruh ko'rinishi](ValueSet-group-kind-vs.html) xavf guruhi va uning to'rtta kichik guruhi bilan to'ldirildi: ekologik, kasbiy, mahsulotlar bilan bog'liq va yuqumli xavf.
+
+[Joy turlari](CodeSystem-location-types-cs.html) qon xizmati va shifoxona bo'limlari uchun o'zbekcha, ruscha va inglizcha nomli kodlar bilan to'ldirildi.
+
+[Laboratoriya manba tizimlari birliklari](CodeSystem-lab-units-cs.html) `fl` va `1` bilan toʻldirildi. [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) `fl` ni `related-to` munosabati bilan UCUM `fL` (femtolitr) kodiga, `1` ni esa `equivalent` munosabati bilan UCUM `1` kodiga bogʻlaydi.
+
 [Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
 
 [Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
