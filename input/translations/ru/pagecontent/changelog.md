@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+В [AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html) добавлены DICOM 110152, 110153, в [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html) — 110137, в [AuditEventTypeVS](ValueSet-audit-event-type-vs.html) — 110113, в [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html) — v3-ActReason PATADMIN, в [ObjectRoleVS](ValueSet-object-role-vs.html) — object-role 11, 13.
+
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
@@ -9,6 +11,8 @@
 Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [терапевта](Practitioner-example-internist.html) и [его роли](PractitionerRole-example-internist-role.html).
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
+
+Добавлены [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) с [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) и [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) (значения метода и причины сбоя аутентификации для `AuditEvent.entity.detail`).
 
 [Коды физиотерапевтических услуг DMED](CodeSystem-dmed-physiotherapy-service-cs.html) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) содержат 560 и 97 кодов соответственно. [Карта соответствия физиотерапевтических услуг](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED со SNOMED CT или с [кодами физиотерапевтических процедур](CodeSystem-physiotherapy-procedure-cs.html), если там уже есть такая услуга, а в остальных случаях - с кодами DHP, которые теперь доступны в [кодах процедур](ValueSet-procedure-code-vs.html) и [процедурах и исследованиях ServiceRequest](ValueSet-service-request-code-vs.html). Услуга DMED, которая отличается только областью тела, препаратом, аппаратом или числом сеансов, сопоставлена как `source-is-narrower-than-target`, а если несколько записей DMED имеют одно название услуги и их эквивалентность не подтверждена, карта использует `related-to`.
 
@@ -21,6 +25,8 @@
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) требует `entity.detail.type` из [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) и кодированные значения `entity.detail` из [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), а в зависимости от `entity.detail.type` - из набора методов или причин сбоя аутентификации; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 

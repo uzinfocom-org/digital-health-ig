@@ -2,6 +2,10 @@
 
 #### Added
 
+Added [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) with [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) and [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) (authentication method and failure reason values for `AuditEvent.entity.detail`).
+
+Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html), 110137 to [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html), 110113 to [AuditEventTypeVS](ValueSet-audit-event-type-vs.html), v3-ActReason PATADMIN to [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html), and object-role 11, 13 to [ObjectRoleVS](ValueSet-object-role-vs.html).
+
 [Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 403 product types and 48 property types, with Uzbek, Russian and English names. The [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter finds devices by the ISO 3166 country of their manufacturer.
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
@@ -35,6 +39,8 @@
 [Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece. The value set, formerly Medication total volume unit, now gives Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}`, in its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html).
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) requires `entity.detail.type` from [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) and coded `entity.detail` values from [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), with the authentication method or failure reason value set required depending on `entity.detail.type`, and has an [example of a failed login](AuditEvent-example-auditevent-login-failure.html).
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) takes the registry product type in `type` and the registry property types in `property.type`, with `manufacturerCountry` (an ISO 3166 country) and `riskClass` (the registry risk class) property slices; the CT scanner and copper IUD examples carry them.
 
