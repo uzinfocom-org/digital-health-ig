@@ -1,12 +1,10 @@
-This workflow shows how a medical information system (MIS) identifies or registers a patient and records which polyclinic and family doctor the patient is attached to. It is usually the first thing a MIS does, because every clinical resource points back to the [Patient](StructureDefinition-uz-core-patient.html). The one-line rule:
+This workflow shows how a medical information system (MIS) identifies or registers a patient and records which polyclinic and family doctor the patient is attached to. It is usually the first thing a MIS does, because every clinical resource points back to the [Patient](StructureDefinition-uz-core-patient.html). In short:
 
-> Don't build the Patient by hand from what the patient tells you. Call [Patient/$populate](OperationDefinition-patient-populate.html) with the PINFL (or a document) and the platform finds or creates the Patient from the state registries. Attachment lives on that Patient and is changed with [$attach](OperationDefinition-patient-attach.html) and [$detach](OperationDefinition-patient-detach.html), not by editing the Patient with `PUT`.
+> Don't build the Patient by hand from what the patient tells you. Call [Patient/$populate](OperationDefinition-patient-populate.html) with the PINFL (or a document) and the platform finds or creates the Patient from the state registries. The patient's attachment to a polyclinic and family doctor is stored on that Patient and is changed with [$attach](OperationDefinition-patient-attach.html) and [$detach](OperationDefinition-patient-detach.html), not by editing the Patient with `PUT`.
 
 Actors: the MIS at the registration desk; the platform (DHP), which checks organizations and practitioners against its master data registry; the state registries of natural persons and the Ministry of Justice child registry, which the platform calls on the MIS's behalf.
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
-
-All operations below are declared in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) of both the playground and production [endpoints](api-access.html#endpoints). Patient/$populate, $attach, $detach and $relate are still `draft` OperationDefinitions, so their details may change.
 
 ### 1. Find or create the patient
 
@@ -97,8 +95,6 @@ Changing one side of the attachment affects the other:
 | identical repeat call | no new version of the Patient | | |
 
 `attachmentDate` is a full `YYYY-MM-DD` date, is accepted only with `organization`, and may be neither in the future nor earlier than the date already stored.
-
-> The server does not enforce the rule that a patient may change polyclinic only once a year, does not check that the practitioner works at the organization, and ignores `Patient.active` and `Patient.deceased[x]`. The MIS checks these before calling: read the stored attachment date from the Patient, and use step 2 for the doctor.
 
 To list the patients attached to a polyclinic or a doctor:
 
