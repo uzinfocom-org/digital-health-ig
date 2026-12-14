@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
+Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
 
@@ -20,37 +20,43 @@
 
 #### Изменено
 
-[CapabilityStatement DHP](CapabilityStatement-DHPCapabilityStatement.html) добавляет BiologicallyDerivedProductDispense, Device, InventoryReport и Provenance с их взаимодействиями и параметрами поиска и объявляет условное создание (conditional create) ещё для 15 ресурсов, среди них ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot и Specimen. Каждый профилированный ресурс указывает свой профиль UZ Core в `supportedProfile`, а Bundle поддерживает `delete`.
+[CapabilityStatement DHP](CapabilityStatement-DHPCapabilityStatement.html) добавляет BiologicallyDerivedProductDispense, Device, InventoryReport и Provenance с их взаимодействиями и параметрами поиска и объявляет условное создание (conditional create) ещё для 15 ресурсов, среди них ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot и Specimen. Четыре новых ресурса и ещё 23 существующих теперь указывают свой профиль UZ Core в `supportedProfile`, а Bundle теперь поддерживает `delete`.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
-[UZ Core Device](StructureDefinition-uz-core-device.html) принимает типы продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра), как в примерах КТ-сканера и медной ВМС.
+[UZ Core Device](StructureDefinition-uz-core-device.html) добавляет типы продукции из реестра в набор значений `type`, привязывает `property.type` к новым кодам [типа свойства изделия](ValueSet-device-property-type-vs.html) и добавляет срезы `property` с Must Support для `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра). Их показывают примеры КТ-сканера и медной ВМС.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
-[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств, как в [примере диазепама](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) получил расширение [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) с Must Support. Система, снимающая отвод донора крови, передаёт в нём обоснование врача, а система, получающая Flag, должна сохранять его и показывать вместе с отметкой.
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag, а [пример](Provenance-example-medication-request-provenance.html) фиксирует подпись врача под рецептом. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` («Изменение») с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) отмечает `regulatory.schedule` как Must Support и добавляет срез для новых кодов [режима контроля лекарственного средства](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств: `medication-regulatory-schedule-0001-00001` («Наркотическое средство») и `medication-regulatory-schedule-0001-00002` («Психотропное вещество»), как в [примере диазепама](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
+
+[UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) привязывает `doseQuantity` к набору значений [единиц лекарственного средства](ValueSet-medication-total-volume-units-vs.html) вместо единиц UCUM, поэтому допустимы и локальные единицы, например `piece` («штука»). Набор значений переименован из «Единицы общего объёма лекарственного средства», а его [дополнение](CodeSystem-medication-total-volume-ucum-units-cs.html) добавляет узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}` («миллиграмм на дозу»).
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) теперь допускает в `target` также [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag, а [пример](Provenance-example-medication-request-provenance.html) фиксирует подпись врача под рецептом. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` («Изменение») с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
 [Вид группы](ValueSet-group-kind-vs.html) дополнен группой риска с четырьмя подгруппами: экологического, профессионального, связанного с продукцией и инфекционного риска.
 
-[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`. В [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) коду `fl` сопоставлен код UCUM `fL` (фемтолитр) с отношением `related-to`, коду `1` - код UCUM `1` с отношением `equivalent`.
+[Дополнение единиц UCUM](CodeSystem-ucum-units-supp-cs.html) добавляет узбекские и русские названия для 35 единиц.
 
-[Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на свой диагноз в новом примере Condition через `diagnosis.condition.reference`, с `diagnosis.use = final`.
+[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`, а [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) сопоставляет их с кодами UCUM `fL` (фемтолитр) и `1`.
 
-Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования кодируют `ServiceRequest.code` внутри `concept`, используют `reason` из R5, перечисляют реальные коды видов оплаты и все четыре приоритета, показывают услугу визуализации в кодах TXMK, переводят открытые Task в `cancelled` при отзыве направления, ссылаются на страницу [Заказы](https://dhp.uz/fhir/integrations/ru/orders.html) в Integrations IG и больше не показывают поиски, которые платформа не поддерживает.
+[Карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра, в том числе новую [единицу реестра](CodeSystem-unit-of-measurement-cs.html) `1402` (миллимоль на литр).
 
-[Путь введения](ValueSet-route-code-vs.html) получил узбекские и русские названия для 34 путей SNOMED CT, а [дополнение единиц UCUM](CodeSystem-ucum-units-supp-cs.html) - для 35 единиц. [Карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра, в том числе новую [единицу реестра](CodeSystem-unit-of-measurement-cs.html) `1402` (миллимоль на литр). [Тип родства](ValueSet-relationship-type-vs.html) дополнен кодом `FAMMEMB` («Член семьи»). `doseQuantity` в [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) принимает [единицы лекарственных средств](ValueSet-medication-total-volume-units-vs.html), например штуку. Этот набор значений, ранее «Единицы общего объёма лекарственного средства», даёт в своём [дополнении](CodeSystem-medication-total-volume-ucum-units-cs.html) узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}`.
+[Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) теперь ссылается на новый пример Condition как на диагноз, с `diagnosis.use` = `final` (Final).
+
+Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования используют элементы R5 `concept` и `reason`, перечисляют актуальные коды видов оплаты и все четыре приоритета и отменяют открытые Task при отзыве направления.
+
+[Путь введения](ValueSet-route-code-vs.html) получил узбекские и русские названия для 34 путей SNOMED CT.
+
+[Тип родства](ValueSet-relationship-type-vs.html) дополнен кодом `FAMMEMB` («Член семьи»).
 
 [Типы мест](CodeSystem-location-types-cs.html) дополнены 11 отделениями: заготовки крови, переработки крови и экспедицией хранения компонентов крови в службе крови, а также кардиологическим, ожоговым, нейрохирургическим, онкогематологическим, кардиореанимационным, нейрореанимационным, паллиативным отделениями и отделением патологии новорождённых.
 
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
-[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены общим кодом финансирования по УП-17 `covtp-0001-00015` («Государственное медицинское страхование по Указу № УП-17») для DMED `insurance_17_decree`, который не определяет конкретный фонд. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
-
-#### Несовместимые изменения
-
-В [UZ Core Flag](StructureDefinition-uz-core-flag.html) расширение [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) отмечено как Must Support. Система, снимающая отвод донора крови, передаёт в нём обоснование врача, а система, получающая Flag, должна сохранять его и показывать вместе с отметкой.
+[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены кодом `covtp-0001-00015` («Государственное медицинское страхование по Указу № УП-17») - общим кодом для значения DMED `insurance_17_decree`, когда конкретный фонд не указан. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
 
 #### Документация
 
