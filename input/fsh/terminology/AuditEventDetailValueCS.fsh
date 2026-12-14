@@ -26,7 +26,7 @@ Description: "Coded values of AuditEvent entity details in Uzbekistan (authentic
   * ^designation[=].value = "Client Certificate"
 
 * #mfa "Ko'p faktorli autentifikatsiya"
-  * ^definition = "Authentication using multiple factors"
+  * ^definition = "An additional authentication factor verified on top of a primary method such as a password, recorded as a second auth-method detail next to the primary one"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Многофакторная аутентификация"
   * ^designation[+].language = #en
