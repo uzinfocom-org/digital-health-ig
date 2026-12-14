@@ -2,9 +2,17 @@
 
 #### Qo'shildi
 
+[AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html), [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) va [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) qo'shildi (`AuditEvent.entity.detail` uchun autentifikatsiya usuli va xatosi sababi qiymatlari).
+
+[AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html) ga DICOM 110152, 110153, [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html) ga 110137, [AuditEventTypeVS](ValueSet-audit-event-type-vs.html) ga 110113, [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html) ga v3-ActReason PATADMIN, [ObjectRoleVS](ValueSet-object-role-vs.html) ga object-role 11, 13 qo'shildi.
+
 [Buyum xavf sinfi](CodeSystem-device-risk-class-cs.html), [buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari Farmatsevtika qo'mitasi tibbiy buyumlar reyestridagi xavf sinflari, 403 mahsulot turi va 48 xususiyat turini o'zbekcha, ruscha va inglizcha nomlari bilan o'z ichiga oladi. [Ishlab chiqaruvchi mamlakati](SearchParameter-uz-core-device-manufacturer-country.html) qidiruv parametri buyumlarni ishlab chiqaruvchining ISO 3166 mamlakati bo'yicha topadi.
 
 [Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) bemor dispanser kuzatuvida bo'lgan davrda tibbiy axborot tizimi yuritadigan yozuvni aniqlaydi, shunda hisobdan chiqarish va uning tuzatishlari o'sha EpisodeOfCare'ni yangilaydi. U [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilgan.
+
+[DMED fizioterapiya xizmatlari kodlari](CodeSystem-dmed-physiotherapy-service-cs.html) va [DHP kodlari](CodeSystem-dhp-physiotherapy-service-cs.html) mos ravishda 560 va 97 ta kodni o'z ichiga oladi. [Fizioterapiya xizmatlari moslik xaritasi](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) 553 ta DMED kodini, agar xizmat SNOMED CT yoki [fizioterapiya muolajalari kodlari](CodeSystem-physiotherapy-procedure-cs.html) tarkibida bo'lsa, ular bilan, aks holda DHP kodlari bilan bog'laydi, DHP kodlari esa endi [muolaja kodlari](ValueSet-procedure-code-vs.html) va [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tarkibida mavjud. Faqat tana sohasi, dori, apparat yoki seanslar soni bilan farq qiladigan DMED xizmati `source-is-narrower-than-target` sifatida bog'langan, bir nechta DMED yozuvining xizmat nomi bir xil bo'lsa va ularning ekvivalentligi tasdiqlanmagan bo'lsa, xarita `related-to` munosabatidan foydalanadi.
+
+[Ish jarayonlari](workflows.html) uchta ssenariy bilan to'ldirildi. [Bemorni ro'yxatga olish va biriktirish](workflow-patient-registration.html): bemorni `Patient/$populate` orqali PINFL bo'yicha topish yoki yaratish, `Organization/$practitioners` va `Practitioner/$specializations` orqali shifokorni tanlash, `Patient/$attach`, `$relate` va `$detach` orqali biriktirish, ota-ona va bolani bog'lash va biriktirishdan chiqarish. [Ta'minot va zaxiralar](workflow-supplies.html): SupplyRequest orqali, jumladan guruhlangan so'rovlar bilan, ta'minot buyumlarini so'rash, SupplyDelivery ni qayd etish, zaxiralarni InventoryItem da hisobga olish va InventoryReport da sanash. [Aholini skriningdan o'tkazish](workflow-screening.html): PlanDefinition dagi dasturdan `$screening-evaluate` baholash operatsiyasi orqali `intent = plan` bo'lgan ServiceRequest ko'rinishidagi bemor rejasigacha, unga bog'langan so'rovnomalar va natijalar hamda ijobiy topilmada keyingi tekshiruv tayinlanishi. Umumiy sahifa DHP Integrations IG dagi Qon xizmati, Mehnatga layoqatsizlik varaqasi, Buyurtmalar va skrining jarayonlariga ham havola beradi.
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
@@ -16,17 +24,23 @@
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) uchun chetlatishni kim va qachon bekor qilganini qayd etuvchi [Flag yozuvini o'zgartirish misoli](Provenance-example-flag-amendment-provenance.html) qo'shildi.
 
-[Ish jarayonlari](workflows.html) uchta ssenariy bilan to'ldirildi. [Bemorni ro'yxatga olish va biriktirish](workflow-patient-registration.html): bemorni `Patient/$populate` orqali PINFL bo'yicha topish yoki yaratish, `Organization/$practitioners` va `Practitioner/$specializations` orqali shifokorni tanlash, `Patient/$attach`, `$relate` va `$detach` orqali biriktirish, ota-ona va bolani bog'lash va biriktirishdan chiqarish. [Ta'minot va zaxiralar](workflow-supplies.html): SupplyRequest orqali, jumladan guruhlangan so'rovlar bilan, ta'minot buyumlarini so'rash, SupplyDelivery ni qayd etish, zaxiralarni InventoryItem da hisobga olish va InventoryReport da sanash. [Aholini skriningdan o'tkazish](workflow-screening.html): PlanDefinition dagi dasturdan `$screening-evaluate` baholash operatsiyasi orqali `intent = plan` bo'lgan ServiceRequest ko'rinishidagi bemor rejasigacha, unga bog'langan so'rovnomalar va natijalar hamda ijobiy topilmada keyingi tekshiruv tayinlanishi. Umumiy sahifa DHP Integrations IG dagi Qon xizmati, Mehnatga layoqatsizlik varaqasi, Buyurtmalar va skrining jarayonlariga ham havola beradi.
-
 #### O'zgartirildi
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
+
+[Guruh ko'rinishi](ValueSet-group-kind-vs.html) xavf guruhi va uning to'rtta kichik guruhi bilan to'ldirildi: ekologik, kasbiy, mahsulotlar bilan bog'liq va yuqumli xavf.
+
+[Joy turlari](CodeSystem-location-types-cs.html) qon xizmati va shifoxona bo'limlari uchun o'zbekcha, ruscha va inglizcha nomli kodlar bilan to'ldirildi.
+
+[Laboratoriya manba tizimlari birliklari](CodeSystem-lab-units-cs.html) `fl` va `1` bilan toʻldirildi. [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) `fl` ni `related-to` munosabati bilan UCUM `fL` (femtolitr) kodiga, `1` ni esa `equivalent` munosabati bilan UCUM `1` kodiga bogʻlaydi.
 
 [Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
 
 [Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) `entity.detail.type` ni [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) dan, kodlangan `entity.detail` qiymatlarini esa [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) dan, `entity.detail.type` ga qarab autentifikatsiya usuli yoki xatosi sababi to'plamidan olishni talab qiladi; [muvaffaqiyatsiz kirish misoli](AuditEvent-example-auditevent-login-failure.html) qo'shildi.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
 

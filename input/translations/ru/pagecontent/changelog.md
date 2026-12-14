@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+В [AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html) добавлены DICOM 110152, 110153, в [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html) — 110137, в [AuditEventTypeVS](ValueSet-audit-event-type-vs.html) — 110113, в [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html) — v3-ActReason PATADMIN, в [ObjectRoleVS](ValueSet-object-role-vs.html) — object-role 11, 13.
+
 Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
@@ -9,6 +11,10 @@
 Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [терапевта](Practitioner-example-internist.html) и [его роли](PractitionerRole-example-internist-role.html).
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
+
+Добавлены [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) с [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) и [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) (значения метода и причины сбоя аутентификации для `AuditEvent.entity.detail`).
+
+[Коды физиотерапевтических услуг DMED](CodeSystem-dmed-physiotherapy-service-cs.html) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) содержат 560 и 97 кодов соответственно. [Карта соответствия физиотерапевтических услуг](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED со SNOMED CT или с [кодами физиотерапевтических процедур](CodeSystem-physiotherapy-procedure-cs.html), если там уже есть такая услуга, а в остальных случаях - с кодами DHP, которые теперь доступны в [кодах процедур](ValueSet-procedure-code-vs.html) и [процедурах и исследованиях ServiceRequest](ValueSet-service-request-code-vs.html). Услуга DMED, которая отличается только областью тела, препаратом, аппаратом или числом сеансов, сопоставлена как `source-is-narrower-than-target`, а если несколько записей DMED имеют одно название услуги и их эквивалентность не подтверждена, карта использует `related-to`.
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
@@ -22,6 +28,8 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) требует `entity.detail.type` из [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) и кодированные значения `entity.detail` из [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), а в зависимости от `entity.detail.type` - из набора методов или причин сбоя аутентификации; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).
+
 [UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
@@ -30,9 +38,15 @@
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
+[Вид группы](ValueSet-group-kind-vs.html) дополнен группой риска с четырьмя подгруппами: экологического, профессионального, связанного с продукцией и инфекционного риска.
+
+[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`. В [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) коду `fl` сопоставлен код UCUM `fL` (фемтолитр) с отношением `related-to`, коду `1` - код UCUM `1` с отношением `equivalent`.
+
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
 [Путь введения](ValueSet-route-code-vs.html): узбекские и русские названия для 34 путей SNOMED CT, [единицы UCUM](CodeSystem-ucum-units-supp-cs.html) - для 35 единиц, [карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра. [Тип родства](ValueSet-relationship-type-vs.html) дополнен `FAMMEMB` «член семьи». `doseQuantity` в [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) принимает [единицы лекарственных средств](ValueSet-medication-total-volume-units-vs.html), например штуку. Этот набор значений, ранее «Единицы общего объёма лекарственного средства», даёт в своём [дополнении](CodeSystem-medication-total-volume-ucum-units-cs.html) узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}`.
+
+[Типы мест](CodeSystem-location-types-cs.html) дополнены кодами отделений службы крови и стационаров с узбекскими, русскими и английскими названиями.
 
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
