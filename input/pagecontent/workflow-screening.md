@@ -72,8 +72,6 @@ POST [base]/Patient/$screening-evaluate
 
 `program` is a literal reference to an active screening PlanDefinition, sent once; on the type, `patient` is repeated 1 to 20 times. A PlanDefinition that is not an active screening program gives `404`, and a program outside its `effectivePeriod` gives `409` with `business-rule`. Unknown parameters give `400`.
 
-> The shape of a successful result is still to be documented. Until then, read the patient's open plans directly (step 3).
-
 ### 3. The patient's screening plan
 
 For each patient and program there is one open plan: a ServiceRequest with `intent = plan`, `category` SNOMED CT `310422005` (Prevention/screening invitation), and the program `identifier`. A national invitation is a plan that DHP creates with `status = draft` and `instantiatesCanonical` set to the exact `PlanDefinition.url|version`. When no invitation exists, the MIS creates its own `active` plan without `instantiatesCanonical`.

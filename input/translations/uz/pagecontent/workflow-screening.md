@@ -72,8 +72,6 @@ POST [base]/Patient/$screening-evaluate
 
 `program` - faol skrining dasturiga (PlanDefinition) literal reference, bir marta yuboriladi; tur darajasida chaqirilganda `patient` 1 dan 20 martagacha takrorlanadi. PlanDefinition faol skrining dasturi bo'lmasa, server `404` qaytaradi, dastur o'z `effectivePeriod` oralig'idan tashqarida bo'lsa - `business-rule` bilan `409`. Noma'lum parametrlar `400` qaytaradi.
 
-> Muvaffaqiyatli natija tuzilmasi keyinroq tavsiflanadi. Ungacha bemorning ochiq rejalarini to'g'ridan-to'g'ri o'qing (3-qadam).
-
 ### 3. Bemorning skrining rejasi
 
 Har bir bemor va har bir dastur uchun bitta ochiq reja mavjud: `intent = plan`, `category` SNOMED CT `310422005` (Profilaktika/skrining taklifi) va dastur `identifier` elementiga ega ServiceRequest. Milliy taklif - DHP tomonidan `status = draft` bilan va `instantiatesCanonical` elementida aniq `PlanDefinition.url|version` qiymati bilan yaratiladigan reja. Taklif bo'lmasa, TAT `instantiatesCanonical`siz, `active` holatidagi o'z rejasini yaratadi.
