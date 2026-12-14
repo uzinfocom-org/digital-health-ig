@@ -34,16 +34,49 @@ Description: "Uzbekistan Core AuditEvent profile, used to track user and applica
 * agent
   * type and role and who and authorization MS
   * type from AuditParticipationRoleTypeVS (required)
-  * role from SecurityRoleTypeVS (required)
-  * authorization from AuditPurposeOfUseVS (required)
-  * who only Reference (UZCorePractitionerRole or UZCorePractitioner or UZCorePatient or UZCoreRelatedPerson) 
+  * role from SecurityRoleTypeVS (preferred)
+  * role ^slicing.discriminator.type = #value
+  * role ^slicing.discriminator.path = "$this"
+  * role ^slicing.rules = #open
+  * role ^slicing.description = "Agent roles from the national value set; codes from other systems are allowed alongside them"
+  * role ^slicing.ordered = false
+  * role contains dhpRole 0..* MS
+  * role[dhpRole] from SecurityRoleTypeVS (required)
+  * role[dhpRole] ^short = "Agent role from the national value set"
+  * authorization from AuditPurposeOfUseVS (preferred)
+  * authorization ^slicing.discriminator.type = #value
+  * authorization ^slicing.discriminator.path = "$this"
+  * authorization ^slicing.rules = #open
+  * authorization ^slicing.description = "Purposes of use from the national value set; codes from other systems are allowed alongside them"
+  * authorization ^slicing.ordered = false
+  * authorization contains dhpAuthorization 0..* MS
+  * authorization[dhpAuthorization] from AuditPurposeOfUseVS (required)
+  * authorization[dhpAuthorization] ^short = "Purpose of use from the national value set"
+  * who only Reference (UZCorePractitionerRole or UZCorePractitioner or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or UZCoreOrganization)
 
 * entity
   * role and what and securityLabel and query MS
   * role from ObjectRoleVS (required)
-  * securityLabel from SecurityLabelVS (required)
+  * securityLabel from SecurityLabelVS (preferred)
+  * securityLabel ^slicing.discriminator.type = #value
+  * securityLabel ^slicing.discriminator.path = "$this"
+  * securityLabel ^slicing.rules = #open
+  * securityLabel ^slicing.description = "Security labels from the national value set; codes from other systems are allowed alongside them"
+  * securityLabel ^slicing.ordered = false
+  * securityLabel contains dhpSecurityLabel 0..* MS
+  * securityLabel[dhpSecurityLabel] from SecurityLabelVS (required)
+  * securityLabel[dhpSecurityLabel] ^short = "Security label from the national value set"
   * detail MS
-  * detail.type from AuditEventDetailTypeVS (example)
+  * detail.type from AuditEventDetailTypeVS (required)
+  * detail.valueCodeableConcept from AuditEventDetailValueVS (required)
+    * ^binding.additional[+].purpose = #required
+    * ^binding.additional[=].valueSet = Canonical(AuditEventAuthMethodVS)
+    * ^binding.additional[=].usage.code = $uz-core-auditevent#AuditEvent.entity.detail.type
+    * ^binding.additional[=].usage.valueCodeableConcept = AuditEventDetailTypeCS#auth-method "Authentication Method"
+    * ^binding.additional[+].purpose = #required
+    * ^binding.additional[=].valueSet = Canonical(AuditEventAuthFailureReasonVS)
+    * ^binding.additional[=].usage.code = $uz-core-auditevent#AuditEvent.entity.detail.type
+    * ^binding.additional[=].usage.valueCodeableConcept = AuditEventDetailTypeCS#auth-failure-reason "Authentication Failure Reason"
 
 Instance: example-auditevent-login
 InstanceOf: UZCoreAuditEvent
@@ -63,6 +96,40 @@ Usage: #example
   * role = $sample-security-structural-codes#regulated-health-professionals
   * authorization = $v3-ActReason#TREAT
   * who = Reference(example-practitionerrole)
+
+* source
+  * observer.display = "Uzbekistan Digital Health Platform"
+  * type = $security-source-type#4 "Application Server"
+
+Instance: example-auditevent-login-failure
+InstanceOf: UZCoreAuditEvent
+Title: "Example UZ Core AuditEvent - Failed Login"
+Description: "Example of an audit event where a user's login fails because of invalid credentials"
+Usage: #example
+* language = #uz
+* action = $audit-event-action#E "Execute"
+* category = $dicom-dcm#110114 "User Authentication"
+* code = $dicom-dcm#110122 "Login"
+* outcome.code = $issue-severity#error
+
+* occurredDateTime = "2023-11-09T15:21:12.481Z"
+* recorded = "2023-11-09T15:21:12.481Z"
+
+* agent
+  * type = $extra-security-role-type#humanuser
+  * role = $sample-security-structural-codes#regulated-health-professionals
+  * authorization = $v3-ActReason#TREAT
+  * who = Reference(example-practitionerrole)
+
+* entity
+  * what = Reference(example-practitioner)
+  * role = $object-role#11 "Security User Entity"
+  * detail[0]
+    * type = AuditEventDetailTypeCS#auth-method "Autentifikatsiya usuli"
+    * valueCodeableConcept = AuditEventDetailValueCS#username-password "Login va parol"
+  * detail[+]
+    * type = AuditEventDetailTypeCS#auth-failure-reason "Autentifikatsiya xatosi sababi"
+    * valueCodeableConcept = AuditEventDetailValueCS#invalid-credentials "Noto'g'ri hisob ma'lumotlari"
 
 * source
   * observer.display = "Uzbekistan Digital Health Platform"

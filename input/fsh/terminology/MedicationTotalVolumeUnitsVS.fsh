@@ -1,7 +1,7 @@
 ValueSet: MedicationTotalVolumeUnitsVS
 Id: medication-total-volume-units-vs
-Title: "Units of measure for total medication volume (a subset of UCUM)"
-Description: "UCUM units used in Uzbekistan for total volume / mass / quantity."
+Title: "Medication unit"
+Description: "Medication units, such as for total volume, strength, dose and dispensed quantity"
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/medication-total-volume-units-vs"
 * ^experimental = true
 * ^language = #uz

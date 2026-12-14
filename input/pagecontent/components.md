@@ -1,9 +1,41 @@
 See how these components relate to each other in the [cross-component resource architecture](#cross-component-resource-architecture) diagram at the end of this page.
 
 ### Ambulance
-\< add one paragraph description of the service here \>
+
+The Ambulance component integrates, standardizes, stores, and exchanges data on cases of emergency medical care within the Digital Health Platform. It receives case data from the state medical information system "Ambulance" (EMS MIS) through an API, transforms it into FHIR resources, links it to the patient, the healthcare professional, and the healthcare organization, and passes it on to other DHP components and external systems.
+
+The component provides:
+
+- a single record of each emergency medical care case that the rest of the case data links to, including whether the patient was transported, the receiving organization, and the arrival time (Encounter);
+- identification of the patient by PINFL or demographic data, and linkage to the patient's health record (Patient);
+- identification of the healthcare professional, the organizations providing and receiving care, and the place of the call (Practitioner, PractitionerRole, Organization, Location);
+- recording of the patient's condition, such as temperature, pulse, oxygen saturation, and blood pressure (Observation);
+- preliminary diagnoses coded in ICD (Condition);
+- the procedures and interventions performed, and the examinations and procedures ordered (Procedure, ServiceRequest);
+- the medications ordered and actually administered, which are also passed to the Prescription component (MedicationRequest, MedicationAdministration);
+- auditing of access to case data (AuditEvent);
+- data for operational and national analytics on emergency medical care.
+
+Call intake, dispatching, crew assignment, and the management of transport stay in the EMS MIS, which the component does not replace: DHP only receives the outcome of a transport. Accounting for ambulance services and the eligibility for them follow the general rules of the Reimbursement component.
 
 ### Appointment and Scheduling
+
+The Appointment and Scheduling component provides standardized exchange of healthcare organization schedules, the time slots available for booking, and patient appointments between healthcare organizations, their medical information systems (MIS), the Digital Health Platform, and other authorized participants. A schedule belongs to the healthcare organization and its MIS: DHP does not create working schedules or manage the internal patient queue, and any change in the availability of a slot is confirmed by the MIS that manages the schedule.
+
+The component provides:
+
+- receipt of healthcare organization schedules from their MIS, and their deactivation when they are no longer used (Schedule);
+- receipt of the time slots available for advance booking, including overbooked slots (Slot);
+- creation, viewing, rescheduling, and cancellation of patient appointments, and changes to their status, within the established authority and business rules (Appointment);
+- linking of an appointment to the healthcare organization, healthcare service, practitioner, location, and other participants (PractitionerRole, HealthcareService, Location);
+- patient self-booking through the patient portal;
+- linking of an appointment to the referral it is booked for, where creating or cancelling the appointment does not fulfil or cancel the referral (ServiceRequest);
+- use of the appointment when the actual visit is registered, after which the appointment is marked as fulfilled or as a no-show (Encounter);
+- auditing of changes to schedules and appointments (AuditEvent);
+- operational and analytical reporting on slot use, cancellations, rescheduling, and no-shows.
+
+An appointment plans a healthcare service rather than guaranteeing that it starts at the booked time, so walk-in queues and combined models are supported too. Where a patient needs transport to the visit, the provider's MIS issues a transport referral, a ServiceRequest of the transport category, and the appointment refers to it; booking or rescheduling an appointment does not create one. This guide does not profile Appointment, Schedule, and Slot yet.
+
 ### Blood Management
 
 The Blood Management component is created for standardized management of blood and blood components within the Digital Health Platform. It addresses inconsistent stock data, the difficulty of managing requests and distribution between facilities, and the limited ability to trace how a unit of blood was used.
@@ -105,8 +137,6 @@ The component provides:
 - standardized assessment forms and their completed results, used to assess risk factors, quality of life, and adherence to treatment (Questionnaire, QuestionnaireResponse);
 - patient access to visit results, procedures performed, and recommendations through the patient portal;
 - monitoring of patronage activity and reporting by healthcare organization and region.
-
-The purposes a patronage visit is made for - post-vaccination and postpartum patronage, patronage of women of reproductive age, preventive examination, chronic disease follow-up, and home inpatient care - are published in this guide as [screening and home visit codes](CodeSystem-screening-code-cs.html), used on `code` in [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html).
 
 Scheduling of nursing visits is handled by the Appointment and Scheduling component.
 
@@ -224,7 +254,7 @@ The [Immunization](workflow-immunization.html) workflow shows how the national s
 
 ### Cross-component resource architecture
 
-In practice, several of the components described above exchange the same underlying FHIR resources. This diagram drops to the resource level: which resources each component owns, and which of those resources connect to another component. Plain lines show two components integrating broadly, or several resource connections merged into one while both components are closed; arrows show a specific resource flowing from one component into another. Drag to pan, scroll to zoom, and hover or tab to a resource, component, or legend item to see its connections. A ★ marks a resource the component itself is responsible for; the others it shares with the component that is.
+In practice, several of the components described above exchange the same underlying FHIR resources. This diagram drops to the resource level: which resources each component owns, and which of those resources connect to another component. Plain lines show two components integrating broadly, or several resource connections merged into one while both components are closed; arrows show a specific resource flowing from one component into another. Drag to pan, scroll to zoom, and hover or tab to a resource, component, or legend item to see its connections. The buttons in the top right corner open or close every component at once and fit the diagram back into view. A ★ marks a resource the component itself is responsible for; the others it shares with the component that is.
 
 <br clear="all"/>
 
@@ -268,6 +298,19 @@ In practice, several of the components described above exchange the same underly
   }
   .arch-canvas.dragging { cursor: grabbing; }
   .arch-canvas svg { display: block; }
+  .arch-toolbar {
+    position: absolute; top: 10px; right: 10px; z-index: 1;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+    background: var(--paper); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  .arch-toolbar button {
+    width: 32px; height: 32px; padding: 0; border: 0; border-bottom: 1px solid var(--line);
+    background: var(--paper); color: var(--blueprint); font-size: 16px; line-height: 1; cursor: pointer;
+  }
+  .arch-toolbar button:last-child { border-bottom: 0; }
+  .arch-toolbar button:hover { background: var(--blueprint-soft); }
+  .arch-toolbar button:focus-visible { outline: 2px solid var(--blueprint); outline-offset: -2px; }
 
   .arch-info {
     flex: 0 0 240px;

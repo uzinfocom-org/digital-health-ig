@@ -1,7 +1,7 @@
 ValueSet: AuditParticipationRoleTypeVS
 Id: audit-participation-role-type-vs
-Title: "Audit event role type"
-Description: "Defines how the participant participated in Uzbek and Russian"
+Title: "AuditEvent role type"
+Description: "AuditEvent role types"
 * ^experimental = true
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/audit-participation-role-type-vs"
 * ^language = #uz
@@ -12,3 +12,5 @@ Description: "Defines how the participant participated in Uzbek and Russian"
 
 * include $extra-security-role-type#humanuser
 * include $dicom-dcm#110150
+* include $dicom-dcm#110152
+* include $dicom-dcm#110153

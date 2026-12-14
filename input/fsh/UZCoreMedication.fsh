@@ -6,8 +6,9 @@ Description: "Uzbekistan Core Medication profile, used for representing medicati
 * ^experimental = true
 * ^status = #active
 * ^date = "2025-09-25"
+* obeys uzcore-med-1
 
-* identifier 1..* MS
+* identifier MS
 * identifier.use from IdentifierUseVS (required)
 * identifier.type from IdentifierTypeVS (required)
 * identifier ^slicing.discriminator.type = #value
@@ -22,7 +23,7 @@ Description: "Uzbekistan Core Medication profile, used for representing medicati
     registrationCertificateID 0..1 MS
 
 * identifier[uzpharmBoxGroupID]
-  * ^short = "Box-level aggregation identifier used to group serialized pharmaceutical packs into a shipping/carton unit within Uzbekistan's national track-and-trace program"
+  * ^short = "Pharmaceutical Committee registry identifier of the registered product (trade name, dosage form, strength and pack)"
   * system 0..1 MS
   * system = $uzpharmBoxGroupID
   * use = #official
@@ -101,7 +102,7 @@ Usage: #example
   * use = #official
   * value = "UZ/MED/2024/00123"
 * code = inn-medication-name-cs#005325 "paracetamol"
-* status = $medication-status#active "Faol"
+* status = $medication-status#active
 * doseForm = medication-doseform-cs#TAB101 "tablets"
 * totalVolume
   * value = 500
@@ -111,6 +112,25 @@ Usage: #example
 * batch
   * lotNumber = "LOT20241201"
   * expirationDate = "2027-12-01"
+
+Instance: example-medication-diazepam
+InstanceOf: UZCoreMedication
+Title: "Example UZ Core Medication - Diazepam"
+Description: "Example instance of diazepam tablets registered in Uzbekistan, a psychotropic medicinal product"
+Usage: #example
+* language = #en
+* identifier[registrationCertificateID]
+  * system = $registrationCertificateID
+  * use = #official
+  * value = "UZ/MED/2024/00456"
+* code = inn-medication-name-cs#002142 "diazepam"
+* status = $medication-status#active
+* doseForm = medication-doseform-cs#TAB101 "tablets"
+* totalVolume
+  * value = 5
+  * unit = "mg"
+  * system = $ucum
+  * code = #mg
 
 Instance: example-neomycin-atc-medication
 InstanceOf: UZCoreMedication
@@ -153,7 +173,7 @@ Usage: #example
   * use = #official
   * value = "BOX-GRP-245"
 * code = $medical-product-classification#A06AH03 "naloxegol"
-* status = $medication-status#active "Faol"
+* status = $medication-status#active
 * doseForm = medication-doseform-cs#TAB101 "tablets"
 * totalVolume
   * value = 25
@@ -164,3 +184,31 @@ Usage: #example
   * lotNumber = "LOT20261215"
   * expirationDate = "2028-12-28"
 
+Instance: example-inn-medication
+InstanceOf: UZCoreMedication
+Title: "Example UZ Core Medication - Amoxicillin prescribed by INN"
+Description: "Example of a medicine prescribed by its international non-proprietary name (INN): it has no registry product yet, so it carries no identifier"
+Usage: #example
+* language = #en
+* code = inn-medication-name-cs#000439 "amoxicillin"
+* status = #active
+* doseForm = medication-doseform-cs#TAB101 "tablets"
+* ingredient
+  * item.concept = inn-medication-name-cs#000439 "amoxicillin"
+  * isActive = true
+  * strengthRatio
+    * numerator
+      * value = 500
+      * unit = "mg"
+      * system = $ucum
+      * code = #mg
+    * denominator
+      * value = 1
+      * unit = "piece"
+      * system = $medication-total-volume-local-units
+      * code = #piece
+
+Invariant: uzcore-med-1
+Description: "A Medication SHALL have an identifier with a system and a value, or a code. A product from the national registry carries its registry identifiers; a medicine prescribed by its international non-proprietary name (INN) carries only the INN or ATC code."
+Expression: "identifier.where(system.exists() and value.exists()).exists() or code.exists()"
+Severity: #error

@@ -2,29 +2,432 @@
 
 #### Qo'shildi
 
-[Onkologiya uchun kasalliklarning xalqaro tasnifi, 3-nashr, 2-qayta ko'rib chiqish (ICD-O-3.2)](CodeSystem-icd-o-3.html) to'liq holda qo'shildi - o'zbek va rus tilidagi belgilashlar bilan 330 ta topografiya va 1143 ta morfologiya kodi - uning HL7 Terminology kanonik URL manzili `http://terminology.hl7.org/CodeSystem/icd-o-3` ostida, shuningdek [topografiya](ValueSet-icd-o-3-topography-vs.html) va [morfologiya](ValueSet-icd-o-3-morphology-vs.html) kodlarini tanlovchi qiymatlar to'plamlari.
+[AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html), [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) va [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) qo'shildi (`AuditEvent.entity.detail` uchun autentifikatsiya usuli va xatosi sababi qiymatlari).
+
+[AuditParticipationRoleTypeVS](ValueSet-audit-participation-role-type-vs.html) ga DICOM 110152, 110153, [AuditEventSubTypeVS](ValueSet-audit-event-subtype-vs.html) ga 110137, [AuditEventTypeVS](ValueSet-audit-event-type-vs.html) ga 110113, [AuditPurposeOfUseVS](ValueSet-audit-purpose-of-use-vs.html) ga v3-ActReason PATADMIN, [ObjectRoleVS](ValueSet-object-role-vs.html) ga object-role 11, 13 qo'shildi.
+
+[Buyum xavf sinfi](CodeSystem-device-risk-class-cs.html), [buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari Farmatsevtika qo'mitasi tibbiy buyumlar reyestridagi xavf sinflari, 403 mahsulot turi va 48 xususiyat turini o'zbekcha, ruscha va inglizcha nomlari bilan o'z ichiga oladi. [Ishlab chiqaruvchi mamlakati](SearchParameter-uz-core-device-manufacturer-country.html) qidiruv parametri buyumlarni ishlab chiqaruvchining ISO 3166 mamlakati bo'yicha topadi.
+
+[Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) bemor dispanser kuzatuvida bo'lgan davrda tibbiy axborot tizimi yuritadigan yozuvni aniqlaydi, shunda hisobdan chiqarish va uning tuzatishlari o'sha EpisodeOfCare'ni yangilaydi. U [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilgan.
+
+[DMED fizioterapiya xizmatlari kodlari](CodeSystem-dmed-physiotherapy-service-cs.html) va [DHP kodlari](CodeSystem-dhp-physiotherapy-service-cs.html) mos ravishda 560 va 97 ta kodni o'z ichiga oladi. [Fizioterapiya xizmatlari moslik xaritasi](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) 553 ta DMED kodini, agar xizmat SNOMED CT yoki [fizioterapiya muolajalari kodlari](CodeSystem-physiotherapy-procedure-cs.html) tarkibida bo'lsa, ular bilan, aks holda DHP kodlari bilan bog'laydi, DHP kodlari esa endi [muolaja kodlari](ValueSet-procedure-code-vs.html) va [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tarkibida mavjud. Faqat tana sohasi, dori, apparat yoki seanslar soni bilan farq qiladigan DMED xizmati `source-is-narrower-than-target` sifatida bog'langan, bir nechta DMED yozuvining xizmat nomi bir xil bo'lsa va ularning ekvivalentligi tasdiqlanmagan bo'lsa, xarita `related-to` munosabatidan foydalanadi.
+
+[Ish jarayonlari](workflows.html) uchta ssenariy bilan to'ldirildi. [Bemorni ro'yxatga olish va biriktirish](workflow-patient-registration.html): bemorni `Patient/$populate` orqali PINFL bo'yicha topish yoki yaratish, `Organization/$practitioners` va `Practitioner/$specializations` orqali shifokorni tanlash, `Patient/$attach`, `$relate` va `$detach` orqali biriktirish, ota-ona va bolani bog'lash va biriktirishdan chiqarish. [Ta'minot va zaxiralar](workflow-supplies.html): SupplyRequest orqali, jumladan guruhlangan so'rovlar bilan, ta'minot buyumlarini so'rash, SupplyDelivery ni qayd etish, zaxiralarni InventoryItem da hisobga olish va InventoryReport da sanash. [Aholini skriningdan o'tkazish](workflow-screening.html): PlanDefinition dagi dasturdan `$screening-evaluate` baholash operatsiyasi orqali `intent = plan` bo'lgan ServiceRequest ko'rinishidagi bemor rejasigacha, unga bog'langan so'rovnomalar va natijalar hamda ijobiy topilmada keyingi tekshiruv tayinlanishi. Umumiy sahifa DHP Integrations IG dagi Qon xizmati, Mehnatga layoqatsizlik varaqasi, Buyurtmalar va skrining jarayonlariga ham havola beradi.
+
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) uchun qon mahsuloti turi kodlari bilan [eritrotsitar massa](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [yuvilgan](BiologicallyDerivedProduct-example-washed-red-cells.html) va [yuvilgan nurlantirilgan](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) eritrotsitlar namunalari qo'shildi.
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) uchun [qon donorligidan vaqtincha chetlatish bekor qilingani misoli](Flag-example-donation-deferral-lifted-flag.html) qo'shildi.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [terapevt](Practitioner-example-internist.html) va [uning roli](PractitionerRole-example-internist-role.html) misollari qo'shildi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) uchun chetlatishni kim va qachon bekor qilganini qayd etuvchi [Flag yozuvini o'zgartirish misoli](Provenance-example-flag-amendment-provenance.html) qo'shildi.
 
 #### O'zgartirildi
 
-[ICCC-3 kod tizimi](CodeSystem-iccc-3-cs.html) DHP kanonik URL manzili `https://terminology.dhp.uz/fhir/core/CodeSystem/iccc-3-cs` dan `http://terminology.hl7.org/CodeSystem/iccc-3` ga ko'chirildi - bu IARC tasnifi uchun HL7 Terminology kanonik URL manzili (uni HL7 Europe PanCareSurPass qo'llanmasi ishlatadi), chunki tasnif DHP ga emas, IARC ga tegishli. [Qiymatlar to'plami](ValueSet-iccc-3-vs.html) o'z URL manzilini saqlab qoladi.
+[Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
+
+[Guruh ko'rinishi](ValueSet-group-kind-vs.html) xavf guruhi va uning to'rtta kichik guruhi bilan to'ldirildi: ekologik, kasbiy, mahsulotlar bilan bog'liq va yuqumli xavf.
+
+[Joy turlari](CodeSystem-location-types-cs.html) qon xizmati va shifoxona bo'limlari uchun o'zbekcha, ruscha va inglizcha nomli kodlar bilan to'ldirildi.
+
+[Laboratoriya manba tizimlari birliklari](CodeSystem-lab-units-cs.html) `fl` va `1` bilan toʻldirildi. [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) `fl` ni `related-to` munosabati bilan UCUM `fL` (femtolitr) kodiga, `1` ni esa `equivalent` munosabati bilan UCUM `1` kodiga bogʻlaydi.
+
+[Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
+
+[Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) `entity.detail.type` ni [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) dan, kodlangan `entity.detail` qiymatlarini esa [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) dan, `entity.detail.type` ga qarab autentifikatsiya usuli yoki xatosi sababi to'plamidan olishni talab qiladi; [muvaffaqiyatsiz kirish misoli](AuditEvent-example-auditevent-login-failure.html) qo'shildi.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) va [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) bir nechta `identifier` ga ruxsat beradi, shunda ularga asoslangan profillar uni `system` bo'yicha slice larga ajrata oladi.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` dori vositalari reyestridagi [giyohvandlik vositasi va psixotrop modda](CodeSystem-medication-regulatory-schedule-cs.html) kodlarini qabul qiladi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) va UZ Core Flag ga havolani qabul qiladi. [Faoliyat turlari to'plamiga](ValueSet-provenance-activity-types-vs.html) `amend` kodi qo'shildi. Uning o'zbekcha va ruscha nomlari [ISO 21089 qo'shimchasida](CodeSystem-record-lifecycle-event-cs.html) berilgan.
+
+[Yuborish yo'li](ValueSet-route-code-vs.html) 34 ta SNOMED CT yo'li uchun, [UCUM birliklari](CodeSystem-ucum-units-supp-cs.html) 35 ta birlik uchun o'zbekcha va ruscha nomlar bilan to'ldirildi, [o'lchov birliklari xaritasi](ConceptMap-unit-of-measurement-cm.html) reyestrning yana 18 birligini UCUM ga o'tkazadi. [Qarindoshlik turi](ValueSet-relationship-type-vs.html) `FAMMEMB` oila a'zosi bilan to'ldirildi. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` [dori vositalari birliklarini](ValueSet-medication-total-volume-units-vs.html), masalan donani qabul qiladi. Ilgari "Dori vositasi umumiy hajmi birligi" deb nomlangan bu qiymatlar to'plami o'z [qo'shimchasida](CodeSystem-medication-total-volume-ucum-units-cs.html) yana 31 ta UCUM birligi, masalan `mg/{dose}` uchun o'zbekcha va ruscha nomlarni beradi.
+
+[Elektron retsept va dori vositasini berish](workflow-prescription.html), [Elektron yo'llanmaning hayot sikli](workflow-referral.html) va [Laboratoriya tekshiruvini tayinlashdan natijani olishgacha](workflow-lab.html) jarayonlari joriy profillarga moslashtirildi. Elektron retsept jarayoni dori vositasi qanday ko'rsatilishini (DMED retseptlari uchun faqat INN kodli Medication, berilgan mahsulot uchun Farmatsevtika qo'mitasi reyestri identifikatorlari) ko'rsatadi hamda MedicationAdministration, DMED retseptini bekor qilish sababi, Claim va ClaimResponse orqali qoplash va MedicationKnowledge narx modelini qo'shadi. Yo'llanma va laboratoriya sahifalari `ServiceRequest.code` ni `concept` ichida kodlaydi, R5 dagi `reason` dan foydalanadi, haqiqiy to'lov turi kodlari va to'rtala ustuvorlikni sanab o'tadi, TXMK bilan kodlangan tasviriy xizmatni ko'rsatadi, yo'llanma bekor qilinganda ochiq Task larni `cancelled` ga o'tkazadi, Integrations IG dagi [Buyurtmalar](https://dhp.uz/fhir/integrations/uz/orders.html) sahifasiga havola beradi va platforma qo'llab-quvvatlamaydigan qidiruvlarni olib tashlaydi.
 
 #### Buzuvchi o'zgarishlar
 
-UZ Core VaccinationActivityDefinition profili [UZ Core ActivityDefinition](StructureDefinition-uz-core-activitydefinition.html) deb qayta nomlandi va uning kanonik URL manzili `.../uz-core-vaccination-activity-definition` dan `.../uz-core-activitydefinition` ga o‘zgartirildi. Eski kanonik URL manzilidan foydalanayotgan tizimlarda tegishli havolani yangilash kerak.
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) da [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) kengaytmasi Must Support deb belgilandi. Qon donorining chetlatishini bekor qiladigan tizim unda shifokorning asosini yuboradi, Flag qabul qiladigan tizim esa uni saqlashi va belgi bilan birga ko'rsatishi kerak.
 
 #### Hujjatlashtirish
 
-[Komponentlar](components.html) sahifasi endi Qon resurslarini boshqarish, Hamshiralik ishi va Ta'minot komponentlarini ularning Texnik loyihalari asosida tavsiflaydi. [Yo'llanmalar](components.html#yollanmalar) bo'limi yo'llanma tasniflanadigan yettita o'lcham bilan hamda yo'llanmani saqlovchi ServiceRequest va uning davlat sug'urtasi bo'yicha kelishish zanjirini boshqaruvchi Task resurslari o'rtasidagi taqsimot bilan to'ldirildi.
+[So'rovnomalar](forms.html) sahifasi birinchi shakl yuklanib bo'lguncha shakl yoki til tanlanganda endi `../null/...` uchun HTTP 404 xatosini bermaydi.
 
-Ish jarayoni sahifasiga ega bo'lgan har bir komponent endi unga havola beradi, har bir ish jarayoni sahifasi esa o'zi tegishli bo'lgan komponentga qaytadan havola qiladi. Texnik loyihasi hali yozilayotgan Retseptlar bo'limi shu vaqt ichida [Elektron retsept va dori vositasini berish](workflow-prescription.html) jarayoniga ishora qiladi.
+### Versiya 0.14.0
 
-O'sha sahifadagi komponentlararo resurs arxitekturasi diagrammasi endi Qon resurslarini boshqarish va Hamshiralik ishi komponentlarini ham qamrab oladi hamda Yo'llanmalar komponentini bo'sh qoldirmasdan, unga tegishli ikkita profilni ko'rsatadi. Asosiy ma'lumotlarni boshqarish va Vaksinatsiyani boshqarish komponentlari bo'sh o'rin egallab turgan edi, endi esa o'z tarkibini sanaydi: MDM haqiqat manbai bo'lgan bemorlar, tashkilotlar, tibbiyot xodimlari, ularning rollari, tibbiy xizmatlar va joylashuvlar reyestrlari hamda immunizatsiya jarayoni asosidagi Immunization, ImmunizationRecommendation, PlanDefinition, ActivityDefinition, AdverseEvent, Encounter va Observation resurslari. U barcha komponentlar yopiq holda ochiladi: har bir kartada uning resurslari soni ko'rsatiladi, resurslar ro'yxati esa kartani bosganda yoki Enter tugmasi bilan ochiladi; ikkala komponent yopiq bo'lganda, ular orasidagi resurs aloqalari bitta chiziq bilan chiziladi. Barcha resurslarni bir vaqtda chizish ramkaga faqat 40% masshtabda sig'ar edi va resurs nomlarini o'qish qiyin edi - yopiq ko'rinish 80% masshtabda sig'adi. Legendada endi "ushbu qo'llanmada profillangan" o'rniga "ushbu qo'llanmada belgilangan" deb yoziladi, shu ma'noda MSM chop etadigan StructureDefinition, ValueSet, CodeSystem va CapabilityStatement belgilangan deb hisoblanadi: ular profillar emas, balki resurs nusxalari bo'lib, ilgari hali profillanmagan deb ko'rsatilar edi.
+#### Qo'shildi
 
-[Elektron yo'llanmaning hayot sikli](workflow-referral.html) sahifasida endi ServiceRequest va Task profillari nashr etilmagan deb aytilmaydi. O'shandan beri ularning ikkalasi ham [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) va [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) sifatida nashr etildi va ikkalasi ham hali eksperimental deb belgilangan.
+[Dispanser hisobidan chiqarish sabablari](ValueSet-dispensary-deregistration-reason-vs.html) o'lim, yashash joyini o'zgartirish, ozodlikdan mahrum qilish va boshqa sabablar uchun mavjud kodlardan foydalanadi. [Mahalliy yakun kodlari](CodeSystem-encounter-discharge-disposition-home-cs.html) ga faqat ikkita kod qo'shildi: sog'ayish yoki barqaror yaxshilanish (`chr-0129-0002`) va dispanser kuzatuvidan bosh tortish (`chr-0129-0003`), [Encounter yakuni](ValueSet-encounter-discharge-disposition-vs.html) ularni qabul qiladi. [DMED hisobdan chiqarish sabablari](CodeSystem-dmed-dispensary-deregistration-reason-cs.html) kod tizimi DMED yuboradigan yetti qiymatni o'z ichiga oladi, [ConceptMap](ConceptMap-dmed-dispensary-deregistration-reason-to-dhp-cm.html) ularni DHP kodlariga moslaydi va `unspecified` ni moslashtirmaydi, [boshqa ConceptMap](ConceptMap-dispensary-deregistration-reason-to-dhp-sct-cm.html) esa ikkita yangi kodni SNOMED CT ga moslaydi.
 
-[Laboratoriya tekshiruvini tayinlashdan natijani olishgacha](workflow-lab.html) jarayoni 0.8.0 da qayta nomlangan `uz-core-servicerequest-laboratory` ga havola qilar edi. Uning ikkita havolasi va misolidagi `meta.profile` endi [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) ga ishora qiladi.
+[Sog'liqni saqlash dasturi](NamingSystem-uzb-health-program.html) identifikatorlari `https://dhp.uz/fhir/core/sid/prg/uz/program` tizimida resurs qaysi milliy sog'liqni saqlash dasturi - skrining, emlash, dispanser kuzatuvi - doirasida yaratilganini bildiradi. Bu barcha milliy dasturlar uchun bitta tizim bo'lib, qiymati Sog'liqni saqlash vazirligi bergan dastur identifikatoridir, shuning uchun yangi dasturga yangi identifikator tizimi kerak emas. [Identifikatorlar](identifiers.html) sahifasida yangi `prg` nom maydoni tavsiflangan, [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) esa uni o'z ichiga oladi.
 
-[UZ Core RelatedPerson](StructureDefinition-uz-core-relatedperson.html) endi ota-ona farzandiga qanday bog'lanishini ko'rsatadi - shunda tizim ota-onaga bola nomidan ish ko'rishga ruxsat bera oladi. Yangi misol - [example-mother-of-a-child](RelatedPerson-example-mother-of-a-child.html) - onani o'z farzandiga ([example-jasur](Patient-example-jasur.html)) nisbatan `MTH` munosabat kodi bilan qayd etadi, profil sahifasi esa tizim PINFL orqali ota-ona nomidan ish ko'ra oladigan bolalarni qanday topishini, nima uchun bolaning yoshi munosabatdan emas, balki uning `Patient.birthDate` idan o'qilishini va nima uchun munosabatning o'zi kirish huquqini bermasligini tushuntiradi.
+[UZ Core Communication](StructureDefinition-uz-core-communication.html) bemorlar, tibbiyot xodimlari yoki tashkilotlarga yetkaziladigan ma'lumotni, masalan bemorlar Bemor portalida ko'radigan jamoat salomatligi ogohlantirishini qayd etadi: milliy ogohlantirishlar reglamenti bo'yicha hududning I-IV darajasi bilan xavfli hudud aholisiga ogohlantirish yoki menejerning tashkilot xodimlari guruhiga ogohlantirishi. Uning `category` si - HL7 [xabar toifasi](ValueSet-communication-category-vs.html) `alert`, o'zbekcha va ruscha nomlari [supplement](CodeSystem-communication-category-cs.html) da, ogohlantirish darajasi esa o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Alert level](CodeSystem-alert-level-cs.html) kod tizimidan olinadi.
+
+#### O'zgartirildi
+
+[Composition hujjat turlari](CodeSystem-composition-type-cs.html): `emdoc-0010-0106` endi bemorning tibbiy kartasidan ko'chirma - statsionar yoki ambulator, o'zbekcha nomida bo'lgani kabi; ruscha va inglizcha nomlari endi statsionar haqida gapirmaydi. 027-shakl bu kodni ikkala holatda ham ishlatadi, ularni `Encounter.class` (`AMB` yoki `IMP`) farqlaydi.
+
+[DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) yana 29 ta resurs uchun shartli yaratishni (conditional create) e'lon qiladi, jumladan Patient, Encounter, Observation, Condition, ServiceRequest, Task, Medication, Claim, Coverage, Invoice va to'lov resurslari, InventoryItem, SupplyRequest, SupplyDelivery hamda spetsifikatsiya va terminologiya resurslari. Qidiruv parametrlari qo'shildi: InventoryItem da `code`, `identifier`, `status` va `subject`, MedicationRequest da `combo-date`, PlanDefinition da `subject-reference`, SupplyDelivery da `identifier`, `patient`, `receiver`, `status` va `supplier`, SupplyRequest da esa `category`, `date`, `identifier`, `patient`, `requester`, `status`, `subject` va `supplier`. Undagi resurslar tur bo'yicha saralangan, shuning uchun profil sahifalaridan resursning qidiruv parametrlariga havolalar barqaror qoladi.
+
+[Encounter turi](ValueSet-encounter-type-vs.html) butun qon donorligi uchun SNOMED CT `25179006` kodi bilan to'ldirildi, uning o'zbekcha va ruscha nomlari [supplement](CodeSystem-encounter-type-ambulance-sct-cs.html) da.
+
+[EpisodeOfCare turlari](CodeSystem-episode-of-care-type-cs.html) dispanser kuzatuvi uchun alohida `chr-0130-0001` turi, o'zbekcha, ruscha va inglizcha nomlar bilan to'ldirildi. [Misol](EpisodeOfCare-example-dispensary-observation-episode.html) qo'shildi. Mavjud turlar ValueSet to'plami ushbu kodni avtomatik ravishda o'z ichiga oladi.
+
+[Guruh turi](ValueSet-group-kind-vs.html) tashkilot xodimlari guruhi bilan to'ldirildi.
+
+[Hodisa holati](ValueSet-procedure-event-status-vs.html), avval Procedure hodisasi holati, endi UZ Core Procedure va UZ Core Communication da ishlatiladi.
+
+[Inventarizatsiya birliklari](ValueSet-inventory-unit-vs.html) zaxiralar miqdorini hajm bo'yicha ko'rsatish uchun UCUM litri (`L`) bilan to'ldirildi.
+
+[Komponentlararo resurs arxitekturasi](components.html#komponentlararo-resurs-arxitekturasi) diagrammasiga "Retseptlar", "Ta'minot", "Tez tibbiy yordam" hamda "Qabulga yozish va jadvalni boshqarish" komponentlari qo'shildi, yangi UZ Core profillari esa ular ishlatiladigan joyda ko'rsatiladi. Tugmalar barcha komponentlarni birdaniga ochadi yoki yopadi va diagrammani ko'rinishga moslaydi.
+
+Qo'llanma sahifalari [DHP dasturchilar hujjatlari](https://docs.dhp.uz/uz/) uslubida bezatilgan: Onest va JetBrains Mono shriftlari, DHP yashil ranglari va logotipi, yangilangan sarlavha, menyu, jadvallar, eslatmalar va nusxa olish tugmasi bilan kod bloklari. Sarlavhadagi mavzu menyusi yorug', qorong'i yoki tizimdagidek mavzuni tanlaydi.
+
+[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) shifoxonaga yo'llash uchun SNOMED CT `310449005` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-screening-sct-cs.html) berilgan.
+
+[To'lov turi](ValueSet-payment-type-vs.html) davlat tibbiy sug'urtasi (`paytype-0001-0008`) bilan to'ldirildi; nomlari o'zbek, rus va ingliz tillarida berilgan.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) `agent.who` endi [UZ Core Device](StructureDefinition-uz-core-device.html) yoki [UZ Core Organization](StructureDefinition-uz-core-organization.html) ga ham havola qilishi mumkin, inson ishtirokisiz hodisalar uchun, masalan, rejalashtirilgan vazifa yoki tizimning kirishi.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) Farmatsevtika qo'mitasi reyestridagi ro'yxatdan o'tgan modelni, uning [buyum yozuvi identifikatori](NamingSystem-uz-pharm-device-item-id.html) va [buyum identifikatori](NamingSystem-uz-pharm-device-id.html) ni `type` slice'larida, [ro'yxatga olish guvohnomasi raqami](NamingSystem-registration-certificate-id.html) ni esa berilgan va amal qilish muddati tugaydigan sanalari bilan `identifier` slice'ida qabul qiladi. `identifier.use` va `identifier.type` o'zbekcha va ruscha nomli qiymatlar to'plamlariga bog'langan.
+
+[UZ Core DeviceUsage](StructureDefinition-uz-core-deviceusage.html) o'zi bajaradigan [UZ Core DeviceRequest](StructureDefinition-uz-core-devicerequest.html) ga [Asos - buyum so'rovi](StructureDefinition-deviceusage-based-on.html) kengaytmasi orqali havola qiladi, masalan [mis BIV](DeviceUsage-example-deviceusage-iud.html) misolida.
+
+[UZ Core Location](StructureDefinition-uz-core-location.html) endi hududlarni ham qamrab oladi, masalan jamoat salomatligi uchun xavfli hudud deb belgilangan mahalla.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) endi tasvirlash metama'lumotlarining kelib chiqishini qayd etish uchun `target` da ImagingStudy ni, `agent.who` da esa UZ Core Organization va Device ni qabul qiladi. Namuna [mammografiya tekshiruvini](ImagingStudy-example-imaging-study.html) yo'llanma, muolaja va PACS Endpoint bilan bog'laydi; PACS va RIS UZ Core Device namunalari sifatida ko'rsatilgan. Ushbu holat uchun faoliyat va ishtirokchi roli qiymatlar to'plamlariga `CREATE` va `enterer` kodlari qo'shildi, `CREATE` ning o'zbekcha va ruscha nomlari uning [qo'shimchasida](CodeSystem-data-operation-cs.html) berilgan.
+
+#### Buzuvchi o'zgarishlar
+
+[DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) endi DocumentReference ni, Claim va ClaimResponse dagi `group` qidiruv parametrini hamda HealthcareService dagi `program` qidiruv parametrini ro'yxatga kiritmaydi, shuning uchun mijozlar ularga tayana olmaydi.
+
+[Ro'yxatga olish guvohnomasi raqami](NamingSystem-registration-certificate-id.html) va [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) URI'lari `https://uzpharminfo.uz/registrationNumber` va `https://uzpharminfo.uz/boxGroupId` ga o'zgaradi - Farmatsevtika qo'mitasi reyestri yuklagichi allaqachon yuboradiganlari. Eski `registration_number` yoki `box_group_id` URI'li [UZ Core Medication](StructureDefinition-uz-core-medication.html) identifikatori endi o'z slice'iga tushmaydi, identifikator bo'yicha qidiruv yangi URI'lardan foydalanishi kerak.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `agent.onBehalfOf` UZ Core Practitioner, PractitionerRole, Organization yoki Patient ga yoki CareTeam ga havola qilishi kerak. O'z UZ Core profiliga mos kelmaydigan resursga havola endi validatsiyadan o'tmaydi.
+
+#### Hujjatlashtirish
+
+[Bosh sahifa](index.html) endi qo'llanma ishlab chiqilmoqda va production muhitida foydalanishga tayyor emasligini aytmaydi.
+
+[Komponentlar](components.html) sahifasi endi Tez tibbiy yordam hamda Qabulga yozish va jadvalni boshqarish komponentlarini ularning texnik loyihalari asosida tavsiflaydi.
+
+### Versiya 0.13.0
+
+#### Qo'shildi
+
+[Composition hujjat turlari](CodeSystem-composition-type-cs.html): 399-son buyruqning 112-shakli - foliy kislotasi, 25-OH D vitamini va B12 vitaminiga laboratoriya tahlili uchun `emdoc-0010-0471` kodi qo'shildi.
+
+[Dori shakllari](CodeSystem-medication-doseform-cs.html): DMED elektron retsepti va Farmatsevtika qo'mitasi dori vositalari reyestrining kodi bo'lmagan dori shakllari uchun to'qqizta kod o'zbek, rus va ingliz tilidagi nomlari bilan qo'shildi, masalan `CTP101` kataplazma, `KIT101` to'plam va `TEA101` dorivor o'simliklar yig'masi.
+
+[Encounter admit source](ValueSet-encounter-admit-source-vs.html), [Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) va [Encounter discharge disposition](ValueSet-encounter-discharge-disposition-vs.html) ga tez tibbiy yordam chaqiruvi kodlari qo'shildi: 18 ta chaqiruv joyi, 27 ta mahalliy va 33 ta SNOMED CT chaqiruv sababi hamda `emer200` - bemor kasalxonaga yotqizishni rad etdi. [Encounter turi](ValueSet-encounter-type-vs.html) ga tez tibbiy yordamning beshta murojaat turi va SNOMED CT `715537001` - tez yordam mashinasida tashish qo'shildi, ular [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ning `type` elementida qabul qilinadi. Barcha kodlarning o'zbekcha va ruscha nomlari bor.
+
+Endi har bir profil sahifasida kirish qismi va Tez boshlash bo'limi bor. Yangilari [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html), [UZ Core Claim](StructureDefinition-uz-core-claim.html), [UZ Core ClaimResponse](StructureDefinition-uz-core-claim-response.html), [UZ Core Composition](StructureDefinition-uz-core-composition.html), [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html), [UZ Core Group](StructureDefinition-uz-core-group.html), [UZ Core InventoryItem](StructureDefinition-uz-core-inventoryitem.html), [UZ Core Laboratory ObservationDefinition](StructureDefinition-uz-core-laboratory-observation-definition.html), [UZ Core MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html), [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html), [UZ Core SupplyRequest](StructureDefinition-uz-core-supply-request.html) va [UZ Core ActivityDefinition](StructureDefinition-uz-core-activitydefinition.html) uchun qo'shildi.
+
+[Fizioterapiya muolajalari kodlari](CodeSystem-physiotherapy-procedure-cs.html) 73 ta muolajani o'z ichiga oladi, ular [fizioterapiya muolajalari xaritasida](ConceptMap-physiotherapy-procedure-to-snomed.html) SNOMED CT ga moslashtirilgan. [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) ularning 23 tasini SNOMED CT kodi bilan, qolgan 50 tasini mahalliy kod bilan buyuradi, bu 50 tasini [muolaja kodlari](ValueSet-procedure-code-vs.html) ham o'z ichiga oladi. ServiceRequest shuningdek [yuborish yo'li](ValueSet-route-code-vs.html) uchun Must Support `orderDetail` va [UZ Core Location](StructureDefinition-uz-core-location.html) yoki [joy turi](ValueSet-service-request-location-vs.html), masalan bemorning yashash joyi, uchun `location` elementlarini qo'shadi, buni [dori elektroforezi buyurtmasi](ServiceRequest-example-electrophoresis-request.html) ko'rsatadi.
+
+[MedicationRequest holati sabablari](ValueSet-medicationrequest-status-reason-vs.html) ga DMED elektron retseptini bekor qilish uchun SNOMED CT `438833006` (dori vositasini qo'llash qarshi ko'rsatilgan) kodi o'zbek va rus tilidagi nomlari bilan qo'shildi.
+
+[O'lchov birliklari kodlari](CodeSystem-unit-of-measurement-cs.html): Farmatsevtika qo'mitasi dori vositalari reyestrining to'qqizta birligi qo'shildi, ular [o'lchov birliklari xaritasida](ConceptMap-unit-of-measurement-cm.html) UCUM bilan bog'langan.
+
+[O'zbekiston tibbiy xizmatlar milliy klassifikatori (TXMK)](CodeSystem-txmk-cs.html) 29 ta guruhdagi 10 699 ta tibbiy xizmatni o'zbek, rus va ingliz tillaridagi nomlari bilan, [xizmat kategoriyalari](ValueSet-txmk-service-categories-vs.html), [xizmat nomlari](ValueSet-txmk-service-names-vs.html) va [nurli diagnostika xizmatlari](ValueSet-txmk-radiology-vs.html) qiymatlar to'plamlari bilan birga o'z ichiga oladi. Muolaja, ActivityDefinition va ServiceRequest kodlari endi nurli diagnostika xizmatlarini ham o'z ichiga oladi, masalan [bosh miya KT buyurtmasi](ServiceRequest-example-servicerequest-txmk-brain-ct.html).
+
+[Qidiruv](search.html) sahifa sarlavhasidan ochiladi va resurslarni sarlavhasi, nomi, URL yoki tavsifi, shuningdek kodlar, atamalar va moslashtirishlar bo'yicha ingliz, rus va o'zbek tillarida topadi, natijalarni resurs turi bo'yicha filtrlash mumkin.
+
+[Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) ga SNOMED CT `789265003` (faqat inson albuminidan iborat mahsulot) kodi o'zbek va rus tilidagi nomlari bilan [supplement](CodeSystem-blood-product-type-snomed-cs.html) da qo'shildi.
+
+[UZ Core BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html) biologik mahsulotni bemorning klinik jamoasiga berishni qayd etadi: [berish raqami](NamingSystem-uzb-bdp-dispense-number.html), buyurtma, retsipiyent, mahsulot, ijrochilar va topshirish vaqti. Uning HL7 holat, moslik holati, kelib chiqish munosabati va ijrochi funksiyasi kodlarining o'zbekcha va ruscha tarjimalari bor, minimal, berish va qaytarish namunalari uni ko'rsatadi.
+
+[UZ Core CarePlan](StructureDefinition-uz-core-careplan.html) - bemorga ma'lum davr uchun yordam rejasi, masalan hamshiraning patronaj tashriflari, davolash kursi yoki mehnatga layoqatsizlik varaqasi holati. Reja rejalashtirilgan tadbirlar uchun so'rovlarni birlashtiradi va bajarilganlarini qayd etuvchi hodisalarni bog'laydi, buni [yangi tug'ilgan chaqaloq patronaji rejasi](CarePlan-example-newborn-patronage-careplan.html) va [davolovchi massaj kursi](CarePlan-example-massage-careplan.html) namunalari ko'rsatadi.
+
+[UZ Core ChargeItem](StructureDefinition-uz-core-chargeitem.html) haq olinadigan xizmat, mahsulot yoki dorini miqdori va narxi bilan qayd etadi va uni taqdim etgan hodisa bilan bog'laydi, masalan [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), muolaja yoki laboratoriya tahlili. U yangi [ChargeItem identifikatori](NamingSystem-uzb-charge-item-identifier.html) bilan aniqlanadi, holati va kodining o'zbekcha va ruscha tarjimalari bor.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) jismoniy tibbiy buyumni, masalan kompyuter tomografi yoki bachadon ichi spiralini tavsiflaydi: SNOMED CT bo'yicha turi, toifasi, ishlab chiqaruvchisi, modeli, seriya va partiya raqamlari, holati hamda u tegishli bo'lgan tashkilot va joy. HL7 buyum kodlari va SNOMED CT kontratseptiv buyum turlarining o'zbekcha va ruscha tarjimalari bor.
+
+[UZ Core DeviceRequest](StructureDefinition-uz-core-devicerequest.html) bemorga buyum buyuradi: [UZ Core Device](StructureDefinition-uz-core-device.html) ga havola yoki turi bo'yicha, miqdori, o'lchami kabi xususiyatlari, buyurtmachi, ijrochi, vaqti va sababi bilan, masalan [mis BIV buyurtmasi](DeviceRequest-example-devicerequest-iud.html) va [nogironlik aravachasi buyurtmasi](DeviceRequest-example-devicerequest-wheelchair.html). CarePlan faoliyatlari unga havola qilishi mumkin.
+
+[UZ Core DeviceUsage](StructureDefinition-uz-core-deviceusage.html) bemor buyumdan, masalan nogironlik aravachasi yoki implantatsiya qilingan portdan foydalanayotgani, foydalangani yoki foydalanishini qayd etadi. Buyum SNOMED CT konsepti yoki [UZ Core Device](StructureDefinition-uz-core-device.html) ga havola sifatida ko'rsatiladi, kim xabar bergani, qachon, foydalanish sharoiti, qanchalik muntazam ishlatilishi va nima uchun ekani bilan.
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) bemor haqidagi ogohlantirishni qayd etadi, birinchi navbatda qon donorligiga ruxsat va donorlikdan vaqtincha yoki doimiy tibbiy chetlatish uchun, mahalliy kod tizimida kodlanadi: vaqtincha chetlatish `period.end` da tugaydi, doimiysida u yo'q. Yangi [Flag code](SearchParameter-uz-core-flag-code.html) qidiruv parametri bemorning amaldagi chetlatishlarini topadi.
+
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) saqlash joyidagi zaxiralarni sanash natijasini uzatadi: sanash turi, har bir pozitsiyaning miqdori va o'lchov birligi, zaxira kirim yoki chiqim qilingani va sababi. Ular yangi [Inventarizatsiya operatsiyasi turi](CodeSystem-inventory-operation-type-cs.html) va [Inventarizatsiya operatsiyasi sababi](CodeSystem-inventory-operation-reason-cs.html) bilan kodlanadi, masalan rejali sanash yoki ko'chirish.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) [UZ Core Medication](StructureDefinition-uz-core-medication.html) ning tasdiqlangan narxlarini saqlaydi - cheklangan narx, ulgurji, chakana va [Davlat tibbiy sug'urta jamg'armasi (DTSJ)](https://ig.shif.uz/build/core/uz/index.html) narxi, har biri o'z davri bilan, turi yangi [MedicationKnowledge narx turlari](CodeSystem-medicationknowledge-cost-type-cs.html) kod tizimidan olinadi. [Associated medication](SearchParameter-uz-core-medicationknowledge-associated-medication.html) qidiruv parametri Medication narxlarini, shuningdek ro'yxatdan o'tish raqami yoki GTIN bo'yicha topadi.
+
+[UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html) buyumlar jo'natilgan joyni, masalan jo'natuvchi omborni, yangi [Deliver from](StructureDefinition-supplydelivery-deliver-from.html) kengaytmasida qayd etadi, buni [omborlar o'rtasidagi ko'chirish misoli](SupplyDelivery-example-warehouse-transfer-supply-delivery.html) ko'rsatadi. Profil sahifasida kirish qismi va Tez boshlash bo'limi bor.
+
+[UZ Core SupplyRequest](StructureDefinition-uz-core-supply-request.html) ga HL7 Orders and Observations inkubatoridan oldindan qo'llangan [guruh identifikatori](StructureDefinition-supplyrequest-group-identifier.html) kengaytmasi qo'shildi, yetkazib beruvchi birga yuborilgan so'rovlarni bitta buyurtma sifatida ko'rib chiqishi uchun. [Guruh identifikatori qidiruv parametri](SearchParameter-uz-core-supplyrequest-group-identifier.html) guruhdagi barcha so'rovlarni topadi.
+
+#### O'zgartirildi
+
+[Allergen kodlari](ValueSet-allergen-codes-vs.html) endi [dorilarning XPN nomlarini](CodeSystem-inn-medication-name-cs.html) ham o'z ichiga oladi, shuning uchun dori allergiyasini ta'sir qiluvchi modda bo'yicha ko'rsatish mumkin, [analgetikka allergiya namunasi](AllergyIntolerance-example-analgesic-allergy.html) endi paratsetamol uchun shunday qiladi.
+
+[Allergen moddalar kod tizimi](CodeSystem-allergy-reaction-substance-cs.html) har bir komponent allergenni `parent` orqali o'z yaxlit ekstraktiga bog'laydi, shuning uchun is-a filtrlari komponentlarni ularning ekstrakti ostida topadi.
+
+[FHIR turlari supplementi](CodeSystem-fhir-types-cs.html) endi har bir resurs turiga tarjima qilingan ta'rif o'rniga o'zbekcha va ruscha nom beradi, masalan `Patient` uchun "Bemor" va "Пациент", ular `preferredForLanguage` bilan belgilangan.
+
+Har bir tildagi resursning JSON nusxasi endi boshqa tillarni paketdagidek `translation` kengaytmalarida saqlaydi; avval ular olib tashlangan edi.
+
+ICCC-3 va WHO ICHI kodlari uzatilganda kod tizimi versiyasini ko'rsatish talab qilinadi, chunki ularning tasnif iyerarxiyalari versiyaga bog'liq.
+
+IG Publisher 3.0.1 tekshiruvlari aniqlagan ConceptMap tuzatishlari: [DMED lavozimlari xaritasida](ConceptMap-dmed-position-to-dhp-position-cm.html) 24 ta lavozim, jumladan shifokor kodlaridagi ikkita hamshira lavozimi ko'chirildi. [Laboratoriya kodlari xaritasi](ConceptMap-lab-pan-codes-to-loinc.html) siydik mikroskopiyasi, trombokrit, zaxm va spermatozoidlar kodlarini tuzatadi, qo'lda sanaladigan leykotsitar formula, ECHT va Ureaplasma IgG esa endi ekvivalent emas. [Allergen moddalar xaritasi](ConceptMap-substance-to-snomed.html) funduk va gretsiya yong'og'i komponentlarini oziq-ovqatning o'ziga moslashtiradi va ari kodlarini tuzatadi.
+
+Kod tizimlari va qiymatlar to'plamlarining sarlavhalari va tavsiflari endi [modellashtirish qo'llanmasidagi](https://github.com/uzinfocom-org/digital-health-ig/blob/main/modelling-guidelines.md) nomlash shabloniga mos keladi: supplement `[Concept] translations`, qiymatlar to'plami esa `[Concept]` deb nomlanadi. Kanonik URL, identifikatorlar va kodlar o'zgarmadi.
+
+[Laboratoriya usullari xaritasi](ConceptMap-lab-methods-to-loinc.html) mass-spektrometriyani LOINC qismi o'rniga SNOMED CT `1306402001` bilan moslaydi va qo'shni qator kodiga ishora qilgan sekvensiyalash va tezkor immunoanaliz qatorlarini tuzatadi.
+
+[MedicationRequest holatlari tarjimalari](CodeSystem-medicationrequest-status-cs.html) endi `ended` ni ruschada «Окончено» deb ataydi, avvalgi «Завершено» `completed` bilan bir xil edi.
+
+Namunalar endi HL7 kodlarining display qiymatini HL7 display qiymatidan farq qilgan yoki o'zbek yoki rus tilida yozilgan joylarda belgilamaydi, masalan Organization identifikator turi va Patient oilaviy holati. [Tibbiy karta raqami](NamingSystem-patient-id-uzb-health-card.html) va [pensiya raqami](NamingSystem-patient-id-uzb-pension-number.html) nomlash tizimlari endi HL7 display qiymatlaridan foydalanadi.
+
+[O'lchov birliklari kodlari](CodeSystem-unit-of-measurement-cs.html) `360` ni LE (lipazemik birlik) deb qayta nomlaydi, `570` nomini dozaga millilitr deb tuzatadi va 11 ta aniq birlikni `parent` orqali umumiy birligiga bog'laydi.
+
+[O'lchov birliklari xaritasi](ConceptMap-unit-of-measurement-cm.html) UCUM kodi bo'lmagan 30 ta birlik uchun UCUM kodlarini qo'shadi, masalan `[iU]`, `mg/{dose}` va `[CFU]`, `270` ni `[arb'U]/mL` o'rniga `U/mL` bilan bog'laydi va `275` ni `[CCID_50]` dan kengroq qiladi.
+
+Patient, Practitioner va RelatedPerson namunalari hamda [identifikator tizimlari](identifiers.html) sahifasi endi haqiqiy shaxsga tegishli bo'la olmaydigan o'ylab topilgan JShShIR lardan, mutaxassis sertifikati namunalari esa o'ylab topilgan raqam va sanalardan foydalanadi.
+
+[Procedure namunasi](Procedure-example-procedure.html) endi boshqa bemorning tashrifi va holati o'rniga xuddi shu bemorning [ambulator fizioterapiya tashrifi](Encounter-example-physiotherapy-encounter.html) va [o'ng oyoq panjasidagi og'riq](Condition-example-foot-pain.html) holatiga havola qiladi.
+
+[Resurslar qanday bog'langan](workflows.html#resurslar-qanday-boglangan) endi CarePlan, Flag va AllergyIntolerance ni ham qamrab oladi, `encounter` ni ixtiyoriy deb ko'rsatadi va hujjat Bundle ini Provenance imzolashini aytadi.
+
+[UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html) TXMK xizmat kategoriyasi va xizmati uchun Must Support bo'laklarini oldi. Avval faqat onkologiyaga oid bo'lgan [xizmat kategoriyalari](ValueSet-service-categories-vs.html) endi laboratoriya kategoriyalarini ham o'z ichiga oladi.
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) endi `identifier` ni talab qilmaydi: unda tizim va qiymatli identifikator yoki kod bo'lishi kerak (`uzcore-med-1`), shuning uchun XPN bo'yicha tayinlangan dorini faqat XPN yoki ATC kodi bilan yuborish mumkin, masalan [XPN dori namunasi](Medication-example-inn-medication.html).
+
+[UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) endi `statusReason` ni required o'rniga extensible bog'laydi.
+
+[UZ Core Organization](StructureDefinition-uz-core-organization.html) va [UZ Core RelatedPerson](StructureDefinition-uz-core-relatedperson.html) endi identifikator turining display qiymatini qat'iy belgilamaydi, u HL7 ga mos kelmasdi va profilga mos har bir namunada terminologiya ogohlantirishini keltirib chiqarardi: bo'laklar faqat tizim va `XX` yoki `HC` kodini belgilaydi.
+
+[UZ Core Patient](StructureDefinition-uz-core-patient.html) endi bir nechta tug'ilganlik haqidagi guvohnomani qabul qiladi va uning `use` qiymatini qat'iy belgilamaydi, shuning uchun almashtirilgan guvohnomani `use = old` bilan amaldagisi (`use = official`) yonida yuborish mumkin.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) endi `qualification.code.text` dagi mutaxassis sertifikati matnining tarjimalariga ruxsat beradi.
+
+[UZ Core Procedure](StructureDefinition-uz-core-procedure.html) `complication` ni Must Support qiladi va `code` SNOMED CT `25179006` (butun qon olish) bo'lganda [qon donorligi asoratlari kodlarini](ValueSet-procedure-complication-vs.html), masalan hushdan ketishni, tavsiya qiladi, buni [qon donorligi namunasi](Procedure-example-blood-donation-procedure.html) ko'rsatadi. `code` SNOMED CT `116859006` (qon mahsulotini quyish) bo'lganda esa [qon quyish asoratlari kodlarini](ValueSet-blood-transfusion-complication-vs.html), masalan febril yoki gemolitik reaksiyani, tavsiya qiladi.
+
+UZ Core profillaridagi havolalar endi UZ Core profillariga yo'naltirilgan: barcha Device havolalari [UZ Core Device](StructureDefinition-uz-core-device.html) ga, Observation, Immunization va Procedure dagi `basedOn` [UZ Core CarePlan](StructureDefinition-uz-core-careplan.html) ga, `Procedure.complication` esa [UZ Core Condition](StructureDefinition-uz-core-condition.html) ga.
+
+[Zaxira holati](CodeSystem-inventoryitem-inventory-status-cs.html) endi `in-fractionation` ni ruschada «В фракционировании» o'rniga «На фракционировании» deb ataydi.
+
+#### Buzuvchi o'zgarishlar
+
+So'rov resurs turlari va ishtirokchi resurs turi supplementlari, `https://terminology.dhp.uz/fhir/core/CodeSystem/request-resource-types-cs` va `https://terminology.dhp.uz/fhir/core/CodeSystem/participant-resource-type-cs`, olib tashlandi: ular [FHIR turlari supplementi](CodeSystem-fhir-types-cs.html) ni takrorlardi, endi [So'rov resurs turlari](ValueSet-request-resource-types-vs.html) va [Resurs turlari](ValueSet-resource-type-vs.html) undan foydalanadi. Ularning o'rniga `https://terminology.dhp.uz/fhir/core/CodeSystem/fhir-types-cs` ni yuklang.
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) ning `uzpharmBoxGroupID` identifikator bo'lagi endi qadoq darajasidagi kuzatuv identifikatorini emas, ro'yxatdan o'tgan mahsulotning Farmatsevtika qo'mitasi reyestri identifikatorini saqlaydi. U yerga qadoq identifikatorlarini yozgan yuboruvchilar buni to'xtatishi kerak.
+
+### Versiya 0.12.0
+
+#### Qo'shildi
+
+Bemorga dori kiritilishi, masalan, bo'limda berilgan doza uchun [UZ Core MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html) qo'shildi. U bajarilayotgan MedicationRequest ga havola qiladi va dozani kim va qanday kiritganini qayd etadi. Moliyalashtirish manbai kengaytmasi dori tender, gumanitar yordam yoki boshqa milliy manba hisobidan sotib olinganini ko'rsatadi; u bemorning qamroviga mos kelmasligi mumkin.
+
+Qon komponenti, dori yoki tibbiy buyum kabi narsalar zaxirasi uchun [UZ Core InventoryItem](StructureDefinition-uz-core-inventoryitem.html) qo'shildi. Har bir pozitsiya karantin, tekshiruvlarni kutish yoki mavjud kabi milliy zaxira holatini tashiydi va saqlanayotgan mahsulotga havola qiladi, har bir jismoniy birlikning seriya raqami, yaroqlilik muddati va saqlash joyi bilan.
+
+Nursing maqsadlari uchun [aholini ro'yxatga olish va dorilarni uyga yetkazib berish](CodeSystem-nursing-visit-purpose-cs.html) milliy kodlari qo'shildi.
+
+Nursing yo'llanmalari SNOMED CT `439708006` Home visit toifasi bilan belgilanadi, [ServiceRequest xizmatlari to'plami](ValueSet-service-request-code-vs.html) esa 3, 15 va 30-kunlardagi yangi tug'ilgan chaqaloq patronaji uchun `440068009` va 3 oydan 60 oygacha bo'lgan bolalarning profilaktik tashriflari uchun `410620009` ni o'z ichiga oladi. Uy tashrifi Encounter i `Encounter.class` = `HH` bilan `mserv-0001-00009` «Patronaj» tashrif turidan foydalanadi.
+
+[Patient/$attach](OperationDefinition-patient-attach.html) bitta chaqiruvda bemorni poliklinikaga, oilaviy shifokorga yoki ikkalasiga biriktiradi va ularni asosiy ma'lumotlar reyestri bo'yicha tekshiradi. Tur darajasida u bemorni JShShIR bo'yicha topadi yoki yaratadi, shuning uchun `$populate` + `$attach` juftligini almashtiradi.
+
+[Patient/$relate](OperationDefinition-patient-relate.html) Adliya vazirligining bolalar reyestri bo'yicha tasdiqlangan ota-ona va bola munosabatini qayd etadi. U bolani JShShIR bo'yicha topadi yoki yaratadi va ota-ona uchun RelatedPerson yaratadi.
+
+[Patient/$detach](OperationDefinition-patient-detach.html) `$attach` ning teskarisi: bitta chaqiruvda poliklinika va oilaviy shifokorga biriktirishni hamda biriktirish sanasini olib tashlaydi, `reason` majburiy.
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) boshqa profillardagi kabi kirish qismi va Quick Start ga ega bo'ldi. U yangi dorini ro'yxatdan o'tkazishdan oldin mavjudini reyestr identifikatori yoki XPN yoki ATC kodi bo'yicha qanday topishni ko'rsatadi.
+
+#### O'zgartirildi
+
+[UZ Core AllergyIntolerance](StructureDefinition-uz-core-allergy-intolerance.html) `reaction` standart `openEHR-administration` kengaytmasi orqali reaksiyaga sabab bo'lgan MedicationAdministration ga havola qilishi mumkin. Analgetikka allergiya misoli teri toshmasini paratsetamol dozasi bilan bog'laydi.
+
+[ServiceRequest toifalari](ValueSet-service-request-categories-vs.html) da SNOMED CT `20135006` endi "Screening and home visits" o'rniga rasmiy "Screening procedure" nomiga ega, o'zbekcha va ruscha tarjimalari esa patronajni eslatmaydi: uyga tashriflar uchun alohida `439708006` "Home visit" toifasi bor.
+
+[UZ Core Patient](StructureDefinition-uz-core-patient.html) va [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) `name.text`, `family`, `given` va `suffix` elementlarida `translation` kengaytmasini e'lon qiladi: ism o'zbek tilida yoziladi, uning ruscha va qoraqalpoqcha shakllari esa ikkinchi ism sifatida emas, o'sha `HumanName` ichida uzatiladi. [Nodira](Patient-example-nodira.html) va [practitioner](Practitioner-example-practitioner.html) misollarida ruscha shakllar bor, ikkala profil sahifasi ham bu usulni tavsiflaydi.
+
+[Harakat kodlari to'ldiruvchisi](CodeSystem-action-code-cs.html) [hududiy skrining PlanDefinition misolida](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) ishlatiladigan `order-service` uchun o'zbekcha va ruscha nomlarni beradi.
+
+#### Buzuvchi o'zgarishlar
+
+[Mutaxassis sertifikati](NamingSystem-uzb-specialist-certificate.html) identifikator tizimi hujjatlar nomlar fazosidan tibbiyot xodimlari nomlar fazosiga ko'chirildi, chunki sertifikat hujjatni emas, balki mutaxassisning malakasini identifikatsiya qiladi: `https://dhp.uz/fhir/core/sid/doc/uz/specialist-certificate` o'rniga endi `https://dhp.uz/fhir/core/sid/pro/uz/specialist-certificate`. `Practitioner.qualification.identifier` yuboruvchilar yangi tizimga o'tadi; qiymat formati (seriya va raqam ajratuvchisiz, masalan `CA123456`) o'zgarmaydi.
+
+### Versiya 0.11.1
+
+#### Qo'shildi
+
+[Skrining va patronaj dasturlari turlari](ValueSet-screening-program-type-vs.html) skrining dasturi identifikatorining qiymatlarini sanab o'tadi: sakkizta SNOMED CT skrining tushunchasi va milliy [skrining va patronaj kodlari](CodeSystem-screening-code-cs.html). Unga 0.11.0 da olib tashlangan `mserv-0007-00007` va `mserv-0007-00009` DMED ko'krak bezi va bachadon bo'yni saratoni skrining dasturlari sifatida qaytarildi, shunda ular HPV tizimining `268547008` va `171149006` skrining dasturlaridan ajralib turadi. Skrining xizmatining o'zi avvalgidek SNOMED CT da kodlanadi.
+
+[Tashxis turlari](CodeSystem-diagnosis-type-cs.html) `gencl-0001-00013` "Qo'shma kasallik tashxisi" kodi bilan to'ldirildi (o'zbek va rus tilidagi nomlari bilan), shunda skrining tizimlari o'z shakllaridagi barcha tashxis turlarini yubora oladi.
+
+[Tana sohalari qo'shimchasi](CodeSystem-body-site-cs.html) 4 ta o'rniga 1001 ta SNOMED CT tana tuzilmasiga o'zbekcha va ruscha nomlar beradi, yangi [laboratoriya usullari qo'shimchasi](CodeSystem-lab-methods-sct-cs.html) esa 1865 ta SNOMED CT usuliga.
+
+#### O'zgartirildi
+
+Takrorlanuvchi kodlangan elementlardagi qiymatlar to'plamlari endi butun elementga emas, ochiq slays orqali qo'llaniladi, shuning uchun milliy kodlar yonida boshqa tizimlardagi kodlarni ham ko'rsatish mumkin; elementning o'zi milliy to'plamni afzal (preferred) bog'lanish sifatida saqlab qoladi. Bu AllergyIntolerance `reaction.manifestation`; AuditEvent `agent.role`, `agent.authorization` va `entity.securityLabel`; Composition `category`; Consent `regulatoryBasis` va `provision.action`; DiagnosticReport `category`; Encounter `class`; EpisodeOfCare `reason.value` va `diagnosis.condition`; Immunization `protocolApplied.targetDisease`; ImmunizationRecommendation `recommendation.vaccineCode`; Observation `category`; ObservationDefinition `permittedUnit`; Procedure `bodySite`; RelatedPerson `relationship`; hamda ServiceRequest `reason` ga tegishli. [UZ Core Observation](StructureDefinition-uz-core-observation.html) da `interpretation` asosiy FHIR dagi kabi required o'rniga extensible bog'langan. Mavjud resurslar yaroqliligicha qoladi.
+
+O'zi almashtiradigan asosiy FHIR to'plamining faqat bir qismini saqlagan to'rtta qiymatlar to'plami endi uni to'liq o'z ichiga oladi. [Tashrif holati](ValueSet-encounter-status-vs.html) `on-hold`, `discharged` va `discontinued` ni qo'shadi; ActivityDefinition `kind` da ishlatiladigan [so'rov resurslari turlari](ValueSet-request-resource-types-vs.html) faqat ImmunizationRecommendation va MedicationRequest o'rniga barcha 17 ta so'rov resursi turini sanab o'tadi; [rozilikdagi foydalanish maqsadlari](ValueSet-consent-purpose-of-use-vs.html) faqat `RECORDMGT` o'rniga barcha foydalanish maqsadlarini o'z ichiga oladi, Consent `provision.purpose` esa unga asosiy FHIR dagi kabi required o'rniga extensible bog'langan; [holat ishtirokchilari rollari](ValueSet-condition-participation-role-vs.html) esa `transmitter` ni qo'shadi. Yangi tashrif holatlari va resurs turlari o'zbekcha va ruscha nomlarga ega.
+
+[UZ Core Observation](StructureDefinition-uz-core-observation.html) da `bodySite` asosiy FHIR tana sohalari to'plami o'rniga uni o'z ichiga olgan [tana sohalari](ValueSet-body-site-vs.html), ya'ni barcha SNOMED CT tana tuzilmalari bilan bog'langan. `method` ga bog'langan [laboratoriya usullari](ValueSet-lab-method-vs.html) milliy kodlarga asosiy FHIR kuzatuv usullaridagi SNOMED CT texnikalari, harakatlari va baholash protseduralarini qo'shadi. Mavjud resurslar yaroqliligicha qoladi.
+
+#### Hujjatlashtirish
+
+[UZ Core ActivityDefinition](StructureDefinition-uz-core-activitydefinition.html) skriningga taklif shablonini tavsiflaydi: `kind` - `ServiceRequest`, `intent` - `plan`, `profile` esa UZ Core ServiceRequest ni ko'rsatadi. Skrining misollari va ilovalar uchun shartnoma integratsiyalar qo'llanmasida.
+
+### Versiya 0.11.0
+
+#### Qo'shildi
+
+[Qon resurslarini boshqarish](components.html#blood-management) komponentida qon birligi yoki qon komponenti uchun [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) qo'shildi. Birlik qon xizmati bergan [birlik raqamini](NamingSystem-uzb-blood-unit-number.html), `biologicalSourceEvent` da esa u olingan [donatsiya raqamini](NamingSystem-uzb-blood-donation-number.html) tashiydi; shu donatsiyadan qayta ishlab olingan har bir komponent bu raqamni saqlab qoladi. Qayta ishlangan yoki birlashtirilgan komponent `parent` da manba birliklariga havola qiladi, `property` bo'laklari esa ABO qon guruhi, RhD rezus turi, hajm va gematokritni qayd etadi. U bilan birga [qon mahsuloti turi](ValueSet-blood-product-type-snomed-vs.html), [qon guruhi](ValueSet-blood-group-vs.html) va [RhD turi](ValueSet-blood-rh-vs.html) uchun SNOMED CT to'plamlari hamda [mahsulot toifasi](ValueSet-product-category-vs.html) va [mahsulot holati](ValueSet-product-status-vs.html) to'plamlari qo'shildi, barchasi o'zbekcha va ruscha nomlar bilan.
+
+Ta'minot so'rovi, masalan, kasalxonaning qon xizmatidan qon komponentlarini so'rashi uchun [UZ Core SupplyRequest](StructureDefinition-uz-core-supply-request.html) qo'shildi. U kasalxonaning [so'rov raqami](NamingSystem-uzb-supply-request-number.html) va [ta'minot shartnomasi raqami](NamingSystem-uzb-supply-contract-number.html)ni identifikator sifatida, `category` da esa milliy [so'rov turi](ValueSet-request-type-vs.html)ni tashiydi: zaxira, shaxsiy (bemor uchun) yoki muassasalar o'rtasida. `item` qon mahsuloti turlariga (extensible) bog'langan, `parameter` bo'laklari komponentlar mos kelishi kerak bo'lgan qon guruhi va RhD turini uzatadi, `deliverFor` esa shaxsiy so'rov mo'ljallangan bemorni ko'rsatadi. [Holat](ValueSet-supply-request-status-vs.html) to'plami o'zbekcha va ruscha nomlarga ega.
+
+SupplyRequest bo'yicha yetkazib berish, masalan, qon xizmatining kasalxonaga qon komponentini berishi uchun [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html) qo'shildi. U yetkazib beruvchining [yetkazib berish raqami](NamingSystem-uzb-supply-delivery-number.html)ni, yetkazib beruvchi, qabul qiluvchi va manzilni hamda yetkazilgan narsani qayd etadi, u UZ Core BiologicallyDerivedProduct ga havola qilishi mumkin. [Holat](ValueSet-supply-delivery-status-vs.html) va [tur](ValueSet-supply-delivery-type-vs.html) to'plamlari o'zbekcha va ruscha nomlarga ega.
+
+[Skrining va patronaj uchun SNOMED CT to'ldiruvchisi](CodeSystem-screening-sct-cs.html) endi skrining va patronaj xizmatlarini [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) to'plamida kodlaydigan 15 ta SNOMED CT konseptiga o'zbekcha va ruscha nomlar beradi; to'plam ularni nomma-nom sanab o'tadi.
+
+[ServiceRequest toifalari](ValueSet-service-request-categories-vs.html) SNOMED CT `310422005` "Prevention/screening invitation" kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [toifalar to'ldiruvchisida](CodeSystem-sr-sct-category-cs.html). Skrining dasturining taklifnomasi yoki rejali ServiceRequest resursi uni `category` da olib yuradi, shuning uchun `code` da alohida taklifnoma kodi kerak emas.
+
+#### O'zgartirildi
+
+[UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) profilida `supportingInfo` faqat boshqa ServiceRequest emas, balki istalgan resursga havola qila oladi. `category` endi bo'laklarga ajratilgan: ko'pi bilan bitta kategoriya [ServiceRequestCategoriesVS](ValueSet-service-request-categories-vs.html) to'plamidan majburiy (required) bog'lanish bilan olinadi, uning yonida esa istalgan kod tizimidagi boshqa kategoriyalar ko'rsatilishi mumkin.
+
+[UZ Core Observation](StructureDefinition-uz-core-observation.html) endi bir nechta `basedOn` qiymatiga ruxsat beradi (0..1 o'rniga 0..*): kuzatuv o'zi bajaradigan buyurtmaga ham, shu buyurtma tegishli bo'lgan rejaga ham havola qila oladi. Masalan, skrining natijasi yo'llanmaga va skrining dasturining rejali ServiceRequest resursiga havola qiladi. Mavjud kuzatuvlar yaroqli bo'lib qoladi.
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) dagi `suspectEntity.instance` endi istalgan BiologicallyDerivedProduct emas, balki [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) ga havola qiladi.
+
+#### Buzuvchi o'zgarishlar
+
+20 ta [skrining va uyga tashrif kodlari](CodeSystem-screening-code-cs.html)dan 16 tasi SNOMED CT foydasiga olib tashlandi. [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) to'plami bu SNOMED CT konseptlarini muolajalar filtri orqali avvaldan qabul qilar edi. To'rtta kod qoladi, chunki ular uchun mos SNOMED CT konsepti yo'q: `mserv-0007-00003` (serebrovaskulyar kasalliklar so'rovnomasi), `mserv-0007-00011` (emlashga chaqiruv), `mserv-0007-00012` (emlashdan keyingi patronaj) va `mserv-0007-00017` (reproduktiv yoshdagi ayollar patronaji). Olib tashlangan kodni yuboruvchilar uning SNOMED CT konseptiga o'tadi:
+
+| Olib tashlangan kod | Xizmat | SNOMED CT |
+|---|---|---|
+| `mserv-0007-00001` | Yurak ishemik kasalligining testoldi ehtimolini baholash so'rovnomasi | `171223006` Ischemic heart disease screening |
+| `mserv-0007-00002` | Fertillik bo'yicha so'rovnoma | `408961002` Fertility care assessment |
+| `mserv-0007-00004` | Gelmintoz kasalliklari so'rovnomasi | `171147008` Screening for intestinal helminthiasis |
+| `mserv-0007-00005` | Yurak-qon tomir kasalliklari xavfi so'rovnomasi | `300007000` Screening for cardiovascular system disease |
+| `mserv-0007-00006` | Qandli diabet so'rovnomasi | `171183004` Diabetes mellitus screening |
+| `mserv-0007-00007` | Ko'krak bezi saratoni so'rovnomasi | `268547008` Screening for malignant neoplasm of breast |
+| `mserv-0007-00008` | Onkogematologik kasalliklar so'rovnomasi | `762445000` Screening for hematological disorder |
+| `mserv-0007-00009` | Bachadon bo'yni saratoni skriningi | `171149006` Screening for malignant neoplasm of cervix |
+| `mserv-0007-00010` | Surunkali kasalliklar | `170549007` Chronic disease monitoring |
+| `mserv-0007-00013` | Uy sharoitidagi statsionar xizmat | `60689008` Home care of patient |
+| `mserv-0007-00014` | Profilaktik tibbiy ko'rik | `103740001` Periodic physical examination |
+| `mserv-0007-00015` | Homilador ayollar (12-31 hafta) | `424525001` Antenatal care |
+| `mserv-0007-00016` | Tug'ruqdan keyingi patronaj (3-15-30 kun) | `133906008` Postpartum care |
+| `mserv-0007-00018` | Bolalar (3-15-30 kun) | `408987002` Newborn care assessment |
+| `mserv-0007-00019` | Bolalar (3-60 oy) | `409027005` Infant care assessment |
+| `mserv-0007-00020` | Ko'krak bezi saratoni skriningi | `268547008` Screening for malignant neoplasm of breast |
+
+Ko'krak bezi saratoni so'rovnomasi va skriningi kodlari ikkalasi ham `268547008` ga mos keladi. Eski nomlardagi hafta, kun va oy oraliqlari SNOMED CT konseptlariga kirmaydi.
+
+#### Hujjatlashtirish
+
+[Identifikatorlar](identifiers.html) sahifasiga mahsulot identifikatorlari, masalan, qon birliklari raqamlari uchun `prd` nom maydoni qo'shildi. U tashqi reestr o'z tizimini e'lon qilmagan raqamlar uchun ishlatiladi.
+
+[FHIR asoslari](fhir-basics.html) sahifasi endi ilovalar faqat mahalliy kodlar bilan almashishi kerakligini aytmaydi. DHP mos keladigan joyda ICD-10, SNOMED CT yoki LOINC kabi xalqaro standart kodidan foydalanadi va mahalliy kodni faqat hech bir standart qamramaydigan tushuncha uchun belgilaydi; ConceptMap lar bu mahalliy kodlarni xalqaro terminologiyalarga moslashtiradi.
+
+Yangi [Tarjimalar haqida ma'lumot](translationinfo.html) sahifasi rus va o'zbek versiyalari muharrirlar ko'rib chiqayotgan mashina tarjimalari ekanini, farq bo'lsa ingliz matni ustun turishini va tarjimadagi muammo haqida qanday xabar berishni tushuntiradi.
+
+### Versiya 0.10.0
+
+#### Qo'shildi
+
+[ICHI](CodeSystem-who-ichi.html) to'liq qo'shildi - JSST ning Sog'liqni saqlash aralashuvlari xalqaro klassifikatsiyasi, 2026-09-17 jadvalidan 21 747 konsept - JSST ning o'z kanonik URI si `http://id.who.int/icd/release/11/ichi` ostida, [ICHI Codes](ValueSet-ichi-vs.html) ro'yxati bilan birga.
+
+Bu konseptlarning 677 tasi `inactive` va `status` `retired` deb belgilangan. Bular DMED hanuz saqlab turgan, JSST esa olib tashlagan kodlar; DMED da allaqachon mavjud yozuvlar validatsiyadan o'tishi uchun qoldirilgan. `ichi-vs` ularni o'z ichiga olmaydi: yangi yozuvlar uchun ulardan foydalanmaslik kerak.
+
+[UZ Core PlanDefinition](StructureDefinition-uz-core-plan-definition.html) endi jadval qayerda amal qilishini ko'rsatadi: `jurisdiction` use context kesimi yangi [Uzbekistan Jurisdictions](ValueSet-jurisdiction-vs.html) ro'yxatiga required bog'langan. Milliy jadval `UZ` mamlakat kodi bilan bitta yozuv tashiydi, hududiy jadval esa har bir viloyat uchun bittadan yozuv tashiydi va viloyat kodlari `Address.state` dagi kodlar bilan bir xil, shuning uchun bemorning viloyatini unga tegishli jadvallar bilan solishtirish mumkin.
+
+Sog'liqni saqlash vazirligining so'roviga ko'ra [immunizatsiya holati sabablari](ValueSet-immunization-status-reason-vs.html) ro'yxati 4 koddan 8 kodga o'sdi: `PHILISOP` (dunyoqarash sababli e'tiroz), `RELIG` (diniy e'tiqod sababli e'tiroz), `VACEFF` (vaksina samaradorligi shubhali) va `VACSAF` (vaksina xavfsizligidan xavotir) qo'shildi, shunda amalga oshmagan emlash sababini bemorning e'tirozidan aniqroq ko'rsatishi mumkin. Ularning o'zbek va rus designation lari [act reason supplement](CodeSystem-actreason-cs.html) ichida.
+
+Kattalar uchun geriatriya uchun `organizational-specialization-cs#176.0`, "Vaqf" xayriya jamg'armasi uchun `coverage-type-cs#covtp-0001-00014`, poliklinikadan yo'llanma uchun `admit-source-local-cs#mserv-0006-00007` va gematologik kasalliklarga chalingan shaxslar uchun `benefits-cs#regis0004.00024` qo'shildi - oxirgisi Prezident farmoni UP-88 bo'yicha davlat hisobidan yuqori texnologiyali ixtisoslashtirilgan yordam olish huquqi - bular 066-shaklni jonli DMED tizimi bilan solishtirilganda topilgan bo'shliqlar. [Murojaat ustuvorligi](ValueSet-encounter-priority-vs.html) ro'yxati endi `UR` (shoshilinch) va `EL` (rejali) kodlarini ham, [Provenance Participation Role Type](ValueSet-provenance-participation-role-type-vs.html) ro'yxati esa `attester` kodini o'z ichiga oladi.
+
+#### O'zgartirildi
+
+[Muolaja kodlari](ValueSet-procedure-code-vs.html) endi SNOMED CT bilan bir qatorda ICHI ni ham o'z ichiga oladi, chunki DMED operatsiyani faqat ICHI da kodlaydi, shuning uchun `Procedure.code` protsedura hisobotga qanday kod bilan tushishini ham, uning klinik ma'nosini ham tashishi mumkin - protsedura qayd etilib, hisobotga ham kiritilganda ikkalasi bitta elementda ikki coding sifatida. Bog'lanish endi required emas, balki extensible, shunda qo'llanma `Procedure.code` ni JSST olib tashlagan kodlarni ham o'z ichiga olgan milliy to'plamgacha toraytira oladi.
+
+ICHI ning kanonik URI si `beta` ni yo'qotadi: [ICHI NamingSystem](NamingSystem-who-ichi.html) `http://id.who.int/icd/release/11/beta/ichi` dan `http://id.who.int/icd/release/11/ichi` ga ko'chdi. NamingSystem `beta` li URI ni 0.9.0 va 0.9.2 da nashr etgan, shuning uchun ICHI tizimi URI sini o'sha yerdan olgan hamma narsa ko'chirilishi kerak.
+
+0.9.0 dan beri nashr etilgan SNOMED CT dan ICHI ga namuna ConceptMap o'chirildi. JSST ICHI ni CC BY-ND 3.0 IGO litsenziyasi ostida taqdim etadi va ICHI ni boshqa terminologiya bilan solishtirish uchun JSST bilan alohida yozma kelishuv talab qiladi; u bo'lmaguncha qo'llanma bunday xaritani nashr eta olmaydi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html)dagi `target` endi `Bundle`ni ham qabul qiladi, chunki butun FHIR hujjatini imzolash (066-shakl qiladigan ishi kabi) uchun ilgari to'g'ri maqsad turi mavjud emas edi.
+
+#### Hujjatlashtirish
+
+[UZ Core PlanDefinition](StructureDefinition-uz-core-plan-definition.html) sahifasida "Milliy yoki hududiy" bo'limi paydo bo'ldi: unda `jurisdiction` use context ning ikki shakli ko'rsatilgan.
+
+[UZ Core Procedure](StructureDefinition-uz-core-procedure.html) sahifasi endi `code` qabul qiladigan ikki kod tizimini nomlaydi va protsedura qayd etilib, hisobotga ham kiritilganda SNOMED CT va ICHI ni ikki coding sifatida uzatishni aytadi.
+
+### Versiya 0.9.2
+
+#### O'zgartirildi
+
+Paket endi nashr yig'ilishi sifatida yig'iladi. 0.2.0 dan beri uning `package.json` fayli `notForPublication` belgisi va `file://` URL manzilini o'z ichiga olardi, shuning uchun [packages2.fhir.org](https://packages2.fhir.org/packages/uz.dhp.core) 0.6.0 dan boshlab barcha versiyalarni rad etardi, UZ Core ga bog'liq qo'llanmalar esa uning artefaktlariga `file://` yo'llari orqali havola qilardi. Endi paket `https://dhp.uz/fhir/core` ni e'lon qiladi. Tarkib 0.9.1 ga nisbatan o'zgarmagan.
+
+### Versiya 0.9.1
+
+#### O'zgartirildi
+
+[ICD-O-3.2](CodeSystem-icd-o-3.html) versiyasini `3.2` deb e'lon qilardi; endi u validatorlar kutadigan nashr identifikatori `3.2.0` ni e'lon qiladi. Versiyani qat'iy ko'rsatadigan kodlashlarni `http://terminology.hl7.org/CodeSystem/icd-o-3|3.2` dan `|3.2.0` ga o'tkazish kerak.
+
+### Versiya 0.9.0
+
+#### Qo'shildi
+
+Bemorga dori vositalarini tayinlash uchun [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) profili qo'shildi; u bemor nomidan dori vositasini olishga vakolatli qarindosh (RelatedPerson) yoki patronaj hamshirasini (PractitionerRole) ko'rsatuvchi [ishonchli shaxs kengaytmasi](StructureDefinition-trustee.html) ga ega. U bilan birga [holat](ValueSet-medicationrequest-status-vs.html), [holat sababi](ValueSet-medicationrequest-status-reason-vs.html), [niyat](ValueSet-medicationrequest-intent-vs.html) va [kategoriya](ValueSet-medicationrequest-admin-location-vs.html) terminologiyasi - kategoriyaga milliy [reimbursatsiya buyurtmasi](CodeSystem-medication-request-order-type-cs.html) kodi qo'shilgan - hamda qabul qilish tartibi uchun [hafta kunlari](ValueSet-days-of-week-vs.html), [hodisa vaqti](ValueSet-event-timing-vs.html) va [qabul qilish tartibi qisqartmalari](ValueSet-timing-abbreviation-vs.html) terminologiyasi qo'shildi; ularning barchasi o'zbekcha va ruscha belgilanishlarga ega.
+
+[ICD-O-3.2](CodeSystem-icd-o-3.html) to'liq holda qo'shildi - o'zbekcha va ruscha belgilanishlar bilan 330 ta topografiya va 1143 ta morfologiya kodi - HL7 Terminology kanonik URL manzili `http://terminology.hl7.org/CodeSystem/icd-o-3` ostida, [topografiya](ValueSet-icd-o-3-topography-vs.html) va [morfologiya](ValueSet-icd-o-3-morphology-vs.html) qiymatlar to'plamlari bilan.
+
+181 ta mahalliy birlik kodi va ularning o'zbekcha, ruscha va inglizcha nomlari bilan [o'lchov birliklari CodeSystem i](CodeSystem-unit-of-measurement-cs.html), uning [ValueSet i](ValueSet-unit-of-measurement-vs.html) va ulardan 65 tasini UCUM ga moslashtiruvchi [ConceptMap](ConceptMap-unit-of-measurement-cm.html) qo'shildi.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) dagi `entity.detail` endi Must Support hisoblanadi, `detail.type` esa autentifikatsiya, mijoz, qidiruv, resurs versiyalari va sinxronizatsiyani qamrab oluvchi 13 ta yangi [audit hodisasi tafsiloti turlari](ValueSet-audit-event-detail-type-vs.html) kodiga (example) bog'langan.
+
+[Tashrif turlari CodeSystem](CodeSystem-encounter-type-cs.html) i 7 tadan 8 ta kodgacha o'sdi: skrining uchun tashrifni bildiruvchi `mserv-0001-00008` qo'shildi, u [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) dagi `type` ning `nationalType` slaysi orqali mavjud.
+
+#### O'zgartirildi
+
+[ICCC-3 kod tizimi](CodeSystem-iccc-3-cs.html) `https://terminology.dhp.uz/fhir/core/CodeSystem/iccc-3-cs` dan HL7 Terminology kanonik URL manzili `http://terminology.hl7.org/CodeSystem/iccc-3` ga ko'chirildi, chunki tasnif DHP ga emas, IARC ga tegishli. [Qiymatlar to'plami](ValueSet-iccc-3-vs.html) o'z URL manzilini saqlab qoladi.
+
+[UZ Core RelatedPerson](StructureDefinition-uz-core-relatedperson.html) dagi `passportLocal` va `passportInternational` identifikator slayslari endi 0..1 emas, balki 0..* kardinallikka ega, xuddi [UZ Core Patient](StructureDefinition-uz-core-patient.html) dagidek.
+
+[UZ Core MedicationDispense](StructureDefinition-uz-core-medication-dispense.html) dagi `authorizingPrescription` endi istalgan MedicationRequest ga emas, balki [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) ga ishora qiladi.
+
+[UZ Core RelatedPerson](StructureDefinition-uz-core-relatedperson.html) dagi [qarindoshlik turlari ValueSet i](ValueSet-relationship-type-vs.html) endi `FTH` (ota) va `GUARD` (vasiy) kodlarini o'z ichiga oladi, ularning o'zbekcha va ruscha belgilanishlari esa [RoleCodeCS](CodeSystem-role-code-cs.html) ga qo'shildi.
+
+[Yuborish yo'llari ValueSet i](ValueSet-route-code-vs.html) endi SNOMED CT qamrab olmagan yo'llar uchun 8 ta mahalliy [yuborish yo'li kodi](CodeSystem-route-codes-cs.html) ni o'z ichiga oladi, masalan implantatsiya, ionoforez va teri skarifikatsiyasi. ValueSet UZ Core MedicationRequest dagi `dosageInstruction.route` ga (extensible) va [UZ Core Immunization](StructureDefinition-uz-core-immunization.html) dagi `route` ga (example) bog'langan.
+
+[DMED lavozimlarining SNOMED CT supplement i](CodeSystem-dmed-position-sct-cs.html) endi ruscha belgilanishlar bilan bir qatorda 0.8.0 dagi inglizcha belgilanishlar o'rniga o'zbekcha belgilanishlarni olib yuradi.
+
+[DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) endi platforma operatsiyalarini e'lon qiladi - [Person/$populate](OperationDefinition-person-populate.html), [Patient/$populate](OperationDefinition-patient-populate.html), [Organization/$practitioners](OperationDefinition-organization-practitioners.html), [Practitioner/$organizations](OperationDefinition-practitioner-organizations.html) va [Practitioner/$specializations](OperationDefinition-practitioner-specializations.html) - har birini o'z OperationDefinition iga havola bilan. U endi Bundle va Flag ni ham sanab o'tadi hamda kanonik URL, nom, sarlavha va versiyaga ega.
+
+[UZ Core Claim](StructureDefinition-uz-core-claim.html) dagi `prescription` endi istalgan MedicationRequest ga emas, balki [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) ga ishora qiladi, 0.8.0 da e'lon qilinganidek.
+
+#### Buzuvchi o'zgarishlar
+
+UZ Core VaccinationActivityDefinition profili [UZ Core ActivityDefinition](StructureDefinition-uz-core-activitydefinition.html) deb qayta nomlandi, chunki u endi faqat emlash bilan cheklanmaydi. Bu buzuvchi o'zgarish: kanonik URL `https://dhp.uz/fhir/core/StructureDefinition/uz-core-vaccination-activity-definition` dan `https://dhp.uz/fhir/core/StructureDefinition/uz-core-activitydefinition` ga o'zgaradi va nusxalar `meta.profile` ni yangilashi kerak.
+
+`code` endi `33879002` (faol immunizatsiya) sifatida belgilanmagan, balki [muolaja kodlari](ValueSet-procedure-code-vs.html) ga (extensible) bog'langan. `product[x]` ning [vaksina kodlari](ValueSet-vaccine-code-vs.html) ga bog'lanishi endi extensible, `code` `33879002` bo'lganda esa qo'shimcha required bog'lanish amal qiladi, shuning uchun emlash hamon shu ValueSet dagi vaksinani ko'rsatadi.
+
+Yurak-qon tomir kasalliklari xavfi skriningi so'rovnomasi CvdRiskCategoryCS va CvdTobaccoUseCS kod tizimlari bilan birga olib tashlandi. So'rovnoma va xavf toifalari endi integratsiya IG sida `https://dhp.uz/fhir/integrations/Questionnaire/CVDRiskScreeningQuestionnaire` va `https://terminology.dhp.uz/fhir/integrations/CodeSystem/cvd-risk-category-cs` sifatida joylashgan, u yerda tamaki iste'moli SNOMED CT bilan kodlanadi, shuning uchun eski core kanonik URL manzillariga havolalarni almashtirish kerak.
+
+0.8.0 da qo'shilgan `https://terminology.dhp.uz/fhir/core/CodeSystem/dmed-role-class-cs` DMED rol sinflari supplement i o'chirildi, shuning uchun [lavozim va kasblar ValueSet i](ValueSet-position-and-profession-vs.html) dagi `PAT` kodi endi o'zbekcha va ruscha belgilanishlarga ega emas.
+
+#### Hujjatlashtirish
+
+[Komponentlar](components.html) sahifasi endi Qon resurslarini boshqarish, Hamshiralik ishi va Ta'minot komponentlarini tavsiflaydi. [Yo'llanmalar](components.html#referrals) bo'limi endi yo'llanma tasniflanadigan yettita o'lchamni hamda yo'llanmaning ServiceRequest i uning davlat sug'urtasi bo'yicha kelishilishini boshqaruvchi Task resurslari bilan qanday bog'lanishini yoritadi.
+
+Ish jarayoni sahifasiga ega komponentlar endi unga havola beradi, har bir ish jarayoni sahifasi esa komponentga qaytadan havola qiladi. Retseptlar bo'limi Texnik loyihasi yozilguncha [Elektron retsept va dori vositasini berish](workflow-prescription.html) jarayoniga ishora qiladi.
+
+Komponentlar sahifasi endi interaktiv [komponentlararo resurs arxitekturasi](components.html#komponentlararo-resurs-arxitekturasi) diagrammasi bilan yakunlanadi; u o'n bitta komponentning har biri qaysi FHIR resurslari bilan ishlashini va ulardan qaysilari boshqa komponentga o'tishini ko'rsatadi. Diagramma qaysi resurslar ushbu qo'llanmada belgilanganini, ★ bilan esa komponentning o'zi qaysilari uchun javobgar ekanini ko'rsatadi. Resursga sichqonchani olib borganda yoki tab bilan o'tganda u saqlanadigan platforma xizmati ko'rsatiladi, komponent kartasini bosish esa uning resurslar ro'yxatini ochadi.
+
+[Elektron yo'llanmaning hayot sikli](workflow-referral.html) sahifasida endi ServiceRequest va Task profillari nashr etilmagan deb aytilmaydi. Ikkalasi ham [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) va [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) sifatida nashr etilgan va hali eksperimental deb belgilangan.
+
+[Laboratoriya tekshiruvini tayinlashdan natijani olishgacha](workflow-lab.html) jarayonining havolalari va misoli endi 0.8.0 da qayta nomlangan `uz-core-servicerequest-laboratory` o'rniga [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) ga ishora qiladi.
+
+[UZ Core RelatedPerson](StructureDefinition-uz-core-relatedperson.html) endi tizim ota-onaga bola nomidan ish ko'rishga ruxsat bera olishi uchun ota-onani bolaga qanday bog'lashni ko'rsatadi va yangi [example-mother-of-a-child](RelatedPerson-example-mother-of-a-child.html) misolini keltiradi. Profil sahifasi bolalarni PINFL orqali topishni, bolaning yoshini `Patient.birthDate` dan o'qishni va nima uchun munosabatning o'zi kirish huquqini bermasligini tushuntiradi.
 
 ### Versiya 0.8.0
 
@@ -54,7 +457,7 @@ Chaqaloq kuzatuvi qayd etilgan hayot kunining lokal kodlari bilan [kuzatuv kuni 
 
 [UZ Core ClaimResponse](StructureDefinition-uz-core-claim-response.html) ning sarlavhasi va tavsifi endi resurs nomini ajratmaydi - "UZ Core Claim Response" o'rniga "UZ Core ClaimResponse". Uning kanonik URL i o'zgarmadi.
 
-[UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) dagi `code` ga (required) bog'langan [lavozim va kasblar ValueSet i](ValueSet-position-and-profession-vs.html) endi v3 RoleClass kod tizimini to'liq, v3 RoleCode ning to'rtta kodini (`TPA`, `PAYOR`, `ORG` va `VALIDATOR`) va SNOMED CT ning nomma-nom sanab o'tilgan o'nta tushunchasini ham qabul qiladi, shunda DMEDPositionToDHPPositionCM ning har bir maqsadi bog'lanish bo'yicha yaroqli bo'ladi. Ular uchun o'zbekcha va ruscha belgilanishlarni yangi [DMED lavozimlarining SNOMED CT supplement i](CodeSystem-dmed-position-sct-cs.html) va [DMED rol sinflari supplement i](CodeSystem-dmed-role-class-cs.html) olib yuradi. Natijada [DMEDRoleCS](CodeSystem-dmed-role-cs.html) 5 tadan 43 ta kodga, [RoleCodeCS](CodeSystem-role-code-cs.html) esa 2 tadan 6 taga o'sdi.
+[UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) dagi `code` ga (required) bog'langan [lavozim va kasblar ValueSet i](ValueSet-position-and-profession-vs.html) endi v3 RoleClass kod tizimini to'liq, v3 RoleCode ning to'rtta kodini (`TPA`, `PAYOR`, `ORG` va `VALIDATOR`) va SNOMED CT ning nomma-nom sanab o'tilgan o'nta tushunchasini ham qabul qiladi, shunda DMEDPositionToDHPPositionCM ning har bir maqsadi bog'lanish bo'yicha yaroqli bo'ladi. Ular uchun o'zbekcha va ruscha belgilanishlarni yangi [DMED lavozimlarining SNOMED CT supplement i](CodeSystem-dmed-position-sct-cs.html) va DMED rol sinflari supplement i olib yuradi. Natijada [DMEDRoleCS](CodeSystem-dmed-role-cs.html) 5 tadan 43 ta kodga, [RoleCodeCS](CodeSystem-role-code-cs.html) esa 2 tadan 6 taga o'sdi.
 
 [To'lov turlari CodeSystem](CodeSystem-payment-type-cs.html) idagi `paytype-0001-0004` kodining nomlanishi "Davlat tomonidan moliyalashtiriladigan" dan "Davlat tarifi" ga o'zgardi. Kodning o'zi o'zgarmadi, shuning uchun uni saqlaydigan tizimlar o'z yorliqlari hamon mos kelishini tekshirishi lozim. Qolgan to'rttasi tavsiflamaydigan to'lov shakllari uchun beshinchi kod `paytype-0001-0005` ("Boshqalar") qo'shildi.
 
@@ -96,7 +499,7 @@ Davlat tibbiy sug'urtasi bo'yicha yo'llanma va gospitalizatsiyani tasdiqlash jar
 
 Skrining, emlash va donorlik maqsadli guruhlari hamda ularning natijaviy kogortalari kabi belgilangan ob'ektlar to'plamlari uchun [UZ Core Group](StructureDefinition-uz-core-group.html) profili qo'shildi, u [guruh turi](ValueSet-group-type-vs.html), [guruh ko'rinishi](ValueSet-group-kind-vs.html), [a'zolik asosi](ValueSet-group-membership-basis-vs.html) va [xususiyat turi](ValueSet-group-characteristic-kind-vs.html) terminologiyasiga ega.
 
-[Yurak-qon tomir kasalliklari xavfi skriningi so'rovnomasi](Questionnaire-CVDRiskScreeningQuestionnaire.html) qo'shildi - bu YQTK xavfini erta aniqlash shakli bo'lib, javoblar asosida SDC FHIRPath ifodalari yordamida ballni va xavf toifasini hisoblab beradi. Ushbu ifodalar hal qilinishi uchun qo'llanma endi `hl7.fhir.uv.sdc` ga bog'liq.
+Yurak-qon tomir kasalliklari xavfi skriningi so'rovnomasi qo'shildi - bu YQTK xavfini erta aniqlash shakli bo'lib, javoblar asosida SDC FHIRPath ifodalari yordamida ballni va xavf toifasini hisoblab beradi. Ushbu ifodalar hal qilinishi uchun qo'llanma endi `hl7.fhir.uv.sdc` ga bog'liq.
 
 [Holat og'irligi](CodeSystem-condition-severity-cs.html), [muolaja natijasi](CodeSystem-procedure-outcome-cs.html), [reaksiya turi](CodeSystem-reaction-type-cs.html), [maqsad tavsifi](CodeSystem-goal-description-cs.html), [maqsad boshlanish hodisasi](CodeSystem-goal-start-event-cs.html) va [ijtimoiy-iqtisodiy kuzatuv kodlari](CodeSystem-socioeconomic-observation-codes-cs.html) uchun o'zbekcha va ruscha atamalarni saqlovchi SNOMED CT supplement'lari qo'shildi.
 
@@ -158,7 +561,7 @@ Nojo'ya hodisalar haqida xabar berish uchun [UZ Core AdverseEvent](StructureDefi
 
 O'zbekistonga xos dori identifikatorlari (markirovka ID, ro'yxatdan o'tkazish guvohnomasi, GTIN, quti agregatsiya ID, milliy mahsulot va xizmatlar tasnifi kodi) va ATC asosidagi [tasnif](ValueSet-medication-classification-vs.html) hamda [dori shakli](ValueSet-medication-doseform-vs.html) terminologiyasi bilan [UZ Core Medication](StructureDefinition-uz-core-medication.html) profili qo'shildi.
 
-[UZ Core Procedure](StructureDefinition-uz-core-procedure.html) profili qo'shildi, [protsedura holati](ValueSet-procedure-event-status-vs.html), SNOMED CT asosidagi [protsedura kodlari](ValueSet-procedure-code-vs.html) va [natija](ValueSet-procedure-outcome-vs.html) terminologiyasi bilan birga, shuningdek qoplama hisobotlari uchun namuna sifatida [SNOMED CT dan ICHI ga](ConceptMap-snomed-to-ichi-procedures.html) ConceptMap bilan.
+[UZ Core Procedure](StructureDefinition-uz-core-procedure.html) profili qo'shildi, [protsedura holati](ValueSet-procedure-event-status-vs.html), SNOMED CT asosidagi [protsedura kodlari](ValueSet-procedure-code-vs.html) va [natija](ValueSet-procedure-outcome-vs.html) terminologiyasi bilan birga, shuningdek qoplama hisobotlari uchun namuna sifatida SNOMED CT dan ICHI ga ConceptMap bilan.
 
 [Laboratoriya usuli kodlari](CodeSystem-lab-methods-cs.html) qo'shildi, laboratoriya [panel va analit kodlari](ConceptMap-lab-pan-codes-to-loinc.html) ni LOINC ga va [usul kodlari](ConceptMap-lab-methods-to-loinc.html) ni SNOMED CT ga moslashtiruvchi ConceptMaplar bilan. Usul kodlari [laboratoriya usullari qiymatlar to'plami](ValueSet-lab-method-vs.html) sifatida taqdim etilgan va [UZ Core Observation](StructureDefinition-uz-core-observation.html) profilining `method` elementiga bog'langan.
 

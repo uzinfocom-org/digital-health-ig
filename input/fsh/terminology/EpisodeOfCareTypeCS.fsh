@@ -1,8 +1,14 @@
 CodeSystem: EpisodeOfCareTypeCS
 Id: episode-of-care-type-cs
 Title: "EpisodeOfCare types"
-Description: "Episode of care types in Uzbekistan"
+Description: "EpisodeOfCare types in Uzbekistan"
 * insert OriginalCodeSystemDraft(episode-of-care-type-cs)
+
+* #chr-0130-0001 "Dispanser kuzatuvi" "A period of dispensary observation of a patient with an established condition."
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Диспансерное наблюдение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Dispensary observation"
 
 * #mserv-0001-00001 "Profilaktik"
   * ^designation[0].language = #ru

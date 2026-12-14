@@ -1,7 +1,10 @@
+// Uzbek designations for #431488007 have no sourced translation (neither prior version of this
+// file had one) — the value below is an unreviewed placeholder pending native-speaker review,
+// unlike the other nine concepts which use the Uzbek text already confirmed elsewhere.
 CodeSystem: DMEDPositionSctCS
 Id: dmed-position-sct-cs
-Title: "DMED Position SNOMED CodeSystem"
-Description: "DMED Position SNOMED supplement with translations in Uzbek and Russian"
+Title: "DMED position SNOMED CT translations"
+Description: "DMED position SNOMED CT supplement with translations in Uzbek and Russian"
 * insert SupplementCodeSystem(dmed-position-sct-cs, $sct, 2026.1.0)
 
 * #224577009

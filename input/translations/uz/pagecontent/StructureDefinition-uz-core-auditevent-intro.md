@@ -18,18 +18,18 @@ Ushbu profil yuqori darajaga o'zining majburiy karralilik talablarini qo'shmaydi
 - `occurredDateTime` va `recorded` vaqt belgisi;
 - `outcome`, uning `code` elementi majburiy natija bog'lanishidan foydalanadi (muvaffaqiyatli bajarilish yoki HTTP 401 / 403 bilan kirish rad etilgandagi xato);
 - ma'lumotlari hodisaga aloqador bo'lgan `patient`;
-- `type`, `role`, `who` va `authorization` elementlariga ega `agent` (`authorization` - ma'lumotlardan foydalanish maqsadi, majburiy bog'lanish); `who` PractitionerRole, Practitioner, Patient yoki RelatedPerson resursiga ko'rsatishi mumkin;
-- `role`, `what`, `securityLabel` va `query` elementlariga ega `entity` (qo'llanilganda base64 formatida kodlangan qidiruv so'rovi).
+- `type`, `role`, `who` va `authorization` elementlariga ega `agent` (`authorization` - ma'lumotlardan foydalanish maqsadi, majburiy bog'lanish); `who` PractitionerRole, Practitioner, Patient, RelatedPerson, Device yoki Organization resursiga ko'rsatishi mumkin;
+- `role`, `what`, `securityLabel`, `query` (qo'llanilganda base64 formatida kodlangan qidiruv so'rovi) va `detail` (hodisa haqidagi qo'shimcha kodlangan ma'lumotlar, masalan foydalanuvchi qanday autentifikatsiyadan o'tgani yoki kirish nima uchun muvaffaqiyatsiz bo'lgani) elementlariga ega `entity`.
 
 > Favqulodda kirish (break-glass) `agent.authorization` elementida favqulodda ma'lumotlardan foydalanish maqsadi ko'rsatilgan AuditEvent sifatida qayd etiladi.
 
 ### JSONni bosqichma-bosqich shakllantirish
 
-AuditEvent resurslari mijozlar tomonidan emas, platforma tomonidan yaratiladi, shuning uchun odatda ularni o'qish talab etiladi; biroq ularning tuzilishini tushunish muhim. Quyidagi misollarda mustaqil hodisa va bemor ma'lumotlariga ta'sir qilgan hodisa ko'rsatilgan. Keltirilgan barcha qiymatlar ushbu profil bo'yicha validatsiyadan o'tadi. To'liq etalon nusxalar sahifaning pastki qismida berilgan ([tizimga kirish](AuditEvent-example-auditevent-login.html), [Condition qidiruvi](AuditEvent-example-auditevent-condition-lookup.html)).
+AuditEvent resurslari mijozlar tomonidan emas, platforma tomonidan yaratiladi, shuning uchun odatda ularni o'qish talab etiladi; biroq ularning tuzilishini tushunish muhim. Quyidagi misollarda mustaqil hodisa va bemor ma'lumotlariga ta'sir qilgan hodisa ko'rsatilgan. Keltirilgan barcha qiymatlar ushbu profil bo'yicha validatsiyadan o'tadi. To'liq etalon nusxalar sahifaning pastki qismida berilgan ([tizimga kirish](AuditEvent-example-auditevent-login.html), [Condition qidiruvi](AuditEvent-example-auditevent-condition-lookup.html), [muvaffaqiyatsiz kirish](AuditEvent-example-auditevent-login-failure.html)).
 
 #### Namunaviy hodisa (tizimga kirish)
 
-Mustaqil hodisada nima sodir bo'lgani (`code`), uning guruhi (`category`), bajarilgan amal (`action`, `E` = execute), amal qachon bajarilgani (`occurredDateTime`) va qachon qayd etilgani (`recorded`), `outcome.code`, amalni bajargan `agent` hamda hodisani qayd etgan `source` ko'rsatiladi. `agent.who` oddiy `Reference` bo'lib, PractitionerRole, Practitioner, Patient yoki RelatedPerson resursiga ko'rsatishi mumkin:
+Mustaqil hodisada nima sodir bo'lgani (`code`), uning guruhi (`category`), bajarilgan amal (`action`, `E` = execute), amal qachon bajarilgani (`occurredDateTime`) va qachon qayd etilgani (`recorded`), `outcome.code`, amalni bajargan `agent` hamda hodisani qayd etgan `source` ko'rsatiladi. `agent.who` oddiy `Reference` bo'lib, PractitionerRole, Practitioner, Patient, RelatedPerson, Device yoki Organization resursiga ko'rsatishi mumkin:
 
 ```json
 {
@@ -203,6 +203,6 @@ Hodisa muayyan bemor yozuvini o'qish yoki o'zgartirish bilan bog'liq bo'lsa, teg
 }
 ```
 
-Qidiruv bajarilganda platforma so'rovning o'zini ham `entity.query` elementida base64 formatida kodlab saqlaydi. Muvaffaqiyatsiz yoki rad etilgan kirish (HTTP 401 / 403) xuddi shu tarzda, biroq `outcome.code` elementidagi xato kodi bilan qayd etiladi.
+Qidiruv bajarilganda platforma so'rovning o'zini ham `entity.query` elementida base64 formatida kodlab saqlaydi. Muvaffaqiyatsiz yoki rad etilgan kirish (HTTP 401 / 403) xuddi shu tarzda, biroq `outcome.code` elementidagi xato kodi bilan qayd etiladi. Muvaffaqiyatsiz kirishda sababi `entity.detail` elementida ham ko'rsatiladi: biri `type` `auth-method` va ishlatilgan usul bilan, ikkinchisi `type` `auth-failure-reason` va sabab bilan, ikkalasi ham [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) kodlari bilan ([muvaffaqiyatsiz kirish misoli](AuditEvent-example-auditevent-login-failure.html) ga qarang).
 
 API chaqiruvlari misollari va namuna payload ushbu sahifaning pastki qismidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

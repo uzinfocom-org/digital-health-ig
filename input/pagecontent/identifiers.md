@@ -9,7 +9,7 @@ https://dhp.uz/fhir/core/sid/{namespace}/{country}/{type}[/subtype]
 ```
 
 Where:
-- `namespace`: `pid` (personal), `pro` (professional), `org` (organization), or `doc` (document)
+- `namespace`: `pid` (personal), `pro` (professional), `org` (organization), `doc` (document), `prd` (product), or `prg` (program)
 - `country`: ISO 3166-1 two-letter country code (e.g., `uz` for Uzbekistan)
 - `type`: Identifier type (e.g., `ppn` for passport, `ni` for national ID)
 - `subtype`: Optional further classification (e.g., `local`, `intl` for passport types)
@@ -40,7 +40,7 @@ The national unique identifier (PINFL - Personal Identification Number for Forei
         ]
       },
       "use": "official",
-      "value": "30211975910033"
+      "value": "12345678912345"
     }
   ]
 }
@@ -206,6 +206,42 @@ Healthcare professionals are identified using the Human Resource Management (HRM
 }
 ```
 
+#### Specialist certificate
+
+A specialist certificate issued by the Ministry of Health identifies a qualification of the healthcare professional, so it is recorded in `Practitioner.qualification.identifier` rather than in `Practitioner.identifier`. The value is the series followed by the number, without separators. See [Specialist certificates](StructureDefinition-uz-core-practitioner.html#specialist-certificates) for the full mapping.
+
+**System URI**: `https://dhp.uz/fhir/core/sid/pro/uz/specialist-certificate`
+
+```json
+{
+  "resourceType": "Practitioner",
+  "qualification": [
+    {
+      "identifier": [
+        {
+          "system": "https://dhp.uz/fhir/core/sid/pro/uz/specialist-certificate",
+          "value": "CA123456"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+            "code": "CER",
+            "display": "Certificate"
+          }
+        ],
+        "text": "Psixiatriya, oliy toifa, shifokor"
+      },
+      "period": {
+        "start": "2025-03-10",
+        "end": "2030-03-10"
+      }
+    }
+  ]
+}
+```
+
 For a complete list of all supported practitioner identifier systems, see the [PractitionerIdentifierDomainVS](ValueSet-practitioner-identifier-domain-vs.html) value set.
 
 ### Organization identifiers
@@ -276,6 +312,38 @@ Documents are identified using the `doc` namespace. This allows tracking of clin
 
 **System URI pattern**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
 
+### Product identifiers
+
+Products are identified using the `prd` namespace. It is for numbers whose namespace the platform defines itself, such as the unit numbers that blood services assign to blood products. When an external registry publishes its own system URI for a product number, use that URI instead: medication identifiers, for example, use the systems of Asl Belgisi and the uzpharminfo.uz registry.
+
+**System URI pattern**: `https://dhp.uz/fhir/core/sid/prd/{country}/{type}[/subtype]`
+
+### Program identifiers
+
+The `prg` namespace records which national health program a resource was created under - a screening program, a vaccination campaign, dispensary follow-up of a chronic condition, and so on. There is one [system](NamingSystem-uzb-health-program.html) for every program: the program is the identifier value, so a new program needs a new value, not a new identifier system.
+
+**System URI**: `https://dhp.uz/fhir/core/sid/prg/uz/program`
+
+The value identifies the program and is not a code: what the program covers is described on its PlanDefinition. The Ministry of Health assigns a value to every national program, so values are unique and never reused. Programs run by private providers are not in this system. Values already in use stay valid even where they match a SNOMED CT concept or a [ScreeningCodeCS](CodeSystem-screening-code-cs.html) code - for example `171183004` (diabetes mellitus screening), `300007000` (cardiovascular system disease screening) or `mserv-0007-00007` (DMED breast cancer screening program) - but don't read the value as that code. [Screening and home visit program types](ValueSet-screening-program-type-vs.html) lists the values of the national screening programs.
+
+- Put it on the PlanDefinition and ActivityDefinition of the program and on the clinical and workflow resources recorded under it: Observation, DiagnosticReport, ServiceRequest, Condition, Procedure, Immunization, Consent, Specimen, Composition, Questionnaire and QuestionnaireResponse.
+- Leave it off Patient, Practitioner, PractitionerRole and Organization, which are shared across programs. A patient's participation in a program is recorded by the resources created under it.
+- Repeat the identifier when a resource belongs to more than one program.
+- Programs that screen for the same condition but are run by different systems are different programs with different values: the DMED breast cancer screening program is `mserv-0007-00007`, while the HPV screening system's is `268547008`.
+- It does not replace the resource's own business identifier. Unlike other identifiers, every resource in a program carries the same value, so it neither identifies a single resource nor says which system produced it.
+
+```json
+{
+  "resourceType": "Observation",
+  "identifier": [
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prg/uz/program",
+      "value": "171183004"
+    }
+  ]
+}
+```
+
 ### Complete example: patient with multiple identifiers
 
 A patient may have multiple identifiers. Here's a complete example showing proper usage:
@@ -297,7 +365,7 @@ A patient may have multiple identifiers. Here's a complete example showing prope
         ]
       },
       "use": "official",
-      "value": "30211975910033"
+      "value": "12345678912345"
     },
     {
       "system": "https://dhp.uz/fhir/core/sid/pid/uz/ppn/local",
@@ -364,6 +432,7 @@ Not all concepts in the IdentifierDomainCS CodeSystem are selectable. Parent/gro
 - `https://dhp.uz/fhir/core/sid/pid/uz/ni`
 - `https://dhp.uz/fhir/core/sid/pid/uz/ppn/local`
 - `https://dhp.uz/fhir/core/sid/pro/uz/argos`
+- `https://dhp.uz/fhir/core/sid/pro/uz/specialist-certificate`
 
 **Not selectable** (parent groupings only):
 - `https://dhp.uz/fhir/core/sid/pid` (root)
@@ -378,9 +447,10 @@ To search for resources by identifier, use the standard FHIR search parameters:
 ```
 # | is used to separate system and value, needs to be URL-encoded as %7C
 
-GET [base]/Patient?identifier=https://dhp.uz/fhir/core/sid/pid/uz/ni|30211975910033
+GET [base]/Patient?identifier=https://dhp.uz/fhir/core/sid/pid/uz/ni|12345678912345
 GET [base]/Practitioner?identifier=https://dhp.uz/fhir/core/sid/pro/uz/argos|9876543210
 GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|200935935
+GET [base]/Observation?identifier=https://dhp.uz/fhir/core/sid/prg/uz/program|171183004
 ```
 
 ### Related resources
@@ -389,4 +459,4 @@ GET [base]/Organization?identifier=https://dhp.uz/fhir/core/sid/org/uz/soliq|200
 - [UZCorePatient Profile](StructureDefinition-uz-core-patient.html)
 - [UZCorePractitioner Profile](StructureDefinition-uz-core-practitioner.html)
 - [UZCoreOrganization Profile](StructureDefinition-uz-core-organization.html)
-- [NamingSystems](artifacts.html#terminology-naming-systems)
+- [NamingSystems](artifacts.html)

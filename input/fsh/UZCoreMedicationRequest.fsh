@@ -24,7 +24,7 @@ Description: "Uzbekistan Core profile for MedicationRequest, used to order medic
 * status from MedicationRequestStatusVS (required)
 
 * statusReason MS
-* statusReason from MedicationRequestStatusReasonVS (required)
+* statusReason from MedicationRequestStatusReasonVS (extensible)
 * statusReason ^short = "Reason for prescription status in DMED"
 * statusReason ^definition = "Reason for the current prescription status, entered by physicians or pharmacists in DMED"
 
@@ -134,7 +134,7 @@ SHOULD NOT BE USED:
 * dosageInstruction.doseAndRate ^short = "Amount of medication to be administered"
 
 * dosageInstruction.doseAndRate.doseQuantity MS
-* dosageInstruction.doseAndRate.doseQuantity.code from UCUMUnitsSupplementVS (extensible)
+* dosageInstruction.doseAndRate.doseQuantity.code from MedicationTotalVolumeUnitsVS (extensible)
 
 * dosageInstruction.doseAndRate.doseQuantity.value MS
 

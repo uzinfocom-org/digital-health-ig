@@ -13,7 +13,7 @@ Description: "Uzbekistan Core Task Referral Approval profile, used to track work
 * ^date = "2026-06-18"
 * ^publisher = "Uzinfocom"
 
-* identifier 0..1 MS
+* identifier MS
 * identifier ^short = "Identifiers assigned to this task"
 
 * code MS

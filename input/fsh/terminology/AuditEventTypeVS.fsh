@@ -1,7 +1,7 @@
 ValueSet: AuditEventTypeVS
 Id: audit-event-type-vs
-Title: "Audit event type"
-Description: "Defines the type of event that is being recorded in Uzbek and Russian"
+Title: "AuditEvent type"
+Description: "AuditEvent types"
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/audit-event-type-vs"
 * ^experimental = true
 * ^extension[0].url = $valueset-supplement
@@ -13,5 +13,6 @@ Description: "Defines the type of event that is being recorded in Uzbek and Russ
 * include $dicom-dcm#110107
 * include $dicom-dcm#110110
 * include $dicom-dcm#110112
+* include $dicom-dcm#110113
 * include $dicom-dcm#110114
 * include $dicom-dcm#110121

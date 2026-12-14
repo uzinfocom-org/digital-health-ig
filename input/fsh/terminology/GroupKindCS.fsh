@@ -64,3 +64,38 @@ Description: "Local classifier describing the purpose or kind of a group, such a
   * ^designation[=].value = "Требующие дообследования"
   * ^designation[+].language = #en
   * ^designation[=].value = "Follow-up required"
+* #group-0001-00013 "Tashkilot xodimlari guruhi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Группа работников организации"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Organization employee group"
+
+* #group-0001-00014 "Xavf guruhi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Группа риска"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Risk group"
+
+  * #group-0001-00015 "Ekologik xavf guruhi"
+    * ^designation[0].language = #ru
+    * ^designation[=].value = "Группа экологического риска"
+    * ^designation[+].language = #en
+    * ^designation[=].value = "Environmental risk group"
+
+  * #group-0001-00016 "Kasbiy xavf guruhi"
+    * ^designation[0].language = #ru
+    * ^designation[=].value = "Группа профессионального риска"
+    * ^designation[+].language = #en
+    * ^designation[=].value = "Occupational risk group"
+
+  * #group-0001-00017 "Mahsulotlar bilan bog‘liq xavf guruhi"
+    * ^designation[0].language = #ru
+    * ^designation[=].value = "Группа риска, связанного с продукцией"
+    * ^designation[+].language = #en
+    * ^designation[=].value = "Product-related risk group"
+
+  * #group-0001-00018 "Yuqumli xavf guruhi"
+    * ^designation[0].language = #ru
+    * ^designation[=].value = "Группа инфекционного риска"
+    * ^designation[+].language = #en
+    * ^designation[=].value = "Infectious risk group"

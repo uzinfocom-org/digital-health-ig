@@ -11,13 +11,21 @@ Description: "UZ Core Composition profile, used as a foundation for creating med
 * status and type and category and subject and date and author and title and attester and custodian and section MS
 * status from CompositionStatusVS (required)
 * type from CompositionTypeVS (required)
-* category from CompositionCategoryVS (extensible)
+* category from CompositionCategoryVS (preferred)
+* category ^slicing.discriminator.type = #value
+* category ^slicing.discriminator.path = "$this"
+* category ^slicing.rules = #open
+* category ^slicing.description = "Categories from the national value set; codes from other systems are allowed alongside them"
+* category ^slicing.ordered = false
+* category contains dhpCategory 0..* MS
+* category[dhpCategory] from CompositionCategoryVS (required)
+* category[dhpCategory] ^short = "Category from the national value set"
 
 * subject 0..* MS
   * ^short = "Who and/or what the medical document or digital form is about."
 
 * author 1..* MS
-* author only Reference(UZCorePractitionerRole or UZCorePractitioner or UZCoreOrganization or UZCoreRelatedPerson or UZCorePatient or Device)
+* author only Reference(UZCorePractitionerRole or UZCorePractitioner or UZCoreOrganization or UZCoreRelatedPerson or UZCorePatient or UZCoreDevice)
 
 * attester
   * mode 1..1 MS
@@ -61,5 +69,5 @@ Usage: #example
   * code = http://loinc.org#10164-2 "History of Present illness Narrative"
   * text
     * status = #generated
-    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Bemorning umumiy holati qoniqarli, shikoyatlar mavjud emas.</div>"
+    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div lang=\"uz\" xml:lang=\"uz\">Bemorning umumiy holati qoniqarli, shikoyatlar mavjud emas.</div><div lang=\"ru\" xml:lang=\"ru\">Общее состояние пациента удовлетворительное, жалоб нет.</div><div lang=\"en\" xml:lang=\"en\">The patient's general condition is satisfactory, with no complaints.</div></div>"
   * orderedBy = $composition-list-order#event-date

@@ -1,7 +1,7 @@
 CodeSystem: DicomDCMCS
 Id: dicom-dcs-cs
-Title: "DICOM Controlled Terminology Definitions"
-Description: "DICOM Controlled Terminology Definitions supplement with translations in Uzbek and Russian"
+Title: "DICOM controlled terminology translations"
+Description: "DICOM controlled terminology supplement with translations in Uzbek and Russian"
 * insert SupplementCodeSystemDraft(dicom-dcs-cs, $dicom-dcm, 2023.1.20230123)
 
 * #110100
@@ -34,6 +34,11 @@ Description: "DICOM Controlled Terminology Definitions supplement with translati
   * ^designation[=].value = "Запрос"
   * ^designation[+].language = #uz
   * ^designation[=].value = "So'rov"
+* #110113
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Оповещение безопасности"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xavfsizlik ogohlantirishi"
 * #110114
   * ^designation[0].language = #ru
   * ^designation[=].value = "Аутентификация пользователя"
@@ -54,6 +59,11 @@ Description: "DICOM Controlled Terminology Definitions supplement with translati
   * ^designation[=].value = "Попытка выхода пользователя из системы"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Foydalanuvchini tizimdan chiqishga urinish"
+* #110137
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Изменены атрибуты безопасности пользователя"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Foydalanuvchining xavfsizlik atributlari o'zgartirildi"
   
 * #110150
   * ^designation[0].language = #ru

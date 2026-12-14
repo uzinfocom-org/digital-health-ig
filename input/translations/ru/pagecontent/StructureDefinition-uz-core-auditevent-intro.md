@@ -18,18 +18,18 @@ UZ Core AuditEvent представляет собой неизменяемый 
 - `occurredDateTime` и временную метку `recorded`;
 - `outcome`, для `code` которого используется обязательная привязка исхода (успешное выполнение либо ошибка при отказе в доступе с HTTP 401 / 403);
 - `patient`, данные которого были затронуты;
-- `agent` с элементами `type`, `role`, `who` и `authorization` (цель использования данных, обязательная привязка); `who` может указывать на PractitionerRole, Practitioner, Patient или RelatedPerson;
-- `entity` с элементами `role`, `what`, `securityLabel` и `query` (поисковый запрос в кодировке base64, если применимо).
+- `agent` с элементами `type`, `role`, `who` и `authorization` (цель использования данных, обязательная привязка); `who` может указывать на PractitionerRole, Practitioner, Patient, RelatedPerson, Device или Organization;
+- `entity` с элементами `role`, `what`, `securityLabel`, `query` (поисковый запрос в кодировке base64, если применимо) и `detail` (дополнительные кодированные сведения о событии, например способ аутентификации пользователя или причина неудачного входа).
 
 > Экстренный доступ break-glass регистрируется как AuditEvent, в котором `agent.authorization` содержит экстренную цель использования данных.
 
 ### Пошаговое формирование JSON
 
-Ресурсы AuditEvent создаются платформой, а не клиентами, поэтому в основном их требуется читать; однако важно понимать их структуру. В примерах ниже показаны автономное событие и событие, затронувшее данные пациента. Все приведённые значения проходят валидацию по этому профилю. Полные эталонные экземпляры доступны по ссылкам в нижней части страницы ([вход в систему](AuditEvent-example-auditevent-login.html), [поиск Condition](AuditEvent-example-auditevent-condition-lookup.html)).
+Ресурсы AuditEvent создаются платформой, а не клиентами, поэтому в основном их требуется читать; однако важно понимать их структуру. В примерах ниже показаны автономное событие и событие, затронувшее данные пациента. Все приведённые значения проходят валидацию по этому профилю. Полные эталонные экземпляры доступны по ссылкам в нижней части страницы ([вход в систему](AuditEvent-example-auditevent-login.html), [поиск Condition](AuditEvent-example-auditevent-condition-lookup.html), [неудачный вход](AuditEvent-example-auditevent-login-failure.html)).
 
 #### Типовой пример события (вход в систему)
 
-Автономное событие указывает, что произошло (`code`), его группу (`category`), действие (`action`, `E` = execute), время выполнения (`occurredDateTime`) и регистрации (`recorded`), `outcome.code`, выполнившего действие `agent` и зарегистрировавший его `source`. `agent.who` - обычный `Reference`, который может указывать на PractitionerRole, Practitioner, Patient или RelatedPerson:
+Автономное событие указывает, что произошло (`code`), его группу (`category`), действие (`action`, `E` = execute), время выполнения (`occurredDateTime`) и регистрации (`recorded`), `outcome.code`, выполнившего действие `agent` и зарегистрировавший его `source`. `agent.who` - обычный `Reference`, который может указывать на PractitionerRole, Practitioner, Patient, RelatedPerson, Device или Organization:
 
 ```json
 {
@@ -203,6 +203,6 @@ UZ Core AuditEvent представляет собой неизменяемый 
 }
 ```
 
-При поиске платформа также сохраняет сам запрос в `entity.query` в кодировке base64. Неуспешный или запрещённый доступ (HTTP 401 / 403) регистрируется аналогично, но с кодом ошибки в `outcome.code`.
+При поиске платформа также сохраняет сам запрос в `entity.query` в кодировке base64. Неуспешный или запрещённый доступ (HTTP 401 / 403) регистрируется аналогично, но с кодом ошибки в `outcome.code`. При неудачном входе причина также указывается в `entity.detail`: одна запись с `type` `auth-method` и использованным способом, другая с `type` `auth-failure-reason` и причиной, обе с кодами из [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) (см. [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html)).
 
 Примеры вызовов API и образец полезной нагрузки приведены в разделе [Быстрый старт](#quick-start) в нижней части этой страницы.
