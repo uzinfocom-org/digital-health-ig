@@ -48,7 +48,7 @@ POST [base]/Communication
 
 **Yangilash** (masalan, xato bilan yaratilgan ogohlantirishni belgilash uchun): to'liq resursni `PUT [base]/Communication/[id]` orqali yuboring, `status` ni `entered-in-error` ga o'zgartiring va o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasini qo'shing, shunda parallel o'zgarish ustidan yozilmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-11) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-12) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

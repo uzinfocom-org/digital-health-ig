@@ -17,3 +17,4 @@ Description: "AuditEvent subtypes"
 
 * include $dicom-dcm#110122
 * include $dicom-dcm#110123
+* include $dicom-dcm#110137

@@ -154,7 +154,8 @@ https://dhp.uz/fhir/core/sid/{namespace}/{country}/{type}[/subtype]
 
 - The `namespace` segment is mandatory. Choose it by what is being identified, not by who assigns the identifier: a case, record or document number belongs to `doc`, even if it is issued by an organization. A product number (for example, of a blood product unit) belongs to `prd`; if the number is issued by an external registry with its own system URI (for example, Asl Belgisi or uzpharminfo.uz for medicinal products), use that URI.
 - Before creating a system, check [IdentifierDomainCS](https://dhp.uz/fhir/core/CodeSystem-identifier-domain-cs.html) and the core NamingSystems. If the system already exists, use it: the PINFL is always `https://dhp.uz/fhir/core/sid/pid/uz/ni`, and no separate system or NamingSystem is created for it.
-- For each new system, create a NamingSystem with `kind = #identifier` and this URI in `uniqueId.value`.
+- For each new system, create a NamingSystem with `kind = #identifier`, this URI in `uniqueId.value` and what the value is made of in `description`.
+- A value must identify one thing within its system across the whole platform, not just at the source that issued it. If the source already puts what makes it unique (issuer, region, year) into the value, use the value as is: the ambulance call card number `01.CM1376/26` carries the region code and the year. If numbers are unique only within one issuer, scope the system by that issuer, as `https://dhp.uz/fhir/core/sid/pid/uz/prn/{soliq-id}/mrt` on the [Identifiers](https://dhp.uz/fhir/core/identifiers.html) page does, rather than adding our own prefix to the number.
 - An identifier without a system identifies nothing: every `Identifier` is sent together with its `system`. In a profile the system is fixed in the slice (`system 1..1` and `system = ...`), in examples it is always populated, and in mapping tables it is given next to the value.
 - The rule also applies to guides built on UZ Core. Use only the namespaces listed on the [Identifiers](https://dhp.uz/fhir/core/identifiers.html) page; new namespaces are not created.
 
@@ -264,6 +265,8 @@ Wherever possible, use codes from international standards (SNOMED CT, LOINC, ICD
 Therefore every local code must go through a check: before adding a concept to an original CodeSystem (or keeping an existing one), look for a standard code with the same meaning and, if there is one, use it instead of the local code.
 
 A local code is acceptable only when there is no equivalent standard concept: the standard concept is broader or narrower in meaning, or is missing altogether (for example, national administrative categories). If the standard covers only part of the list, a ValueSet may combine standard and local codes - only the uncovered concepts remain local.
+
+When you map another system's catalog (for example DMED), map each of its codes to the code the national ValueSet already has for that concept, standard or local, and add a new local code only when there is none. If the catalog has several codes for one concept, map them all to the same code, so the platform gets one code and no duplicates. A code that only adds a body area, drug, device or session count maps to the general concept as `source-is-narrower-than-target`.
 
 Take each SNOMED CT concept from the hierarchy that fits the element, as shown by the semantic tag in its fully specified name: a product element such as `BiologicallyDerivedProduct.productCode` takes `789265003` "Albumin human only product" `(medicinal product)`, not the substance `789261007` "Albumin human" `(substance)`.
 
