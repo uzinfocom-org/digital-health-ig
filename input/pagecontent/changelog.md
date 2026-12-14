@@ -1,4 +1,4 @@
-### In development
+### Version 0.15.0
 
 #### Added
 
