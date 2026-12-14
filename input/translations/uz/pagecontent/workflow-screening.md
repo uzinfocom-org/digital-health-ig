@@ -2,7 +2,7 @@ Ushbu ish jarayoni milliy skrining dasturi qanday belgilanishini, platforma bemo
 
 Ishtirokchilar: skrining dasturi rahbari (dastur ta'rifini yuritadi); DHP (muvofiqlikni baholaydi va milliy takliflarni shakllantiradi); klinikaning tibbiy axborot tizimi (TAT) va skriningni o'tkazuvchi tibbiyot xodimlari; keyingi tekshiruvni bajaruvchi tibbiyot tashkiloti.
 
-Asosiy qoida bir jumlada:
+Qisqacha:
 
 > Dastur - bu [PlanDefinition](StructureDefinition-uz-core-plan-definition.html). Bemorning skrining rejasi yoki taklifi - `intent = plan` bo'lgan [ServiceRequest](StructureDefinition-uz-core-servicerequest.html). Skrining davomida qayd etilgan barcha ma'lumotlar `basedOn` orqali ushbu rejaga reference beradi.
 

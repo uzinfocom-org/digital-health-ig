@@ -2,7 +2,7 @@ This workflow shows how a national screening program is defined, how the platfor
 
 Actors: the screening program manager (maintains the program definition); DHP (evaluates eligibility and issues national invitations); the clinic's medical information system (MIS) and its clinicians, who carry out the screening; the facility that performs any follow-up.
 
-The one-line rule:
+In short:
 
 > The program is a [PlanDefinition](StructureDefinition-uz-core-plan-definition.html). A patient's screening plan or invitation is a [ServiceRequest](StructureDefinition-uz-core-servicerequest.html) with `intent = plan`. Everything recorded during screening points back to that plan through `basedOn`.
 

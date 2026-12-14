@@ -1,4 +1,4 @@
-This workflow shows how a medical information system (MIS) identifies or registers a patient and records which polyclinic and family doctor the patient is attached to. It is usually the first thing a MIS does, because every clinical resource points back to the [Patient](StructureDefinition-uz-core-patient.html). The one-line rule:
+This workflow shows how a medical information system (MIS) identifies or registers a patient and records which polyclinic and family doctor the patient is attached to. It is usually the first thing a MIS does, because every clinical resource points back to the [Patient](StructureDefinition-uz-core-patient.html). In short:
 
 > Don't build the Patient by hand from what the patient tells you. Call [Patient/$populate](OperationDefinition-patient-populate.html) with the PINFL (or a document) and the platform finds or creates the Patient from the state registries. Attachment lives on that Patient and is changed with [$attach](OperationDefinition-patient-attach.html) and [$detach](OperationDefinition-patient-detach.html), not by editing the Patient with `PUT`.
 
