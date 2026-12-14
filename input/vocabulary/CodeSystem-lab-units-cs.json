@@ -459,11 +459,19 @@
     {
       "code": "mmol/sperm",
       "display": "mmol/sperm"
+    },
+    {
+      "code": "fl",
+      "display": "fl"
+    },
+    {
+      "code": "1",
+      "display": "1"
     }
   ],
   "caseSensitive": true,
   "hierarchyMeaning": "is-a",
   "language": "uz",
   "experimental": true,
-  "count": 113
+  "count": 115
 }
