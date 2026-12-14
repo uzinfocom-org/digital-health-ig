@@ -10,7 +10,7 @@
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
 
-[Коды физиотерапевтических услуг DMED](CodeSystem-dmed-physiotherapy-service-cs.html) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) содержат 560 и 333 кодов соответственно. [Карта соответствия физиотерапевтических услуг](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED с кодами DHP, а коды DHP теперь доступны в [кодах процедур](ValueSet-procedure-code-vs.html) и [процедурах и исследованиях ServiceRequest](ValueSet-service-request-code-vs.html).
+[Коды физиотерапевтических услуг DMED](CodeSystem-dmed-physiotherapy-service-cs.html) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) содержат 560 и 333 кодов соответственно. [Карта соответствия физиотерапевтических услуг](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED с кодами DHP, а коды DHP теперь доступны в [кодах процедур](ValueSet-procedure-code-vs.html) и [процедурах и исследованиях ServiceRequest](ValueSet-service-request-code-vs.html). Если несколько записей DMED имеют то же название, что и услуга DHP, и их эквивалентность не подтверждена, карта использует `related-to`.
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
