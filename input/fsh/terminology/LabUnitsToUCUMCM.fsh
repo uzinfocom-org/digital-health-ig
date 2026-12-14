@@ -20,6 +20,13 @@ Description: "Maps the units of measure sent by laboratory information systems i
 * group[=].element[=].target[=].display = "microgram per deciliter"
 * group[=].element[=].target[=].relationship = #equivalent
 
+// we need to check display too
+* group[=].element[+].code = #"1"
+* group[=].element[=].display = "1"
+* group[=].element[=].target[+].code = #"1"
+* group[=].element[=].target[=].display = "1"
+* group[=].element[=].target[=].relationship = #equivalent
+
 * group[=].element[+].code = #"10^12/L"
 * group[=].element[=].display = "10^12/L"
 * group[=].element[=].target[+].code = #"10*12/L"
@@ -590,6 +597,12 @@ Description: "Maps the units of measure sent by laboratory information systems i
 * group[=].element[=].target[=].display = "femtoliter"
 * group[=].element[=].target[=].relationship = #related-to
 * group[=].element[=].target[=].comment = "Assumed femtolitre (MCV); confirm with the source system"
+
+* group[=].element[+].code = #"fl"
+* group[=].element[=].display = "fl"
+* group[=].element[=].target[+].code = #"fL"
+* group[=].element[=].target[=].display = "femtoliter"
+* group[=].element[=].target[=].relationship = #related-to
 
 * group[=].element[+].code = #"PH"
 * group[=].element[=].display = "PH"
