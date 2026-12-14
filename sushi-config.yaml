@@ -102,6 +102,8 @@ pages:
     title: Search
   api-access.md:
     title: API access
+    restricted-access.md:
+      title: Restricted access
   components.md:
     title: Components
   changelog.md:
