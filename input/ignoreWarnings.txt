@@ -264,3 +264,7 @@ The SNOMED CT code 1303306008 ('Eligible for benefit') is a finding%
 
 # CI workflows and editors use the helper scripts in scripts/ and .github/scripts/; the IG Publisher never runs them. Root-folder scripts stay an error and aren't covered by this
 % in sub-folders: %
+
+# dmed-physiotherapy-service-to-dhp-cm maps to SNOMED CT and two local code systems in separate groups. A targetScope
+# applies to every group, and the local codes then fail checking, so the SNOMED CT group goes without one.
+The Target Code System http://snomed.info/sct is not fully defined and populated, and no targetScope is specified, so the target code checking will not be performed

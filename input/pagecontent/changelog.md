@@ -10,6 +10,8 @@ Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-part
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
 
+[Physiotherapy service codes from DMED](CodeSystem-dmed-physiotherapy-service-cs.html) and [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) contain 560 and 97 codes, respectively. The [physiotherapy service ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) maps 553 DMED codes to SNOMED CT or [physiotherapy procedure codes](CodeSystem-physiotherapy-procedure-cs.html) where these already have the service, and to DHP codes otherwise, which are now available in [procedure codes](ValueSet-procedure-code-vs.html) and [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html). A DMED service that only adds a body area, drug, device or session count maps as `source-is-narrower-than-target`, and the map uses `related-to` where multiple DMED entries share a service label and their equivalence is unconfirmed.
+
 [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
 
 [UZ Core Flag](StructureDefinition-uz-core-flag.html) has an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html).
@@ -27,6 +29,8 @@ Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-part
 [Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
 
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
+
+[Group kind](ValueSet-group-kind-vs.html) adds a risk group with four subgroups: environmental, occupational, product-related and infectious risk.
 
 [Laboratory source system units](CodeSystem-lab-units-cs.html) adds `fl` and `1`. The [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) maps `fl` to UCUM `fL` (femtoliter) with `related-to`, and `1` to UCUM `1` with `equivalent`.
 
