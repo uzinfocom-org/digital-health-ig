@@ -24,6 +24,8 @@
 
 #### Изменено
 
+[ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) теперь описан как идентификатор зарегистрированного препарата в реестре Фармацевтического комитета, как уже сказано в [UZ Core Medication](StructureDefinition-uz-core-medication.html), а не как ID короба в системе прослеживаемости; таблица идентификаторов Medication говорит то же самое.
+
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
 [UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) требует `entity.detail.type` из [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) и кодированные значения `entity.detail` из [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), а в зависимости от `entity.detail.type` - из набора методов или причин сбоя аутентификации; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).

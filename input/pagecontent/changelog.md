@@ -56,6 +56,8 @@ Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-part
 
 The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
 
+[UzPharm box group ID](NamingSystem-uz-pharm-box-id.html) is now described as the Pharmaceutical Committee registry identifier of a registered product, as [UZ Core Medication](StructureDefinition-uz-core-medication.html) already says, not a track-and-trace carton ID, and the Medication identifier table says the same.
+
 #### Breaking changes
 
 [UZ Core Flag](StructureDefinition-uz-core-flag.html) marks the [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as Must Support. A system that lifts a blood donor deferral sends the practitioner's justification in it, and a system that receives Flags must store it and show it with the flag.
