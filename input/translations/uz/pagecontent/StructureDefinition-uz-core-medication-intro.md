@@ -233,6 +233,6 @@ Tarkib muhim bo'lganda - kombinatsiyalangan mahsulot yoki dozaga mos kelishi sha
 }
 ```
 
-`ingredient.item` - bu `CodeableReference`: uning tushunchasi `concept` ostida joylashadi, boshqa [Medication](StructureDefinition-uz-core-medication.html) ga havola esa bir daraja chuqurroqda bo'lardi (`{ "reference": { "reference": "Medication/id" } }`). Farq uchun [Havolalar va CodeableReference lar](how-to-read.html#references-and-codeablereferences)ga qarang. Surat va maxraj birliklari [umumiy hajm birliklari qiymatlar to'plamidan](ValueSet-medication-total-volume-units-vs.html) olinadi - massa va hajm uchun UCUM, `piece` (bitta tabletka, kapsula yoki ampula) kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
+`ingredient.item` - bu `CodeableReference`: uning tushunchasi `concept` ostida joylashadi, boshqa [Medication](StructureDefinition-uz-core-medication.html) ga havola esa bir daraja chuqurroqda bo'lardi (`{ "reference": { "reference": "Medication/id" } }`). Farq uchun [Havolalar va CodeableReference lar](how-to-read.html#references-and-codeablereferences)ga qarang. Surat va maxraj birliklari [dori vositalari birliklari qiymatlar to'plamidan](ValueSet-medication-total-volume-units-vs.html) olinadi - massa va hajm uchun UCUM, `piece` (bitta tabletka, kapsula yoki ampula) kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
 
 Misol API chaqiruvlari va "ro'yxatdan o'tkazishdan oldin qidirish" jarayoni uchun ushbu sahifaning pastki qismidagi [Tez boshlash](#quick-start) ga qarang.

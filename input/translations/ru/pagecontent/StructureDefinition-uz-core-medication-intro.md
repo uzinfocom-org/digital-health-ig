@@ -233,6 +233,6 @@ GET [base]/Medication?marketingauthorizationholder=Organization/[id]
 }
 ```
 
-`ingredient.item` - это `CodeableReference`: его концепт находится в `concept`, а ссылка на другой [Medication](StructureDefinition-uz-core-medication.html) располагалась бы на уровень глубже (`{ "reference": { "reference": "Medication/id" } }`). О различии см. [Ссылки и CodeableReference](how-to-read.html#references-and-codeablereferences). Единицы числителя и знаменателя берутся из [набора значений единиц общего объёма](ValueSet-medication-total-volume-units-vs.html) - UCUM для массы и объёма и локальная кодовая система единиц для счётных единиц, таких как `piece` (одна таблетка, капсула или ампула).
+`ingredient.item` - это `CodeableReference`: его концепт находится в `concept`, а ссылка на другой [Medication](StructureDefinition-uz-core-medication.html) располагалась бы на уровень глубже (`{ "reference": { "reference": "Medication/id" } }`). О различии см. [Ссылки и CodeableReference](how-to-read.html#references-and-codeablereferences). Единицы числителя и знаменателя берутся из [набора значений единиц лекарственных средств](ValueSet-medication-total-volume-units-vs.html) - UCUM для массы и объёма и локальная кодовая система единиц для счётных единиц, таких как `piece` (одна таблетка, капсула или ампула).
 
 Примеры вызовов API и процесс "поиск перед регистрацией" см. в разделе [Быстрый старт](#quick-start) внизу этой страницы.

@@ -19,3 +19,4 @@ Description: "Purposes of use"
 * include $v3-ActReason#DISASTER
 * include $v3-ActReason#TREAT
 * include $v3-ActReason#ETREAT
+* include $v3-ActReason#PATADMIN

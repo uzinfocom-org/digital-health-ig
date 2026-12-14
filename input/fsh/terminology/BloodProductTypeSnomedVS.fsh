@@ -19,3 +19,8 @@ Description: "Blood product types"
 * include $sct#256398006
 * include $sct#126260007
 * include $sct#789265003
+* include $sct#256388000
+* include $sct#256390004
+* include $sct#88579006
+* include $sct#256392007
+* include $sct#256394008
