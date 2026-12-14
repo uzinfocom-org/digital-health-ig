@@ -70,9 +70,9 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "emergency health care information operations"
 * #PATADMIN
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Администрирование пациента"
+  * ^designation[=].value = "администрирование пациента"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "Bemor ma'muriyati"
+  * ^designation[=].value = "bemor ma'muriyati"
 
 
 

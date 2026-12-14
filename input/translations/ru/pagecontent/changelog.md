@@ -12,7 +12,7 @@
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
 
-Добавлены [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) и [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) (значения метода и причины сбоя аутентификации для `AuditEvent.entity.detail`).
+Добавлены [AuditEventDetailValueCS](CodeSystem-audit-event-detail-value-cs.html) с [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), [AuditEventAuthMethodVS](ValueSet-audit-event-auth-method-vs.html) и [AuditEventAuthFailureReasonVS](ValueSet-audit-event-auth-failure-reason-vs.html) (значения метода и причины сбоя аутентификации для `AuditEvent.entity.detail`).
 
 [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
 
@@ -23,6 +23,8 @@
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) привязывает кодированные значения `entity.detail` к [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) с дополнительными привязками к набору методов или причин сбоя аутентификации в зависимости от `entity.detail.type`; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 
