@@ -10,6 +10,8 @@
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
 
+Добавлена система кодов [значение детали AuditEvent](CodeSystem-audit-event-detail-value-cs.html) с методами и причинами сбоя аутентификации для `AuditEvent.entity.detail` и наборы значений для [всех её значений](ValueSet-audit-event-detail-value-vs.html), [методов аутентификации](ValueSet-audit-event-auth-method-vs.html) и [причин сбоя аутентификации](ValueSet-audit-event-auth-failure-reason-vs.html).
+
 Добавлены системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) с 4 классами риска, 403 типами продукции и 48 типами свойств из реестра изделий Фармкомитета. Новый [параметр поиска](SearchParameter-uz-core-device-manufacturer-country.html) находит изделия по стране производителя.
 
 Добавлены системы кодов физиотерапевтических услуг [DMED](CodeSystem-dmed-physiotherapy-service-cs.html) (560 кодов) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) (97 кодов). [ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED со SNOMED CT или с [кодами физиотерапевтических процедур](CodeSystem-physiotherapy-procedure-cs.html), если там уже есть такая услуга, а в остальных случаях - с кодами DHP. Коды DHP добавлены в [коды процедур](ValueSet-procedure-code-vs.html) и [процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html).
@@ -44,6 +46,8 @@
 
 [Карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра, в том числе новую [единицу реестра](CodeSystem-unit-of-measurement-cs.html) `1402` (миллимоль на литр).
 
+Наборы значений аудита дополнены кодами: [тип AuditEvent](ValueSet-audit-event-type-vs.html) - `110113` («Оповещение безопасности»), [подтип AuditEvent](ValueSet-audit-event-subtype-vs.html) - `110137` («Изменены атрибуты безопасности пользователя»), [тип роли AuditEvent](ValueSet-audit-participation-role-type-vs.html) - `110152` («Идентификатор роли получателя») и `110153` («Идентификатор исходной роли»), [цель использования](ValueSet-audit-purpose-of-use-vs.html) - `PATADMIN` («администрирование пациента»), [роль объекта](ValueSet-object-role-vs.html) - `11` («Пользователь системы безопасности») и `13` («Ресурс безопасности»).
+
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) теперь ссылается на новый пример Condition как на диагноз, с `diagnosis.use` = `final` (Final).
 
 Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования используют элементы R5 `concept` и `reason`, перечисляют актуальные коды видов оплаты и все четыре приоритета и отменяют открытые Task при отзыве направления.
@@ -57,6 +61,10 @@
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
 [Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены кодом `covtp-0001-00015` («Государственное медицинское страхование по Указу № УП-17») - общим кодом для значения DMED `insurance_17_decree`, когда конкретный фонд не указан. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
+
+#### Несовместимые изменения
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) теперь требует `entity.detail.type` из [типа детали AuditEvent](ValueSet-audit-event-detail-type-vs.html), где раньше была лишь примерная привязка, и кодированные значения `entity.detail` из [значения детали AuditEvent](ValueSet-audit-event-detail-value-vs.html), причём для типов детали метода и причины сбоя аутентификации - только из соответствующих кодов. Новый [пример](AuditEvent-example-auditevent-login-failure.html) показывает неудачный вход.
 
 #### Документация
 

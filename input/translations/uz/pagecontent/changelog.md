@@ -2,6 +2,8 @@
 
 #### Qo'shildi
 
+[AuditEvent detali qiymati](CodeSystem-audit-event-detail-value-cs.html) - `AuditEvent.entity.detail` dagi autentifikatsiya usullari va xatosi sabablari uchun yangi kod tizimi, [uning barcha qiymatlari](ValueSet-audit-event-detail-value-vs.html), [autentifikatsiya usullari](ValueSet-audit-event-auth-method-vs.html) va [autentifikatsiya xatosi sabablari](ValueSet-audit-event-auth-failure-reason-vs.html) qiymatlar to'plamlari bilan.
+
 [Buyum xavf sinfi](CodeSystem-device-risk-class-cs.html), [buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari qo'shildi, ular Farmatsevtika qo'mitasi tibbiy buyumlar reyestridagi 4 ta xavf sinfi, 403 ta mahsulot turi va 48 ta xususiyat turini o'z ichiga oladi. Yangi [qidiruv parametri](SearchParameter-uz-core-device-manufacturer-country.html) buyumlarni ishlab chiqaruvchi mamlakati bo'yicha topadi.
 
 [Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) bemorning dispanser kuzatuvi yozuvi uchun yangi NamingSystem, shunda hisobdan chiqarish va keyingi tuzatishlar o'sha EpisodeOfCare'ni yangilaydi, [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilganidek.
@@ -19,6 +21,8 @@
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) uchun chetlatishni kim va qachon bekor qilganini qayd etuvchi [Flag yozuvini o'zgartirish misoli](Provenance-example-flag-amendment-provenance.html) qo'shildi.
 
 #### O'zgartirildi
+
+Audit qiymatlar to'plamlari yangi kodlar bilan to'ldirildi: [AuditEvent turi](ValueSet-audit-event-type-vs.html) ga `110113` (Xavfsizlik ogohlantirishi), [AuditEvent kichik turi](ValueSet-audit-event-subtype-vs.html) ga `110137` (Foydalanuvchining xavfsizlik atributlari o'zgartirildi), [AuditEvent rol turi](ValueSet-audit-participation-role-type-vs.html) ga `110152` (Qabul qiluvchi roli identifikatori) va `110153` (Manba roli identifikatori), [Foydalanish maqsadi](ValueSet-audit-purpose-of-use-vs.html) ga `PATADMIN` (bemor ma'muriyati), [Obyekt roli](ValueSet-object-role-vs.html) ga `11` (Xavfsizlik tizimi foydalanuvchisi) va `13` (Xavfsizlik resursi) qo'shildi.
 
 [DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) BiologicallyDerivedProductDispense, Device, InventoryReport va Provenance resurslarini ularning amallari va qidiruv parametrlari bilan qo'shadi hamda yana 15 ta resurs uchun shartli yaratishni (conditional create) e'lon qiladi, jumladan ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot va Specimen. To'rtta yangi resurs va yana 23 ta mavjud resurs endi `supportedProfile` da o'zining UZ Core profilini ko'rsatadi, Bundle esa endi `delete` ni qo'llab-quvvatlaydi.
 
@@ -57,6 +61,10 @@
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) endi `target` da [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) va UZ Core Flag ga havolani ham qabul qiladi, [misol](Provenance-example-medication-request-provenance.html) esa shifokorning retseptdagi imzosini qayd etadi. [Faoliyat turlari to'plamiga](ValueSet-provenance-activity-types-vs.html) `amend` (O'zgartirish) kodi qo'shildi. Uning o'zbekcha va ruscha nomlari [ISO 21089 qo'shimchasida](CodeSystem-record-lifecycle-event-cs.html) berilgan.
 
 [Yuborish yo'li](ValueSet-route-code-vs.html) 34 ta SNOMED CT yo'li uchun o'zbekcha va ruscha nomlar bilan to'ldirildi.
+
+#### Buzuvchi o'zgarishlar
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) endi `entity.detail.type` ni [AuditEvent detali turi](ValueSet-audit-event-detail-type-vs.html) dan talab qiladi, ilgari bu faqat namunaviy bog'lanish edi, kodlangan `entity.detail` qiymatlarini esa [AuditEvent detali qiymati](ValueSet-audit-event-detail-value-vs.html) dan, autentifikatsiya usuli yoki xatosi sababi detali turlari uchun esa faqat tegishli kodlardan talab qiladi. Yangi [misol](AuditEvent-example-auditevent-login-failure.html) muvaffaqiyatsiz kirishni ko'rsatadi.
 
 #### Hujjatlashtirish
 

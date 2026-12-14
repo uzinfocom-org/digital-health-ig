@@ -2,6 +2,8 @@
 
 #### Added
 
+[AuditEvent detail value](CodeSystem-audit-event-detail-value-cs.html) is a new code system for authentication methods and failure reasons in `AuditEvent.entity.detail`, with value sets for [all its values](ValueSet-audit-event-detail-value-vs.html), [authentication methods](ValueSet-audit-event-auth-method-vs.html) and [authentication failure reasons](ValueSet-audit-event-auth-failure-reason-vs.html).
+
 [Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems are added, with the 4 risk classes, 403 product types and 48 property types from the Pharmaceutical Committee device registry. A new [search parameter](SearchParameter-uz-core-device-manufacturer-country.html) finds devices by manufacturer country.
 
 [Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) is a new NamingSystem for a patient's dispensary observation record, so that deregistration and later corrections update the same EpisodeOfCare, as in the [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html).
@@ -19,6 +21,8 @@ Physiotherapy service code systems for [DMED](CodeSystem-dmed-physiotherapy-serv
 [Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches the patient, links a parent and child, and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) checks eligibility with `$screening-evaluate`, plans the screening as a ServiceRequest with `intent = plan`, links the questionnaires and results to it, and orders follow-up when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
 
 #### Changed
+
+Audit value sets gain codes: [AuditEvent type](ValueSet-audit-event-type-vs.html) adds `110113` (Security Alert), [AuditEvent subtype](ValueSet-audit-event-subtype-vs.html) adds `110137` (User Security Attributes Changed), [AuditEvent role type](ValueSet-audit-participation-role-type-vs.html) adds `110152` (Destination Role ID) and `110153` (Source Role ID), [Purpose of use](ValueSet-audit-purpose-of-use-vs.html) adds `PATADMIN` (patient administration), and [Object role](ValueSet-object-role-vs.html) adds `11` (Security User Entity) and `13` (Security Resource).
 
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
 
@@ -57,6 +61,10 @@ The [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 mo
 [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) binds `doseQuantity` to [Medication unit](ValueSet-medication-total-volume-units-vs.html) instead of UCUM unit, so local units such as `piece` (dona) are allowed. The value set is renamed from Medication total volume unit, and its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html) adds Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}` (milligram per dose).
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now also accepts [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) and UZ Core Flag in `target`, and an [example](Provenance-example-medication-request-provenance.html) records the prescriber's signature on a prescription. The [activity value set](ValueSet-provenance-activity-types-vs.html) adds `amend` (Amend (Update) Record Lifecycle Event), with Uzbek and Russian names in the [ISO 21089 supplement](CodeSystem-record-lifecycle-event-cs.html).
+
+#### Breaking changes
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) now requires `entity.detail.type` from [AuditEvent detail type](ValueSet-audit-event-detail-type-vs.html), which was only an example binding, and coded `entity.detail` values from [AuditEvent detail value](ValueSet-audit-event-detail-value-vs.html), limited to the authentication method or failure reason codes when `entity.detail.type` is one of those. A new [example](AuditEvent-example-auditevent-login-failure.html) shows a failed login.
 
 #### Documentation
 
