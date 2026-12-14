@@ -36,7 +36,7 @@ Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-part
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
 
-[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) binds coded `entity.detail` values to [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), with additional bindings to the authentication method or failure reason value set depending on `entity.detail.type`, and has an [example of a failed login](AuditEvent-example-auditevent-login-failure.html).
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) requires `entity.detail.type` from [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) and coded `entity.detail` values from [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), with the authentication method or failure reason value set required depending on `entity.detail.type`, and has an [example of a failed login](AuditEvent-example-auditevent-login-failure.html).
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) takes the registry product type in `type` and the registry property types in `property.type`, with `manufacturerCountry` (an ISO 3166 country) and `riskClass` (the registry risk class) property slices; the CT scanner and copper IUD examples carry them.
 

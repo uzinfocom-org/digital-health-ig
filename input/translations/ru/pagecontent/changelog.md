@@ -24,7 +24,7 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
-[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) привязывает кодированные значения `entity.detail` к [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) с дополнительными привязками к набору методов или причин сбоя аутентификации в зависимости от `entity.detail.type`; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) требует `entity.detail.type` из [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) и кодированные значения `entity.detail` из [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html), а в зависимости от `entity.detail.type` - из набора методов или причин сбоя аутентификации; добавлен [пример неудачного входа](AuditEvent-example-auditevent-login-failure.html).
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
 

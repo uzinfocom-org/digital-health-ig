@@ -67,13 +67,13 @@ Description: "Uzbekistan Core AuditEvent profile, used to track user and applica
   * securityLabel[dhpSecurityLabel] from SecurityLabelVS (required)
   * securityLabel[dhpSecurityLabel] ^short = "Security label from the national value set"
   * detail MS
-  * detail.type from AuditEventDetailTypeVS (example)
-  * detail.valueCodeableConcept from AuditEventDetailValueVS (preferred)
-    * ^binding.additional[+].purpose = #extensible
+  * detail.type from AuditEventDetailTypeVS (required)
+  * detail.valueCodeableConcept from AuditEventDetailValueVS (required)
+    * ^binding.additional[+].purpose = #required
     * ^binding.additional[=].valueSet = Canonical(AuditEventAuthMethodVS)
     * ^binding.additional[=].usage.code = $uz-core-auditevent#AuditEvent.entity.detail.type
     * ^binding.additional[=].usage.valueCodeableConcept = AuditEventDetailTypeCS#auth-method "Authentication Method"
-    * ^binding.additional[+].purpose = #extensible
+    * ^binding.additional[+].purpose = #required
     * ^binding.additional[=].valueSet = Canonical(AuditEventAuthFailureReasonVS)
     * ^binding.additional[=].usage.code = $uz-core-auditevent#AuditEvent.entity.detail.type
     * ^binding.additional[=].usage.valueCodeableConcept = AuditEventDetailTypeCS#auth-failure-reason "Authentication Failure Reason"

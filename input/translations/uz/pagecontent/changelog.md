@@ -34,7 +34,7 @@
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
 
-[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) kodlangan `entity.detail` qiymatlarini [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) ga bog'laydi, `entity.detail.type` ga qarab autentifikatsiya usuli yoki xatosi sababi to'plamiga qo'shimcha bog'lanishlar bilan; [muvaffaqiyatsiz kirish misoli](AuditEvent-example-auditevent-login-failure.html) qo'shildi.
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) `entity.detail.type` ni [AuditEventDetailTypeVS](ValueSet-audit-event-detail-type-vs.html) dan, kodlangan `entity.detail` qiymatlarini esa [AuditEventDetailValueVS](ValueSet-audit-event-detail-value-vs.html) dan, `entity.detail.type` ga qarab autentifikatsiya usuli yoki xatosi sababi to'plamidan olishni talab qiladi; [muvaffaqiyatsiz kirish misoli](AuditEvent-example-auditevent-login-failure.html) qo'shildi.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) reyestrdagi mahsulot turini `type` da, reyestrdagi xususiyat turlarini `property.type` da qabul qiladi, `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) xususiyat kesimlari bilan; ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
 
