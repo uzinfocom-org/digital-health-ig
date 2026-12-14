@@ -36,6 +36,8 @@ Audit value sets gain codes: [AuditEvent type](ValueSet-audit-event-type-vs.html
 
 [Location types](CodeSystem-location-types-cs.html) adds 11 departments: blood collection, blood processing and blood component storage and issue for the blood service, and cardiology, burns, neurosurgery, oncohematology, neonatal pathology, cardiac intensive care, neurological intensive care and palliative care.
 
+[Medication total volume local units](CodeSystem-medication-total-volume-local-units-cs.html) get their English names back, which the Russian names had overwritten, and so does `mserv-0004-00002` (Died) in [Encounter discharge disposition](CodeSystem-encounter-discharge-disposition-home-cs.html).
+
 [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` (family member).
 
 [Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes.
@@ -61,6 +63,8 @@ The [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 mo
 [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) binds `doseQuantity` to [Medication unit](ValueSet-medication-total-volume-units-vs.html) instead of UCUM unit, so local units such as `piece` (dona) are allowed. The value set is renamed from Medication total volume unit, and its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html) adds Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}` (milligram per dose). It also recommends ATC and INN codes from [medication classification](ValueSet-medication-classification-vs.html) for `medication` with a preferred binding, as UZ Core MedicationDispense and MedicationAdministration already require, instead of the SNOMED CT example codes inherited from FHIR R5. SNOMED CT codes stay valid.
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now also accepts [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) and UZ Core Flag in `target`, and an [example](Provenance-example-medication-request-provenance.html) records the prescriber's signature on a prescription. The [activity value set](ValueSet-provenance-activity-types-vs.html) adds `amend` (Amend (Update) Record Lifecycle Event), with Uzbek and Russian names in the [ISO 21089 supplement](CodeSystem-record-lifecycle-event-cs.html).
+
+[UzPharm box group ID](NamingSystem-uz-pharm-box-id.html) is now described as the Pharmaceutical Committee registry ID of a registered product, as [UZ Core Medication](StructureDefinition-uz-core-medication.html) already says, not as a track-and-trace carton ID.
 
 #### Breaking changes
 

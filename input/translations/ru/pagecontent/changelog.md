@@ -24,6 +24,8 @@
 
 [CapabilityStatement DHP](CapabilityStatement-DHPCapabilityStatement.html) добавляет BiologicallyDerivedProductDispense, Device, InventoryReport и Provenance с их взаимодействиями и параметрами поиска и объявляет условное создание (conditional create) ещё для 15 ресурсов, среди них ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot и Specimen. Четыре новых ресурса и ещё 23 существующих теперь указывают свой профиль UZ Core в `supportedProfile`, а Bundle теперь поддерживает `delete`.
 
+[ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) теперь описан как идентификатор зарегистрированного препарата в реестре Фармацевтического комитета, как уже сказано в [UZ Core Medication](StructureDefinition-uz-core-medication.html), а не как ID короба в системе прослеживаемости.
+
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) добавляет типы продукции из реестра в набор значений `type`, привязывает `property.type` к новым кодам [типа свойства изделия](ValueSet-device-property-type-vs.html) и добавляет срезы `property` с Must Support для `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра). Их показывают примеры КТ-сканера и медной ВМС.
@@ -45,6 +47,8 @@
 [Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`, а [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) сопоставляет их с кодами UCUM `fL` (фемтолитр) и `1`.
 
 [Карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра, в том числе новую [единицу реестра](CodeSystem-unit-of-measurement-cs.html) `1402` (миллимоль на литр).
+
+[Местным единицам общего объёма лекарственного средства](CodeSystem-medication-total-volume-local-units-cs.html) возвращены английские названия, которые перезаписали русские, как и коду `mserv-0004-00002` («Умер») в [исходе госпитализации](CodeSystem-encounter-discharge-disposition-home-cs.html).
 
 Наборы значений аудита дополнены кодами: [тип AuditEvent](ValueSet-audit-event-type-vs.html) - `110113` («Оповещение безопасности»), [подтип AuditEvent](ValueSet-audit-event-subtype-vs.html) - `110137` («Изменены атрибуты безопасности пользователя»), [тип роли AuditEvent](ValueSet-audit-participation-role-type-vs.html) - `110152` («Идентификатор роли получателя») и `110153` («Идентификатор исходной роли»), [цель использования](ValueSet-audit-purpose-of-use-vs.html) - `PATADMIN` («администрирование пациента»), [роль объекта](ValueSet-object-role-vs.html) - `11` («Пользователь системы безопасности») и `13` («Ресурс безопасности»).
 
