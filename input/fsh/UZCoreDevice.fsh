@@ -80,6 +80,23 @@ Description: "Uzbekistan Core Device profile, used to record the identity, statu
   * coding.system = $uzpharmDeviceID
   * coding.code 1..1 MS
 
+* property.type from DevicePropertyTypeVS (extensible)
+* property ^slicing.discriminator.type = #value
+* property ^slicing.discriminator.path = "type"
+* property ^slicing.rules = #open
+* property ^slicing.description = "Device properties; the manufacturer country is fixed to ISO 3166 country codes and the risk class to the Pharmaceutical Committee registry risk classes"
+* property ^slicing.ordered = false
+* property contains manufacturerCountry 0..1 MS and
+    riskClass 0..1 MS
+* property[manufacturerCountry] ^short = "Country of the device manufacturer"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country
+* property[manufacturerCountry].value[x] only CodeableConcept
+* property[manufacturerCountry].valueCodeableConcept from ISO3166_2 (required)
+* property[riskClass] ^short = "Risk class of the device in the Pharmaceutical Committee registry"
+* property[riskClass].type = DevicePropertyTypeCS#risk-class
+* property[riskClass].value[x] only CodeableConcept
+* property[riskClass].valueCodeableConcept from DeviceRiskClassVS (required)
+
 * owner MS
 * owner only Reference(UZCoreOrganization)
 
@@ -102,6 +119,10 @@ Description: "Example of a CT scanner installed at a hospital"
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Siemens Healthineers"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#DE "Germany"
+* property[riskClass].type = DevicePropertyTypeCS#risk-class "Xavf sinfi"
+* property[riskClass].valueCodeableConcept = DeviceRiskClassCS#IIb "IIb sinf (oshirilgan xavf)"
 * manufactureDate = "2023-05-15"
 * serialNumber = "SN-2023-001456"
 * identifier[registrationCertificateID].value = "TB/M 00024/09/15"
@@ -120,6 +141,7 @@ Description: "Example of a CT scanner installed at a hospital"
 * type[0] = $sct#54953005 "Computed tomography scanner"
 * type[uzpharmDeviceItemID].coding = $uzpharmDeviceItemID#10452
 * type[uzpharmDeviceID].coding = $uzpharmDeviceID#3871
+* type[+] = DeviceProductTypeCS#7403 "Kompyuter tomograflar"
 
 * owner = Reference(tashkent-diseases-hospital)
 * location = Reference(example-location)
@@ -137,6 +159,8 @@ Description: "Example of a single copper intrauterine contraceptive device track
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Pregna International"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#IN "India"
 * manufactureDate = "2025-04-10"
 * expirationDate = "2030-03-31"
 * lotNumber = "CU-2025-0412"
@@ -148,7 +172,8 @@ Description: "Example of a single copper intrauterine contraceptive device track
 * category[0] = $device-category#implantable "Implantable"
 * category[1] = $device-category#single-use "Single Use"
 
-* type = $sct#268460000 "Bachadon ichi kontratseptiv vosita"
+* type[0] = $sct#268460000 "Bachadon ichi kontratseptiv vosita"
+* type[+] = DeviceProductTypeCS#7647 "Bachadon ichi spirallari"
 
 * owner = Reference(xonobod-medical-association)
 
@@ -190,6 +215,8 @@ Description: "Example of a drug-eluting subdermal contraceptive implant tracked 
 * status = #active
 * availabilityStatus = $device-availability-status#available "Available"
 * manufacturer = "Bayer AG"
+* property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country "Ishlab chiqaruvchi mamlakati"
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#DE "Germany"
 * manufactureDate = "2025-01-20"
 * expirationDate = "2029-12-31"
 * lotNumber = "LNG-2025-0117"

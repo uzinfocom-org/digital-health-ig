@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30T08:55:45+00:00",
+  "date": "2026-12-09T20:15:55+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -26,7 +26,7 @@
       "mode": "server",
       "resource": [
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -209,7 +209,7 @@
           "type": "ActivityDefinition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -506,7 +506,7 @@
           "type": "AllergyIntolerance"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -2478,7 +2478,7 @@
           "type": "Coverage"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -3252,7 +3252,7 @@
           "type": "Goal"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -3797,7 +3797,7 @@
           "type": "ImagingStudy"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -3951,7 +3951,7 @@
           "type": "Immunization"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -5901,7 +5901,7 @@
           "type": "Observation"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -6987,7 +6987,7 @@
           "type": "Person"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -8302,7 +8302,7 @@
           "type": "RiskAssessment"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8793,7 +8793,7 @@
           "type": "ServiceRequest"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8916,7 +8916,7 @@
           "type": "Slot"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",

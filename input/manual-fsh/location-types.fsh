@@ -600,11 +600,6 @@ Description: "Defines the possible location types in Uzbek and Russian"
   * ^designation[=].value = "Отделение патологии беременности"
   * ^designation[+].language = #en
   * ^designation[=].value = "Department of pregnancy pathology"
-* #organ0001.00145 "Tish jarrohlik"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Стоматологическая хирургия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Dental surgery"
 * #organ0001.00118 "Tug'ruqxona"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Родильное отделение"
@@ -740,3 +735,63 @@ Description: "Defines the possible location types in Uzbek and Russian"
   * ^designation[=].value = "Отделение вирусологии"
   * ^designation[+].language = #en
   * ^designation[=].value = "Department of virology"
+* #organ0001.00145 "Tish jarrohlik"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Стоматологическая хирургия"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Dental surgery"
+* #organ0001.00146 "Qon tayyorlash boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отделение заготовки крови"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Blood collection department"
+* #organ0001.00147 "Qonni qayta ishlash boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отделение переработки крови"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Blood processing department"
+* #organ0001.00148 "Qon komponentlarini saqlash va berish ekspeditsiyasi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Экспедиция хранения компонентов крови"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Blood component storage and issue department"
+* #organ0001.00149 "Kardiologiya boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Кардиологическое отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Department of Cardiology"
+* #organ0001.00150 "Kuyish boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Ожоговое отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Burns Department"
+* #organ0001.00151 "Neyroxirurgiya boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Нейрохирургическое отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Department of Neurosurgery"
+* #organ0001.00152 "Onkogematologiya boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Онкогематологическое отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Department of Oncohematology"
+* #organ0001.00153 "Chaqaloqlar patologiyasi boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Отделение патологии новорожденных"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Department of Neonatal Pathology"
+* #organ0001.00154 "Kardioreanimatsiya boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Кардиореанимационное отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Cardiac Intensive Care Department"
+* #organ0001.00155 "Neyroreanimatsiya boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Нейрореанимационное отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Neurological Intensive Care Department"
+* #organ0001.00156 "Palliativ yordam boʻlimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Паллиативное отделение"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Palliative Care Department"
