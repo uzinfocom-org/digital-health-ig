@@ -96,8 +96,6 @@ Biriktirishning bir tomonini o'zgartirish ikkinchi tomoniga ta'sir qiladi:
 
 `attachmentDate` - `YYYY-MM-DD` formatidagi to'liq sana, faqat `organization` bilan birga qabul qilinadi va kelajakdagi sana ham, allaqachon saqlangan sanadan oldingi sana ham bo'lishi mumkin emas.
 
-> Server bemor poliklinikani yiliga faqat bir marta o'zgartirishi mumkinligi qoidasini nazorat qilmaydi, tibbiyot xodimi tashkilotda ishlashini tekshirmaydi va `Patient.active` hamda `Patient.deceased[x]` ni hisobga olmaydi. MIS bularni chaqiruvdan oldin tekshiradi: saqlangan biriktirish sanasini Patient dan o'qing, shifokor uchun esa 2-qadamdan foydalaning.
-
 Poliklinika yoki shifokorga biriktirilgan bemorlar ro'yxatini olish uchun:
 
 ```

@@ -96,8 +96,6 @@ Changing one side of the attachment affects the other:
 
 `attachmentDate` is a full `YYYY-MM-DD` date, is accepted only with `organization`, and may be neither in the future nor earlier than the date already stored.
 
-> The server does not enforce the rule that a patient may change polyclinic only once a year, does not check that the practitioner works at the organization, and ignores `Patient.active` and `Patient.deceased[x]`. The MIS checks these before calling: read the stored attachment date from the Patient, and use step 2 for the doctor.
-
 To list the patients attached to a polyclinic or a doctor:
 
 ```
