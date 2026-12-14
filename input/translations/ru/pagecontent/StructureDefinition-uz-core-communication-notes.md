@@ -48,7 +48,7 @@ POST [base]/Communication
 
 **Обновление** (например, чтобы отметить оповещение, созданное по ошибке): отправьте полный ресурс через `PUT [base]/Communication/[id]`, установите `status` в `entered-in-error` и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать параллельное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-11).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Communication1-12).
 
 ### Связанные разделы
 
