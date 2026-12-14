@@ -6,8 +6,6 @@ Actors: the MIS at the registration desk; the platform (DHP), which checks organ
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
 
-All operations below are declared in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) of both the playground and production [endpoints](api-access.html#endpoints). Patient/$populate, $attach, $detach and $relate are still `draft` OperationDefinitions, so their details may change.
-
 ### 1. Find or create the patient
 
 Send the patient's identifier as a `system` + `code` + `value` triple. The operation resolves it to a PINFL, returns the existing Patient if one with that PINFL is already on the platform, and otherwise creates one from the state registries. The response is the Patient itself, not Parameters; keep its `id` for every later call.

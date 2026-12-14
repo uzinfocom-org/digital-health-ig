@@ -6,8 +6,6 @@ Ishtirokchilar: ro'yxatga olish bo'limidagi MIS; tashkilotlar va tibbiyot xodiml
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
 
-Quyidagi barcha operatsiyalar playground va production [endpointlarining](api-access.html#endpoints) [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) ida e'lon qilingan. Patient/$populate, $attach, $detach va $relate uchun OperationDefinition lar hozircha `draft` statusida, shuning uchun ularning tafsilotlari o'zgarishi mumkin.
-
 ### 1. Bemorni topish yoki yaratish
 
 Bemor identifikatorini `system` + `code` + `value` uchligi sifatida yuboring. Operatsiya uni PINFL ga keltiradi, agar platformada shu PINFL bilan Patient allaqachon mavjud bo'lsa, uni qaytaradi, aks holda davlat reyestrlari ma'lumotlari asosida yangisini yaratadi. Javob Parameters emas, balki Patient resursining o'zidir; uning `id` qiymatini keyingi barcha chaqiruvlar uchun saqlab qo'ying.

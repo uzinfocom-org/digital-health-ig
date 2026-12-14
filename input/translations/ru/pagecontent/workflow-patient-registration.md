@@ -6,8 +6,6 @@
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
 
-Все приведённые ниже операции объявлены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) как playground, так и production [эндпоинтов](api-access.html#endpoints). OperationDefinition для Patient/$populate, $attach, $detach и $relate пока имеют статус `draft`, поэтому их детали могут измениться.
-
 ### 1. Поиск или создание пациента
 
 Передайте идентификатор пациента тройкой `system` + `code` + `value`. Операция приводит его к PINFL, возвращает существующий Patient, если пациент с этим PINFL уже есть на платформе, а иначе создаёт его по данным государственных реестров. Ответом является сам Patient, а не Parameters; сохраните его `id` для всех последующих вызовов.
