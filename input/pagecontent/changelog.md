@@ -36,6 +36,8 @@ Added DICOM 110152, 110153 to [AuditParticipationRoleTypeVS](ValueSet-audit-part
 
 [Location types](CodeSystem-location-types-cs.html) adds codes for blood service and hospital departments, with Uzbek, Russian and English names.
 
+[Medication total volume local units](CodeSystem-medication-total-volume-local-units-cs.html) has its English names back: the Russian name of each code had overwritten the English one. The `mserv-0004-00002` (Died) code in [Encounter discharge disposition](CodeSystem-encounter-discharge-disposition-home-cs.html) gets its English name back too.
+
 [Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece. The value set, formerly Medication total volume unit, now gives Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}`, in its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html).
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.

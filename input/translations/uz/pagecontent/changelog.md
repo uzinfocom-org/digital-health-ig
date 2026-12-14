@@ -26,6 +26,8 @@
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
+[Dori vositasi umumiy hajmining mahalliy birliklari](CodeSystem-medication-total-volume-local-units-cs.html) inglizcha nomlarini qaytarib oldi: har bir kodning ruscha nomi inglizcha nomini almashtirib yuborgan edi. [Kasalxonadan chiqish natijasi](CodeSystem-encounter-discharge-disposition-home-cs.html) dagi `mserv-0004-00002` (Vafot etdi) kodi ham inglizcha nomini qaytarib oldi.
+
 [Guruh ko'rinishi](ValueSet-group-kind-vs.html) xavf guruhi va uning to'rtta kichik guruhi bilan to'ldirildi: ekologik, kasbiy, mahsulotlar bilan bog'liq va yuqumli xavf.
 
 [Joy turlari](CodeSystem-location-types-cs.html) qon xizmati va shifoxona bo'limlari uchun o'zbekcha, ruscha va inglizcha nomli kodlar bilan to'ldirildi.
