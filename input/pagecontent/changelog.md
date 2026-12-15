@@ -2,6 +2,8 @@
 
 #### Added
 
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) records a substance or a specific unit or batch of a product, such as a food sample taken by a sanitary-epidemiological laboratory, with its manufacturer and manufacturing date in the HL7 `manufacturingBatch` extension. The [sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [status](ValueSet-substance-status-vs.html) and [category](ValueSet-substance-category-vs.html) use HL7 codes, with Uzbek and Russian names in their supplements.
 
 #### Changed
