@@ -8,10 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core Substance quyidagilarga ega bo'lishi shart
 
-- resurs mahsulotning muayyan birligi yoki partiyasini yoxud modda turini tavsiflashi (`instance`);
-- modda yoki mahsulot nima ekanligi (`code`).
-
-Ikkalasi ham bazaviy Substance resursida majburiy; ushbu profil boshqa majburiy elementlar qo'shmaydi. Namuna raqami o'zining `system` i bilan yuborilishi shart.
+Bazaviy Substance resursi `instance` (resurs mahsulotning muayyan birligi yoki partiyasini yoxud modda turini tavsiflashi) va `code` (modda yoki mahsulot nima ekanligi) elementlarini talab qiladi. Ushbu profil boshqa majburiy elementlar qo'shmaydi. Namuna raqami o'zining `system` i bilan yuborilishi shart.
 
 #### Har bir UZ Core Substance quyidagilarni qo'llab-quvvatlashi shart
 
