@@ -4,6 +4,10 @@
 
 [Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
 
+#### Изменено
+
+Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
+
 ### Версия 0.15.0
 
 #### Добавлено
