@@ -4,6 +4,10 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
+#### O'zgartirildi
+
+UZ Core profillaridagi havolalar endi UZ Core profili mavjud bo'lgan joyda unga yo'naltiriladi. Claim, DiagnosticReport, EpisodeOfCare, Goal, Immunization, Observation, Procedure, ReferralApprovalTask va Specimen dagi ServiceRequest havolalari [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html) ga, AdverseEvent, Goal, MedicationDispense, PlanDefinition va Procedure dagi Group havolalari [UZ Core Group](StructureDefinition-uz-core-group.html) ga, Goal, Immunization va Observation dagi MedicationRequest havolalari [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) ga, AdverseEvent, Observation va Procedure dagi MedicationAdministration havolalari esa [UZ Core MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html) ga yo'naltiriladi. Bundan tashqari, `Observation.partOf` [UZ Core MedicationDispense](StructureDefinition-uz-core-medication-dispense.html) ga, `CarePlan.activity.performedActivity` [UZ Core Communication](StructureDefinition-uz-core-communication.html) ga, `SupplyDelivery.suppliedItem.item[x]` [UZ Core InventoryItem](StructureDefinition-uz-core-inventoryitem.html) ga, [PlanDefinitionStatusHistory](StructureDefinition-plan-definition-status-history.html) kengaytmasidagi `changedBy` esa [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) ga yo'naltiriladi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi

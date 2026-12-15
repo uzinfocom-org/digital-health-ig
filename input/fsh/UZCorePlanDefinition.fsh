@@ -38,7 +38,7 @@ Description: "Uzbekistan Core PlanDefinition profile, used to represent national
 * subjectCodeableConcept MS
 * subjectReference MS
 * subjectReference only Reference(
-    Group or
+    UZCoreGroup or
     MedicinalProductDefinition or
     SubstanceDefinition or
     AdministrableProductDefinition or
