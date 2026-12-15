@@ -1,30 +1,44 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-Bu sahifada DHP kirishni boshqarish tizimining birinchi bosqichida rejalashtirilgan qoidalar va Playground'da tekshirilgan natijalar bayon qilingan. Integratsiyada foydalanishdan oldin rejalashtirilgan qoidalar amal qilishini platforma jamoasidan aniqlashtiring.
+DHP so'rov yuboruvchining bemor bilan [davolash munosabati](#treatment-relationship) bo'lmaguncha mijoz ko'radigan bemor ma'lumotlarini cheklaydi. Shuningdek, platforma [maxfiy yozuvlarni va bemor roziligi kirishni taqiqlagan yozuvlarni](#hidden-records) yashiradi. Bu sahifada birinchi bosqichda bemorni qidirish, yashirilgan yozuvlar va foydalanish maqsadi qanday ishlashi bayon qilingan.
+
+So'rov yuboruvchi - kirish tokeni aniqlaydigan foydalanuvchi, ya'ni tashkilotda [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) doirasida ishlaydigan tibbiyot xodimi, mijoz esa so'rovni yuboradigan tizimdir. Tizimlararo (M2M) mijozda so'rov yuboruvchi bo'lmaydi, shuning uchun uning kirish huquqi [foydalanish maqsadi](#purpose-of-use) bilan belgilanadi.
+
+Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
+
+### Davolash munosabati {#treatment-relationship}
+
+So'rov yuboruvchi bilan bemor o'rtasidagi davolash munosabati [`Encounter`](StructureDefinition-uz-core-encounter.html) yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) orqali yuzaga keladi. Yo'llanmaning o'zi bunday munosabatni yaratmaydi. So'rov yuboruvchi nima qila olishi `Encounter` holatiga bog'liq:
+
+| `Encounter.status` | Kirish |
+|---|---|
+| `planned` | O'qish |
+| `in-progress`, `on-hold` | O'qish va yozish |
+| `discharged`, `completed`, `discontinued` | Tashrif tugaganidan keyin kirish oynasi davomida o'qish, tugaganidan keyin 2 kun davomida yozish |
+| `cancelled`, `entered-in-error`, `unknown` | Kirish yo'q |
+
+Kirish oynasi tashrif tugagan sanadan boshlab hisoblanadi va `Encounter.class` ga bog'liq: ambulator, statsionar va uyga tashriflar uchun bir oy, shoshilinch tashriflar va kunduzgi statsionar uchun bir hafta, virtual tashriflar uchun 3 kun. `EpisodeOfCare` uchun oyna bir oy. Tugash sanasi bo'lmagan tashrifda kirish oynasi bo'lmaydi.
 
 ### Davolash boshlanishidan oldin bemorni qidirish {#patient-search}
 
-Davolash munosabati o'rnatilishidan oldin bemorni tizimi ko'rsatilgan `identifier` bo'yicha yoki `family`, `given` va `birthdate` parametrlarini birga berib qidirish mumkin. Ikkinchi holatda `gender` ixtiyoriy. `Patient` bo'yicha qolgan barcha qidiruvlarda so'rov yuboruvchi bilan davolash munosabati mavjud bo'lmagan bemorlar natijalardan chiqarib tashlanadi. [Bemor identifikatorlari tizimlari](identifiers.html)
-
-Mosliklar soni chegarasi sozlanadi. Standart qiymat 10.
+[Davolash munosabati](#treatment-relationship) o'rnatilishidan oldin bemorni tizimi ko'rsatilgan `identifier` bo'yicha yoki `family`, `given` va `birthdate` parametrlarini birga berib qidirish mumkin. Ikkinchi holatda `gender` ixtiyoriy. [`Patient`](StructureDefinition-uz-core-patient.html) bo'yicha qolgan barcha qidiruvlarda so'rov yuboruvchi bilan davolash munosabati mavjud bo'lmagan bemorlar natijalardan chiqarib tashlanadi. [Bemor identifikatorlari tizimlari](identifiers.html) sahifasiga qarang.
 
 | Mosliklar | Mijoz ko'radigan ma'lumot |
 |---|---|
-| Moslik yo'q | `Patient` yozuvlari yo'q. [Playground'da moslik topilmagan qidiruv](#patient-search-no-matches) bo'limiga qarang. |
-| 1 dan chegaragacha | Har bir bemor uchun ism va familiya ma'lumotlari (`Patient.name`), tug'ilgan sana (`Patient.birthDate`), ma'muriy jins (`Patient.gender`) va identifikatorlar (`Patient.identifier`) qaytariladi. `Patient.meta.security` maydonida `SUBSETTED` belgisi ko'rsatiladi. |
-| Chegaradan yuqori | `OperationOutcome` qidiruv mezonlarini aniqlashtirishni so'raydi. Javobda `Patient` yozuvlari bo'lmaydi. |
+| Moslik yo'q | `Patient` yozuvlari yo'q. [Moslik topilmagan qidiruv](#patient-search-no-matches) bo'limiga qarang. |
+| 1 dan 10 gacha | Har bir bemor uchun ism va familiya ma'lumotlari (`Patient.name`), tug'ilgan sana (`Patient.birthDate`), ma'muriy jins (`Patient.gender`) va identifikatorlar (`Patient.identifier`) qaytariladi. `Patient.meta.security` maydonida `SUBSETTED` belgisi ko'rsatiladi. |
+| 10 dan ortiq | `OperationOutcome` qidiruv mezonlarini aniqlashtirishni so'raydi. Javobda `Patient` yozuvlari bo'lmaydi. |
 
-Davolash munosabati o'rnatilgach, bemorning to'liq kartasini o'qish imkonini tegishli kirish siyosati belgilaydi. Chegaradan oshganda qaytariladigan HTTP holati va `OperationOutcome.issue.code` qiymatini platforma jamoasi tasdiqlashi kerak.
+Davolash munosabati o'rnatilgach, bemorning to'liq kartasini o'qish imkonini tegishli kirish siyosati belgilaydi. Mosliklar 10 tadan oshganda qaytariladigan HTTP holati va `OperationOutcome.issue.code` qiymatini platforma jamoasi tasdiqlashi kerak.
 
-#### Playground'da moslik topilmagan qidiruv {#patient-search-no-matches}
+#### Moslik topilmagan qidiruv {#patient-search-no-matches}
 
-2026-yil 12-dekabrda to'qima familiya, ism va tug'ilgan sana bo'yicha avtorizatsiyalangan qidiruv `HTTP 200` qaytardi. To'qima identifikator bo'yicha qidiruv javobi ham xuddi shu tuzilishga ega edi. Qidiruv `Bundle`ida bitta `OperationOutcome` yozuvi bor edi. `Patient` yozuvlari va `Bundle.total` maydoni yo'q edi.
+Moslik topilmagan qidiruv `HTTP 200` va `searchset` turidagi `Bundle`ni qaytaradi. Unda `search.mode` qiymati `outcome` bo'lgan bitta `OperationOutcome` yozuvi bo'ladi, `Patient` yozuvlari va `Bundle.total` maydoni bo'lmaydi. Identifikator bo'yicha qidiruv ham xuddi shu tuzilishdagi javobni qaytaradi.
 
-```http
-GET [base]/Patient?family=DhpSynthetic3569b978e5c99b8b473a&given=DhpSynthetic3569b978e5c99b8b473a&birthdate=2000-01-01
+```
+GET [base]/Patient?family=Karimov&given=Aziz&birthdate=1985-04-12
 Authorization: Bearer <access-token>
 Accept: application/fhir+json
-Prefer: handling=strict
 ```
 
 Qidiruv natijasini ko'rsatuvchi javob parchasi.
@@ -47,18 +61,20 @@ Qidiruv natijasini ko'rsatuvchi javob parchasi.
 
 ### Kirish siyosati yashiradigan klinik yozuvlar {#hidden-records}
 
-Birinchi bosqich uchun quyidagi standart sozlamalar Sog'liqni saqlash vazirligi bilan kelishilishi kerak. Platforma ikki holatni mustaqil sozlashi mumkin.
+Yozuv maxfiy ma'lumotlar toifasiga, masalan psixiatriya, narkologiya yoki OIVga tegishli bo'lsa, maxfiy hisoblanadi. Platforma bunday yozuvlarni qabul qilinganda avtomatik belgilaydi. Bemor `decision` qiymati `deny` bo'lgan [UZ Core Consent](StructureDefinition-uz-core-consent.html) rasmiylashtirgan bo'lsa, bemor roziligi kirishni taqiqlaydi.
+
+Birinchi bosqich uchun quyidagi standart sozlamalar Sog'liqni saqlash vazirligi bilan kelishilishi kerak.
 
 | Yozuv nima sababdan yashirilgan | Mijoz ko'radigan ma'lumot |
 |---|---|
 | So'rov yuboruvchida maxfiy yozuvga kirish huquqi yo'q | Yozuv javobdan chiqarib tashlanadi. Uning mavjudligini bildiruvchi bildirishnoma berilmaydi. |
-| Yopiq rozilik boshqa klinikaning yozuvini yashiradi | Umumiy `OperationOutcome` ayrim ma'lumotlar yashirilganini bildiradi. Bu elementda `Bundle.entry.fullUrl`, yashirilgan resurs turi va identifikatori berilmaydi. |
+| Bemor roziligi boshqa klinikaning yozuviga kirishni taqiqlaydi | Yozuv javobdan chiqarib tashlanadi va o'rniga ayrim ma'lumotlar yashirilganini bildiruvchi bitta umumiy `OperationOutcome` qo'shiladi. `OperationOutcome` yashirilgan yozuvning turi va identifikatorini ko'rsatmaydi. |
 
-Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga yopiq rozilik ham tatbiq etilsa, yozuv o'rniga bildirishnoma qo'yilmasdan javobdan chiqarib tashlanadi. `OperationOutcome` kodi va `Bundle.total` maydonini to'ldirish qoidalarini platforma jamoasi tasdiqlashi kerak.
+Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga kirishni bemor roziligi ham taqiqlasa, yozuv o'rniga bildirishnoma qo'yilmasdan javobdan chiqarib tashlanadi. `OperationOutcome` kodi va `Bundle.total` maydonini to'ldirish qoidalarini platforma jamoasi tasdiqlashi kerak.
 
 ### Foydalanish maqsadi {#purpose-of-use}
 
-Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim mijozlari uchun platforma maqsadni SSO tizimidagi OAuth mijozi sozlamalarida belgilaydi. Rejalashtirilgan tartibga ko'ra, `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security)
+Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim mijozlari uchun platforma maqsadni SSO tizimidagi OAuth mijozi sozlamalarida belgilaydi. Rejalashtirilgan tartibga ko'ra, `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security) bo'limiga qarang.
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plami birinchi bosqich uchun taklif etilgan maqsadlarni o'z ichiga oladi.
 
@@ -74,4 +90,4 @@ Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim
 | `CAREMGT` | Tibbiyot tashkiloti surunkali kasalliklarda ko'rsatilgan tibbiy yordam sifati va xarajatlarini tahlil qiladi. |
 | `HOPERAT` | Tibbiyot tashkiloti qon donorligi xizmati yoki muassasa akkreditatsiyasi kabi ishlarni yuritadi. |
 
-Auditda foydalanish maqsadi kirish tokenidagi kodi bilan qayd etiladi. Tizim mijozlari uchun maqsadlar tasdiqlangach, platforma ularni [audit uchun foydalanish maqsadlari to'plamiga](ValueSet-audit-purpose-of-use-vs.html) qo'shadi. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)
+[Auditda](StructureDefinition-uz-core-auditevent.html) foydalanish maqsadi kirish tokenidagi kodi bilan qayd etiladi. Tizim mijozlari uchun maqsadlar tasdiqlangach, platforma ularni [audit uchun foydalanish maqsadlari to'plamiga](ValueSet-audit-purpose-of-use-vs.html) qo'shadi. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html) sahifasiga qarang.

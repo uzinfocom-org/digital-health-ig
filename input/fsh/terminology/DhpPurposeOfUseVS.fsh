@@ -8,6 +8,7 @@ Description: "Purposes of use proposed for the first phase of access control on 
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(ActReasonCS)
 
+// When these codes change, update the purpose of use table in input/pagecontent/restricted-access.md and its ru and uz translations.
 * include $v3-ActReason#TREAT
 * include $v3-ActReason#COC
 * include $v3-ActReason#PATADMIN
