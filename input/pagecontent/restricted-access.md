@@ -6,7 +6,7 @@ The behaviour described here is planned and is not live yet.
 
 ### Treatment relationship {#treatment-relationship}
 
-A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html). A referral alone does not create one. The `Encounter` status decides what the requester can do:
+A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the requester in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) whose `careManager` is the requester. A referral alone does not create one. The `Encounter` status decides what the requester can do:
 
 | `Encounter.status` | Access |
 |---|---|
@@ -25,9 +25,9 @@ The searches available before a [treatment relationship](#treatment-relationship
 |---|---|
 | None | No `Patient` entries. See [Searches with no matches](#patient-search-no-matches). |
 | 1 to 10 | Each match contains the patient's names (`Patient.name`), date of birth (`Patient.birthDate`), administrative gender (`Patient.gender`) and identifiers (`Patient.identifier`). `Patient.meta.security` carries the `SUBSETTED` label. |
-| More than 10 | An `OperationOutcome` asks the client to refine the search criteria. The response contains no `Patient` records. |
+| More than 10 | One `OperationOutcome` entry with `severity` `warning` and `code` `too-costly` asks the client to refine the search criteria. The response contains no `Patient` records. |
 
-When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record. The HTTP status and `OperationOutcome.issue.code` for more than 10 matches are pending confirmation by the platform team.
+When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record.
 
 #### Searches with no matches {#patient-search-no-matches}
 
@@ -49,7 +49,7 @@ Response excerpt showing the search outcome.
     {
       "resource": {
         "resourceType": "OperationOutcome",
-        "issue": [{ "severity": "error", "code": "not-found" }]
+        "issue": [{ "severity": "information", "code": "not-found" }]
       },
       "search": { "mode": "outcome" }
     }

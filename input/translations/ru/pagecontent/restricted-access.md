@@ -8,7 +8,7 @@ DHP ограничивает данные пациента, которые ви�
 
 ### Лечебная связь {#treatment-relationship}
 
-Лечебную связь с пациентом даёт [`Encounter`](StructureDefinition-uz-core-encounter.html) или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html). Само по себе направление её не создаёт. Что может делать запрашивающий, зависит от статуса `Encounter`:
+Лечебную связь с пациентом даёт [`Encounter`](StructureDefinition-uz-core-encounter.html), в котором запрашивающий указан в `Encounter.participant`, или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором он указан как `careManager`. Само по себе направление её не создаёт. Что может делать запрашивающий, зависит от статуса `Encounter`:
 
 | `Encounter.status` | Доступ |
 |---|---|
@@ -27,9 +27,9 @@ DHP ограничивает данные пациента, которые ви�
 |---|---|
 | Нет | Записей `Patient` нет. См. [Поиск без совпадений](#patient-search-no-matches). |
 | От 1 до 10 | Для каждого пациента выдаются ФИО (`Patient.name`), дата рождения (`Patient.birthDate`), административный пол (`Patient.gender`) и идентификаторы (`Patient.identifier`). В `Patient.meta.security` указана метка `SUBSETTED`. |
-| Больше 10 | `OperationOutcome` предлагает уточнить критерии поиска. В ответе нет записей `Patient`. |
+| Больше 10 | Одна запись `OperationOutcome` с `severity` `warning` и `code` `too-costly` предлагает уточнить критерии поиска. В ответе нет записей `Patient`. |
 
-После установления лечебной связи возможность прочитать полную карточку определяется применимой политикой доступа. HTTP-статус и `OperationOutcome.issue.code` при более чем 10 совпадениях должна подтвердить команда платформы.
+После установления лечебной связи возможность прочитать полную карточку определяется применимой политикой доступа.
 
 #### Поиск без совпадений {#patient-search-no-matches}
 
@@ -51,7 +51,7 @@ Accept: application/fhir+json
     {
       "resource": {
         "resourceType": "OperationOutcome",
-        "issue": [{ "severity": "error", "code": "not-found" }]
+        "issue": [{ "severity": "information", "code": "not-found" }]
       },
       "search": { "mode": "outcome" }
     }
