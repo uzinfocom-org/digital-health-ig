@@ -4,6 +4,10 @@
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
 
+#### O'zgartirildi
+
+[Act reason supplement](CodeSystem-actreason-cs.html) ichida `COC`, `HPAYMT` va `CAREMGT` uchun o'zbekcha va ruscha nomlar qo'shildi, `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi

@@ -4,6 +4,10 @@
 
 [DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
 
+#### Changed
+
+[Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `COC`, `HPAYMT` and `CAREMGT`, and gives `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` and `TREAT` Uzbek names in place of the English ones.
+
 ### Version 0.15.0
 
 #### Added
