@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Buzuvchi o'zgarishlar
+
+[Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
