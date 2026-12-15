@@ -4,6 +4,10 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) moddani yoki mahsulotning muayyan birligi yoxud partiyasini qayd etadi, masalan sanitariya-epidemiologiya laboratoriyasi olgan oziq-ovqat namunasini, ishlab chiqaruvchisi va ishlab chiqarilgan sanasi bilan HL7 `manufacturingBatch` kengaytmasida. Uni `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` tizimidagi [sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) identifikatsiya qiladi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [holati](ValueSet-substance-status-vs.html) va [toifasi](ValueSet-substance-category-vs.html) HL7 kodlaridan foydalanadi, o'zbekcha va ruscha nomlari qo'shimchalarda.
 
+#### O'zgartirildi
+
+Moddaga havolalar endi [UZ Core Substance](StructureDefinition-uz-core-substance.html) ga yo'naltiriladi: [UZ Core Specimen](StructureDefinition-uz-core-specimen.html) dagi `subject`, [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) dagi `suspectEntity.instance[x]` va [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html) dagi `suppliedItem.item[x]`.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi

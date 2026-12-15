@@ -4,6 +4,10 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) records a substance or a specific unit or batch of a product, such as a food sample taken by a sanitary-epidemiological laboratory, with its manufacturer and manufacturing date in the HL7 `manufacturingBatch` extension. The [sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [status](ValueSet-substance-status-vs.html) and [category](ValueSet-substance-category-vs.html) use HL7 codes, with Uzbek and Russian names in their supplements.
 
+#### Changed
+
+References to a substance now target [UZ Core Substance](StructureDefinition-uz-core-substance.html): `subject` in [UZ Core Specimen](StructureDefinition-uz-core-specimen.html), `suspectEntity.instance[x]` in [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) and `suppliedItem.item[x]` in [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html).
+
 ### Version 0.15.0
 
 #### Added

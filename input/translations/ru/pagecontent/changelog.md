@@ -4,6 +4,10 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
 
+#### Изменено
+
+Ссылки на вещество теперь указывают на [UZ Core Substance](StructureDefinition-uz-core-substance.html): `subject` в [UZ Core Specimen](StructureDefinition-uz-core-specimen.html), `suspectEntity.instance[x]` в [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) и `suppliedItem.item[x]` в [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html).
+
 ### Версия 0.15.0
 
 #### Добавлено
