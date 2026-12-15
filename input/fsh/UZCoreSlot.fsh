@@ -14,6 +14,8 @@ Description: "Uzbekistan Core Slot profile, used to represent a period of time i
 * serviceCategory from AppointmentServiceCategoryVS (preferred)
 * serviceCategory ^short = "Broad category of the service that can be booked in this slot, such as a consultation or diagnostics"
 
+* serviceType only CodeableReference(UZCoreHealthcareService)
+
 * specialty MS
 * specialty from ProfessionSpecializationVS (preferred)
 * specialty ^short = "Medical specialty of the practitioner needed for the service, such as general practice"

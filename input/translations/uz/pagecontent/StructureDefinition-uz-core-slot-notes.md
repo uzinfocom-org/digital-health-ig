@@ -39,7 +39,7 @@ POST [base]/Slot
 
 **Yangilash** (masalan, slotni band deb belgilash uchun): to'liq resursni `PUT [base]/Slot/[id]` orqali yuboring, `status` ni `busy` ga o'zgartiring va o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasini qo'shing, shunda ikki bemor bir vaqtda bitta slotni egallay olmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-36) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-60) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

@@ -37,7 +37,7 @@ POST [base]/Slot
 
 **Update** (for example, to mark a slot as booked): send the complete resource with `PUT [base]/Slot/[id]`, set `status` to `busy`, and add an `If-Match` header carrying the version you read, so two patients cannot book the same slot at once.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-36) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-60) for the full list of supported search parameters.
 
 ### Related
 
