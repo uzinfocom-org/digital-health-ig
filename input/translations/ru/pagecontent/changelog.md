@@ -4,6 +4,8 @@
 
 [UZ Core Slot](StructureDefinition-uz-core-slot.html) представляет интервал времени в расписании, доступный для записи на приём либо занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Его `serviceCategory` берётся из новой локальной системы кодов [Appointment service category](CodeSystem-appointment-service-category-cs.html) с названиями на узбекском, русском и английском языках, `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` и `status` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html) и [статуса слота](ValueSet-slot-status-vs.html) с узбекскими и русскими названиями в их дополнениях.
 
+[Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
+
 ### Версия 0.15.0
 
 #### Добавлено
