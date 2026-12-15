@@ -8,16 +8,13 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core Slot da bo'lishi shart
 
-Har bir Slot da u tegishli bo'lgan jadval `schedule`, `status`, shuningdek `start` va `end` bo'ladi (barchasi asosiy FHIR R5 da majburiy). Slot boshlanganidan keyin tugashi shart.
+Har bir Slot da u tegishli bo'lgan jadval `schedule`, `status` (free / busy / busy-unavailable / busy-tentative / entered-in-error), shuningdek vaqt mintaqasi siljishi bilan boshlanishi `start` va tugashi `end` bo'ladi (barchasi asosiy FHIR R5 da majburiy). Slot boshlanganidan keyin tugashi shart.
 
 #### Har bir UZ Core Slot qo'llab-quvvatlashi shart
 
 - yozilish mumkin bo'lgan xizmatning keng toifasi `serviceCategory` (masalan, konsultatsiya, diagnostika yoki laboratoriya);
 - xizmat uchun zarur tibbiy mutaxassislik `specialty` (masalan, umumiy amaliyot yoki kardiologiya);
 - qabul turi `appointmentType` (rejali / oldindan yozilmasdan / profilaktik ko'rik / takroriy / shoshilinch);
-- slot tegishli bo'lgan jadval `schedule`;
-- `status` (free / busy / busy-unavailable / busy-tentative / entered-in-error);
-- slotning vaqt mintaqasi siljishi bilan boshlanishi `start` va tugashi `end`;
 - `overbooked` - slotga u ruxsat berganidan ko'proq qabul yozilganmi;
 - matnli izoh `comment`.
 

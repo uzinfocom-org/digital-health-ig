@@ -626,6 +626,6 @@ Description: "Schedule of a general practitioner whose slots are offered for app
 * active = true
 * serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
-* actor = Reference(PractitionerRole/example-practitionerrole)
+* actor = Reference(PractitionerRole/example-general-practitioner-role)
 * planningHorizon.start = "2026-11-02T08:00:00+05:00"
 * planningHorizon.end = "2026-11-30T18:00:00+05:00"

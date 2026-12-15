@@ -4,6 +4,8 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
+
 [UZ Core Slot](StructureDefinition-uz-core-slot.html) jadvaldagi qabulga yozilish mumkin bo'lgan yoki band yoki bloklangan vaqt oralig'ini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokorining 30 daqiqalik qabuli. Uning `serviceCategory` si o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Appointment service category](CodeSystem-appointment-service-category-cs.html) kod tizimidan, `specialty` si [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html) dan, `appointmentType` va `status` esa o'zbekcha va ruscha nomlari supplement'larida bo'lgan HL7 [qabul turi](ValueSet-appointment-type-vs.html) va [slot holati](ValueSet-slot-status-vs.html) dan olinadi.
 
 ### Versiya 0.15.0

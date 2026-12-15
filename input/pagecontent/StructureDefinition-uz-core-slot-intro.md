@@ -6,16 +6,13 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Slot Must Have
 
-Every Slot must carry the `schedule` it belongs to, its `status`, and its `start` and `end` (all mandatory in base FHIR R5). The slot must end after it starts.
+Every Slot must carry the `schedule` it belongs to, its `status` (free / busy / busy-unavailable / busy-tentative / entered-in-error), and its `start` and `end` with the time zone offset (all mandatory in base FHIR R5). The slot must end after it starts.
 
 #### Each UZ Core Slot Must Support
 
 - the broad category of the service that can be booked in `serviceCategory` (for example, consultation, diagnostics or laboratory);
 - the medical `specialty` needed for the service (for example, general practice or cardiology);
 - the `appointmentType` (routine / walk-in / check-up / follow-up / emergency);
-- the `schedule` the slot belongs to;
-- the `status` (free / busy / busy-unavailable / busy-tentative / entered-in-error);
-- the `start` and `end` of the slot, with the time zone offset;
 - `overbooked` - whether more appointments are booked into the slot than it allows;
 - a free-text `comment`.
 
