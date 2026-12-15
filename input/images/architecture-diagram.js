@@ -33,7 +33,7 @@
     ["MDM", "MSM"],
     ["CHR", "PHJM"],
     ["LAB", "REFERRALS", "REIMB", "SCREEN", "VACC"],
-    ["SUPPLIES", "BLOOD", "NURSING", "PRESCRIPTION"]
+    ["ASC", "SUPPLIES", "BLOOD", "NURSING", "PRESCRIPTION", "AMBULANCE"]
   ];
 
   var COMPONENTS = {
@@ -103,6 +103,17 @@
       { name: "SupplyRequest", profiled: true }, { name: "SupplyDelivery", profiled: true },
       { name: "InventoryItem", profiled: true }, { name: "InventoryReport", profiled: true },
       { name: "Device", profiled: true }
+    ]},
+    AMBULANCE: { service: "ambulance", short: "Ambulance", label: "Ambulance", resources: [
+      { name: "Encounter", profiled: true }, { name: "Observation", profiled: true },
+      { name: "Condition", profiled: true }, { name: "Procedure", profiled: true },
+      { name: "ServiceRequest", profiled: true }, { name: "MedicationRequest", profiled: true },
+      { name: "MedicationAdministration", profiled: true }
+    ]},
+    ASC: { service: "aas", short: "Appointments", label: "Appointment and Scheduling", resources: [
+      { name: "Appointment", profiled: false }, { name: "Schedule", profiled: false },
+      { name: "Slot", profiled: false },
+      { name: "ServiceRequest", profiled: true }, { name: "Encounter", profiled: true }
     ]}
   };
 
@@ -173,7 +184,17 @@
     { from: "PRESCRIPTION.MedicationDispense", to: "REIMB.MedicationDispense", kind: "sharesType" },
     { from: "BLOOD.SupplyRequest", to: "SUPPLIES.SupplyRequest", kind: "sharesType" },
     { from: "BLOOD.InventoryItem", to: "SUPPLIES.InventoryItem", kind: "sharesType" },
-    { from: "BLOOD.InventoryReport", to: "SUPPLIES.InventoryReport", kind: "sharesType" }
+    { from: "BLOOD.InventoryReport", to: "SUPPLIES.InventoryReport", kind: "sharesType" },
+    { from: "AMBULANCE.Encounter", to: "PHJM.Encounter", kind: "sharesType" },
+    { from: "AMBULANCE.Encounter", to: "REIMB.Encounter", kind: "sharesType" },
+    { from: "AMBULANCE.Observation", to: "CHR.Observation", kind: "sharesType" },
+    { from: "AMBULANCE.Condition", to: "CHR.Condition", kind: "sharesType" },
+    { from: "AMBULANCE.Procedure", to: "CHR.Procedure", kind: "sharesType" },
+    { from: "AMBULANCE.ServiceRequest", to: "REFERRALS.ServiceRequest", kind: "sharesType" },
+    { from: "AMBULANCE.MedicationRequest", to: "PRESCRIPTION.MedicationRequest", kind: "sharesType" },
+    { from: "AMBULANCE.MedicationAdministration", to: "PRESCRIPTION.MedicationAdministration", kind: "sharesType" },
+    { from: "REFERRALS.ServiceRequest", to: "ASC.ServiceRequest", kind: "referralRequest" },
+    { from: "ASC.Encounter", to: "PHJM.Encounter", kind: "sharesType" }
   ];
 
   // Everything the diagram renders as prose, per page language. The publisher
@@ -220,7 +241,9 @@
         BLOOD: { short: "Управление кровью", label: "Управление кровью" },
         NURSING: { short: "Сестринское дело", label: "Сестринское дело" },
         PRESCRIPTION: { short: "Рецепты", label: "Рецепты" },
-        SUPPLIES: { short: "Поставки", label: "Поставки" }
+        SUPPLIES: { short: "Поставки", label: "Поставки" },
+        AMBULANCE: { short: "Скорая помощь", label: "Скорая медицинская помощь" },
+        ASC: { short: "Запись на приём", label: "Запись на приём и управление расписанием" }
       },
       edge: {
         fullCompat: "полная совместимость",
@@ -262,7 +285,9 @@
         BLOOD: { short: "Qon resurslari", label: "Qon resurslarini boshqarish" },
         NURSING: { short: "Hamshiralik ishi", label: "Hamshiralik ishi" },
         PRESCRIPTION: { short: "Retseptlar", label: "Retseptlar" },
-        SUPPLIES: { short: "Ta'minot", label: "Ta'minot" }
+        SUPPLIES: { short: "Ta'minot", label: "Ta'minot" },
+        AMBULANCE: { short: "Tez tibbiy yordam", label: "Tez tibbiy yordam" },
+        ASC: { short: "Qabulga yozish", label: "Qabulga yozish va jadvalni boshqarish" }
       },
       edge: {
         fullCompat: "to'liq moslik",

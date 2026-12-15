@@ -8,7 +8,7 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * ^date = "2025-08-01"
 * ^publisher = "Uzinfocom"
 
-* identifier 0..1 MS
+* identifier MS
 * identifier ^short = "Идентификатор, по которым известна эта встреча"
 
 * status MS
@@ -194,3 +194,16 @@ Usage: #example
 * participant.actor = Reference(example-practitionerrole)
 * actualPeriod.start = "2026-03-14T21:05:00+05:00"
 * actualPeriod.end = "2026-03-14T21:50:00+05:00"
+
+Instance: example-mammography-encounter
+InstanceOf: UZCoreEncounter
+Usage: #example
+Title: "Example UZ Core Encounter - Mammography Visit"
+Description: "An outpatient visit for bilateral mammography."
+* language = #uz
+* status = #completed
+* class[dhpClass] = $v3-ActCode#AMB
+* type[nationalType] = encounter-type-cs#mserv-0001-00002
+* subject = Reference(example-nodira)
+* actualPeriod.start = "2026-11-27T08:30:00+05:00"
+* actualPeriod.end = "2026-11-27T10:00:00+05:00"

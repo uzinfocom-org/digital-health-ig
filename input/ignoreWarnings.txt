@@ -133,6 +133,7 @@ ValueSet 'http://hl7.org/fhir/ValueSet/concept-property-type|5.0.0' not found
 %The codes 322 and 325 are both mapped to [TCID_50] as 'equivalent', which means that they have the same meaning%
 %The codes 37 and 571 are both mapped to kg as 'equivalent', which means that they have the same meaning%
 %The codes 381 and 461 are both mapped to g/L as 'equivalent', which means that they have the same meaning%
+%The codes 311 and 1402 are both mapped to mmol/L as 'equivalent', which means that they have the same meaning%
 %The codes 42 and 606 are both mapped to MBq as 'equivalent', which means that they have the same meaning%
 %The codes 480 and 500 are both mapped to [iU]/g as 'equivalent', which means that they have the same meaning%
 %The codes 491 and 78 are both mapped to ug/{dose} as 'equivalent', which means that they have the same meaning%
@@ -260,3 +261,10 @@ ValueSet 'http://hl7.org/fhir/ValueSet/concept-property-type|5.0.0' not found
 # IG Publisher 3.0.4 warns about any SNOMED CT finding in Observation.code, ignoring the value; R5 allows a finding
 # there with a yes/no value or none. Reported in https://github.com/hapifhir/org.hl7.fhir.core/issues/2870 - remove once resolved.
 The SNOMED CT code 1303306008 ('Eligible for benefit') is a finding%
+
+# CI workflows and editors use the helper scripts in scripts/ and .github/scripts/; the IG Publisher never runs them. Root-folder scripts stay an error and aren't covered by this
+% in sub-folders: %
+
+# dmed-physiotherapy-service-to-dhp-cm maps to SNOMED CT and two local code systems in separate groups. A targetScope
+# applies to every group, and the local codes then fail checking, so the SNOMED CT group goes without one.
+The Target Code System http://snomed.info/sct is not fully defined and populated, and no targetScope is specified, so the target code checking will not be performed

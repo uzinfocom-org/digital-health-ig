@@ -1,7 +1,7 @@
 ValueSet: MedicationTotalVolumeUnitsVS
 Id: medication-total-volume-units-vs
-Title: "Medication total volume unit"
-Description: "Medication total volume units"
+Title: "Medication unit"
+Description: "Medication units, such as for total volume, strength, dose and dispensed quantity"
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/medication-total-volume-units-vs"
 * ^experimental = true
 * ^language = #uz

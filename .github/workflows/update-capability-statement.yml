@@ -63,7 +63,8 @@ jobs:
                 (group_by(.name) | map(sort_by(.documentation // "" | test("^expression: *$")) | .[0]))
             | del(.rest[0].resource[].supportedProfile[]? | select(. == "https://dhp.uz/fhir/core/StructureDefinition/uz-core-clinical-condition"))
             | walk(if type == "object" then with_entries(select(.value != [])) else . end)
-            | walk(if type == "array" then sort else . end)' raw.json > \
+            | walk(if type == "array" then sort else . end)
+            | .rest[0].resource |= sort_by(.type)' raw.json > \
             CapabilityStatement-DHPCapabilityStatement.json
 
           rm -f raw.json
@@ -86,6 +87,7 @@ jobs:
             echo "changes=true" >> $GITHUB_OUTPUT
             # Move the new file into place
             mv CapabilityStatement-DHPCapabilityStatement.json input/vocabulary/CapabilityStatement-DHPCapabilityStatement.json
+            scripts/sync-capability-anchors.sh
           fi
 
           # Clean up temporary files
@@ -102,7 +104,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git checkout -B "$BRANCH_NAME"
-          git add input/vocabulary/CapabilityStatement-DHPCapabilityStatement.json
+          git add input/vocabulary/CapabilityStatement-DHPCapabilityStatement.json input/pagecontent input/translations
           git commit -m "Update DHP Capability Statement"
           git push -f origin "$BRANCH_NAME"
 
