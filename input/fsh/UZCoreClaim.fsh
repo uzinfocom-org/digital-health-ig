@@ -44,7 +44,7 @@ Description: "Uzbekistan Core Claim profile, used for insurance claims, pre-auth
 
 * referral MS
 * referral ^short = "Treatment referral"
-* referral only Reference(ServiceRequest)
+* referral only Reference(UZCoreServiceRequest)
 
 * facility MS
 * facility ^short = "Servicing facility"

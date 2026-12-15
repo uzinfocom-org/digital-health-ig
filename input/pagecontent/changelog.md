@@ -8,7 +8,13 @@
 
 #### Changed
 
-References to a substance now target [UZ Core Substance](StructureDefinition-uz-core-substance.html): `subject` in [UZ Core Specimen](StructureDefinition-uz-core-specimen.html), `suspectEntity.instance[x]` in [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) and `suppliedItem.item[x]` in [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html).
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole and Substance now target their UZ Core profiles.
+
+The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
+
+#### Breaking changes
+
+[Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
 ### Version 0.15.0
 

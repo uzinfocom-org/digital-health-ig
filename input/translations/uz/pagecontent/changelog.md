@@ -8,7 +8,13 @@
 
 #### O'zgartirildi
 
-Moddaga havolalar endi [UZ Core Substance](StructureDefinition-uz-core-substance.html) ga yo'naltiriladi: [UZ Core Specimen](StructureDefinition-uz-core-specimen.html) dagi `subject`, [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) dagi `suspectEntity.instance[x]` va [UZ Core SupplyDelivery](StructureDefinition-uz-core-supply-delivery.html) dagi `suppliedItem.item[x]`.
+[Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
+
+ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+
+#### Buzuvchi o'zgarishlar
+
+[Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 
 ### Versiya 0.15.0
 
