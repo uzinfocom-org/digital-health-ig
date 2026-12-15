@@ -78,11 +78,6 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "координация медицинской помощи"
   * ^designation[+].language = #uz
   * ^designation[=].value = "tibbiy yordamni muvofiqlashtirish"
-* #ERTREAT
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "лечение в отделении неотложной помощи"
-  * ^designation[+].language = #uz
-  * ^designation[=].value = "shoshilinch yordam bo'limida davolash"
 * #HPAYMT
   * ^designation[0].language = #ru
   * ^designation[=].value = "оплата медицинской помощи"

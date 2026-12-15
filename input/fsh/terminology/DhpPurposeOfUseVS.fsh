@@ -10,7 +10,6 @@ Description: "Purposes of use proposed for the first phase of access control on 
 
 * include $v3-ActReason#TREAT
 * include $v3-ActReason#COC
-* include $v3-ActReason#ERTREAT
 * include $v3-ActReason#PATADMIN
 * include $v3-ActReason#HPAYMT
 * include $v3-ActReason#GOV

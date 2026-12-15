@@ -56,7 +56,7 @@ Under the proposed rules, a sensitive record is excluded without a placeholder e
 
 ### Purpose of use {#purpose-of-use}
 
-Purpose of use describes why a client requests access. The platform configures it on the OAuth client in SSO. The access token issued through `client_credentials` carries it in the `purpose_of_use` claim. A machine-to-machine client without a configured purpose of use receives no patient data. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. [API authentication](api-access.html#security)
+Purpose of use describes why a client requests access. In the planned machine-to-machine flow, the platform configures the purpose on the OAuth client in SSO. The access token issued through `client_credentials` will carry it in the `purpose_of_use` claim. Under this policy, a machine-to-machine client without a configured purpose of use receives no patient data. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. [API authentication](api-access.html#security)
 
 The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the proposed purposes for the first phase.
 
@@ -64,7 +64,6 @@ The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the
 |---|---|
 | `TREAT` | A healthcare professional provides treatment within an established treatment relationship. |
 | `COC` | A care coordinator coordinates a referral, including automated referrals. |
-| `ERTREAT` | A healthcare professional provides emergency department treatment. |
 | `PATADMIN` | Registration staff query or update patient demographics. |
 | `HPAYMT` | An insurance fund processes claims and reimbursement. |
 | `GOV` | A government body processes a legally mandated request. |
@@ -73,4 +72,4 @@ The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the
 | `CAREMGT` | A healthcare organisation analyses the quality and cost of care for chronic conditions. |
 | `HOPERAT` | A healthcare organisation supports operations such as blood donation services or facility accreditation. |
 
-The [audit purpose of use ValueSet](ValueSet-audit-purpose-of-use-vs.html) is required for the `dhpAuthorization` slice of `AuditEvent.agent.authorization`. It includes `ETREAT` for emergency treatment and currently excludes `COC`, `ERTREAT`, `HPAYMT` and `CAREMGT`. The platform team still needs to confirm how it records the proposed client purposes in audit events and whether the first phase uses `ERTREAT` for emergency department treatment or the broader `ETREAT`. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)
+Audit events will record the purpose of use as issued in the access token. The platform will extend the [audit purpose of use ValueSet](ValueSet-audit-purpose-of-use-vs.html) with the client purposes once they are confirmed. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)

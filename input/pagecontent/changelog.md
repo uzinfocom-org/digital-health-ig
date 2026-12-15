@@ -2,7 +2,7 @@
 
 #### Added
 
-[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the ten HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
 
 ### Version 0.15.0
 

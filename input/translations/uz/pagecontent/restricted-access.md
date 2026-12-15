@@ -58,7 +58,7 @@ Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga yopiq rozilik ham tatbiq etilsa,
 
 ### Foydalanish maqsadi {#purpose-of-use}
 
-Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Platforma uni SSO tizimidagi OAuth mijozi uchun sozlaydi. `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security)
+Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim mijozlari uchun platforma maqsadni SSO tizimidagi OAuth mijozi sozlamalarida belgilaydi. Rejalashtirilgan tartibga ko'ra, `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security)
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plami birinchi bosqich uchun taklif etilgan maqsadlarni o'z ichiga oladi.
 
@@ -66,7 +66,6 @@ Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Platf
 |---|---|
 | `TREAT` | Tibbiyot xodimi o'rnatilgan davolash munosabati doirasida tibbiy yordam ko'rsatadi. |
 | `COC` | Tibbiy yordam koordinatori yo'llanmani, jumladan avtomatik shakllantirilgan yo'llanmani muvofiqlashtiradi. |
-| `ERTREAT` | Tibbiyot xodimi shoshilinch yordam bo'limida tibbiy yordam ko'rsatadi. |
 | `PATADMIN` | Registratura bemorning demografik ma'lumotlarini so'raydi yoki yangilaydi. |
 | `HPAYMT` | Sug'urta jamg'armasi to'lov talablari va xarajatlarni qoplashni ko'rib chiqadi. |
 | `GOV` | Davlat organi qonunchilikda nazarda tutilgan so'rovni ko'rib chiqadi. |
@@ -75,4 +74,4 @@ Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Platf
 | `CAREMGT` | Tibbiyot tashkiloti surunkali kasalliklarda ko'rsatilgan tibbiy yordam sifati va xarajatlarini tahlil qiladi. |
 | `HOPERAT` | Tibbiyot tashkiloti qon donorligi xizmati yoki muassasa akkreditatsiyasi kabi ishlarni yuritadi. |
 
-[Audit uchun foydalanish maqsadlari to'plami](ValueSet-audit-purpose-of-use-vs.html) `AuditEvent.agent.authorization` maydonining `dhpAuthorization` kesimi uchun majburiy. Bu to'plam shoshilinch davolash uchun `ETREAT` kodini o'z ichiga oladi. `COC`, `ERTREAT`, `HPAYMT` va `CAREMGT` kodlari hozircha unga kiritilmagan. Platforma jamoasi tizim mijozlari uchun taklif etilgan maqsadlar auditda qanday qayd etilishini va birinchi bosqichda qaysi kod ishlatilishini tasdiqlashi kerak. `ERTREAT` shoshilinch yordam bo'limida davolashni, `ETREAT` esa kengroq ma'nodagi shoshilinch davolashni bildiradi. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)
+Auditda foydalanish maqsadi kirish tokenidagi kodi bilan qayd etiladi. Tizim mijozlari uchun maqsadlar tasdiqlangach, platforma ularni [audit uchun foydalanish maqsadlari to'plamiga](ValueSet-audit-purpose-of-use-vs.html) qo'shadi. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)
