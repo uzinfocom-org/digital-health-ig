@@ -1,12 +1,10 @@
-Ushbu jarayon tibbiy axborot tizimi (MIS) bemorni qanday aniqlashi yoki ro'yxatga olishi hamda bemor qaysi poliklinika va qaysi oilaviy shifokorga biriktirilganini qanday qayd etishini ko'rsatadi. Odatda MIS aynan shundan boshlaydi, chunki har bir klinik resurs [Patient](StructureDefinition-uz-core-patient.html) ga havola qiladi. Asosiy qoida bir jumlada quyidagicha:
+Ushbu jarayon tibbiy axborot tizimi (MIS) bemorni qanday aniqlashi yoki ro'yxatga olishi hamda bemor qaysi poliklinika va qaysi oilaviy shifokorga biriktirilganini qanday qayd etishini ko'rsatadi. Odatda MIS aynan shundan boshlaydi, chunki har bir klinik resurs [Patient](StructureDefinition-uz-core-patient.html) ga havola qiladi. Qisqacha:
 
-> Patient resursini bemorning so'zlaridan qo'lda tuzmang. [Patient/$populate](OperationDefinition-patient-populate.html) ni PINFL (yoki hujjat) bilan chaqiring, platforma esa Patient ni davlat reyestrlari ma'lumotlari asosida topadi yoki yaratadi. Biriktirish shu Patient da saqlanadi va Patient ni `PUT` orqali tahrirlash bilan emas, balki [$attach](OperationDefinition-patient-attach.html) va [$detach](OperationDefinition-patient-detach.html) orqali o'zgartiriladi.
+> Patient resursini bemorning so'zlaridan qo'lda tuzmang. [Patient/$populate](OperationDefinition-patient-populate.html) ni PINFL (yoki hujjat) bilan chaqiring, platforma esa Patient ni davlat reyestrlari ma'lumotlari asosida topadi yoki yaratadi. Bemorning poliklinika va oilaviy shifokorga biriktirilishi shu Patient da saqlanadi va Patient ni `PUT` orqali tahrirlash bilan emas, balki [$attach](OperationDefinition-patient-attach.html) va [$detach](OperationDefinition-patient-detach.html) orqali o'zgartiriladi.
 
 Ishtirokchilar: ro'yxatga olish bo'limidagi MIS; tashkilotlar va tibbiyot xodimlarini asosiy ma'lumotlar reyestri bo'yicha tekshiradigan platforma (DHP); platforma MIS nomidan murojaat qiladigan jismoniy shaxslarning davlat reyestrlari va Adliya vazirligining bolalar reyestri.
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
-
-Quyidagi barcha operatsiyalar playground va production [endpointlarining](api-access.html#endpoints) [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) ida e'lon qilingan. Patient/$populate, $attach, $detach va $relate uchun OperationDefinition lar hozircha `draft` statusida, shuning uchun ularning tafsilotlari o'zgarishi mumkin.
 
 ### 1. Bemorni topish yoki yaratish
 
@@ -97,8 +95,6 @@ Biriktirishning bir tomonini o'zgartirish ikkinchi tomoniga ta'sir qiladi:
 | takroriy bir xil chaqiruv | Patient ning yangi versiyasi yaratilmaydi | | |
 
 `attachmentDate` - `YYYY-MM-DD` formatidagi to'liq sana, faqat `organization` bilan birga qabul qilinadi va kelajakdagi sana ham, allaqachon saqlangan sanadan oldingi sana ham bo'lishi mumkin emas.
-
-> Server bemor poliklinikani yiliga faqat bir marta o'zgartirishi mumkinligi qoidasini nazorat qilmaydi, tibbiyot xodimi tashkilotda ishlashini tekshirmaydi va `Patient.active` hamda `Patient.deceased[x]` ni hisobga olmaydi. MIS bularni chaqiruvdan oldin tekshiradi: saqlangan biriktirish sanasini Patient dan o'qing, shifokor uchun esa 2-qadamdan foydalaning.
 
 Poliklinika yoki shifokorga biriktirilgan bemorlar ro'yxatini olish uchun:
 

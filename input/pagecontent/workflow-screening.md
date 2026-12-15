@@ -2,7 +2,7 @@ This workflow shows how a national screening program is defined, how the platfor
 
 Actors: the screening program manager (maintains the program definition); DHP (evaluates eligibility and issues national invitations); the clinic's medical information system (MIS) and its clinicians, who carry out the screening; the facility that performs any follow-up.
 
-The one-line rule:
+In short:
 
 > The program is a [PlanDefinition](StructureDefinition-uz-core-plan-definition.html). A patient's screening plan or invitation is a [ServiceRequest](StructureDefinition-uz-core-servicerequest.html) with `intent = plan`. Everything recorded during screening points back to that plan through `basedOn`.
 
@@ -71,8 +71,6 @@ POST [base]/Patient/$screening-evaluate
 ```
 
 `program` is a literal reference to an active screening PlanDefinition, sent once; on the type, `patient` is repeated 1 to 20 times. A PlanDefinition that is not an active screening program gives `404`, and a program outside its `effectivePeriod` gives `409` with `business-rule`. Unknown parameters give `400`.
-
-> The shape of a successful result is still to be documented. Until then, read the patient's open plans directly (step 3).
 
 ### 3. The patient's screening plan
 
