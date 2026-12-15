@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Draft linter: for every StructureDefinition-<id>.html link in changelog
+# Draft linter: for every relative StructureDefinition-<id>.html link in changelog
 # markdown files, verify that fsh-generated/resources/StructureDefinition-<id>.json exists.
 #
 # Usage: scripts/lint-changelog-links.sh
@@ -25,8 +25,8 @@ for f in "${FILES[@]}"; do
       echo "::error file=$f::missing StructureDefinition resource for id '$id'"
       status=1
     fi
-  done < <(grep -oE 'StructureDefinition-[a-zA-Z0-9._-]+\.html' "$f" \
-           | sed -E 's|^StructureDefinition-(.+)\.html$|\1|' \
+  done < <(grep -oE '\]\(StructureDefinition-[a-zA-Z0-9._-]+\.html' "$f" \
+           | sed -E 's|^\]\(StructureDefinition-(.+)\.html$|\1|' \
            | sort -u)
 done
 

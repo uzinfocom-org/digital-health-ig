@@ -166,9 +166,9 @@ GET [base]/Medication?marketingauthorizationholder=Organization/[id]
 | [GTIN](NamingSystem-global-trade-item-id.html) | `https://mobile-api.aslbelgisi.uz/gtin` | GS1, глобальный номер торговой единицы на упаковке |
 | [ID маркировки Asl Belgisi](NamingSystem-uz-marking-id.html) | `https://mobile-api.aslbelgisi.uz/marking` | Национальная система прослеживаемости, для каждой сериализованной упаковки |
 | [Код товаров и услуг ИКПУ](NamingSystem-product-service-id.html) | `https://uzpharminfo.uz/icps` | Национальный классификатор товаров и услуг |
-| [ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) | `https://uzpharminfo.uz/boxGroupId` | Система прослеживаемости, объединяющая сериализованные упаковки в короб |
+| [ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) | `https://uzpharminfo.uz/boxGroupId` | Реестр Фармацевтического комитета, для зарегистрированного препарата (торговое название, лекарственная форма, дозировка и упаковка) |
 
-Регистрационное удостоверение, GTIN и код ИКПУ описывают *препарат* и одинаковы на каждой упаковке; ID маркировки и ID групповой упаковки описывают *физическую упаковку или короб* и различаются для каждой единицы. Когда вам нужна только запись каталога, отправляйте идентификаторы уровня препарата.
+Регистрационное удостоверение, GTIN, код ИКПУ и ID групповой упаковки описывают *препарат* и одинаковы на каждой упаковке; ID маркировки описывает *физическую упаковку* и различается для каждой единицы. Когда вам нужна только запись каталога, отправляйте идентификаторы уровня препарата.
 
 #### Добавление ингредиентов
 
@@ -233,6 +233,6 @@ GET [base]/Medication?marketingauthorizationholder=Organization/[id]
 }
 ```
 
-`ingredient.item` - это `CodeableReference`: его концепт находится в `concept`, а ссылка на другой [Medication](StructureDefinition-uz-core-medication.html) располагалась бы на уровень глубже (`{ "reference": { "reference": "Medication/id" } }`). О различии см. [Ссылки и CodeableReference](how-to-read.html#references-and-codeablereferences). Единицы числителя и знаменателя берутся из [набора значений единиц общего объёма](ValueSet-medication-total-volume-units-vs.html) - UCUM для массы и объёма и локальная кодовая система единиц для счётных единиц, таких как `piece` (одна таблетка, капсула или ампула).
+`ingredient.item` - это `CodeableReference`: его концепт находится в `concept`, а ссылка на другой [Medication](StructureDefinition-uz-core-medication.html) располагалась бы на уровень глубже (`{ "reference": { "reference": "Medication/id" } }`). О различии см. [Ссылки и CodeableReference](how-to-read.html#references-and-codeablereferences). Единицы числителя и знаменателя берутся из [набора значений единиц лекарственных средств](ValueSet-medication-total-volume-units-vs.html) - UCUM для массы и объёма и локальная кодовая система единиц для счётных единиц, таких как `piece` (одна таблетка, капсула или ампула).
 
 Примеры вызовов API и процесс "поиск перед регистрацией" см. в разделе [Быстрый старт](#quick-start) внизу этой страницы.

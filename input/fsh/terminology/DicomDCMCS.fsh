@@ -34,6 +34,11 @@ Description: "DICOM controlled terminology supplement with translations in Uzbek
   * ^designation[=].value = "Запрос"
   * ^designation[+].language = #uz
   * ^designation[=].value = "So'rov"
+* #110113
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Оповещение безопасности"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xavfsizlik ogohlantirishi"
 * #110114
   * ^designation[0].language = #ru
   * ^designation[=].value = "Аутентификация пользователя"
@@ -54,6 +59,11 @@ Description: "DICOM controlled terminology supplement with translations in Uzbek
   * ^designation[=].value = "Попытка выхода пользователя из системы"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Foydalanuvchini tizimdan chiqishga urinish"
+* #110137
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Изменены атрибуты безопасности пользователя"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Foydalanuvchining xavfsizlik atributlari o'zgartirildi"
   
 * #110150
   * ^designation[0].language = #ru

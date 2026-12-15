@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30T08:55:45+00:00",
+  "date": "2026-12-15T01:02:47+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -26,7 +26,7 @@
       "mode": "server",
       "resource": [
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -55,6 +55,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (ActivityDefinition.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -186,6 +191,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -206,10 +226,13 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-activitydefinition"
+          ],
           "type": "ActivityDefinition"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -234,6 +257,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (AdverseEvent.suspectEntity.instance as Reference)",
               "name": "substance",
@@ -330,6 +358,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -349,6 +392,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-adverse-event"
           ],
           "type": "AdverseEvent"
         },
@@ -382,6 +428,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: AllergyIntolerance.category\nsubtype: code",
               "name": "category",
@@ -483,6 +534,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -503,10 +569,13 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-allergy-intolerance"
+          ],
           "type": "AllergyIntolerance"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -689,7 +758,7 @@
           "type": "Appointment"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -800,12 +869,120 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-biologically-derived-product"
+          ],
           "type": "BiologicallyDerivedProduct"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.performer.actor",
+              "name": "performer",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.product",
+              "name": "product",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: BiologicallyDerivedProductDispense.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-biologicallyderivedproductdispense"
+          ],
+          "type": "BiologicallyDerivedProductDispense"
         },
         {
           "interaction": [
             {
               "code": "create"
+            },
+            {
+              "code": "delete"
             },
             {
               "code": "read"
@@ -894,7 +1071,7 @@
           "type": "Bundle"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -923,6 +1100,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: CarePlan.activity.plannedActivityReference",
               "name": "activity-reference",
@@ -969,7 +1151,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: CarePlan.instantiatesCanonical",
+              "documentation": "expression: CarePlan.instantiatesCanonical\nsubtype: canonical",
               "name": "instantiates-canonical",
               "type": "reference"
             },
@@ -1039,6 +1221,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -1058,6 +1255,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careplan"
           ],
           "type": "CarePlan"
         },
@@ -1091,6 +1291,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Claim.careTeam.provider",
               "name": "care-team",
@@ -1207,6 +1412,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -1226,6 +1446,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-claim"
           ],
           "type": "Claim"
         },
@@ -1259,6 +1482,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: ClaimResponse.created\nsubtype: dateTime",
               "name": "created",
@@ -1345,6 +1573,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -1364,6 +1607,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-claim-response"
           ],
           "type": "ClaimResponse"
         },
@@ -1407,6 +1653,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (CodeSystem.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -1543,6 +1794,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -1574,7 +1840,7 @@
           "type": "CodeSystem"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -1620,7 +1886,7 @@
               "type": "token"
             },
             {
-              "documentation": "expression: Communication.instantiatesCanonical",
+              "documentation": "expression: Communication.instantiatesCanonical\nsubtype: canonical",
               "name": "instantiates-canonical",
               "type": "reference"
             },
@@ -1725,6 +1991,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-communication"
+          ],
           "type": "Communication"
         },
         {
@@ -1757,6 +2026,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Composition.attester.party",
               "name": "attester",
@@ -1878,6 +2152,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -1897,6 +2186,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-composition"
           ],
           "type": "Composition"
         },
@@ -1932,6 +2224,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (ConceptMap.sourceScope as canonical)\nsubtype: canonical",
               "name": "source-scope",
@@ -2093,6 +2390,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -2153,6 +2465,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Condition.abatementAge",
               "name": "abatement-age",
@@ -2304,6 +2621,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -2359,6 +2691,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Coverage.beneficiary",
               "name": "beneficiary",
@@ -2455,6 +2792,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -2478,7 +2830,185 @@
           "type": "Coverage"
         },
         {
-          "conditionalCreate": false,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: Device.biologicalSourceEvent\nsubtype: Identifier",
+              "name": "biological-source-event",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.conformsTo.specification\nsubtype: CodeableConcept",
+              "name": "specification",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.definition.concept\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.definition.reference",
+              "name": "definition",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.expirationDate\nsubtype: dateTime",
+              "name": "expiration-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Device.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.location",
+              "name": "location",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.lotNumber",
+              "name": "lot-number",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.manufactureDate\nsubtype: dateTime",
+              "name": "manufacture-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Device.manufacturer",
+              "name": "manufacturer",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.modelNumber",
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.name.value | Device.type.coding.display | Device.type.text",
+              "name": "device-name",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.owner",
+              "name": "organization",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.parent",
+              "name": "parent",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Device.serialNumber | Device.identifier.where(type='SNO')",
+              "name": "serial-number",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.type\nsubtype: CodeableConcept",
+              "name": "type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Device.udiCarrier.carrierHRF",
+              "name": "udi-carrier",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.udiCarrier.deviceIdentifier",
+              "name": "udi-di",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Device.url",
+              "name": "url",
+              "type": "uri"
+            },
+            {
+              "documentation": "expression: Device.version.value",
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-device"
+          ],
+          "type": "Device"
+        },
+        {
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -2674,6 +3204,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Encounter.account",
               "name": "account",
               "type": "reference"
@@ -2834,6 +3369,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -2889,6 +3439,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: EpisodeOfCare.careManager.where(reference.contains('Practitioner/'))",
               "name": "care-manager",
@@ -2975,6 +3530,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -3030,6 +3600,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Flag.author",
               "name": "author",
@@ -3096,6 +3671,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -3115,6 +3705,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-flag"
           ],
           "type": "Flag"
         },
@@ -3148,6 +3741,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Goal.achievementStatus\nsubtype: CodeableConcept",
               "name": "achievement-status",
@@ -3229,6 +3827,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -3249,10 +3862,13 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-goal"
+          ],
           "type": "Goal"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -3385,7 +4001,7 @@
           "type": "Group"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -3414,6 +4030,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: GuidanceResponse.identifier\nsubtype: Identifier",
               "name": "identifier",
@@ -3463,6 +4084,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -3797,7 +4433,7 @@
           "type": "ImagingStudy"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -3822,6 +4458,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (Immunization.occurrence.ofType(dateTime))\nsubtype: dateTime",
               "name": "date",
@@ -3928,6 +4569,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -3948,10 +4604,13 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-immunization"
+          ],
           "type": "Immunization"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -3976,6 +4635,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: ImmunizationRecommendation.date\nsubtype: dateTime",
               "name": "date",
@@ -4042,6 +4706,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -4061,6 +4740,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-immunization-recommendation"
           ],
           "type": "ImmunizationRecommendation"
         },
@@ -4156,7 +4838,107 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-inventoryitem"
+          ],
           "type": "InventoryItem"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "expression: InventoryReport.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryReport.inventoryListing.item.item.concept\nsubtype: CodeableConcept",
+              "name": "item",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: InventoryReport.inventoryListing.item.item.reference",
+              "name": "item-reference",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: InventoryReport.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-inventoryreport"
+          ],
+          "type": "InventoryReport"
         },
         {
           "conditionalCreate": true,
@@ -4188,6 +4970,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Invoice.account",
               "name": "account",
@@ -4279,6 +5066,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -4302,7 +5104,7 @@
           "type": "Invoice"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -4331,6 +5133,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (Library.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -4382,27 +5189,27 @@
               "type": "string"
             },
             {
-              "documentation": "expression: Library.relatedArtifact.where(type='composed-of').resource",
+              "documentation": "expression: Library.relatedArtifact.where(type='composed-of').resource\nsubtype: canonical",
               "name": "composed-of",
               "type": "reference"
             },
             {
-              "documentation": "expression: Library.relatedArtifact.where(type='depends-on').resource",
+              "documentation": "expression: Library.relatedArtifact.where(type='depends-on').resource\nsubtype: canonical",
               "name": "depends-on",
               "type": "reference"
             },
             {
-              "documentation": "expression: Library.relatedArtifact.where(type='derived-from').resource",
+              "documentation": "expression: Library.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: Library.relatedArtifact.where(type='predecessor').resource",
+              "documentation": "expression: Library.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
             {
-              "documentation": "expression: Library.relatedArtifact.where(type='successor').resource",
+              "documentation": "expression: Library.relatedArtifact.where(type='successor').resource\nsubtype: canonical",
               "name": "successor",
               "type": "reference"
             },
@@ -4465,6 +5272,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -4646,7 +5468,7 @@
           "type": "Location"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -4675,6 +5497,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (Measure.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -4721,27 +5548,27 @@
               "type": "string"
             },
             {
-              "documentation": "expression: Measure.relatedArtifact.where(type='composed-of').resource",
+              "documentation": "expression: Measure.relatedArtifact.where(type='composed-of').resource\nsubtype: canonical",
               "name": "composed-of",
               "type": "reference"
             },
             {
-              "documentation": "expression: Measure.relatedArtifact.where(type='depends-on').resource | Measure.library",
+              "documentation": "expression: Measure.relatedArtifact.where(type='depends-on').resource | Measure.library\nsubtype: canonical",
               "name": "depends-on",
               "type": "reference"
             },
             {
-              "documentation": "expression: Measure.relatedArtifact.where(type='derived-from').resource",
+              "documentation": "expression: Measure.relatedArtifact.where(type='derived-from').resource\nsubtype: canonical",
               "name": "derived-from",
               "type": "reference"
             },
             {
-              "documentation": "expression: Measure.relatedArtifact.where(type='predecessor').resource",
+              "documentation": "expression: Measure.relatedArtifact.where(type='predecessor').resource\nsubtype: canonical",
               "name": "predecessor",
               "type": "reference"
             },
             {
-              "documentation": "expression: Measure.relatedArtifact.where(type='successor').resource",
+              "documentation": "expression: Measure.relatedArtifact.where(type='successor').resource\nsubtype: canonical",
               "name": "successor",
               "type": "reference"
             },
@@ -4801,6 +5628,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -4853,6 +5695,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Medication.batch.expirationDate\nsubtype: dateTime",
               "name": "expiration-date",
@@ -4924,6 +5771,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -4943,6 +5805,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medication"
           ],
           "type": "Medication"
         },
@@ -5093,6 +5958,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medicationadministration"
+          ],
           "type": "MedicationAdministration"
         },
         {
@@ -5125,6 +5993,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: MedicationDispense.authorizingPrescription",
               "name": "prescription",
@@ -5236,6 +6109,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -5255,6 +6143,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medication-dispense"
           ],
           "type": "MedicationDispense"
         },
@@ -5288,6 +6179,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (MedicationRequest.dosageInstruction.timing.repeat.bounds.ofType(Period))\nsubtype: period",
               "name": "combo-date-period",
@@ -5409,6 +6305,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -5428,6 +6339,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-medicationrequest"
           ],
           "type": "MedicationRequest"
         },
@@ -5457,6 +6371,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (NamingSystem.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -5603,6 +6522,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -5663,6 +6597,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Observation.basedOn",
               "name": "based-on",
@@ -5874,6 +6813,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -5901,7 +6855,7 @@
           "type": "Observation"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -6016,6 +6970,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-laboratory-observation-definition"
+          ],
           "type": "ObservationDefinition"
         },
         {
@@ -6044,6 +7001,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (OperationDefinition.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -6173,6 +7135,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -6401,6 +7378,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Patient.active\nsubtype: boolean",
               "name": "active",
               "type": "token"
@@ -6541,6 +7523,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -6596,6 +7593,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: PaymentNotice.created\nsubtype: dateTime",
               "name": "created",
@@ -6657,6 +7659,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -6709,6 +7726,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: PaymentReconciliation.allocation.account",
               "name": "allocation-account",
@@ -6783,6 +7805,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -6987,7 +8024,7 @@
           "type": "Person"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
@@ -7012,6 +8049,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (PlanDefinition.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -7151,6 +8193,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -7548,6 +8605,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Procedure.basedOn",
               "name": "based-on",
               "type": "reference"
@@ -7658,6 +8720,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -7678,7 +8755,162 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-procedure"
+          ],
           "type": "Procedure"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: (Provenance.occurred.ofType(dateTime))\nsubtype: dateTime",
+              "name": "when",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Provenance.activity\nsubtype: CodeableConcept",
+              "name": "activity",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.role\nsubtype: CodeableConcept",
+              "name": "agent-role",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.type\nsubtype: CodeableConcept",
+              "name": "agent-type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.agent.who",
+              "name": "agent",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.basedOn",
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.encounter",
+              "name": "encounter",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.entity.what",
+              "name": "entity",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.location",
+              "name": "location",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Provenance.recorded\nsubtype: instant",
+              "name": "recorded",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Provenance.signature.type\nsubtype: Coding",
+              "name": "signature-type",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Provenance.target",
+              "name": "target",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-provenance"
+          ],
+          "type": "Provenance"
         },
         {
           "conditionalCreate": true,
@@ -7710,6 +8942,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Questionnaire.code\nsubtype: Coding",
               "name": "questionnaire-code",
@@ -7831,6 +9068,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -7886,6 +9138,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: QuestionnaireResponse.author",
               "name": "author",
@@ -7972,6 +9229,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -8027,6 +9299,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: RelatedPerson.active\nsubtype: boolean",
               "name": "active",
@@ -8148,6 +9425,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -8174,7 +9466,7 @@
           "type": "RelatedPerson"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8203,6 +9495,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (RiskAssessment.occurrence.ofType(dateTime))\nsubtype: dateTime",
               "name": "date",
@@ -8279,6 +9576,21 @@
               "type": "reference"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -8302,7 +9614,7 @@
           "type": "RiskAssessment"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8451,6 +9763,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: (SearchParameter.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
               "type": "token"
@@ -8564,6 +9881,21 @@
               "documentation": "expression: SearchParameter.version\nsubtype: string",
               "name": "version",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -8793,7 +10125,7 @@
           "type": "ServiceRequest"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -8916,7 +10248,7 @@
           "type": "Slot"
         },
         {
-          "conditionalCreate": false,
+          "conditionalCreate": true,
           "conditionalDelete": "not-supported",
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
@@ -9083,6 +10415,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: (StructureDefinition.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
               "type": "token"
@@ -9233,6 +10570,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -9364,6 +10716,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-supply-delivery"
+          ],
           "type": "SupplyDelivery"
         },
         {
@@ -9478,6 +10833,9 @@
               "type": "special"
             }
           ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-supply-request"
+          ],
           "type": "SupplyRequest"
         },
         {
@@ -9510,6 +10868,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Resource.id\nsubtype: id",
               "name": "_id",
@@ -9646,6 +11009,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -9665,6 +11043,9 @@
               "name": "_revinclude:iterate",
               "type": "special"
             }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-referral-approval-task"
           ],
           "type": "Task"
         },
@@ -9704,6 +11085,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: (ValueSet.useContext.value.ofType(CodeableConcept))\nsubtype: CodeableConcept",
               "name": "context",
@@ -9828,6 +11214,21 @@
               "documentation": "expression: ValueSet.version\nsubtype: string",
               "name": "version",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",

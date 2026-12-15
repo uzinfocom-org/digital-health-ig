@@ -76,7 +76,7 @@ Farmatsevt retseptdagi QR-kodni skanerlaydi, [MedicationRequest](MedicationReque
 }
 ```
 
-`quantity.code` [umumiy hajm birliklariga](ValueSet-medication-total-volume-units-vs.html) majburiy (required) bog'langan: massa va hajm uchun UCUM, `piece` kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi. Faqat inson o'qiydigan `unit` ni emas, har doim `system` va `code` ni yuboring ([Birliklar va miqdorlar](general-guidance.html#units-and-quantities)ga qarang). Dorixona retsept bo'yicha dorini qismlarga bo'lib berishi mumkin: har bir qism berilgan miqdor uchun `completed` holatidagi alohida berish bo'ladi, retsept esa butun miqdor berilmaguncha `active` bo'lib qoladi.
+`quantity.code` [dori vositalari birliklariga](ValueSet-medication-total-volume-units-vs.html) majburiy (required) bog'langan: massa va hajm uchun UCUM, `piece` kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi. Faqat inson o'qiydigan `unit` ni emas, har doim `system` va `code` ni yuboring ([Birliklar va miqdorlar](general-guidance.html#units-and-quantities)ga qarang). Dorixona retsept bo'yicha dorini qismlarga bo'lib berishi mumkin: har bir qism berilgan miqdor uchun `completed` holatidagi alohida berish bo'ladi, retsept esa butun miqdor berilmaguncha `active` bo'lib qoladi.
 
 #### Qarindosh oladigan dori
 

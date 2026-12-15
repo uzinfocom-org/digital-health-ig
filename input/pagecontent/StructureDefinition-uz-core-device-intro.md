@@ -13,8 +13,9 @@ The base Device resource has no mandatory elements, and this profile adds none. 
 - an identifier, always sent with its `system` (see [Identifiers](identifiers.html)), such as the registration certificate number with its issue and expiry dates in `period`;
 - the `status` of the record (active / inactive / entered-in-error), and whether the device can be used (`availabilityStatus`: available / lost / damaged / destroyed);
 - the `displayName`, and each `name` with its `value`, its `type` (registered, user-friendly or patient-reported name), and the `display` flag;
-- the kind of device (`type`, a SNOMED CT concept, and the registered model from the Pharmaceutical Committee registry, see [the table below](#registry-codes)) and its broader `category`;
+- the kind of device (`type`, a SNOMED CT concept, the registry product type and the registered model from the Pharmaceutical Committee registry, see [the table below](#registry-codes)) and its broader `category`;
 - the `manufacturer`, `modelNumber` and `partNumber`;
+- the manufacturer's country (`property` with type `manufacturer-country`, an ISO 3166 country code) and the registry risk class (`property` with type `risk-class`);
 - the `serialNumber`, `lotNumber`, `manufactureDate` and `expirationDate`;
 - the `owner`, a reference to an [Organization](StructureDefinition-uz-core-organization.html), and the `location`, a reference to a [Location](StructureDefinition-uz-core-location.html);
 - `contact` details for the device, and free-text `note`s.
@@ -32,6 +33,9 @@ GET [base]/Device?type=http://snomed.info/sct|54953005&organization=Organization
 
 # by registered model in the Pharmaceutical Committee registry
 GET [base]/Device?type=https://uzpharminfo.uz/deviceItemId|10452
+
+# by manufacturer country (ISO 3166)
+GET [base]/Device?manufacturer-country=urn:iso:std:iso:3166|DE
 
 # by manufacturer and model, or by batch
 GET [base]/Device?manufacturer=Siemens Healthineers&model=SOMATOM Edge

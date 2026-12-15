@@ -10,7 +10,7 @@ Every Task must point to the referral twice: in `basedOn`, the request it fulfil
 
 #### Each UZ Core Task Referral Approval Must Support
 
-- a business identifier for the task (`identifier`, at most one);
+- business identifiers for the task (`identifier`);
 - the approval stage (`code`: family doctor / specialist / regional commission / national commission / insurance fund / hospitalization);
 - the referral the task belongs to (`basedOn` and `focus`) and a larger task it is part of (`partOf`);
 - the lifecycle status (`status`: requested / accepted / in-progress / on-hold / completed / rejected / failed and others) and the status shown to users (`businessStatus`: in review / confirmed / overdue and others);
