@@ -11,10 +11,8 @@ from happening again, so read it two ways during a review:
   change is breaking (see "Is it breaking?" below). If it is, ask the "when it
   changes" question, and hold the PR to the transition rules at the end.
 
-This file is kept identical in the review skills of both repositories, because a
-core change cascades into the integrations guide. Last brought up to date for
-0.11.0 (October 2026). When a release ships a new breaking change, add it under
-its kind here, in both copies. The changelogs' `#### Breaking changes` sections
+Covers the releases up to 0.11.0 (October 2026). When a release ships a new
+breaking change, add it under its kind here. The changelogs' `#### Breaking changes` sections
 are the source, but several breaks were filed under `#### Changed`, so read those
 too.
 
@@ -274,16 +272,7 @@ C 0.6.0 `request-resource-types-vs` keeps only `ImmunizationRecommendation` and
 `MedicationRequest` of the base FHIR request resource types, and is bound
 (required) to `ActivityDefinition.kind`. That fit the vaccination-only profile,
 but since C 0.9.0 widened the profile to any activity, an ActivityDefinition whose
-`kind` is ServiceRequest, Task or any other request type is invalid. Still open
-after 0.11.0.
-
-A binding audit of 0.11.0 found three more, all still open: `encounter-status-vs`
-on `Encounter.status` (required) keeps 6 of the 9 base statuses, leaving out
-`on-hold`, `discharged` and `discontinued`; `consent-purpose-of-use-vs` on
-`Consent.provision.purpose` (required) keeps only `RECORDMGT` of the 62 base
-purposes; `condition-participation-role-vs` on `Condition.participant.function`
-leaves out `editor`, `transformer` and `transmitter`, though its binding is
-extensible, so other codes still validate.
+`kind` is ServiceRequest, Task or any other request type is invalid.
 
 Cause: a value set made to carry Uzbek and Russian designations listed only the
 codes the first use case needed, instead of the whole base set.
@@ -301,18 +290,6 @@ C 0.11.0 sliced ServiceRequest `category` so that at most one category comes fro
 `ServiceRequestCategoriesVS` (required) and any other categories can sit
 alongside it - before that the binding covered every category, so a second
 category from another code system could not be added. A loosening, not a break.
-
-The 0.11.0 binding audit found 22 more, all still open. Required (other codes
-rejected): AuditEvent `agent.role`, `agent.authorization` and
-`entity.securityLabel`; Consent `regulatoryBasis`, `provision.action` and
-`provision.purpose`; DiagnosticReport `category`; Encounter `class`;
-EpisodeOfCare `reason.value` and `diagnosis.condition` (ICD-10); Observation
-`category` and `interpretation`; Procedure `bodySite`; RelatedPerson
-`relationship`; ServiceRequest `reason`. Extensible: AllergyIntolerance
-`reaction.manifestation`, Composition `category`, Encounter `participant.type`,
-ImmunizationRecommendation `recommendation.vaccineCode`, Immunization
-`protocolApplied.targetDisease`, ObservationDefinition `permittedUnit`,
-Observation `component.interpretation`.
 
 Cause: the value set was bound to the element as a whole, the way it is done for
 a 0..1 element, without considering that a binding on a repeating element applies
