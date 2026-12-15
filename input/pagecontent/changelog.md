@@ -2,6 +2,8 @@
 
 #### Added
 
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's care team, its status and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
 
 ### Version 0.15.0

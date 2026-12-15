@@ -4,6 +4,8 @@
 
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус и периоды участия. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
+[Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
+
 ### Версия 0.15.0
 
 #### Добавлено
