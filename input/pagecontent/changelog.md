@@ -6,7 +6,7 @@
 
 #### Changed
 
-References in UZ Core profiles now target the UZ Core profile wherever one exists. ServiceRequest references in Claim, DiagnosticReport, EpisodeOfCare, Goal, Immunization, Observation, Procedure, ReferralApprovalTask and Specimen target [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html), Group references in AdverseEvent, Goal, MedicationDispense, PlanDefinition and Procedure target [UZ Core Group](StructureDefinition-uz-core-group.html), MedicationRequest references in Goal, Immunization and Observation target [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), and MedicationAdministration references in AdverseEvent, Observation and Procedure target [UZ Core MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html). `Observation.partOf` also targets [UZ Core MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), `CarePlan.activity.performedActivity` [UZ Core Communication](StructureDefinition-uz-core-communication.html), `SupplyDelivery.suppliedItem.item[x]` [UZ Core InventoryItem](StructureDefinition-uz-core-inventoryitem.html), and `changedBy` in the [PlanDefinitionStatusHistory](StructureDefinition-plan-definition-status-history.html) extension [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html).
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner and PractitionerRole now target their UZ Core profiles.
 
 ### Version 0.15.0
 

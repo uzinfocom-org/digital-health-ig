@@ -6,7 +6,7 @@
 
 #### Изменено
 
-Ссылки в профилях UZ Core теперь указывают на профиль UZ Core везде, где он есть. Ссылки на ServiceRequest в Claim, DiagnosticReport, EpisodeOfCare, Goal, Immunization, Observation, Procedure, ReferralApprovalTask и Specimen указывают на [UZ Core ServiceRequest](StructureDefinition-uz-core-servicerequest.html), ссылки на Group в AdverseEvent, Goal, MedicationDispense, PlanDefinition и Procedure - на [UZ Core Group](StructureDefinition-uz-core-group.html), ссылки на MedicationRequest в Goal, Immunization и Observation - на [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), а ссылки на MedicationAdministration в AdverseEvent, Observation и Procedure - на [UZ Core MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html). Кроме того, `Observation.partOf` указывает на [UZ Core MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), `CarePlan.activity.performedActivity` - на [UZ Core Communication](StructureDefinition-uz-core-communication.html), `SupplyDelivery.suppliedItem.item[x]` - на [UZ Core InventoryItem](StructureDefinition-uz-core-inventoryitem.html), а `changedBy` в расширении [PlanDefinitionStatusHistory](StructureDefinition-plan-definition-status-history.html) - на [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html).
+Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner и PractitionerRole теперь указывают на их профили UZ Core.
 
 ### Версия 0.15.0
 
