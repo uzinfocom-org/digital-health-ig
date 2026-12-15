@@ -6,6 +6,8 @@
 
 #### Изменено
 
+Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
+
 Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner и PractitionerRole теперь указывают на их профили UZ Core.
 
 ### Версия 0.15.0

@@ -6,6 +6,8 @@
 
 #### O'zgartirildi
 
+[Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
+
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner va PractitionerRole havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 ### Versiya 0.15.0
