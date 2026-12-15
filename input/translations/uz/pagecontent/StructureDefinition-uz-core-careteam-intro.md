@@ -16,7 +16,7 @@ Tizim jamoa holati, bemor, ishtirokchilar, ularga havolalar va ishtirok davrlari
 
 ### Berilgan sanadagi ishtirok {#participation}
 
-Jamoa holati `active` bo'lsa va sana ishtirokchining `coveragePeriod` davriga to'g'ri kelsa, ro'yxatdagi ishtirokchi faol hisoblanadi. [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) davrining chegaralari ham davrga kiradi. `end` bo'lmasa, ishtirok `start` dan boshlab jamoa faol bo'lgan vaqt davomida amal qiladi. Ishtirok tugaganda yoki jamoa yopilganda kirish uchun ushbu asos bekor bo'ladi. Kirishning boshqa qoidalari amal qilishda davom etadi.
+Jamoa a'zosining ishtirok davrini `participant.coveragePeriod`, butun jamoaning faoliyat davrini esa `CareTeam.period` maydonida ko'rsating. Jamoa holati `active` bo'lsa va sana ishtirokchining `coveragePeriod` davriga to'g'ri kelsa, ro'yxatdagi ishtirokchi shu sanada faol hisoblanadi. [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) davrining ikkala chegarasi ham davrga kiradi. `end` bo'lmasa, ishtirok `start` dan boshlab jamoa faol bo'lgan vaqt davomida amal qiladi. Bemor yozuvlariga kirish DHPning alohida kirish siyosatlari bilan tartibga solinadi.
 
 ### Misol {#careteam-example}
 

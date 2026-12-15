@@ -14,7 +14,7 @@ Systems support the team status, patient, participants, their member references 
 
 ### Participation on a given date {#participation}
 
-A listed member is active when the team status is `active` and the date falls within the member's `coveragePeriod`. Use the inclusive boundaries of a [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period). With no `end`, participation continues from `start` while the team is active. When participation ends or the team is closed, this basis for access ends. Other access rules still apply.
+Use `participant.coveragePeriod` for a member's participation and `CareTeam.period` for the team as a whole. A listed member is active on a given date when the team status is `active` and the date falls within the member's `coveragePeriod`. Both boundaries of a [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) are inclusive. With no `end`, participation continues from `start` while the team is active. DHP access policies govern access to patient records separately.
 
 ### Example {#careteam-example}
 
