@@ -1,3 +1,9 @@
+### In development
+
+#### Documentation
+
+On every Questionnaire page, the link that opened the form in the NLM form viewer now opens it on the [Questionnaires](forms.html) page instead, and each form there can be linked to as `forms.html#` followed by its id.
+
 ### Version 0.15.0
 
 #### Added

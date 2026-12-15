@@ -46,7 +46,9 @@ jobs:
 
       - name: Check that the IG builds successfully
         run: |
-          java -Dfile.encoding=UTF-8 -Xmx10g -jar input-cache/publisher.jar -ig .
+          # -trust-template: since IG Publisher 3.0.10 a build stops on a template with scripts
+          # that HL7 hasn't listed as trusted, until it's told to trust it.
+          java -Dfile.encoding=UTF-8 -Xmx10g -jar input-cache/publisher.jar -ig . -trust-template uz.dhp.template
           echo "✅ IG built successfully"
 
       - name: Check QA report

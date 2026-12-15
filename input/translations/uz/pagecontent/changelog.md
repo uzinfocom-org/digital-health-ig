@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Hujjatlashtirish
+
+Har bir Questionnaire sahifasida shaklni NLM form viewer da ochgan havola endi uni [So'rovnomalar](forms.html) sahifasida ochadi, u yerdagi har bir shaklga `forms.html#` va uning id si bilan havola qilish mumkin.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi

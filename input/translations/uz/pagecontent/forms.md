@@ -19,6 +19,8 @@ tekshiring.
 #form-target { margin-top: 8px; }
 </style>
 
+{% include questionnaire-anchors.html %}
+
 <div id="form-controls">
   <select id="form-picker" aria-label="Forma"></select>
   <div id="form-langs" role="group" aria-label="Til"></div>
@@ -29,7 +31,7 @@ tekshiring.
 <div id="form-status">Formalar yuklanmoqda...</div>
 <div id="form-target"></div>
 
-<!-- NLM LHC-Forms 43.0.0, vendored into input/images/. The IG Publisher rejects
+<!-- NLM LHC-Forms 43.0.0, from the uz.dhp.template IG template. The IG Publisher rejects
      off-site <link>/<script> references outright ("is illegal"), so these cannot be
      loaded from the NLM CDN. Order matters: zone.js, the web component, then the
      FHIR support bundle. -->
@@ -37,4 +39,4 @@ tekshiring.
 <script src="lforms-zone.min.js"></script>
 <script src="lforms-lhc-forms.js"></script>
 <script src="lforms-fhir-all.min.js"></script>
-<script src="forms-renderer.js"></script>
+<script src="forms-renderer.js" data-ig="ImplementationGuide-{{ site.data.fhir.igId | escape }}.json"></script>
