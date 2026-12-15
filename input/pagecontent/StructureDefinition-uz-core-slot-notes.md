@@ -11,13 +11,13 @@ GET [base]/Slot/[id]
 **Search slots**
 
 ```
-GET [base]/Slot?schedule=Schedule/[id]&status=free&start=ge2026-11-02&start=lt2026-11-03
+GET [base]/Slot?identifier=[system]%7C[value]
 GET [base]/Slot?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C394814009&status=free
 GET [base]/Slot?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
-GET [base]/Slot?identifier=[system]%7C[value]
+GET [base]/Slot?schedule=Schedule/[id]&status=free&start=ge2026-11-02&start=lt2026-11-03
 ```
 
-The first query lists the free slots of one schedule on one day; the second finds free slots with a general practitioner.
+The second query finds free slots with a general practitioner; the fourth lists the free slots of one schedule on one day.
 
 **Create**
 

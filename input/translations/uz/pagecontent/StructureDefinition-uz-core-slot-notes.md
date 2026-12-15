@@ -13,13 +13,13 @@ GET [base]/Slot/[id]
 **Slotlarni qidirish**
 
 ```
-GET [base]/Slot?schedule=Schedule/[id]&status=free&start=ge2026-11-02&start=lt2026-11-03
+GET [base]/Slot?identifier=[system]%7C[value]
 GET [base]/Slot?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C394814009&status=free
 GET [base]/Slot?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
-GET [base]/Slot?identifier=[system]%7C[value]
+GET [base]/Slot?schedule=Schedule/[id]&status=free&start=ge2026-11-02&start=lt2026-11-03
 ```
 
-Birinchi so'rov bitta jadvalning bir kundagi bo'sh slotlarini chiqaradi; ikkinchisi umumiy amaliyot shifokoridagi bo'sh slotlarni topadi.
+Ikkinchi so'rov umumiy amaliyot shifokoridagi bo'sh slotlarni topadi; to'rtinchisi bitta jadvalning bir kundagi bo'sh slotlarini chiqaradi.
 
 **Yaratish**
 

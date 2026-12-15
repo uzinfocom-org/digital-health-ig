@@ -47,19 +47,6 @@ Description: "A slot ends after it starts"
 * severity = #error
 * expression = "end > start"
 
-Instance: example-schedule
-InstanceOf: Schedule
-Usage: #example
-Title: "Example Schedule - General Practitioner"
-Description: "Schedule of a general practitioner whose slots are offered for appointment booking."
-* language = #uz
-* active = true
-* serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
-* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
-* actor = Reference(PractitionerRole/example-practitionerrole)
-* planningHorizon.start = "2026-11-02T08:00:00+05:00"
-* planningHorizon.end = "2026-11-30T18:00:00+05:00"
-
 Instance: example-slot-free
 InstanceOf: UZCoreSlot
 Usage: #example

@@ -115,7 +115,7 @@ Description: "Local classifier of the broad categories of services offered for a
 
 * #1280 "Otolaringologiya muolajalari"
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Отоларингические процедуры"
+  * ^designation[=].value = "Отоларингологические процедуры"
   * ^designation[+].language = #en
   * ^designation[=].value = "Otolaryngological (ENT) procedures"
   * ^property[0].code = #parent

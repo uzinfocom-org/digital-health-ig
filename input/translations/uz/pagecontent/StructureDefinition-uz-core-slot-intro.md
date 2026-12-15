@@ -98,6 +98,13 @@ Slotga qabul yozilgach, uning `status` i `busy` ga aylanadi. `overbooked` slotga
       "display": "Konsultatsiya"
     }]
   }],
+  "specialty": [{
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs",
+      "code": "394814009",
+      "display": "Umumiy amaliyot"
+    }]
+  }],
   "appointmentType": [{
     "coding": [{
       "system": "http://terminology.hl7.org/CodeSystem/v2-0276",
