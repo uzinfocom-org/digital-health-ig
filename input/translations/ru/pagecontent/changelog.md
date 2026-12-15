@@ -1,3 +1,9 @@
+### В разработке
+
+#### Добавлено
+
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус и периоды участия. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
+
 ### Версия 0.15.0
 
 #### Добавлено

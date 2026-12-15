@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's care team, its status and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
+
 ### Version 0.15.0
 
 #### Added
