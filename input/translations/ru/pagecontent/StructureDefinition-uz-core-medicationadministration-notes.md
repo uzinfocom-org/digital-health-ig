@@ -40,7 +40,7 @@ POST [base]/MedicationAdministration
 
 **Обновление** (например, исправление события или изменение статуса): отправьте полный ресурс методом `PUT [base]/MedicationAdministration/[id]`. Используйте версионное обновление сервера, если оно поддерживается.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-33).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#MedicationAdministration1-36).
 
 ### Связанные материалы
 

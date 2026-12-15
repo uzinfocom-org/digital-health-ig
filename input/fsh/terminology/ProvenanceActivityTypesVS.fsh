@@ -8,6 +8,9 @@ Description: "Provenance activity types"
 * ^extension[=].valueCanonical = Canonical(ProvenanceActivityTypesCS)
 * ^extension[+].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(DataOperationCS)
+* ^extension[+].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(RecordLifecycleEventCS)
 
 * include $v3-DocumentCompletion#LA
 * include $v3-DataOperation#CREATE
+* include $iso-21089-lifecycle#amend
