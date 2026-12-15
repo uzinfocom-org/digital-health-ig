@@ -1,18 +1,20 @@
-> **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Tafovut bo'lsa, inglizcha versiya ustuvor hisoblanadi.
+> **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
 Bu sahifada DHP kirishni boshqarish tizimining birinchi bosqichida rejalashtirilgan qoidalar va Playground'da tekshirilgan natijalar bayon qilingan. Integratsiyada foydalanishdan oldin rejalashtirilgan qoidalar amal qilishini platforma jamoasidan aniqlashtiring.
 
 ### Davolash boshlanishidan oldin bemorni qidirish {#patient-search}
 
-Ruxsat berilgan mijoz davolash munosabati o'rnatilishidan oldin bemorni qidirishi mumkin. Qidiruv identifikator va uning tizimi bo'yicha yoki familiya, ism va tug'ilgan sana bo'yicha amalga oshiriladi. Jins demografik qidiruvni aniqlashtirish uchun ishlatilishi mumkin. Telefon raqami, manzil va bog'liq resurslar bo'yicha qidiruv faqat so'rov yuboruvchi bilan davolash munosabati mavjud bemorlarni topadi. [Bemor identifikatorlari tizimlari](identifiers.html)
+Davolash munosabati o'rnatilishidan oldin bemorni tizimi ko'rsatilgan `identifier` bo'yicha yoki `family`, `given` va `birthdate` parametrlarini birga berib qidirish mumkin. Ikkinchi holatda `gender` ixtiyoriy. `Patient` bo'yicha qolgan barcha qidiruvlarda so'rov yuboruvchi bilan davolash munosabati mavjud bo'lmagan bemorlar natijalardan chiqarib tashlanadi. [Bemor identifikatorlari tizimlari](identifiers.html)
+
+Mosliklar soni chegarasi sozlanadi. Standart qiymat 10.
 
 | Mosliklar | Mijoz ko'radigan ma'lumot |
 |---|---|
 | Moslik yo'q | `Patient` yozuvlari yo'q. [Playground'da moslik topilmagan qidiruv](#patient-search-no-matches) bo'limiga qarang. |
-| 1 dan 10 tagacha | Har bir bemor uchun ism va familiya ma'lumotlari (`Patient.name`), tug'ilgan sana (`Patient.birthDate`), ma'muriy jins (`Patient.gender`) va identifikatorlar (`Patient.identifier`) qaytariladi. `Patient.meta.security` maydonida `SUBSETTED` belgisi ko'rsatiladi. |
-| 10 tadan ko'p | `OperationOutcome` qidiruv mezonlarini aniqlashtirishni so'raydi. Javobda `Patient` yozuvlari bo'lmaydi. |
+| 1 dan chegaragacha | Har bir bemor uchun ism va familiya ma'lumotlari (`Patient.name`), tug'ilgan sana (`Patient.birthDate`), ma'muriy jins (`Patient.gender`) va identifikatorlar (`Patient.identifier`) qaytariladi. `Patient.meta.security` maydonida `SUBSETTED` belgisi ko'rsatiladi. |
+| Chegaradan yuqori | `OperationOutcome` qidiruv mezonlarini aniqlashtirishni so'raydi. Javobda `Patient` yozuvlari bo'lmaydi. |
 
-Davolash munosabati o'rnatilgach, bemorning to'liq kartasini o'qish imkonini tegishli kirish siyosati belgilaydi. Moslik chegarasi va moslik topilganda qaytariladigan FHIR javoblarining aniq shaklini platforma jamoasi tasdiqlashi kerak.
+Davolash munosabati o'rnatilgach, bemorning to'liq kartasini o'qish imkonini tegishli kirish siyosati belgilaydi. Chegaradan oshganda qaytariladigan HTTP holati va `OperationOutcome.issue.code` qiymatini platforma jamoasi tasdiqlashi kerak.
 
 #### Playground'da moslik topilmagan qidiruv {#patient-search-no-matches}
 
@@ -50,13 +52,15 @@ Birinchi bosqich uchun quyidagi standart sozlamalar Sog'liqni saqlash vazirligi 
 | Yozuv nima sababdan yashirilgan | Mijoz ko'radigan ma'lumot |
 |---|---|
 | So'rov yuboruvchida maxfiy yozuvga kirish huquqi yo'q | Yozuv javobdan chiqarib tashlanadi. Uning mavjudligini bildiruvchi bildirishnoma berilmaydi. |
-| Yopiq rozilik boshqa klinikaning yozuvini yashiradi | Umumiy `OperationOutcome` ayrim ma'lumotlar yashirilganini bildiradi. Unda yashirilgan yozuv turi yoki identifikatori ko'rsatilmaydi. |
+| Yopiq rozilik boshqa klinikaning yozuvini yashiradi | Umumiy `OperationOutcome` ayrim ma'lumotlar yashirilganini bildiradi. Bu elementda `Bundle.entry.fullUrl`, yashirilgan resurs turi va identifikatori berilmaydi. |
 
-Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga yopiq rozilik ham tatbiq etilganda u yashirin qoladi. `OperationOutcome` javobning qayerida kelishi, bildirishnoma kodi va `Bundle.total` maydonini to'ldirish qoidalarini platforma jamoasi tasdiqlashi kerak.
+Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga yopiq rozilik ham tatbiq etilsa, yozuv o'rniga bildirishnoma qo'yilmasdan javobdan chiqarib tashlanadi. `OperationOutcome` kodi va `Bundle.total` maydonini to'ldirish qoidalarini platforma jamoasi tasdiqlashi kerak.
 
 ### Foydalanish maqsadi {#purpose-of-use}
 
-Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. DHP siyosatlari kirish tokenidagi `purpose_of_use` qiymatini tegishli avtorizatsiya konteksti bilan birga tekshiradi. Maqsadning o'zi resursga yoki amalga ruxsat bermaydi. Jadvalda birinchi bosqich uchun taklif etilgan holatlar keltirilgan. [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) · [API autentifikatsiyasi](api-access.html#security)
+Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Platforma uni SSO tizimidagi OAuth mijozi uchun sozlaydi. `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security)
+
+[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plami birinchi bosqich uchun taklif etilgan maqsadlarni o'z ichiga oladi.
 
 | HL7 kodi | O'zbekistonda foydalanish misoli |
 |---|---|
@@ -68,7 +72,7 @@ Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. DHP s
 | `GOV` | Davlat organi qonunchilikda nazarda tutilgan so'rovni ko'rib chiqadi. |
 | `PATRQT` | Bemor portalda o'z tibbiy yozuvlarini so'raydi. |
 | `HPRGRP` | Sog'liqni saqlash dasturi yoki kasalliklar registri majburiy hisobotni tayyorlaydi. |
-| `CAREMGT` | Tibbiy yordam jamoasi surunkali kasallikni uzoq muddat boshqarishni muvofiqlashtiradi. |
+| `CAREMGT` | Tibbiyot tashkiloti surunkali kasalliklarda ko'rsatilgan tibbiy yordam sifati va xarajatlarini tahlil qiladi. |
 | `HOPERAT` | Tibbiyot tashkiloti qon donorligi xizmati yoki muassasa akkreditatsiyasi kabi ishlarni yuritadi. |
 
-HL7 dagi `ERTREAT` kodi shoshilinch yordam bo'limida davolashni bildiradi. Kengroq ma'nodagi shoshilinch tibbiy yordam uchun `ETREAT` kodining qo'llanish doirasini tasdiqlash kerak. [HL7 ActReason](https://terminology.hl7.org/CodeSystem-v3-ActReason.html)
+[Audit uchun foydalanish maqsadlari to'plami](ValueSet-audit-purpose-of-use-vs.html) `AuditEvent.agent.authorization` maydonining `dhpAuthorization` kesimi uchun majburiy. Bu to'plam shoshilinch davolash uchun `ETREAT` kodini o'z ichiga oladi. `COC`, `ERTREAT`, `HPAYMT` va `CAREMGT` kodlari hozircha unga kiritilmagan. Platforma jamoasi tizim mijozlari uchun taklif etilgan maqsadlar auditda qanday qayd etilishini va birinchi bosqichda qaysi kod ishlatilishini tasdiqlashi kerak. `ERTREAT` shoshilinch yordam bo'limida davolashni, `ETREAT` esa kengroq ma'nodagi shoshilinch davolashni bildiradi. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)

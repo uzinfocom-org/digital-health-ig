@@ -5,6 +5,8 @@ Description: "Purposes of use proposed for the first phase of access control on 
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/dhp-purpose-of-use-vs"
 * ^status = #draft
 * ^experimental = true
+* ^extension[0].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(ActReasonCS)
 
 * include $v3-ActReason#TREAT
 * include $v3-ActReason#COC

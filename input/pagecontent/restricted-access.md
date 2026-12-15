@@ -2,15 +2,17 @@ This page describes the planned first-phase behaviour of DHP access control and 
 
 ### Finding a patient before care starts {#patient-search}
 
-An authorised client can search for a patient before a treatment relationship exists. Search by an identifier with its system, or by family name, given name and date of birth. Gender can narrow the demographic search. Phone, address and searches through related resources can find only patients with whom the requester already has a treatment relationship. [Patient identifier systems](identifiers.html)
+The searches available before a treatment relationship exists are `identifier` with its system, or `family`, `given` and `birthdate` together, optionally with `gender`. All other `Patient` searches exclude patients with whom the requester has no treatment relationship. [Patient identifier systems](identifiers.html)
+
+The match limit is configurable and defaults to 10.
 
 | Matches | What the client can see |
 |---|---|
 | None | No `Patient` entries. See [No matches on Playground](#patient-search-no-matches). |
-| 1 to 10 | Each match contains the patient's names (`Patient.name`), date of birth (`Patient.birthDate`), administrative gender (`Patient.gender`) and identifiers (`Patient.identifier`). `Patient.meta.security` carries the `SUBSETTED` label. |
-| More than 10 | An `OperationOutcome` asks the client to refine the search criteria. The response contains no `Patient` records. |
+| 1 up to the limit | Each match contains the patient's names (`Patient.name`), date of birth (`Patient.birthDate`), administrative gender (`Patient.gender`) and identifiers (`Patient.identifier`). `Patient.meta.security` carries the `SUBSETTED` label. |
+| Above the limit | An `OperationOutcome` asks the client to refine the search criteria. The response contains no `Patient` records. |
 
-When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record. The threshold and the exact FHIR responses for positive searches are pending confirmation by the platform team.
+When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record. The HTTP status and `OperationOutcome.issue.code` above the limit are pending confirmation by the platform team.
 
 #### No matches on Playground {#patient-search-no-matches}
 
@@ -48,13 +50,15 @@ The first-phase defaults below are subject to confirmation by the Ministry of He
 | Why the record is hidden | What the client can see |
 |---|---|
 | The requester lacks access to a sensitive record | The response omits the record. No placeholder discloses its existence. |
-| Closed consent hides another clinic's record | A generic `OperationOutcome` says that some data is hidden. It contains no resource type or identifier for the hidden record. |
+| Closed consent hides another clinic's record | A generic `OperationOutcome` entry says that some data is hidden. The entry has no `Bundle.entry.fullUrl` and contains no type or identifier for the hidden resource. |
 
-Under the proposed rules, a sensitive record remains undisclosed when closed consent also applies to it. The location and issue code of the `OperationOutcome` and the handling of `Bundle.total` are pending confirmation by the platform team.
+Under the proposed rules, a sensitive record is excluded without a placeholder even when closed consent also applies to it. The issue code of the `OperationOutcome` and the handling of `Bundle.total` are pending confirmation by the platform team.
 
 ### Purpose of use {#purpose-of-use}
 
-Purpose of use describes why a client requests access. DHP access policies evaluate `purpose_of_use` from the access token together with the applicable authorisation context. A purpose does not by itself grant access to a resource or operation. The following first-phase examples are proposed uses. [DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) · [API authentication](api-access.html#security)
+Purpose of use describes why a client requests access. The platform configures it on the OAuth client in SSO. The access token issued through `client_credentials` carries it in the `purpose_of_use` claim. A machine-to-machine client without a configured purpose of use receives no patient data. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. [API authentication](api-access.html#security)
+
+The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the proposed purposes for the first phase.
 
 | HL7 code | Example use in Uzbekistan |
 |---|---|
@@ -66,7 +70,7 @@ Purpose of use describes why a client requests access. DHP access policies evalu
 | `GOV` | A government body processes a legally mandated request. |
 | `PATRQT` | A patient requests their own records in the patient portal. |
 | `HPRGRP` | A health programme or disease registry fulfils reporting requirements. |
-| `CAREMGT` | A care management team coordinates ongoing care for chronic conditions. |
+| `CAREMGT` | A healthcare organisation analyses the quality and cost of care for chronic conditions. |
 | `HOPERAT` | A healthcare organisation supports operations such as blood donation services or facility accreditation. |
 
-The code `ERTREAT` has the specific HL7 meaning of emergency department treatment. If the platform needs a purpose covering emergency treatment more broadly, the scope and use of `ETREAT` need confirmation. [HL7 ActReason](https://terminology.hl7.org/CodeSystem-v3-ActReason.html)
+The [audit purpose of use ValueSet](ValueSet-audit-purpose-of-use-vs.html) is required for the `dhpAuthorization` slice of `AuditEvent.agent.authorization`. It includes `ETREAT` for emergency treatment and currently excludes `COC`, `ERTREAT`, `HPAYMT` and `CAREMGT`. The platform team still needs to confirm how it records the proposed client purposes in audit events and whether the first phase uses `ERTREAT` for emergency department treatment or the broader `ETREAT`. [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html)

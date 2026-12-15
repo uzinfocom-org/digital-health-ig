@@ -12,12 +12,12 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией в сфере здравоохранения"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health information operations"
+  * ^designation[=].value = "sog'liqni saqlash sohasida axborot bilan ishlash"
 * #GOV
   * ^designation[0].language = #ru
   * ^designation[=].value = "правительство"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "government"
+  * ^designation[=].value = "hukumat"
 * #HDIRECT
   * ^designation[0].language = #ru
   * ^designation[=].value = "каталог (управление каталогом пациентов)"
@@ -27,7 +27,7 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "отчетность по программе здравоохранения"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health program reporting"
+  * ^designation[=].value = "sog'liqni saqlash dasturi bo'yicha hisobot"
 * #HSYSADMIN
   * ^designation[0].language = #ru
   * ^designation[=].value = "администрация системы здравоохранения"
@@ -42,7 +42,7 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "пациент запросил"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "patient requested"
+  * ^designation[=].value = "bemor so'roviga ko'ra"
 * #FAMRQT
   * ^designation[0].language = #ru
   * ^designation[=].value = "семья запросила"
@@ -62,7 +62,7 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией для оказания медицинской помощи"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health care information operations"
+  * ^designation[=].value = "tibbiy yordam ko'rsatish uchun axborot bilan ishlash"
 * #ETREAT
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией для оказания экстренной медицинской помощи"
@@ -73,6 +73,26 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "администрирование пациента"
   * ^designation[+].language = #uz
   * ^designation[=].value = "bemor ma'muriyati"
+* #COC
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "координация медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordamni muvofiqlashtirish"
+* #ERTREAT
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "лечение в отделении неотложной помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "shoshilinch yordam bo'limida davolash"
+* #HPAYMT
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "оплата медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordam uchun to'lov"
+* #CAREMGT
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "управление качеством и эффективностью медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordam sifati va samaradorligini boshqarish"
 
 
 
