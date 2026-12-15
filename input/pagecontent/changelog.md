@@ -6,6 +6,8 @@
 
 #### Changed
 
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner and PractitionerRole now target their UZ Core profiles.
+
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
 #### Breaking changes

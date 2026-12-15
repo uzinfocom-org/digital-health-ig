@@ -22,7 +22,7 @@ Description: "Uzbekistan Core Task Referral Approval profile, used to track work
 
 * basedOn 1..1 MS
 * basedOn ^short = "Request under which this task was completed"
-* basedOn only Reference(ServiceRequest)
+* basedOn only Reference(UZCoreServiceRequest)
 
 * partOf MS
 * partOf ^short = "Composite Task" 
@@ -42,7 +42,7 @@ Description: "Uzbekistan Core Task Referral Approval profile, used to track work
 
 * focus 1..1 MS
 * focus ^short = "On which task the action is being performed"
-* focus only Reference(ServiceRequest)
+* focus only Reference(UZCoreServiceRequest)
 
 * for MS
 * for ^short = "For whom this task is performed"
