@@ -46,9 +46,6 @@
   function norm(s) {
     return String(s).toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/ё/g, 'е');
   }
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
-  }
   function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // A normalized word as a pattern that also matches the raw spellings norm() folded together.
   function loose(w) { return reEsc(w).replace(/'/g, "['‘’ʻʼ`´]").replace(/е/g, '[её]'); }
@@ -167,9 +164,17 @@
     return 5;
   }
 
-  // One pass over the raw text, so a word never matches inside an earlier <mark> or an entity.
+  // Index data goes into the page as text nodes only, never through innerHTML.
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (kids || []).forEach(function (c) { n.append(c); });
+    return n;
+  }
+
+  // One pass over the raw text, so a word never matches inside an earlier <mark>.
   function mark(text, re) {
-    return String(text || '').split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+    return String(text || '').split(re).map(function (p, i) { return i % 2 ? el('mark', {}, [p]) : p; });
   }
 
   // The publisher's anchor for a code: ASCII spaces dropped, other characters outside [A-Za-z0-9_-] as '.' + char code.
@@ -189,40 +194,44 @@
     hits.forEach(function (h) { var r = resources[h.res].r; counts[r] = (counts[r] || 0) + 1; });
     if (type && !counts[type]) counts[type] = 0;
     var types = Object.keys(counts).sort();
-    chips.innerHTML = hits.length ? ['<button type="button" data-type=""' + (type ? '' : ' aria-pressed="true"') + '>' +
-      esc(T.all) + ' <span>' + hits.length.toLocaleString() + '</span></button>'].concat(types.map(function (t) {
-      return '<button type="button" data-type="' + esc(t) + '"' + (t === type ? ' aria-pressed="true"' : '') + '>' +
-        esc(t) + ' <span>' + counts[t].toLocaleString() + '</span></button>';
-    })).join('') : '';
+    function chip(t, label, n) {
+      var a = { type: 'button', 'data-type': t };
+      if (t === type) a['aria-pressed'] = 'true';
+      return el('button', a, [label + ' ', el('span', {}, [n.toLocaleString()])]);
+    }
+    chips.replaceChildren.apply(chips, hits.length ? [chip('', T.all, hits.length)].concat(types.map(function (t) {
+      return chip(t, t, counts[t]);
+    })) : []);
     status.textContent = state(!shown.length ? T.none : shown.length > MAX
       ? fmt(T.shown, { n: shown.length.toLocaleString(), m: MAX }) : fmt(T.count, { n: shown.length.toLocaleString() }));
-    if (!shown.length) { results.innerHTML = ''; return; }
+    if (!shown.length) { results.replaceChildren(); return; }
     var rows = shown.slice(0, MAX).map(function (e) {
       var res = resources[e.res], row = e.row, page = res.r + '-' + res.id + '.html', match, details;
       if (e.kind === 'r') {
-        match = '<a href="' + page + '">' + mark(res.t, re) + '</a> <code>' + mark(res.id, re) + '</code>';
-        details = mark(res.d, re) + (res.u ? '<span class="ig-url">' + mark(res.u, re) + '</span>' : '');
+        match = [el('a', { href: page }, mark(res.t, re)), ' ', el('code', {}, mark(res.id, re))];
+        details = mark(res.d, re).concat(res.u ? [el('span', { 'class': 'ig-url' }, mark(res.u, re))] : []);
       } else if (e.kind === 'c') {
         var term = conceptTerm(row), href = res.r === 'CodeSystem' ? page + '#' + res.id + '-' + anchor(row[0]) : page;
-        match = '<a href="' + href + '"><code>' + mark(row[0], re) + '</code></a> ' + mark(term, re);
+        match = [el('a', { href: href }, [el('code', {}, mark(row[0], re))]), ' '].concat(mark(term, re));
         var others = [['', row[1]]];
         for (var j = 2; j + 1 < row.length; j += 2) others.push([row[j], row[j + 1]]);
         details = others.filter(function (d) { return d[1] && d[1] !== term; }).map(function (d) {
-          return '<span>' + (d[0] ? '<b>' + esc(d[0]) + '</b> ' : '') + mark(d[1], re) + '</span>';
-        }).join('');
+          return el('span', {}, (d[0] ? [el('b', {}, [d[0]]), ' '] : []).concat(mark(d[1], re)));
+        });
       } else if (e.kind === 'm') {
-        match = '<code>' + mark(row[0], re) + '</code> ' + mark(row[1], re) +
-          (row[2] ? ' &#8594; <code>' + mark(row[2], re) + '</code> ' + mark(row[3], re) : '');
-        details = esc(row[4]);
+        match = [el('code', {}, mark(row[0], re)), ' '].concat(mark(row[1], re),
+          row[2] ? [' → ', el('code', {}, mark(row[2], re)), ' '].concat(mark(row[3], re)) : []);
+        details = [String(row[4] || '')];
       } else {
-        match = '<code>' + mark(row[0], re) + '</code>';
-        details = esc(row[1]);
+        match = [el('code', {}, mark(row[0], re))];
+        details = [String(row[1] || '')];
       }
-      return '<tr><td><span class="ig-type">' + esc(res.r) + '</span></td><td>' + match + '</td><td class="ig-details">' + details +
-        '</td><td><a href="' + page + '">' + esc(res.t) + '</a></td></tr>';
+      return el('tr', {}, [el('td', {}, [el('span', { 'class': 'ig-type' }, [res.r])]), el('td', {}, match),
+        el('td', { 'class': 'ig-details' }, details), el('td', {}, [el('a', { href: page }, [res.t])])]);
     });
-    results.innerHTML = '<table class="grid ig-table"><thead><tr><th>' + esc(T.type) + '</th><th>' + esc(T.match) + '</th><th>' +
-      esc(T.details) + '</th><th>' + esc(T.resource) + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+    results.replaceChildren(el('table', { 'class': 'grid ig-table' }, [
+      el('thead', {}, [el('tr', {}, [T.type, T.match, T.details, T.resource].map(function (h) { return el('th', {}, [h]); }))]),
+      el('tbody', {}, rows)]));
   }
 
   function search() {
@@ -232,7 +241,7 @@
     if (type) params.set('type', type); else params.delete('type');
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
     hits = [];
-    if (!entries.length || !raw) { chips.innerHTML = ''; results.innerHTML = ''; status.textContent = state(ready); return; }
+    if (!entries.length || !raw) { chips.replaceChildren(); results.replaceChildren(); status.textContent = state(ready); return; }
     var q = norm(raw), words = q.split(/\s+/);
     var word = new RegExp('(^|[\\s(,.;:/-])' + reEsc(q));
     var re = new RegExp('(' + words.slice().sort(function (a, b) { return b.length - a.length; }).map(loose).join('|') + ')', 'gi');
