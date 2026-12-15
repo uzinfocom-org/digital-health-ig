@@ -75,7 +75,7 @@ A laboratory takes a sample of yogurt (qatiq) from a shop and records its sample
 }
 ```
 
-The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html) extension. When the source system has only the manufacturer's name, send it in `valueReference.display` and create no Organization; when the manufacturer is known as an organization, reference its [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` and `category` use HL7 codes, whose Uzbek and Russian displays come from DHP supplements, so you can leave `display` out. The weight or volume of the sample is recorded in the Specimen's `collection.quantity`, not in `quantity` here, and the Specimen's `type` carries the same code as `code` here.
+The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html) extension. When the source system has only the manufacturer's name, send it in `valueReference.display` and create no Organization; when the manufacturer is known as an organization, reference its [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` and `category` use HL7 codes, whose Uzbek and Russian displays come from DHP supplements, so you can leave `display` out. The weight or volume of the sample is recorded in the Specimen's `collection.quantity`, not in `quantity` here, and the Specimen's `type` is a specimen type such as `EFOD` (Environmental, Food) from HL7 v2 table 0487, not the substance code.
 
 #### The sample number {#identifier-slices}
 

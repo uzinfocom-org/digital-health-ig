@@ -73,7 +73,7 @@ UZ Core Substance фиксирует вещество или конкретну�
   }
 }
 ```
-Производитель и дата изготовления передаются в расширении HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html). Если в системе-источнике есть только наименование производителя, передайте его в `valueReference.display` и не создавайте ресурс Organization; если производитель известен как организация, сошлитесь на его [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` и `category` используют коды HL7, узбекские и русские отображаемые названия которых берутся из дополнений DHP, поэтому `display` можно не указывать. Вес или объём пробы фиксируется в `collection.quantity` ресурса Specimen, а не в `quantity` здесь, а `type` ресурса Specimen содержит тот же код, что и `code` здесь.
+Производитель и дата изготовления передаются в расширении HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html). Если в системе-источнике есть только наименование производителя, передайте его в `valueReference.display` и не создавайте ресурс Organization; если производитель известен как организация, сошлитесь на его [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` и `category` используют коды HL7, узбекские и русские отображаемые названия которых берутся из дополнений DHP, поэтому `display` можно не указывать. Вес или объём пробы фиксируется в `collection.quantity` ресурса Specimen, а не в `quantity` здесь, а `type` ресурса Specimen - это тип образца, например `EFOD` (Environmental, Food) из таблицы HL7 v2 0487, а не код вещества.
 
 #### Номер пробы {#identifier-slices}
 
