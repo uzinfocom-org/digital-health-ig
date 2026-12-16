@@ -1,45 +1,50 @@
 ### Quick Start {#quick-start}
 
-Requests require a JWT access token. See [Security and authentication](api-access.html#security) and [FHIR server base URLs](api-access.html#endpoints) for `[base]`. The interactions below describe the planned CareTeam API in DHP.
+Common API interactions for this profile. Requests require a JWT access token - see [Security and authentication](api-access.html#security). `[base]` is the [FHIR server base URL](api-access.html#endpoints); `|` separates an identifier system from its value and must be URL-encoded as `%7C`. The interactions below describe the planned CareTeam API in DHP.
 
-**Read a team by its server ID**
+**Read a care team by server id**
 
 ```
 GET [base]/CareTeam/[id]
 ```
 
-**Find active teams for a patient and member**
-
-If the server supports comma-separated alternatives for `participant`, use this search:
+**Find care teams**
 
 ```
-GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
+GET [base]/CareTeam?patient=[id]&status=active
+GET [base]/CareTeam?patient=[id]&participant=Practitioner/[id],PractitionerRole/[id],Organization/[id]&status=active
 ```
 
-The [participation rule](#participation) requires checking all three member forms for the requester. If the server supports only one `participant` value per search, run a search for each reference and combine the results. Then apply the participation rule to check dates and requester matches.
+The second search finds the active teams in which the requester takes part: list every reference that can stand for the requester, then check the dates on the results against the [participation rule](#participation).
 
-**Create a care team**
+**Create a new care team**
 
 ```
 POST [base]/CareTeam
-Content-Type: application/fhir+json
+{
+  "resourceType": "CareTeam",
+  "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam" ] },
+  ...
+}
 ```
 
-Send a [CareTeam JSON example](#building-the-json) adapted to your patient and participants.
-
-**Update a care team**
+**Update an existing care team**
 
 ```
 PUT [base]/CareTeam/[id]
-Content-Type: application/fhir+json
-If-Match: W/"3"
+If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
+{
+  "resourceType": "CareTeam",
+  "id": "[id]",
+  "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam" ] },
+  ...
+}
 ```
-
-Send the complete updated CareTeam, including its `id`. Use the ETag from the last read in `If-Match`. If the version changed, FHIR returns `412 Precondition Failed`. Read the latest version and reapply your change.
 
 CareTeam is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
 
 ### Related
 
-- [Restricted access](restricted-access.html#treatment-relationship)
-- [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html)
+- [Restricted access](restricted-access.html#treatment-relationship) &middot; [UZ Core EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html)
+- [Workflows](workflows.html)
+- [How to read this guide](how-to-read.html) &middot; [Must Support](must-support.html) &middot; [General guidance](general-guidance.html)

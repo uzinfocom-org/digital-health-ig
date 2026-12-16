@@ -2,46 +2,51 @@
 
 ### Tezkor boshlash {#quick-start}
 
-So'rovlar uchun JWT kirish tokeni talab etiladi. [Xavfsizlik va autentifikatsiya](api-access.html#security) hamda `[base]` qiymati uchun [FHIR serverining bazaviy URL-manzillari](api-access.html#endpoints) bo'limlariga qarang. Quyida DHPda CareTeam bilan rejalashtirilgan amallar ko'rsatilgan.
+Ushbu profil uchun keng tarqalgan API o'zaro ta'sirlari. So'rovlar JWT kirish tokenini talab qiladi - [Xavfsizlik va autentifikatsiya](api-access.html#security) bo'limiga qarang. `[base]` - bu [FHIR server bazaviy URL manzili](api-access.html#endpoints); `|` belgisi identifikator tizimini uning qiymatidan ajratadi va URL'da `%7C` ko'rinishida kodlanishi shart. Quyida DHPda CareTeam bilan rejalashtirilgan amallar ko'rsatilgan.
 
-**Jamoani resurs identifikatori bo'yicha o'qish**
+**Jamoani server id bo'yicha o'qish**
 
 ```
 GET [base]/CareTeam/[id]
 ```
 
-**Bemor va ishtirokchi bo'yicha faol jamoalarni qidirish**
-
-Agar server `participant` uchun vergul bilan ajratilgan muqobil qiymatlar bo'yicha qidiruvni qo'llab-quvvatlasa, quyidagi so'rovdan foydalaning:
+**Jamoalarni topish**
 
 ```
-GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
+GET [base]/CareTeam?patient=[id]&status=active
+GET [base]/CareTeam?patient=[id]&participant=Practitioner/[id],PractitionerRole/[id],Organization/[id]&status=active
 ```
 
-[Ishtirok qoidasiga](#participation) ko'ra, so'rov yuboruvchini ishtirokchining uchala shakli bo'yicha tekshiring. Agar server bir so'rovda faqat bitta `participant` qiymatini qabul qilsa, har bir havola bo'yicha alohida qidirib, natijalarni birlashtiring. So'ng sanalar va so'rov yuboruvchining mosligini ishtirok qoidasi bo'yicha tekshiring.
+Ikkinchi so'rov so'rov yuboruvchi ishtirok etadigan faol jamoalarni topadi: so'rov yuboruvchini ko'rsatishi mumkin bo'lgan barcha havolalarni sanab o'ting, so'ng natijalardagi sanalarni [ishtirok qoidasi](#participation) bo'yicha tekshiring.
 
-**Jamoa yaratish**
+**Yangi jamoa yaratish**
 
 ```
 POST [base]/CareTeam
-Content-Type: application/fhir+json
+{
+  "resourceType": "CareTeam",
+  "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam" ] },
+  ...
+}
 ```
 
-[CareTeam JSON misoli](#building-the-json) ni bemor va ishtirokchilar ma'lumotlariga moslab yuboring.
-
-**Jamoani yangilash**
+**Mavjud jamoani yangilash**
 
 ```
 PUT [base]/CareTeam/[id]
-Content-Type: application/fhir+json
-If-Match: W/"3"
+If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
+{
+  "resourceType": "CareTeam",
+  "id": "[id]",
+  "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam" ] },
+  ...
+}
 ```
-
-CareTeam resursini `id` bilan birga to'liq yuboring. `If-Match` maydonida oxirgi o'qishdagi ETag qiymatini ko'rsating. Versiya o'zgargan bo'lsa, FHIR `412 Precondition Failed` qaytaradi. Joriy versiyani o'qing va o'zgarishni qayta kiriting.
 
 CareTeam hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
 
-### Tegishli bo'limlar
+### Bog'liq bo'limlar
 
-- [Cheklangan kirish](restricted-access.html#treatment-relationship)
-- [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html)
+- [Cheklangan kirish](restricted-access.html#treatment-relationship) &middot; [UZ Core EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html)
+- [Ish jarayonlari](workflows.html)
+- [Ushbu qo'llanmani qanday o'qish kerak](how-to-read.html) &middot; [Must Support](must-support.html) &middot; [Umumiy ko'rsatmalar](general-guidance.html)
