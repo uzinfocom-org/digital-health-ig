@@ -157,6 +157,6 @@ UZ Core Flag фиксирует предупреждение или уведом
 }
 ```
 
-Полные FSH-примеры: [минимальная отметка](Flag-example-donation-minimal-flag.html), [отметка о допуске](Flag-example-donation-eligible-flag.html), [отметка о временном медицинском отводе](Flag-example-donation-deferred-flag.html) и [отметка о снятом медицинском отводе](Flag-example-donation-deferral-lifted-flag.html).
+Полные примеры: [минимальная отметка](Flag-example-donation-minimal-flag.html), [отметка о допуске](Flag-example-donation-eligible-flag.html), [отметка о временном медицинском отводе](Flag-example-donation-deferred-flag.html) и [отметка о снятом медицинском отводе](Flag-example-donation-deferral-lifted-flag.html).
 
 Примеры вызовов API см. в разделе [Быстрый старт](#quick-start) внизу этой страницы.

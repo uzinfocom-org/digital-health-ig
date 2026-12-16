@@ -43,7 +43,7 @@ PUT [base]/BiologicallyDerivedProductDispense/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-BiologicallyDerivedProductDispense пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#BiologicallyDerivedProductDispense1-6).
 
 ### Связанные материалы
 
