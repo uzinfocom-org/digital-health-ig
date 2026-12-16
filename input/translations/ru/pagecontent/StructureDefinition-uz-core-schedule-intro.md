@@ -40,7 +40,7 @@ UZ Core Schedule представляет доступность медицин�
 
 #### Расписание кабинета врача общей практики
 
-Расписание, открытое для записи, сообщает пациенту, на что можно записаться: категорию услуг `serviceCategory` из локальной системы кодов категорий услуг для записи и специальность `specialty` из системы кодов специализаций профессий. Оно может содержать несколько `actor` - здесь роль медицинского работника и кабинет. `planningHorizon` задаёт период, который охватывает расписание; интервалы для записи внутри него - это Slot. Отображаемые названия локальных кодов и `name` - на узбекском языке, поэтому в ресурсе `language` равно `uz`:
+Расписание, открытое для записи, сообщает пациенту, на что можно записаться: категорию услуг `serviceCategory` из локальной системы кодов категорий услуг для записи и специальность `specialty` из системы кодов специализаций профессий. Оно может содержать несколько `actor` - здесь роль медицинского работника и кабинет. `planningHorizon` задаёт период, который охватывает расписание; интервалы для записи внутри него - это Slot. Отображаемые названия локальных кодов и `name` и `comment` - на узбекском языке, поэтому в ресурсе `language` равно `uz`, а расширение `translation` содержит `name` и `comment` на русском языке:
 
 ```json
 {
@@ -65,6 +65,15 @@ UZ Core Schedule представляет доступность медицин�
     }]
   }],
   "name": "Umumiy amaliyot kabineti jadvali",
+  "_name": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Расписание кабинета общей практики" }
+      ]
+    }]
+  },
   "actor": [
     { "reference": "PractitionerRole/example-practitionerrole" },
     { "reference": "Location/example-location" }
@@ -73,7 +82,16 @@ UZ Core Schedule представляет доступность медицин�
     "start": "2026-11-02T08:00:00+05:00",
     "end": "2026-11-02T18:00:00+05:00"
   },
-  "comment": "Oldindan yozilish bo'yicha qabul"
+  "comment": "Oldindan yozilish bo'yicha qabul",
+  "_comment": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Приём по предварительной записи" }
+      ]
+    }]
+  }
 }
 ```
 

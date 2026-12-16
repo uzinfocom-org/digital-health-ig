@@ -54,3 +54,8 @@ Description: "Schedule of a general practitioner's office for one working day, o
 * planningHorizon.start = "2026-11-02T08:00:00+05:00"
 * planningHorizon.end = "2026-11-02T18:00:00+05:00"
 * comment = "Oldindan yozilish bo'yicha qabul"
+* comment.extension[+].url = $translation-extension
+* comment.extension[=].extension[0].url = "lang"
+* comment.extension[=].extension[=].valueCode = #ru
+* comment.extension[=].extension[+].url = "content"
+* comment.extension[=].extension[=].valueString = "Приём по предварительной записи"

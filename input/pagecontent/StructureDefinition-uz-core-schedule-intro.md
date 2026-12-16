@@ -38,7 +38,7 @@ The smallest valid Schedule names its `actor`, here a practitioner role:
 
 #### The schedule of a general practitioner's office
 
-A schedule offered for booking tells a patient what can be booked in it: the `serviceCategory` from the local appointment service category code system and the `specialty` from the profession specializations code system. It can hold more than one `actor` - here the practitioner role and the room. `planningHorizon` gives the period the schedule covers; the bookable periods within it are Slots. The displays of the local codes and the `name` are in Uzbek, so the resource sets `language` to `uz`:
+A schedule offered for booking tells a patient what can be booked in it: the `serviceCategory` from the local appointment service category code system and the `specialty` from the profession specializations code system. It can hold more than one `actor` - here the practitioner role and the room. `planningHorizon` gives the period the schedule covers; the bookable periods within it are Slots. The displays of the local codes and the `name` and `comment` are in Uzbek, so the resource sets `language` to `uz`, and the `translation` extension carries the Russian `name` and `comment`:
 
 ```json
 {
@@ -63,6 +63,15 @@ A schedule offered for booking tells a patient what can be booked in it: the `se
     }]
   }],
   "name": "Umumiy amaliyot kabineti jadvali",
+  "_name": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Расписание кабинета общей практики" }
+      ]
+    }]
+  },
   "actor": [
     { "reference": "PractitionerRole/example-practitionerrole" },
     { "reference": "Location/example-location" }
@@ -71,7 +80,16 @@ A schedule offered for booking tells a patient what can be booked in it: the `se
     "start": "2026-11-02T08:00:00+05:00",
     "end": "2026-11-02T18:00:00+05:00"
   },
-  "comment": "Oldindan yozilish bo'yicha qabul"
+  "comment": "Oldindan yozilish bo'yicha qabul",
+  "_comment": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Приём по предварительной записи" }
+      ]
+    }]
+  }
 }
 ```
 

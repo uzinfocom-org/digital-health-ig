@@ -40,7 +40,7 @@ Eng kichik yaroqli Schedule o'zining `actor` ini ko'rsatadi, bu yerda - tibbiyot
 
 #### Umumiy amaliyot shifokori kabinetining jadvali
 
-Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi: yozilish uchun xizmat toifalari mahalliy kod tizimidan `serviceCategory` va kasb mutaxassisliklari kod tizimidan `specialty`. Unda bir nechta `actor` bo'lishi mumkin - bu yerda tibbiyot xodimi roli va kabinet. `planningHorizon` jadval qamrab oladigan davrni beradi; uning ichidagi yozilish oraliqlari - Slot. Mahalliy kodlarning ko'rsatiladigan nomlari va `name` o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi: yozilish uchun xizmat toifalari mahalliy kod tizimidan `serviceCategory` va kasb mutaxassisliklari kod tizimidan `specialty`. Unda bir nechta `actor` bo'lishi mumkin - bu yerda tibbiyot xodimi roli va kabinet. `planningHorizon` jadval qamrab oladigan davrni beradi; uning ichidagi yozilish oraliqlari - Slot. Mahalliy kodlarning ko'rsatiladigan nomlari va `name` hamda `comment` o'zbek tilida, shuning uchun resursda `language` `uz` ga teng, `translation` kengaytmasi esa ruscha `name` va `comment` ni beradi:
 
 ```json
 {
@@ -65,6 +65,15 @@ Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi:
     }]
   }],
   "name": "Umumiy amaliyot kabineti jadvali",
+  "_name": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Расписание кабинета общей практики" }
+      ]
+    }]
+  },
   "actor": [
     { "reference": "PractitionerRole/example-practitionerrole" },
     { "reference": "Location/example-location" }
@@ -73,7 +82,16 @@ Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi:
     "start": "2026-11-02T08:00:00+05:00",
     "end": "2026-11-02T18:00:00+05:00"
   },
-  "comment": "Oldindan yozilish bo'yicha qabul"
+  "comment": "Oldindan yozilish bo'yicha qabul",
+  "_comment": {
+    "extension": [{
+      "url": "http://hl7.org/fhir/StructureDefinition/translation",
+      "extension": [
+        { "url": "lang", "valueCode": "ru" },
+        { "url": "content", "valueString": "Приём по предварительной записи" }
+      ]
+    }]
+  }
 }
 ```
 
