@@ -17,7 +17,7 @@ GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/resear
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-Первый запрос возвращает исследования, которые Портал пациента показывает пациентам: активные и с открытым набором. Он использует параметр поиска UZ Core [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), так как в базовом FHIR R5 нет параметра поиска по `progressStatus.state`.
+Первый запрос возвращает исследования, которые Портал пациента показывает пациентам: активные и с открытым набором. Он использует параметр поиска UZ Core [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), так как в базовом FHIR R5 поиск по `progressStatus.state` есть только в составных параметрах, например `progress-status-state-actual`.
 
 **Создание**
 

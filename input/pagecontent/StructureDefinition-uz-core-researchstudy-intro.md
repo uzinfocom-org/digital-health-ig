@@ -68,6 +68,6 @@ A manager gives the group a `title` and a `description`, sets the recruitment st
 }
 ```
 
-The complete FSH examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html) and its [consent text](DocumentReference-example-research-consent-text.html).
+The complete examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html) and its [consent text](DocumentReference-example-research-consent-text.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

@@ -94,7 +94,7 @@ Usage: #definition
 * date = "2026-12-10"
 * publisher = "Uzinfocom"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* description = "Search for ResearchStudy resources by the recruitment state in `progressStatus.state`, for example `recruiting` to find the voluntary research groups patients can still join in the Patient Portal. Base FHIR R5 has no search parameter on this element."
+* description = "Search for ResearchStudy resources by the recruitment state in `progressStatus.state`, for example `recruiting` to find the voluntary research groups patients can still join in the Patient Portal. Base FHIR R5 searches this element only in composite parameters, such as `progress-status-state-actual`, that pair it with a date or the actual flag."
 * code = #progress-state
 * base = #ResearchStudy
 * type = #token

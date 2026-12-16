@@ -38,7 +38,7 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * language = #uz
 * title = "Yurak-qon tomir kasalliklari tadqiqoti"
 * status = #active
-* progressStatus[0].state = http://hl7.org/fhir/research-study-status#recruiting
+* progressStatus[0].state = $research-study-status#recruiting
 * description = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
 * relatedArtifact[0].type = #depends-on
 * relatedArtifact[=].display = "Tadqiqot so'rovnomasi"

@@ -70,6 +70,6 @@ UZ Core ResearchStudy описывает исследование, в котор
 }
 ```
 
-Полные примеры FSH: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html) и [текст согласия](DocumentReference-example-research-consent-text.html).
+Полные примеры: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html) и [текст согласия](DocumentReference-example-research-consent-text.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

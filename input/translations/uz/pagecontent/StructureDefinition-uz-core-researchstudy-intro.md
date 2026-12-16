@@ -70,6 +70,6 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.
 }
 ```
 
-To'liq FSH misollari: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-research-consent-text.html).
+To'liq misollar: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-research-consent-text.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

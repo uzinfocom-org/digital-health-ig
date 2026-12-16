@@ -15,7 +15,7 @@ GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/resear
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 has no search parameter on `progressStatus.state`.
+The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 searches `progressStatus.state` only in composite parameters, such as `progress-status-state-actual`.
 
 **Create**
 
