@@ -105,6 +105,6 @@ Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `off-
 }
 ```
 
-To'liq FSH misollari: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-off-study.html) bemor ishtiroki, shuningdek [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
+To'liq misollar: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-off-study.html) bemor ishtiroki, shuningdek [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

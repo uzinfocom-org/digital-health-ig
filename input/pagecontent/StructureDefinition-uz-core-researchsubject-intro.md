@@ -103,6 +103,6 @@ When the patient leaves, the same ResearchSubject is updated: `progress.subjectS
 }
 ```
 
-The complete FSH examples are the [joined](ResearchSubject-example-research-subject-on-study.html), [ineligible](ResearchSubject-example-research-subject-ineligible.html) and [off-study](ResearchSubject-example-research-subject-off-study.html) participations, and the [research participation consent](Consent-example-research-consent.html).
+The complete examples are the [joined](ResearchSubject-example-research-subject-on-study.html), [ineligible](ResearchSubject-example-research-subject-ineligible.html) and [off-study](ResearchSubject-example-research-subject-off-study.html) participations, and the [research participation consent](Consent-example-research-consent.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

@@ -105,6 +105,6 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 }
 ```
 
-Полные примеры FSH: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-off-study.html), а также [согласие на участие в исследовании](Consent-example-research-consent.html).
+Полные примеры: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-off-study.html), а также [согласие на участие в исследовании](Consent-example-research-consent.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.
