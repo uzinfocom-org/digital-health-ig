@@ -15,10 +15,10 @@ Har bir Schedule da kamida bitta `actor` (asosiy FHIR R5 da majburiy) bo'ladi - 
 - `active` - jadval ishlatilayotganmi (endi ishlatilmasa false);
 - taklif qilinadigan xizmatlarning keng toifasi `serviceCategory` (masalan, konsultatsiya, diagnostika yoki laboratoriya);
 - xizmatlar uchun zarur tibbiy mutaxassislik `specialty` (masalan, umumiy tibbiy amaliyot yoki kardiologiya);
-- foydalanuvchilarga ko'rsatiladigan jadval nomi `name`;
+- foydalanuvchilarga ko'rsatiladigan jadval nomi `name` o'zbek tilida, rus va qoraqalpoq tillaridagi shakllari `translation` kengaytmasida;
 - `actor` - bemor, tibbiyot xodimi, tibbiyot xodimi roli, davolash jamoasi, qarindosh, buyum, tibbiy xizmat yoki xona (Location);
 - `planningHorizon` - jadval mavjudlikni belgilaydigan davr;
-- matnli izoh `comment`.
+- matnli izoh `comment` o'zbek tilida, rus va qoraqalpoq tillaridagi shakllari `translation` kengaytmasida.
 
 ### JSON ni bosqichma-bosqich tuzish
 

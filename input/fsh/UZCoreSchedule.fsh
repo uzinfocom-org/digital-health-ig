@@ -22,7 +22,9 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * specialty ^short = "Medical specialty needed for the services, such as general medical practice"
 
 * name MS
-* name ^short = "Name of the schedule shown to users, such as the general practitioner's office schedule"
+* name ^short = "Name of the schedule shown to users, such as the general practitioner's office schedule (in Uzbek language)"
+* name.extension contains $translation-extension named translation 0..* MS
+* name.extension[translation] ^short = "Schedule name (in Russian and Karakalpak languages)"
 
 * actor MS
 * actor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or CareTeam or UZCoreRelatedPerson or UZCoreDevice or UZCoreHealthcareService or UZCoreLocation)
@@ -32,7 +34,9 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * planningHorizon ^short = "Period the schedule gives availability for; the bookable periods within it are UZ Core Slots"
 
 * comment MS
-* comment ^short = "Free-text comment about the schedule, such as booking by prior appointment only"
+* comment ^short = "Free-text comment about the schedule, such as booking by prior appointment only (in Uzbek language)"
+* comment.extension contains $translation-extension named translation 0..* MS
+* comment.extension[translation] ^short = "Comment (in Russian and Karakalpak languages)"
 
 Instance: example-gp-schedule
 InstanceOf: UZCoreSchedule

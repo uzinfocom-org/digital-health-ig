@@ -13,10 +13,10 @@ Every Schedule must carry at least one `actor` (mandatory in base FHIR R5) - who
 - `active` - whether the schedule is in use (false when it is no longer used);
 - the broad category of the services offered in `serviceCategory` (for example, consultation, diagnostics or laboratory);
 - the medical `specialty` needed for the services (for example, general medical practice or cardiology);
-- the `name` of the schedule shown to users;
+- the `name` of the schedule shown to users, in Uzbek, with Russian and Karakalpak forms in the `translation` extension;
 - the `actor` - a patient, practitioner, practitioner role, care team, related person, device, healthcare service or room (Location);
 - the `planningHorizon` - the period the schedule gives availability for;
-- a free-text `comment`.
+- a free-text `comment`, in Uzbek, with Russian and Karakalpak forms in the `translation` extension.
 
 ### Building the JSON, step by step
 
