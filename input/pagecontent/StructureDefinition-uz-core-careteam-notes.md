@@ -11,11 +11,14 @@ GET [base]/CareTeam/[id]
 **Find care teams**
 
 ```
+# a patient's active care teams
 GET [base]/CareTeam?patient=[id]&status=active
+
+# active teams the requester takes part in - list every reference that can stand for the requester
 GET [base]/CareTeam?patient=[id]&participant=Practitioner/[id],PractitionerRole/[id],Organization/[id]&status=active
 ```
 
-The second search finds the active teams in which the requester takes part: list every reference that can stand for the requester, then check the dates on the results against the [participation rule](#participation).
+Check the dates on the results against the [participation rule](#participation).
 
 **Create a new care team**
 

@@ -13,11 +13,14 @@ GET [base]/CareTeam/[id]
 **Поиск команд**
 
 ```
+# a patient's active care teams
 GET [base]/CareTeam?patient=[id]&status=active
+
+# active teams the requester takes part in - list every reference that can stand for the requester
 GET [base]/CareTeam?patient=[id]&participant=Practitioner/[id],PractitionerRole/[id],Organization/[id]&status=active
 ```
 
-Второй запрос находит активные команды, в которых участвует запрашивающий: перечислите все ссылки, которыми может быть указан запрашивающий, затем проверьте даты в результатах по [правилу участия](#participation).
+Проверьте даты в результатах по [правилу участия](#participation).
 
 **Создание новой команды**
 

@@ -13,11 +13,14 @@ GET [base]/CareTeam/[id]
 **Jamoalarni topish**
 
 ```
+# a patient's active care teams
 GET [base]/CareTeam?patient=[id]&status=active
+
+# active teams the requester takes part in - list every reference that can stand for the requester
 GET [base]/CareTeam?patient=[id]&participant=Practitioner/[id],PractitionerRole/[id],Organization/[id]&status=active
 ```
 
-Ikkinchi so'rov so'rov yuboruvchi ishtirok etadigan faol jamoalarni topadi: so'rov yuboruvchini ko'rsatishi mumkin bo'lgan barcha havolalarni sanab o'ting, so'ng natijalardagi sanalarni [ishtirok qoidasi](#participation) bo'yicha tekshiring.
+Natijalardagi sanalarni [ishtirok qoidasi](#participation) bo'yicha tekshiring.
 
 **Yangi jamoa yaratish**
 
