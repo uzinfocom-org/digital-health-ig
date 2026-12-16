@@ -16,6 +16,8 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
 
+[Вакцины DMED 2](CodeSystem-dmed-vaccine2-cs.html) содержат 99 вакцин и связанных с ними препаратов из DMED по их кодам UzpharmID с узбекскими, русскими и английскими названиями; к ним добавлен [набор значений](ValueSet-dmed-vaccine2-vs.html). [ConceptMap](ConceptMap-dmed-vaccine2-to-cvx-cm.html) сопоставляет 96 из них с CVX, а 30 также с кодами торговых марок Австралийского регистра иммунизации (AIR); для остальных трёх кодов CVX и AIR нет.
+
 Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html).
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
