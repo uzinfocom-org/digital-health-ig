@@ -37,7 +37,7 @@ The smallest valid DocumentReference carries its `status` and an `attachment`:
 
 #### A versioned consent text
 
-The consent text carries its `version` and the text itself in `attachment.data`, encoded in base64. This text reads «Men tadqiqotda ishtirok etishga roziman.». The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
+The consent text carries its `version` and the text itself in `attachment.data`, encoded in base64. This text reads "Men tadqiqotda ishtirok etishga roziman." The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
 
 ```json
 {
@@ -46,7 +46,7 @@ The consent text carries its `version` and the text itself in `attachment.data`,
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1",
+  "version": "1.0.0",
   "status": "current",
   "content": [{
     "attachment": {
@@ -59,6 +59,6 @@ The consent text carries its `version` and the text itself in `attachment.data`,
 }
 ```
 
-The complete FSH example is the [research consent text](DocumentReference-example-consent-text-document.html).
+The complete example is the [research consent text](DocumentReference-example-consent-text-document.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

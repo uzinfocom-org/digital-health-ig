@@ -27,7 +27,7 @@ POST [base]/DocumentReference
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1",
+  "version": "1.0.0",
   "status": "current",
   "content": [{
     "attachment": {

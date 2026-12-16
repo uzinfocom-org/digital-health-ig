@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core DocumentReference hujjatga havola beradi va uning mazmunini uzatadi, masalan ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matnini. Menejer rozilik matnini PHR boshqaruv panelida kiritadi, tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi, bemorning [UZ Core roziligi](StructureDefinition-uz-core-consent.html) esa o'qilgan versiyaga havola beradi.
+UZ Core DocumentReference hujjatga havola beradi va uning mazmunini uzatadi, masalan ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matnini. Menejer rozilik matnini PHR boshqaruv panelida kiritadi, tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi, bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi esa o'qilgan versiyaga havola beradi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -48,7 +48,7 @@ Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida 
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1",
+  "version": "1.0.0",
   "status": "current",
   "content": [{
     "attachment": {
@@ -61,6 +61,6 @@ Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida 
 }
 ```
 
-To'liq FSH misoli: [tadqiqotda ishtirok etishga rozilik matni](DocumentReference-example-consent-text-document.html).
+To'liq misol: [tadqiqotda ishtirok etishga rozilik matni](DocumentReference-example-consent-text-document.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
