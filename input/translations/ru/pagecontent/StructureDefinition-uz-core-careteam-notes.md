@@ -2,20 +2,44 @@
 
 ### Быстрый старт {#quick-start}
 
-Для запросов нужен JWT-токен. Порядок авторизации приведён в разделе [Безопасность и аутентификация](api-access.html#security), а значение `[base]` указано в списке [базовых URL FHIR](api-access.html#endpoints).
+Для запросов требуется токен доступа JWT. См. [Безопасность и аутентификация](api-access.html#security) и [Базовые URL серверов FHIR](api-access.html#endpoints), где указано значение `[base]`. Ниже описаны планируемые операции с CareTeam в DHP.
 
-**Чтение команды по идентификатору ресурса**
+**Прочитать команду по идентификатору ресурса**
 
 ```http
 GET [base]/CareTeam/[id]
 ```
 
-**Поиск активных команд пациента**
+**Найти активные команды для пациента и участника**
 
 ```http
-GET [base]/CareTeam?patient=[id]&status=active
+GET [base]/CareTeam?patient=[id]&participant=[id]&status=active
 ```
 
-В найденной команде проверьте даты участника по [правилу определения участия](#participation).
+Для `participant` указывайте ссылку с типом ресурса, например `PractitionerRole/[role-id]`. Проверьте даты и соответствие запрашивающего в найденных командах по [правилу участия](#participation).
 
-CareTeam пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html). В примерах приведены стандартные операции и параметры поиска FHIR R5.
+**Создать команду**
+
+```http
+POST [base]/CareTeam
+Content-Type: application/fhir+json
+```
+
+Передайте [пример CareTeam в JSON](#building-the-json), подставив данные пациента и участников.
+
+**Обновить команду**
+
+```http
+PUT [base]/CareTeam/[id]
+Content-Type: application/fhir+json
+If-Match: W/"3"
+```
+
+Передайте ресурс CareTeam целиком, включая его `id`. В `If-Match` укажите ETag из последнего чтения. Если версия изменилась, FHIR вернёт `412 Precondition Failed`. Прочитайте актуальную версию и повторите изменение.
+
+CareTeam пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html). В примерах поиска используются стандартные параметры FHIR R5.
+
+### Связанные разделы
+
+- [Ограниченный доступ](restricted-access.html#treatment-relationship)
+- [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html)

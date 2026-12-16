@@ -35,7 +35,7 @@ Description: "Uzbekistan Core ChargeItem profile, used to record a billable serv
 
 * performer MS
 * performer.actor MS
-* performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCoreHealthcareService or CareTeam or UZCorePatient or UZCoreDevice or UZCoreRelatedPerson)
+* performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCoreHealthcareService or UZCoreCareTeam or UZCorePatient or UZCoreDevice or UZCoreRelatedPerson)
 
 * performingOrganization MS
 * performingOrganization only Reference(UZCoreOrganization)

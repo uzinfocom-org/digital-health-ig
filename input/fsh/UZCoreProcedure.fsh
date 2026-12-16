@@ -56,7 +56,7 @@ Description: "Uzbekistan Core Procedure Profile, used for documenting an action 
 * subject only Reference(UZCorePatient or UZCoreGroup or UZCoreDevice or UZCorePractitioner or UZCoreOrganization or UZCoreLocation)
 * encounter only Reference(UZCoreEncounter)
 * recorder only Reference(UZCorePatient or UZCoreRelatedPerson or UZCorePractitioner or UZCorePractitionerRole)
-* performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or CareTeam or UZCoreHealthcareService)
+* performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or UZCoreCareTeam or UZCoreHealthcareService)
 * location only Reference(UZCoreLocation)
 * reason only CodeableReference(UZCoreCondition or UZCoreObservation or UZCoreProcedure or UZCoreDiagnosticReport or DocumentReference)
 

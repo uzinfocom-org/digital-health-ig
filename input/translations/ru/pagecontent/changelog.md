@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус и периоды участия. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 
@@ -17,6 +17,12 @@
 Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner и PractitionerRole теперь указывают на их профили UZ Core.
 
 #### Несовместимые изменения
+
+Ссылки на CareTeam в CarePlan, ChargeItem, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
+
+| Прежняя цель ссылки | Новая цель ссылки |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
 

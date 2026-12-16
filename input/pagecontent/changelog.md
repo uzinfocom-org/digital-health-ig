@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's care team, its status and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
 
 #### Changed
 
@@ -17,6 +17,12 @@ References to ServiceRequest, Group, MedicationRequest, MedicationAdministration
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
 #### Breaking changes
+
+CareTeam references in CarePlan, ChargeItem, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
+
+| Previous target | New target |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 

@@ -2,22 +2,99 @@ UZ Core CareTeam records who participates in a patient's care and when. A [CareP
 
 ### Mandatory and Must Support data elements
 
-The elements below must always be present (mandatory) or must be supported when the data is available ([Must Support](must-support.html)). Not all of them are required, but your system must populate each Must Support element when it has the data, and process it on receipt. The [formal views](#profile) give the exact cardinalities, types and terminology bindings.
+The elements below must always be present (mandatory) or must be supported when the data is available ([Must Support](must-support.html)). Not all of them are required. Populate each Must Support element when you have the data and process it on receipt. The [formal views](#profile) give the exact cardinalities, types and terminology bindings.
 
 #### Each UZ Core CareTeam Must Have
 
-Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) as its `subject`. Each listed participant has a `member` reference to a [Practitioner](StructureDefinition-uz-core-practitioner.html), [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) or [Organization](StructureDefinition-uz-core-organization.html) and a `coveragePeriod` with a `start`.
+Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) in `subject`. Each participant has a `member` reference and a `coveragePeriod` with a `start`.
 
 #### Each UZ Core CareTeam Must Support
 
-Systems support the team status, patient, participants, their member references and their periods of participation. Include `coveragePeriod.end` when the end is known.
+- team status (`proposed`, `active`, `suspended`, `inactive`, `entered-in-error`)
+- the patient in `subject` and the team's overall `period`
+- participant references and their `coveragePeriod`, with an end date when known
 
 ### Participation on a given date {#participation}
 
-Use `participant.coveragePeriod` for a member's participation and `CareTeam.period` for the team as a whole. A listed member is active on a given date when the team status is `active` and the date falls within the member's `coveragePeriod`. Both boundaries of a [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) are inclusive. With no `end`, participation continues from `start` while the team is active. DHP access policies govern access to patient records separately.
+Membership is active on a given date when the team status is `active` and that date falls within `participant.coveragePeriod` and within `CareTeam.period` when the team period is present. Both specified boundaries of a [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) are inclusive. With no participant `end`, membership runs from `start` while the team is active and within its applicable dates.
 
-### Example {#careteam-example}
+Under the planned DHP policy, active membership establishes a [treatment relationship](restricted-access.html#treatment-relationship) when the requester matches the `member` reference as follows.
 
-The [patient care team example](CareTeam-example-careteam-membership.html) is active on 1 December 2026. Its practitioner role participates from 20 November with no end date and its organization participates from 1 November to 31 December. The other practitioner's participation ended on 15 November.
+- `Practitioner` matches that practitioner.
+- `PractitionerRole` matches the requester's role at the organization recorded on that role.
+- `Organization` matches practitioners acting for that organization with a role that permits access.
 
-See [Quick Start](#quick-start) for reading and searching for care teams.
+`Patient`, `RelatedPerson` and nested `CareTeam` references can record other participants in care. DHP uses the three matches above to establish a treatment relationship through CareTeam. The applicable access policy determines which records and operations are available.
+
+### Building the JSON, step by step {#building-the-json}
+
+#### Record a proposed team
+
+```json
+{
+  "resourceType": "CareTeam",
+  "language": "uz",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam"]
+  },
+  "status": "proposed",
+  "subject": { "reference": "Patient/example-salim" }
+}
+```
+
+A proposed team can be recorded before members are assigned. Use a `Patient` reference in `subject`.
+
+#### Add a practitioner in their organization
+
+```json
+{
+  "resourceType": "CareTeam",
+  "language": "uz",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam"]
+  },
+  "status": "active",
+  "subject": { "reference": "Patient/example-salim" },
+  "participant": [
+    {
+      "member": { "reference": "PractitionerRole/example-practitionerrole-freetext" },
+      "coveragePeriod": { "start": "2026-11-20" }
+    }
+  ]
+}
+```
+
+This active team has a member referenced by `PractitionerRole`. DHP uses the organization on that role. The member's period is open-ended.
+
+#### Set the team period and record other members
+
+```json
+{
+  "resourceType": "CareTeam",
+  "language": "uz",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-careteam"]
+  },
+  "status": "active",
+  "subject": { "reference": "Patient/example-salim" },
+  "period": { "start": "2026-10-01", "end": "2026-12-31" },
+  "participant": [
+    {
+      "member": { "reference": "PractitionerRole/example-practitionerrole-freetext" },
+      "coveragePeriod": { "start": "2026-11-20" }
+    },
+    {
+      "member": { "reference": "Practitioner/example-internist" },
+      "coveragePeriod": { "start": "2026-10-01", "end": "2026-11-15" }
+    },
+    {
+      "member": { "reference": "Organization/xonobod-medical-association" },
+      "coveragePeriod": { "start": "2026-11-01", "end": "2026-12-31" }
+    }
+  ]
+}
+```
+
+On 1 December 2026, the practitioner role and the organization are active members. The internist's participation ended on 15 November. On 1 January 2027, the whole team's period has ended even though its recorded status is still `active`.
+
+See the [full patient care team example](CareTeam-example-careteam-membership.html) and [Quick Start](#quick-start).

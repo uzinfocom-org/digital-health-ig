@@ -7,14 +7,18 @@ Description: "Uzbekistan Core CareTeam profile, used to document the people and 
 * status 1..1 MS
 * subject 1..1 MS
 * subject only Reference(UZCorePatient)
+* period MS
 * participant MS
   * member 1..1 MS
-  * member only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization)
+  * member only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreCareTeam)
+  * onBehalfOf only Reference(UZCoreOrganization)
   * coverage[x] 1..1 MS
   * coverage[x] only Period
   * coveragePeriod ^short = "Period of the member's participation in the care team"
   * coveragePeriod.start 1..1 MS
   * coveragePeriod.end MS
+* reason only CodeableReference(UZCoreCondition)
+* managingOrganization only Reference(UZCoreOrganization)
 
 Instance: example-careteam-membership
 InstanceOf: UZCoreCareTeam
@@ -24,17 +28,19 @@ Usage: #example
 * language = #uz
 * status = #active
 * subject = Reference(example-salim)
+* period.start = "2026-10-01"
+* period.end = "2026-12-31"
 
 * participant[0]
-  * member = Reference(example-internist-role)
+  * member = Reference(example-practitionerrole-freetext)
   * coveragePeriod.start = "2026-11-20"
 
 * participant[+]
-  * member = Reference(example-practitioner)
+  * member = Reference(example-internist)
   * coveragePeriod.start = "2026-10-01"
   * coveragePeriod.end = "2026-11-15"
 
 * participant[+]
-  * member = Reference(example-organization)
+  * member = Reference(xonobod-medical-association)
   * coveragePeriod.start = "2026-11-01"
   * coveragePeriod.end = "2026-12-31"
