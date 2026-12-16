@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+[UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
+
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 
 [Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
@@ -12,7 +14,7 @@
 
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
 
-Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner и PractitionerRole теперь указывают на их профили UZ Core.
+Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole и Substance теперь указывают на их профили UZ Core.
 
 #### Несовместимые изменения
 
