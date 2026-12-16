@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Substance Must Have
 
-The base Substance resource requires `instance`, whether the resource describes a specific unit or batch of a product or a kind of substance, and `code`, what the substance or product is. This profile adds no further mandatory elements. A sample number must carry its `system`.
+The base Substance resource requires `instance`, whether the resource describes a specific unit or batch of a product or a kind of substance, and `code`, what the substance or product is. When the substance is given in `code.concept`, its name must be in `text`, and a sample number must carry its `system`.
 
 #### Each UZ Core Substance Must Support
 
