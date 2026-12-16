@@ -8,6 +8,13 @@ Common API interactions for this profile. Requests require a JWT access token - 
 GET [base]/InventoryReport/[id]
 ```
 
+**Search**
+
+```
+GET [base]/InventoryReport?item-reference=Medication/[id]
+GET [base]/InventoryReport?status=active&_lastUpdated=ge2026-10-01
+```
+
 **Create**
 
 ```
@@ -37,7 +44,7 @@ POST [base]/InventoryReport
 
 **Update** (for example, to mark a report `entered-in-error`): send the complete resource with `PUT [base]/InventoryReport/[id]` and an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-The [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) does not list InventoryReport yet; supported interactions and search parameters will be documented here once the server adds it.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) for the full list of supported search parameters.
 
 ### Related
 

@@ -266,6 +266,8 @@ Therefore every local code must go through a check: before adding a concept to a
 
 A local code is acceptable only when there is no equivalent standard concept: the standard concept is broader or narrower in meaning, or is missing altogether (for example, national administrative categories). If the standard covers only part of the list, a ValueSet may combine standard and local codes - only the uncovered concepts remain local.
 
+When you map another system's catalog (for example DMED), map each of its codes to the code the national ValueSet already has for that concept, standard or local, and add a new local code only when there is none. If the catalog has several codes for one concept, map them all to the same code, so the platform gets one code and no duplicates. A code that only adds a body area, drug, device or session count maps to the general concept as `source-is-narrower-than-target`.
+
 Take each SNOMED CT concept from the hierarchy that fits the element, as shown by the semantic tag in its fully specified name: a product element such as `BiologicallyDerivedProduct.productCode` takes `789265003` "Albumin human only product" `(medicinal product)`, not the substance `789261007` "Albumin human" `(substance)`.
 
 ### 5.1 Why a supplement is needed for CodeSystem and ValueSet

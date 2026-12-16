@@ -1,4 +1,4 @@
-This workflow shows how a referral is created and fulfilled. Referrals are where developers most often get lost, because two resources are involved and their relationship is not obvious from the profile tables. The one-line rule:
+This workflow shows how a referral is created and fulfilled. Referrals are where developers most often get lost, because two resources are involved and their relationship is not obvious from the profile tables. In short:
 
 > [`ServiceRequest`](StructureDefinition-uz-core-servicerequest.html) is the referral itself - *what* is to be done. [`Task`](StructureDefinition-uz-core-referral-approval-task.html) is the work of fulfilling it - *who* did it, *when*, and *how far along* it is.
 

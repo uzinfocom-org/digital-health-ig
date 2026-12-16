@@ -26,6 +26,8 @@ Access to the DHP FHIR APIs is secured with OAuth 2.0 through a centralized Sing
 
 Client registration, the authorization flows, obtaining and using access tokens, and error responses are documented in full on the SSO server: [sso.dhp.uz/docs](https://sso.dhp.uz/docs).
 
+See [Restricted access](restricted-access.html) for the planned first-phase behaviour of patient searches, hidden clinical records and purpose of use.
+
 ### Transactions
 
 FHIR [transactions](https://hl7.org/fhir/http.html#transaction) let you submit multiple resources in a single atomic request. Either all operations succeed, or none are applied - there are no partial results.

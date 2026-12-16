@@ -44,9 +44,8 @@ be renamed freely.
 
 ## Stage 2 - Read the rules
 
-Load the `uz-modelling-guidelines` skill and read `modelling-guidelines.en.md`
-(or the Russian `modelling-guidelines.md`) in full, then
-`terminology-quality-checklist.en.md`.
+Read `modelling-guidelines.en.md` (or the Russian `modelling-guidelines.md`) in
+full, then `terminology-quality-checklist.en.md`.
 
 ## Stage 3 - Apply the mechanical fixes
 
@@ -75,12 +74,13 @@ that would need invented clinical data.
 
 ## Stage 4 - Check
 
-Run the review skill's checks against `main`. Fix every confirmed hit of checks
-1-5, 10 and 13; hits of checks 6-8, 11 and 12 go on the judgement list, and
-check 9 only asks you to justify each binding:
+Run the `review-dhp-pr` skill's checks against the `origin/main` you fetched in
+stage 1. Fix every confirmed hit of checks 1-5, 10 and 13; hits of checks 6-8,
+11 and 12 go on the judgement list, and check 9 only asks you to justify each
+binding:
 
 ```bash
-.claude/skills/review-dhp-pr/scripts/pr-checks.sh
+.claude/skills/review-dhp-pr/scripts/pr-checks.sh origin/main
 ```
 
 Build the IG with `scripts/_genonce.sh`, then run the CI checks on the result:

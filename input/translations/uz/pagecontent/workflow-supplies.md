@@ -134,11 +134,11 @@ Muddati o'tgan birlik `status = active` holatida qoladi, `inventoryStatus` esa `
 
 > Qo'llanma ikki tashkilot o'rtasidagi yetkazib berishdan so'ng qabul qiluvchi o'zining InventoryItem resursini yaratishi yoki yetkazib beruvchining yozuvi yangilanishini hali belgilamagan. Ulardan biriga tayanishdan oldin buni DHP jamoasi bilan kelishib oling.
 
-### 6. Zaxiralarni sanash (rejalashtirilgan)
+### 6. Zaxiralarni sanash
 
 Saqlash joyidagi zaxiralar hisobi - bu `InventoryReport`. `countType = snapshot` mavjud miqdorni ko'rsatadi; `countType = difference` qancha kelgani yoki chiqqanini ko'rsatadi: `operationType` da, masalan, `invop-0001-00001` (Kirim), `operationTypeReason` da esa sabab, masalan, `invrs-0001-00004` (Yangi kirim) yoki `invrs-0001-00010` (Hisobdan chiqarish: muddati o'tgan). Har bir `inventoryListing` sanalgan saqlash joyini `location` elementida ko'rsatadi.
 
-> InventoryReport profili nashr etilgan, biroq na sinov, na ishlab chiqarish serveri InventoryReport ni hali qabul qilmaydi: u ularning CapabilityStatement ida yo'q. Shu vaqtgacha joriy zaxiralar InventoryItem dan o'qiladi.
+Serverlar qo'llab-quvvatlaydigan InventoryReport o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) da keltirilgan.
 
 ### 7. Ma'lumotlarni olish
 
@@ -149,13 +149,14 @@ GET [base]/SupplyDelivery?receiver=Organization/[id]&status=in-progress
 GET [base]/SupplyDelivery?patient=Patient/[id]
 GET [base]/InventoryItem?subject=Patient/[id]
 GET [base]/InventoryItem?identifier=https://dhp.uz/fhir/core/sid/doc/uz/inventory-item|TDH-WH-2026-0315
+GET [base]/InventoryReport?item-reference=Medication/[id]
 ```
 
 Serverlarda yetkazib berishning `basedOn` elementi, pozitsiyaning `inventoryStatus` elementi yoki saqlash joyi bo'yicha qidiruv parametrlari yo'q. `receiver`, `patient` yoki `subject` bo'yicha qidiring va bu elementlar bo'yicha o'z klientingizda filtrlang. Sog'liqni saqlashni boshqarish organlari resurslar mavjudligini hududlar va tashkilotlar kesimida ko'rish uchun xuddi shu resurslarni o'qiydi.
 
 ### Uskunalar
 
-Tibbiy uskuna - bu [Device](StructureDefinition-uz-core-device.html): `owner` - unga egalik qiluvchi tashkilot, `location` - u turgan joy, `availabilityStatus` esa undan hozir foydalanish mumkinligini ko'rsatadi: `available` (Mavjud), `damaged` (Shikastlangan), `lost` (Yo'qolgan) yoki `destroyed` (Yo'q qilingan). Nosoz uskuna - bu `availabilityStatus = damaged` bo'lgan Device. Device profili nashr etilgan, biroq Device hali serverlarning CapabilityStatement ida yo'q.
+Tibbiy uskuna - bu [Device](StructureDefinition-uz-core-device.html): `owner` - unga egalik qiluvchi tashkilot, `location` - u turgan joy, `availabilityStatus` esa undan hozir foydalanish mumkinligini ko'rsatadi: `available` (Mavjud), `damaged` (Shikastlangan), `lost` (Yo'qolgan) yoki `destroyed` (Yo'q qilingan). Nosoz uskuna - bu `availabilityStatus = damaged` bo'lgan Device. Serverlar qo'llab-quvvatlaydigan Device o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-17) da keltirilgan.
 
 Boshqa kritik zaxiralarni (reanimatsiya koykalari, mutaxassisliklar bo'yicha mavjud shifokorlar) konsolidatsiya qilish hamda davlat tomonidan bepul yoki imtiyozli shartlarda beriladigan dori vositalari va tibbiy buyumlar ro'yxati [Ta'minot](components.html#supplies) komponentiga kiradi, biroq ular uchun bu qo'llanmada hali jarayon yo'q.
 

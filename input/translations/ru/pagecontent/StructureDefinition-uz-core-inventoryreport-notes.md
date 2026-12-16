@@ -10,6 +10,13 @@
 GET [base]/InventoryReport/[id]
 ```
 
+**Поиск**
+
+```
+GET [base]/InventoryReport?item-reference=Medication/[id]
+GET [base]/InventoryReport?status=active&_lastUpdated=ge2026-10-01
+```
+
 **Создание**
 
 ```
@@ -39,7 +46,7 @@ POST [base]/InventoryReport
 
 **Обновление** (например, чтобы пометить отчёт как `entered-in-error`): отправьте полный ресурс методом `PUT [base]/InventoryReport/[id]` с заголовком `If-Match`, содержащим прочитанную версию, чтобы не перезаписать параллельное изменение.
 
-[CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) пока не включает InventoryReport; поддерживаемые взаимодействия и параметры поиска будут описаны здесь, когда сервер его добавит.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30).
 
 ### Связанные материалы
 
