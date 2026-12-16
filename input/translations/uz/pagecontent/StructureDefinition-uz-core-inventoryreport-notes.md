@@ -10,6 +10,13 @@ Ushbu profil uchun odatiy API o'zaro ta'sirlari. So'rovlar uchun JWT kirish toke
 GET [base]/InventoryReport/[id]
 ```
 
+**Qidiruv**
+
+```
+GET [base]/InventoryReport?item-reference=Medication/[id]
+GET [base]/InventoryReport?status=active&_lastUpdated=ge2026-10-01
+```
+
 **Yaratish**
 
 ```
@@ -39,7 +46,7 @@ POST [base]/InventoryReport
 
 **Yangilash** (masalan, hisobotni `entered-in-error` deb belgilash uchun): to'liq resursni `PUT [base]/InventoryReport/[id]` orqali, o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasi bilan yuboring, shunda parallel o'zgarish ustidan yozilmaydi.
 
-[CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) hozircha InventoryReport ni o'z ichiga olmaydi; server uni qo'shganda qo'llab-quvvatlanadigan o'zaro ta'sirlar va qidiruv parametrlari shu yerda tavsiflanadi.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) da keltirilgan.
 
 ### Bog'liq materiallar
 
