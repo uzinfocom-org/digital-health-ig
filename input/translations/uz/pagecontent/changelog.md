@@ -2,9 +2,13 @@
 
 #### Qo'shildi
 
+[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
+
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
 #### O'zgartirildi
+
+[Act reason supplement](CodeSystem-actreason-cs.html) ichida `COC`, `HPAYMT` va `CAREMGT` uchun o'zbekcha va ruscha nomlar qo'shildi, `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
