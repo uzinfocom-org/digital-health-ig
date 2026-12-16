@@ -118,9 +118,9 @@ POST [base]/Patient/[parent-id]/$relate
 
 - `relationship` defaults to `GUARD` (guardian) from `http://terminology.hl7.org/CodeSystem/v3-RoleCode`; send `MTH` (mother) or `FTH` (father) when you know it.
 - `link = true` also adds a `Patient.link` with `type = seealso` (See also) from the parent Patient to the RelatedPerson.
-- The response is a `collection` Bundle: the RelatedPerson, the child Patient, the parent Patient (only when `link` is `true` and the write succeeded), and an OperationOutcome, always last.
+- On success the response is a `collection` Bundle with HTTP `200`: the RelatedPerson, the child Patient, the parent Patient (only when `link` is `true` and the write succeeded), and an OperationOutcome, always last.
 
-> $relate always answers `200`. Read the severity of the closing OperationOutcome: `error` means nothing was created and the Bundle holds only that OperationOutcome. Unconfirmed kinship is `business-rule` (Business Rule Violation) and leaves no child Patient behind.
+> A refused $relate answers with an HTTP error status and an OperationOutcome instead of the Bundle; the reason is in `issue.diagnostics`, and no relation is created. Unconfirmed kinship leaves no child Patient behind.
 
 The call is idempotent per parent PINFL and child: an existing active relation is returned unchanged, though kinship is re-checked every time. The relation records kinship only and by itself grants no access to the child's data. To find a parent's children:
 
@@ -153,7 +153,15 @@ Detaching only the polyclinic or only the doctor is not supported; use $attach t
 | `structure` (Structural Issue), HTTP `400` | $attach; $detach | both `valueReference` and `valueIdentifier` sent for one parameter; a `reason` that is not a `valueCodeableConcept` |
 | `not-found` (Not Found), HTTP `422` | $attach | the organization or practitioner does not exist |
 | HTTP `412` | $attach, $detach | the Patient changed between read and write; read it again and retry |
-| severity `error`, HTTP `200` | $relate | the relation was refused; nothing was created |
+| `structure` (Structural Issue), `required` (Required element missing), `value` (Element value invalid), HTTP `400` | $relate | the body or the parent id is malformed, `childIdentifier` is missing, the child PINFL fails the check, or `relationship` has an empty code; fix the request |
+| `value` (Element value invalid), HTTP `400` | $relate | the child PINFL has day or month `00` and the child is not on the platform yet: create the child with $populate and `birthDate` first; or the state registries of natural persons rejected the request for the child |
+| `not-found` (Not Found), HTTP `404` | $relate | the parent Patient does not exist, or neither the platform nor the state registries of natural persons know the child PINFL |
+| `deleted` (Deleted), HTTP `410` | $relate | the parent Patient is deleted |
+| `conflict` (Edit Version Conflict), HTTP `409` | $relate | the child PINFL cannot be matched to one record unambiguously |
+| `business-rule` (Business Rule Violation), HTTP `422` | $relate | kinship is not confirmed, the parent has no PINFL, or the child PINFL is the parent's own |
+| `processing` (Processing Failure), `invalid` (Invalid Content), HTTP `422` | $relate | the child Patient could not be created from the record of the state registries of natural persons |
+| issue code from the registries (usually `processing`), HTTP `422` or `409` | $relate | the state registries of natural persons refused the request for the child; their status and issue code are passed on as is |
+| `transient` (Transient Issue), HTTP `503` | $relate | the Ministry of Justice child registry or the state registries of natural persons are not available; retry later |
 
 ### Related
 

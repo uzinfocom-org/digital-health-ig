@@ -1,0 +1,93 @@
+DHP limits the patient data a client can see until the requester has a [treatment relationship](#treatment-relationship) with the patient. The platform also hides [sensitive records and records the patient's consent denies access to](#hidden-records). This page describes how patient search, hidden records and purpose of use work in the first phase.
+
+The requester is the user the access token identifies, a practitioner acting in a [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) at an organization, while the client is the system that sends the request. A machine-to-machine client has no requester, so its access comes from its [purpose of use](#purpose-of-use).
+
+The behaviour described here is planned and is not live yet.
+
+### Treatment relationship {#treatment-relationship}
+
+A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access. Access to sensitive records requires separate authorization. A referral alone does not create a treatment relationship. The `Encounter` status determines what the requester can do.
+
+| `Encounter.status` | Access |
+|---|---|
+| `planned` | Read |
+| `in-progress`, `on-hold` | Read and write |
+| `discharged`, `completed`, `discontinued` | Read within the access window after the encounter ends, write for 2 days after it ends |
+| `cancelled`, `entered-in-error`, `unknown` | None |
+
+The access window starts at the encounter's end date and depends on `Encounter.class`: one month for ambulatory, inpatient and home visits, one week for emergency and day hospital encounters, and 3 days for virtual encounters. For an `EpisodeOfCare` the window is one month. An encounter without an end date has no access window.
+
+### Finding a patient before care starts {#patient-search}
+
+The searches available before a [treatment relationship](#treatment-relationship) exists are `identifier` with its system, or `family`, `given` and `birthdate` together, optionally with `gender`. All other [`Patient`](StructureDefinition-uz-core-patient.html) searches exclude patients with whom the requester has no treatment relationship. See [Patient identifier systems](identifiers.html).
+
+The table shows the responses with a limit of 10 matches. The platform can configure this limit.
+
+| Matches | What the client can see |
+|---|---|
+| None | No `Patient` entries. See [Searches with no matches](#patient-search-no-matches). |
+| 1 to 10 | Each match contains the patient's names (`Patient.name`), date of birth (`Patient.birthDate`), administrative gender (`Patient.gender`) and identifiers (`Patient.identifier`). `Patient.meta.security` carries the `SUBSETTED` label. |
+| More than 10 | `HTTP 200` with a `searchset` Bundle containing one `OperationOutcome` entry and no `Patient` entries. The outcome entry has `search.mode` set to `outcome`, `issue.severity` set to `warning` and `issue.code` set to `too-costly`. Refine the search criteria. |
+
+When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record.
+
+#### Searches with no matches {#patient-search-no-matches}
+
+A search with no matches returns `HTTP 200` and a `searchset` bundle with one `OperationOutcome` entry, whose `search.mode` is `outcome`. The bundle has no `Patient` entries and no `Bundle.total`. A search by identifier returns the same structure.
+
+```
+GET [base]/Patient?family=Karimov&given=Aziz&birthdate=1985-04-12
+Authorization: Bearer <access-token>
+Accept: application/fhir+json
+```
+
+Response excerpt showing the search outcome.
+
+```json
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "OperationOutcome",
+        "issue": [{ "severity": "information", "code": "not-found" }]
+      },
+      "search": { "mode": "outcome" }
+    }
+  ]
+}
+```
+
+### Clinical records hidden by policy {#hidden-records}
+
+A record is sensitive when it belongs to a sensitive data category such as psychiatry, narcology or HIV. The platform marks these records automatically on receipt. The patient's consent denies access when the patient has recorded a [UZ Core Consent](StructureDefinition-uz-core-consent.html) with `decision` set to `deny`.
+
+The first-phase defaults below are subject to confirmation by the Ministry of Health.
+
+| Why the record is hidden | What the client can see |
+|---|---|
+| The requester lacks access to a sensitive record | The response omits the record. No placeholder discloses its existence. |
+| The patient's consent denies access to another clinic's record | The response leaves out the record and adds one generic `OperationOutcome` entry saying that some data is hidden. The `OperationOutcome` gives no type or identifier of the hidden record. |
+
+Under the proposed rules, a sensitive record is excluded without a placeholder even when the patient's consent also denies access to it. The issue code of the `OperationOutcome` and the handling of `Bundle.total` are pending confirmation by the platform team.
+
+### Purpose of use {#purpose-of-use}
+
+Purpose of use describes why a client requests access. In the planned machine-to-machine flow, the platform configures the purpose on the OAuth client in SSO. The access token issued through `client_credentials` will carry it in the `purpose_of_use` claim. Under this policy, a machine-to-machine client without a configured purpose of use receives no patient data. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. See [API authentication](api-access.html#security).
+
+The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the proposed purposes for the first phase.
+
+| HL7 code | Example use in Uzbekistan |
+|---|---|
+| `TREAT` | A healthcare professional provides treatment within an established treatment relationship. |
+| `COC` | A care coordinator coordinates a referral, including automated referrals. |
+| `PATADMIN` | Registration staff query or update patient demographics. |
+| `HPAYMT` | An insurance fund processes claims and reimbursement. |
+| `GOV` | A government body processes a legally mandated request. |
+| `PATRQT` | A patient requests their own records in the patient portal. |
+| `HPRGRP` | A health programme or disease registry fulfils reporting requirements. |
+| `CAREMGT` | A healthcare organisation analyses the quality and cost of care for chronic conditions. |
+| `HOPERAT` | A healthcare organisation supports operations such as blood donation services or facility accreditation. |
+
+[Audit events](StructureDefinition-uz-core-auditevent.html) will record the purpose of use as issued in the access token. The platform will extend the [audit purpose of use ValueSet](ValueSet-audit-purpose-of-use-vs.html) with the client purposes once they are confirmed. See [HL7 ActReason](https://terminology.hl7.org/en/CodeSystem-v3-ActReason.html).

@@ -43,7 +43,7 @@ Options: high, medium, low."
 * description from GoalDescriptionVS (example)
 
 * subject MS
-* subject only Reference(UZCorePatient or Group or UZCoreOrganization)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreOrganization)
 * subject ^short = "The person for whom this goal is set (Patient, Group of people or Organization)."
 
 * start[x] MS
@@ -74,7 +74,7 @@ May be:
 * source ^short = "Who came up with/set this goal?"
 
 * addresses MS
-* addresses only Reference(UZCoreCondition or UZCoreObservation or UZCoreSocioeconomicObservation or MedicationStatement or MedicationRequest or NutritionOrder or ServiceRequest or RiskAssessment or UZCoreProcedure)
+* addresses only Reference(UZCoreCondition or UZCoreObservation or UZCoreSocioeconomicObservation or MedicationStatement or UZCoreMedicationRequest or NutritionOrder or UZCoreServiceRequest or RiskAssessment or UZCoreProcedure)
 * addresses ^short = "Medical problems for which the goal is set."
 
 * note MS
