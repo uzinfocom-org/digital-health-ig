@@ -10,6 +10,14 @@
 
 [Act reason supplement](CodeSystem-actreason-cs.html) ichida `COC`, `HPAYMT` va `CAREMGT` uchun o'zbekcha va ruscha nomlar qo'shildi, `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
+[Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
+
+ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner va PractitionerRole havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+
+#### Buzuvchi o'zgarishlar
+
+[Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
