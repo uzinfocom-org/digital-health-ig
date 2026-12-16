@@ -8,7 +8,7 @@
 
 #### Изменено
 
-В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` и `TREAT` получили узбекские названия вместо английских.
+В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
 
