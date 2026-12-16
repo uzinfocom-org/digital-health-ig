@@ -134,22 +134,47 @@ UZ Core Group описывает набор людей или других су�
 }
 ```
 
-Чтобы вывести человека из когорты, не теряя истории, установите `inactive` в `true` и закройте его `period`, а не удаляйте запись. Причину укажите в расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы - кодом и текстом:
+Чтобы вывести человека из когорты, не теряя истории, установите `inactive` в `true` и закройте его `period`, а не удаляйте запись. Поддерживайте `quantity` равным числу активных членов. `managingEntity` - это Organization, Practitioner, PractitionerRole или RelatedPerson, ответственные за группу.
+
+Получение данных всех членов одним запросом через [экспорт Group](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) из Bulk Data Access (`GET [base]/Group/[id]/$export`) запланировано, но пока недоступно.
+
+#### Вывод пациента из группы риска
+
+Поликлиника наблюдает пациентов с высоким сердечно-сосудистым риском в группе риска. Когда менеджер выводит пациента из группы, например на время его пребывания за границей, член группы остаётся в списке с `inactive` = `true` и `period.end`, равным дате исключения, а расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы указывает причину. `quantity` учитывает только активного члена группы:
 
 ```json
 {
-  "extension": [{
-    "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
-    "valueCodeableConcept": { "text": "Diagnosis not confirmed" }
-  }],
-  "entity": { "reference": "Patient/example-emma" },
-  "period": { "start": "2026-02-03", "end": "2026-03-10" },
-  "inactive": true
+  "resourceType": "Group",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-group"] },
+  "active": true,
+  "type": "person",
+  "membership": "enumerated",
+  "code": {
+    "coding": [
+      { "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-kind-cs", "code": "group-0001-00014" }
+    ],
+    "text": "Risk group"
+  },
+  "name": "High cardiovascular risk patients",
+  "quantity": 1,
+  "managingEntity": { "reference": "Organization/example-organization" },
+  "member": [
+    {
+      "entity": { "reference": "Patient/example-salim" },
+      "period": { "start": "2026-03-02" },
+      "inactive": false
+    },
+    {
+      "extension": [{
+        "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+        "valueCodeableConcept": { "text": "Temporarily left the country" }
+      }],
+      "entity": { "reference": "Patient/example-emma" },
+      "period": { "start": "2026-03-02", "end": "2026-09-14" },
+      "inactive": true
+    }
+  ]
 }
 ```
-
-Поддерживайте `quantity` равным числу активных членов. `managingEntity` - это Organization, Practitioner, PractitionerRole или RelatedPerson, ответственные за группу.
-
-Получение данных всех членов одним запросом через [экспорт Group](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) из Bulk Data Access (`GET [base]/Group/[id]/$export`) запланировано, но пока недоступно.
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу этой страницы.

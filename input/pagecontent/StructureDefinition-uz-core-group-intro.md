@@ -132,22 +132,47 @@ Patients who received a measles-containing vaccine at the polyclinic in the firs
 }
 ```
 
-To take someone out of the cohort without losing the history, set `inactive` to `true` and close their `period` rather than removing the entry. Record why in the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member, as a code and text:
+To take someone out of the cohort without losing the history, set `inactive` to `true` and close their `period` rather than removing the entry. Keep `quantity` equal to the number of active members. `managingEntity` is the Organization, Practitioner, PractitionerRole or RelatedPerson responsible for the group.
+
+Retrieving the data of every member in one request through the Bulk Data Access [Group export](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) (`GET [base]/Group/[id]/$export`) is planned but not yet available.
+
+#### Taking a patient out of a risk group
+
+A polyclinic follows patients at high cardiovascular risk in a risk group. When the manager takes a patient out of the group, for example while the patient is abroad, the member stays in the list with `inactive` set to `true` and `period.end` set to the date of exclusion, and the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member says why. `quantity` counts only the active member:
 
 ```json
 {
-  "extension": [{
-    "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
-    "valueCodeableConcept": { "text": "Diagnosis not confirmed" }
-  }],
-  "entity": { "reference": "Patient/example-emma" },
-  "period": { "start": "2026-02-03", "end": "2026-03-10" },
-  "inactive": true
+  "resourceType": "Group",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-group"] },
+  "active": true,
+  "type": "person",
+  "membership": "enumerated",
+  "code": {
+    "coding": [
+      { "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-kind-cs", "code": "group-0001-00014" }
+    ],
+    "text": "Risk group"
+  },
+  "name": "High cardiovascular risk patients",
+  "quantity": 1,
+  "managingEntity": { "reference": "Organization/example-organization" },
+  "member": [
+    {
+      "entity": { "reference": "Patient/example-salim" },
+      "period": { "start": "2026-03-02" },
+      "inactive": false
+    },
+    {
+      "extension": [{
+        "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+        "valueCodeableConcept": { "text": "Temporarily left the country" }
+      }],
+      "entity": { "reference": "Patient/example-emma" },
+      "period": { "start": "2026-03-02", "end": "2026-09-14" },
+      "inactive": true
+    }
+  ]
 }
 ```
-
-Keep `quantity` equal to the number of active members. `managingEntity` is the Organization, Practitioner, PractitionerRole or RelatedPerson responsible for the group.
-
-Retrieving the data of every member in one request through the Bulk Data Access [Group export](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) (`GET [base]/Group/[id]/$export`) is planned but not yet available.
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

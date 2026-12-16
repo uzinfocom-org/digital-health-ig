@@ -10,7 +10,7 @@
 
 #### Изменено
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) хранит причину, по которой член группы выведен из неё, в новом расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member`, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`.
+[UZ Core Group](StructureDefinition-uz-core-group.html) хранит причину, по которой член группы выведен из неё, в новом расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member`, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`. Расширение имеет Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 

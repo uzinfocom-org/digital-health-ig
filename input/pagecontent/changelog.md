@@ -16,7 +16,7 @@ References to ServiceRequest, Group, MedicationRequest, MedicationAdministration
 
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) records why a member was taken out of the group in the new [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member`, for example when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`.
+[UZ Core Group](StructureDefinition-uz-core-group.html) records why a member was taken out of the group in the new [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member`, for example when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`. The extension is Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
 #### Breaking changes
 
