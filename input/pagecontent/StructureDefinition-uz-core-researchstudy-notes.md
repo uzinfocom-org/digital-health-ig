@@ -40,9 +40,21 @@ POST [base]/ResearchStudy
   "description": "[who the study is for and what participation gives]",
   "relatedArtifact": [{
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "questionnaire"
+      }]
+    }],
     "resource": "[questionnaire url]|[version]"
   }, {
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "consent-text"
+      }]
+    }],
     "resourceReference": { "reference": "DocumentReference/[id]" }
   }]
 }

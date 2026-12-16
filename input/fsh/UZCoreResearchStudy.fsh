@@ -29,6 +29,23 @@ Description: "Uzbekistan Core ResearchStudy profile, used to describe a research
 * relatedArtifact.resource ^short = "Artifact referred to by its canonical URL and version (url|version), such as the study questionnaire"
 * relatedArtifact.resourceReference MS
 * relatedArtifact.resourceReference ^short = "Artifact referred to by a reference, such as the versioned text of the consent to participate (DocumentReference)"
+* relatedArtifact.classifier from ResearchStudyArtifactVS (extensible)
+* relatedArtifact ^slicing.discriminator.type = #value
+* relatedArtifact ^slicing.discriminator.path = "classifier"
+* relatedArtifact ^slicing.rules = #open
+* relatedArtifact ^slicing.description = "Artifacts sliced by what they are for, so a client can tell the questionnaire from the consent text"
+* relatedArtifact contains questionnaire 0..1 MS and consentText 0..1 MS
+* relatedArtifact[questionnaire] ^short = "Questionnaire a patient answers to join the study"
+* relatedArtifact[questionnaire].type = #depends-on
+* relatedArtifact[questionnaire].classifier 1..1
+* relatedArtifact[questionnaire].classifier = $research-study-artifact#questionnaire
+* relatedArtifact[questionnaire].resource 1..1 MS
+* relatedArtifact[consentText] ^short = "Text of the consent to participate that a patient agrees to when joining the study"
+* relatedArtifact[consentText].type = #depends-on
+* relatedArtifact[consentText].classifier 1..1
+* relatedArtifact[consentText].classifier = $research-study-artifact#consent-text
+* relatedArtifact[consentText].resourceReference 1..1 MS
+* relatedArtifact[consentText].resourceReference only Reference(DocumentReference)
 
 Instance: example-voluntary-research-study
 InstanceOf: UZCoreResearchStudy
@@ -40,16 +57,18 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * status = #active
 * progressStatus[0].state = $research-study-status#recruiting
 * description = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
-* relatedArtifact[0].type = #depends-on
-* relatedArtifact[=].display = "Tadqiqot so'rovnomasi"
-* relatedArtifact[=].resource = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
-* relatedArtifact[+].type = #depends-on
-* relatedArtifact[=].display = "Ishtirok etishga rozilik matni"
-* relatedArtifact[=].resourceReference = Reference(DocumentReference/example-research-consent-text)
+* relatedArtifact[questionnaire].type = #depends-on
+* relatedArtifact[questionnaire].classifier = $research-study-artifact#questionnaire
+* relatedArtifact[questionnaire].display = "Tadqiqot so'rovnomasi"
+* relatedArtifact[questionnaire].resource = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
+* relatedArtifact[consentText].type = #depends-on
+* relatedArtifact[consentText].classifier = $research-study-artifact#consent-text
+* relatedArtifact[consentText].display = "Ishtirok etishga rozilik matni"
+* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-research-consent-text)
 
 Instance: example-research-questionnaire
 InstanceOf: UZCoreQuestionnaire
-Usage: #definition
+Usage: #example
 Title: "Example UZ Core Questionnaire - Voluntary Research Group"
 Description: "Questionnaire of a voluntary research group; an answer that excludes participation makes the patient ineligible."
 * url = "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire"

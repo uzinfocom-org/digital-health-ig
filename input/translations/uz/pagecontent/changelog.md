@@ -6,7 +6,7 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
-[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan menejer PHR boshqaruv panelida yaratadigan ixtiyoriy tadqiqot guruhini; tadqiqot [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-research-consent-text.html) havolalari `relatedArtifact` da, qabul holati esa `progressStatus.state` da beriladi; u yangi [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri bilan qidiriladi.
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan menejer PHR boshqaruv panelida yaratadigan ixtiyoriy tadqiqot guruhini; tadqiqot [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-research-consent-text.html) havolalari `relatedArtifact` da, qabul holati esa `progressStatus.state` da beriladi; u yangi [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri bilan qidiriladi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi so'rovnomani rozilik matnidan ajratadi.
 
 #### O'zgartirildi
 

@@ -14,7 +14,7 @@ Every ResearchStudy must carry a `status` (mandatory in base FHIR R5).
 - the `status` of the study (active studies are shown to patients);
 - the recruitment state in `progressStatus.state`: `recruiting` while patients can join, `closed-to-accrual` when the study no longer accepts patients;
 - the `description` - who the study is for and what participation gives;
-- the artifacts the study uses in `relatedArtifact`, such as the study questionnaire by its canonical URL and version and the consent text by a reference.
+- the artifacts the study uses in `relatedArtifact`, such as the study questionnaire by its canonical URL and version and the consent text by a reference, each marked with a `classifier`.
 
 ### Building the JSON, step by step
 
@@ -36,7 +36,7 @@ The smallest valid ResearchStudy carries its `status`:
 
 #### A voluntary research group
 
-A manager gives the group a `title` and a `description`, sets the recruitment state `recruiting` in `progressStatus.state` and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. The text is in Uzbek, so the resource sets `language` to `uz`:
+A manager gives the group a `title` and a `description`, sets the recruitment state `recruiting` in `progressStatus.state` and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) says which is which, `questionnaire` or `consent-text`, so a client does not have to read each artifact to tell them apart. The text is in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -58,10 +58,22 @@ A manager gives the group a `title` and a `description`, sets the recruitment st
   "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "questionnaire"
+      }]
+    }],
     "display": "Tadqiqot so'rovnomasi",
     "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
   }, {
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "consent-text"
+      }]
+    }],
     "display": "Ishtirok etishga rozilik matni",
     "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
   }]

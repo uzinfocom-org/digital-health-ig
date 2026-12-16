@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-research-consent-text.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html).
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-research-consent-text.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html). Код `classifier` из [артефактов исследования](CodeSystem-research-study-artifact-cs.html) отличает опросник от текста согласия.
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 

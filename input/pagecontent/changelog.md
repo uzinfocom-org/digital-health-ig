@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) describes a research study that patients can take part in, such as a voluntary research group a manager creates in the PHR administration panel, with links to the study [questionnaire](Questionnaire-example-research-questionnaire.html) and the [consent text](DocumentReference-example-research-consent-text.html) in `relatedArtifact`, and its recruitment state in `progressStatus.state`, searchable with the new [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter.
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) describes a research study that patients can take part in, such as a voluntary research group a manager creates in the PHR administration panel, with links to the study [questionnaire](Questionnaire-example-research-questionnaire.html) and the [consent text](DocumentReference-example-research-consent-text.html) in `relatedArtifact`, and its recruitment state in `progressStatus.state`, searchable with the new [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) tells the questionnaire from the consent text.
 
 #### Changed
 

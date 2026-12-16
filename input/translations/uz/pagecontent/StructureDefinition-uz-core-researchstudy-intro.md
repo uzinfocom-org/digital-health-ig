@@ -16,7 +16,7 @@ Har bir ResearchStudy da `status` bo'ladi (asosiy FHIR R5 da majburiy).
 - tadqiqot holati `status` (faol tadqiqotlar bemorlarga ko'rsatiladi);
 - `progressStatus.state` dagi qabul holati: bemorlar qo'shila olganda `recruiting`, tadqiqot boshqa bemor qabul qilmaganda `closed-to-accrual`;
 - tavsif `description` - tadqiqot kim uchun va ishtirok nima beradi;
-- tadqiqot foydalanadigan resurslar `relatedArtifact` da, masalan kanonik URL va versiya bo'yicha tadqiqot so'rovnomasi va havola bo'yicha rozilik matni.
+- tadqiqot foydalanadigan resurslar `relatedArtifact` da, masalan kanonik URL va versiya bo'yicha tadqiqot so'rovnomasi va havola bo'yicha rozilik matni, har biri `classifier` kodi bilan.
 
 ### JSON ni bosqichma-bosqich tuzish
 
@@ -38,7 +38,7 @@ Eng kichik yaroqli ResearchStudy da `status` bo'ladi:
 
 #### Ixtiyoriy tadqiqot guruhi
 
-Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.state` da `recruiting` qabul holatini qo'yadi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.state` da `recruiting` qabul holatini qo'yadi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi qaysi biri ekanini ko'rsatadi, `questionnaire` yoki `consent-text`, shuning uchun mijoz ularni ajratish uchun har bir resursni ochishi shart emas. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
@@ -60,10 +60,22 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.
   "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "questionnaire"
+      }]
+    }],
     "display": "Tadqiqot so'rovnomasi",
     "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
   }, {
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "consent-text"
+      }]
+    }],
     "display": "Ishtirok etishga rozilik matni",
     "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
   }]

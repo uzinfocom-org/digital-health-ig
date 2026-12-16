@@ -16,7 +16,7 @@ UZ Core ResearchStudy описывает исследование, в котор
 - статус исследования `status` (активные исследования показываются пациентам);
 - состояние набора `progressStatus.state`: `recruiting`, пока пациенты могут вступить, `closed-to-accrual`, когда исследование больше не принимает пациентов;
 - описание `description` - для кого исследование и что даёт участие;
-- ресурсы, которые использует исследование, в `relatedArtifact`, например опросник исследования по каноническому URL и версии и текст согласия по ссылке.
+- ресурсы, которые использует исследование, в `relatedArtifact`, например опросник исследования по каноническому URL и версии и текст согласия по ссылке, каждый с кодом `classifier`.
 
 ### Построение JSON шаг за шагом
 
@@ -38,7 +38,7 @@ UZ Core ResearchStudy описывает исследование, в котор
 
 #### Добровольная группа исследования
 
-Менеджер задаёт группе название `title` и описание `description`, указывает состояние набора `recruiting` в `progressStatus.state` и связывает опросник и текст согласия в `relatedArtifact`. Опросник - канонический ресурс, поэтому он указывается в `resource` как `url|version`; текст согласия - DocumentReference, поэтому он указывается в `resourceReference`. У обоих тип `depends-on`: пациент не может вступить без текста согласия и опросника. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
+Менеджер задаёт группе название `title` и описание `description`, указывает состояние набора `recruiting` в `progressStatus.state` и связывает опросник и текст согласия в `relatedArtifact`. Опросник - канонический ресурс, поэтому он указывается в `resource` как `url|version`; текст согласия - DocumentReference, поэтому он указывается в `resourceReference`. У обоих тип `depends-on`: пациент не может вступить без текста согласия и опросника. Код `classifier` из [артефактов исследования](CodeSystem-research-study-artifact-cs.html) показывает, что есть что, `questionnaire` или `consent-text`, поэтому клиенту не нужно открывать каждый ресурс, чтобы их различить. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
 
 ```json
 {
@@ -60,10 +60,22 @@ UZ Core ResearchStudy описывает исследование, в котор
   "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "questionnaire"
+      }]
+    }],
     "display": "Tadqiqot so'rovnomasi",
     "resource": "https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0.0"
   }, {
     "type": "depends-on",
+    "classifier": [{
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs",
+        "code": "consent-text"
+      }]
+    }],
     "display": "Ishtirok etishga rozilik matni",
     "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
   }]

@@ -135,6 +135,7 @@ Alias: $provenance-entity-role = http://hl7.org/fhir/provenance-entity-role
 Alias: $publication-status = http://hl7.org/fhir/publication-status
 Alias: $request-intent = http://hl7.org/fhir/request-intent
 Alias: $request-priority = http://hl7.org/fhir/request-priority
+Alias: $research-study-artifact = https://terminology.dhp.uz/fhir/core/CodeSystem/research-study-artifact-cs
 Alias: $research-study-status = http://hl7.org/fhir/research-study-status
 Alias: $provenance-participant-type = http://terminology.hl7.org/CodeSystem/provenance-participant-type
 Alias: $provider-number = https://dhp.uz/fhir/core/sid/pid/uz/prn
