@@ -917,3 +917,21 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/prg/uz/program"
 * uniqueId[=].preferred = true
+
+Instance: uzb-sanitary-sample-number
+InstanceOf: NamingSystem
+Description: "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-sanitary-sample-number"
+* name = "UzbekistanSanitarySampleNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-07"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the sample numbers that the laboratory information system (LIS) of the sanitary-epidemiological service assigns to the samples listed in a sampling act, such as a sample of a food product. The number is the value of the sample's QR code: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so 247-1 is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so a sample number is unique nationwide and not only within one laboratory. It is not the sequence number (Dalolatnoma tartib raqami) that a laboratory gives the act when it receives it."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Substance.identifier for the sampled product. Sending a Substance again with the same number updates the existing resource instead of creating a new one."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $sanitary-sample-number
+* uniqueId[=].preferred = true
