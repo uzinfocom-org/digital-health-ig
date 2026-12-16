@@ -25,7 +25,7 @@ Description: "Uzbekistan Core profile for representing laboratory and other clin
 * parent only Reference(UZCoreSpecimen)
 * parent ^short = "Reference to the parent specimen when this specimen is derived/aliquoted from another specimen."
 * request MS
-* request only Reference(ServiceRequest)
+* request only Reference(UZCoreServiceRequest)
 * request ^short = "Order/request that triggered the specimen collection. Enables linking specimen to ordered tests/services."
 * combined MS
 * combined from SpecimenCombinedVS (required)

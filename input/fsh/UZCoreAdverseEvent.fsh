@@ -18,7 +18,7 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 * code ^binding.additional[=].valueSet = Canonical(BloodTransfusionComplicationVS)
 
 * subject MS
-* subject only Reference(UZCorePatient or Group or UZCorePractitioner or UZCoreRelatedPerson or ResearchSubject)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCoreRelatedPerson or ResearchSubject)
 
 * encounter MS
 * encounter only Reference(UZCoreEncounter)
@@ -55,7 +55,7 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 
 * suspectEntity MS
 * suspectEntity.instance[x] MS
-* suspectEntity.instance[x] only Reference(UZCoreImmunization or UZCoreProcedure or Substance or UZCoreMedication or MedicationAdministration or MedicationStatement or UZCoreDevice or UZCoreBiologicallyDerivedProduct or ResearchStudy)
+* suspectEntity.instance[x] only Reference(UZCoreImmunization or UZCoreProcedure or Substance or UZCoreMedication or UZCoreMedicationAdministration or MedicationStatement or UZCoreDevice or UZCoreBiologicallyDerivedProduct or ResearchStudy)
 
 * note MS
 
