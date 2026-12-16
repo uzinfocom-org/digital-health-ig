@@ -188,7 +188,7 @@ Context: PlanDefinition
 * extension[changedBy] ^short = "Person who changed the PlanDefinition status"
 * extension[changedBy].value[x] 1..1
 * extension[changedBy].value[x] only Reference
-* extension[changedBy].valueReference only Reference(Practitioner or PractitionerRole)
+* extension[changedBy].valueReference only Reference(UZCorePractitioner or UZCorePractitionerRole)
 Extension: Trustee
 Id: trustee
 Title: "Trustee"

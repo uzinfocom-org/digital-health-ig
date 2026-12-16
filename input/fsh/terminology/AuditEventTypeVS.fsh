@@ -13,5 +13,6 @@ Description: "AuditEvent types"
 * include $dicom-dcm#110107
 * include $dicom-dcm#110110
 * include $dicom-dcm#110112
+* include $dicom-dcm#110113
 * include $dicom-dcm#110114
 * include $dicom-dcm#110121
