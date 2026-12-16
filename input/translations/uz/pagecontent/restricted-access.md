@@ -8,7 +8,7 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
 
 ### Davolash munosabati {#treatment-relationship}
 
-So'rov yuboruvchi bilan bemor o'rtasidagi davolash munosabati so'rov yuboruvchi `Encounter.participant` da ko'rsatilgan [`Encounter`](StructureDefinition-uz-core-encounter.html) yoki u `careManager` sifatida ko'rsatilgan ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) orqali yuzaga keladi. Yo'llanmaning o'zi bunday munosabatni yaratmaydi. So'rov yuboruvchi nima qila olishi `Encounter` holatiga bog'liq:
+Davolash munosabati kirish tokenida ko'rsatilgan tibbiyot xodimi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilganda yuzaga keladi. Ochiq `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Ruxsat etilgan amallar `Encounter` holatiga bog'liq.
 
 | `Encounter.status` | Kirish |
 |---|---|
@@ -23,11 +23,13 @@ Kirish oynasi tashrif tugagan sanadan boshlab hisoblanadi va `Encounter.class` g
 
 [Davolash munosabati](#treatment-relationship) o'rnatilishidan oldin bemorni tizimi ko'rsatilgan `identifier` bo'yicha yoki `family`, `given` va `birthdate` parametrlarini birga berib qidirish mumkin. Ikkinchi holatda `gender` ixtiyoriy. [`Patient`](StructureDefinition-uz-core-patient.html) bo'yicha qolgan barcha qidiruvlarda so'rov yuboruvchi bilan davolash munosabati mavjud bo'lmagan bemorlar natijalardan chiqarib tashlanadi. [Bemor identifikatorlari tizimlari](identifiers.html) sahifasiga qarang.
 
+Jadvalda chegara 10 ta moslik bo'lgandagi javoblar ko'rsatilgan. Platformada bu chegarani sozlash mumkin.
+
 | Mosliklar | Mijoz ko'radigan ma'lumot |
 |---|---|
 | Moslik yo'q | `Patient` yozuvlari yo'q. [Moslik topilmagan qidiruv](#patient-search-no-matches) bo'limiga qarang. |
 | 1 dan 10 gacha | Har bir bemor uchun ism va familiya ma'lumotlari (`Patient.name`), tug'ilgan sana (`Patient.birthDate`), ma'muriy jins (`Patient.gender`) va identifikatorlar (`Patient.identifier`) qaytariladi. `Patient.meta.security` maydonida `SUBSETTED` belgisi ko'rsatiladi. |
-| 10 dan ortiq | `severity` qiymati `warning`, `code` qiymati `too-costly` bo'lgan bitta `OperationOutcome` yozuvi qidiruv mezonlarini aniqlashtirishni so'raydi. Javobda `Patient` yozuvlari bo'lmaydi. |
+| 10 dan ortiq | `HTTP 200` va `searchset` turidagi `Bundle` qaytariladi. Unda bitta `OperationOutcome` yozuvi bo'ladi, `Patient` yozuvlari bo'lmaydi. Natija yozuvida `search.mode` qiymati `outcome`, `issue.severity` qiymati `warning` va `issue.code` qiymati `too-costly` bo'ladi. Qidiruv mezonlarini aniqlashtiring. |
 
 Davolash munosabati o'rnatilgach, bemorning to'liq kartasini o'qish imkonini tegishli kirish siyosati belgilaydi.
 

@@ -6,7 +6,7 @@ The behaviour described here is planned and is not live yet.
 
 ### Treatment relationship {#treatment-relationship}
 
-A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the requester in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) whose `careManager` is the requester. A referral alone does not create one. The `Encounter` status decides what the requester can do:
+A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access. Access to sensitive records requires separate authorization. A referral alone does not create a treatment relationship. The `Encounter` status determines what the requester can do.
 
 | `Encounter.status` | Access |
 |---|---|
@@ -21,11 +21,13 @@ The access window starts at the encounter's end date and depends on `Encounter.c
 
 The searches available before a [treatment relationship](#treatment-relationship) exists are `identifier` with its system, or `family`, `given` and `birthdate` together, optionally with `gender`. All other [`Patient`](StructureDefinition-uz-core-patient.html) searches exclude patients with whom the requester has no treatment relationship. See [Patient identifier systems](identifiers.html).
 
+The table shows the responses with a limit of 10 matches. The platform can configure this limit.
+
 | Matches | What the client can see |
 |---|---|
 | None | No `Patient` entries. See [Searches with no matches](#patient-search-no-matches). |
 | 1 to 10 | Each match contains the patient's names (`Patient.name`), date of birth (`Patient.birthDate`), administrative gender (`Patient.gender`) and identifiers (`Patient.identifier`). `Patient.meta.security` carries the `SUBSETTED` label. |
-| More than 10 | One `OperationOutcome` entry with `severity` `warning` and `code` `too-costly` asks the client to refine the search criteria. The response contains no `Patient` records. |
+| More than 10 | `HTTP 200` with a `searchset` Bundle containing one `OperationOutcome` entry and no `Patient` entries. The outcome entry has `search.mode` set to `outcome`, `issue.severity` set to `warning` and `issue.code` set to `too-costly`. Refine the search criteria. |
 
 When a treatment relationship exists, the applicable access policy determines whether the client can read the full patient record.
 

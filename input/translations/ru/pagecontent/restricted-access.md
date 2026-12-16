@@ -8,7 +8,7 @@ DHP ограничивает данные пациента, которые ви�
 
 ### Лечебная связь {#treatment-relationship}
 
-Лечебную связь с пациентом даёт [`Encounter`](StructureDefinition-uz-core-encounter.html), в котором запрашивающий указан в `Encounter.participant`, или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором он указан как `careManager`. Само по себе направление её не создаёт. Что может делать запрашивающий, зависит от статуса `Encounter`:
+Лечебную связь с пациентом даёт [`Encounter`](StructureDefinition-uz-core-encounter.html), в котором медицинский работник из токена доступа указан в `Encounter.participant`, или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором этот работник указан как `EpisodeOfCare.careManager`. Открытый `Encounter` также даёт лечебную связь медицинским работникам, чья организация указана в `Encounter.serviceProvider` и чья роль позволяет получить доступ. Для доступа к чувствительным записям требуется отдельное разрешение. Само по себе направление не создаёт лечебную связь. Разрешённые действия зависят от статуса `Encounter`.
 
 | `Encounter.status` | Доступ |
 |---|---|
@@ -23,11 +23,13 @@ DHP ограничивает данные пациента, которые ви�
 
 Без [лечебной связи](#treatment-relationship) доступен поиск по `identifier` с указанием системы или по сочетанию `family`, `given` и `birthdate` с необязательным `gender`. При любом другом поиске [`Patient`](StructureDefinition-uz-core-patient.html) из выдачи исключаются пациенты, с которыми у запрашивающего нет лечебной связи. См. [Системы идентификаторов пациента](identifiers.html).
 
+В таблице показаны ответы при лимите в 10 совпадений. Платформа может настраивать этот лимит.
+
 | Совпадения | Что видит клиент |
 |---|---|
 | Нет | Записей `Patient` нет. См. [Поиск без совпадений](#patient-search-no-matches). |
 | От 1 до 10 | Для каждого пациента выдаются ФИО (`Patient.name`), дата рождения (`Patient.birthDate`), административный пол (`Patient.gender`) и идентификаторы (`Patient.identifier`). В `Patient.meta.security` указана метка `SUBSETTED`. |
-| Больше 10 | Одна запись `OperationOutcome` с `severity` `warning` и `code` `too-costly` предлагает уточнить критерии поиска. В ответе нет записей `Patient`. |
+| Больше 10 | `HTTP 200` и `Bundle` типа `searchset` с одной записью `OperationOutcome`, без записей `Patient`. У записи с результатом `search.mode` равен `outcome`, `issue.severity` равен `warning`, а `issue.code` — `too-costly`. Уточните критерии поиска. |
 
 После установления лечебной связи возможность прочитать полную карточку определяется применимой политикой доступа.
 
