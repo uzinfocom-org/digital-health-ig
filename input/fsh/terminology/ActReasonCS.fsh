@@ -22,7 +22,7 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "каталог (управление каталогом пациентов)"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "katalog (bemor katalogini boshqarish)"
+  * ^designation[=].value = "katalog (bemorlar katalogini boshqarish)"
 * #HPRGRP
   * ^designation[0].language = #ru
   * ^designation[=].value = "отчетность по программе здравоохранения"
@@ -42,12 +42,12 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "семья запросила"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "oilaviy so'rov"
+  * ^designation[=].value = "oila so'roviga ko'ra"
 * #PWATRNY
   * ^designation[0].language = #ru
   * ^designation[=].value = "законный представитель пациента запросил"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "bemorning qonuniy vakilining so'rovi"
+  * ^designation[=].value = "bemorning qonuniy vakili so'roviga ko'ra"
 * #DISASTER
   * ^designation[0].language = #ru
   * ^designation[=].value = "катастрофа"
@@ -62,7 +62,7 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией для оказания экстренной медицинской помощи"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "shoshilinch tibbiy yordam axborot operatsiyalari"
+  * ^designation[=].value = "shoshilinch tibbiy yordam ko'rsatish uchun axborot bilan ishlash"
 * #PATADMIN
   * ^designation[0].language = #ru
   * ^designation[=].value = "администрирование пациента"
