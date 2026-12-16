@@ -6,7 +6,7 @@ So'rovlar uchun JWT kirish tokeni talab etiladi. [Xavfsizlik va autentifikatsiya
 
 **Jamoani resurs identifikatori bo'yicha o'qish**
 
-```http
+```
 GET [base]/CareTeam/[id]
 ```
 
@@ -14,7 +14,7 @@ GET [base]/CareTeam/[id]
 
 Agar server `participant` uchun vergul bilan ajratilgan muqobil qiymatlar bo'yicha qidiruvni qo'llab-quvvatlasa, quyidagi so'rovdan foydalaning:
 
-```http
+```
 GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
@@ -22,7 +22,7 @@ GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],Practitio
 
 **Jamoa yaratish**
 
-```http
+```
 POST [base]/CareTeam
 Content-Type: application/fhir+json
 ```
@@ -31,7 +31,7 @@ Content-Type: application/fhir+json
 
 **Jamoani yangilash**
 
-```http
+```
 PUT [base]/CareTeam/[id]
 Content-Type: application/fhir+json
 If-Match: W/"3"

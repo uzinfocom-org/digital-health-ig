@@ -6,7 +6,7 @@
 
 **Прочитать команду по идентификатору ресурса**
 
-```http
+```
 GET [base]/CareTeam/[id]
 ```
 
@@ -14,7 +14,7 @@ GET [base]/CareTeam/[id]
 
 Если сервер поддерживает поиск по нескольким альтернативным значениям `participant` через запятую, используйте такой запрос:
 
-```http
+```
 GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
@@ -22,7 +22,7 @@ GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],Practitio
 
 **Создать команду**
 
-```http
+```
 POST [base]/CareTeam
 Content-Type: application/fhir+json
 ```
@@ -31,7 +31,7 @@ Content-Type: application/fhir+json
 
 **Обновить команду**
 
-```http
+```
 PUT [base]/CareTeam/[id]
 Content-Type: application/fhir+json
 If-Match: W/"3"

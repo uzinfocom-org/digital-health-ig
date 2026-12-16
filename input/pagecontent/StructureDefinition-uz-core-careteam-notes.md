@@ -4,7 +4,7 @@ Requests require a JWT access token. See [Security and authentication](api-acces
 
 **Read a team by its server ID**
 
-```http
+```
 GET [base]/CareTeam/[id]
 ```
 
@@ -12,7 +12,7 @@ GET [base]/CareTeam/[id]
 
 If the server supports comma-separated alternatives for `participant`, use this search:
 
-```http
+```
 GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
@@ -20,7 +20,7 @@ The [participation rule](#participation) requires checking all three member form
 
 **Create a care team**
 
-```http
+```
 POST [base]/CareTeam
 Content-Type: application/fhir+json
 ```
@@ -29,7 +29,7 @@ Send a [CareTeam JSON example](#building-the-json) adapted to your patient and p
 
 **Update a care team**
 
-```http
+```
 PUT [base]/CareTeam/[id]
 Content-Type: application/fhir+json
 If-Match: W/"3"
