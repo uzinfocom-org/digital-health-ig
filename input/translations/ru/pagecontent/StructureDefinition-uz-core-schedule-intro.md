@@ -34,7 +34,7 @@ UZ Core Schedule представляет доступность медицин�
   "meta": {
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-schedule"]
   },
-  "actor": [{ "reference": "PractitionerRole/example-practitionerrole" }]
+  "actor": [{ "reference": "PractitionerRole/example-general-practitioner-role" }]
 }
 ```
 
@@ -75,8 +75,8 @@ UZ Core Schedule представляет доступность медицин�
     }]
   },
   "actor": [
-    { "reference": "PractitionerRole/example-practitionerrole" },
-    { "reference": "Location/example-location" }
+    { "reference": "PractitionerRole/example-general-practitioner-role" },
+    { "reference": "Location/example-gp-office-room" }
   ],
   "planningHorizon": {
     "start": "2026-11-02T08:00:00+05:00",

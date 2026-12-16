@@ -32,7 +32,7 @@ The smallest valid Schedule names its `actor`, here a practitioner role:
   "meta": {
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-schedule"]
   },
-  "actor": [{ "reference": "PractitionerRole/example-practitionerrole" }]
+  "actor": [{ "reference": "PractitionerRole/example-general-practitioner-role" }]
 }
 ```
 
@@ -73,8 +73,8 @@ A schedule offered for booking tells a patient what can be booked in it: the `se
     }]
   },
   "actor": [
-    { "reference": "PractitionerRole/example-practitionerrole" },
-    { "reference": "Location/example-location" }
+    { "reference": "PractitionerRole/example-general-practitioner-role" },
+    { "reference": "Location/example-gp-office-room" }
   ],
   "planningHorizon": {
     "start": "2026-11-02T08:00:00+05:00",

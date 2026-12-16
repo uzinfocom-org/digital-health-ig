@@ -53,8 +53,8 @@ Description: "Schedule of a general practitioner's office for one working day, o
 * name.extension[=].extension[=].valueCode = #ru
 * name.extension[=].extension[+].url = "content"
 * name.extension[=].extension[=].valueString = "Расписание кабинета общей практики"
-* actor[0] = Reference(PractitionerRole/example-practitionerrole)
-* actor[+] = Reference(Location/example-location)
+* actor[0] = Reference(PractitionerRole/example-general-practitioner-role)
+* actor[+] = Reference(Location/example-gp-office-room)
 * planningHorizon.start = "2026-11-02T08:00:00+05:00"
 * planningHorizon.end = "2026-11-02T18:00:00+05:00"
 * comment = "Oldindan yozilish bo'yicha qabul"
