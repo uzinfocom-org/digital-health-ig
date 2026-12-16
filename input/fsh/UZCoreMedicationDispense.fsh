@@ -36,7 +36,7 @@ Description: "Uzbekistan Core MedicationDispense profile, used to record the pro
 
 * notPerformedReason only CodeableReference(DetectedIssue)
 * medication only CodeableReference(UZCoreMedication)
-* subject only Reference(UZCorePatient or Group)
+* subject only Reference(UZCorePatient or UZCoreGroup)
 * performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreDevice or UZCoreRelatedPerson or CareTeam)
 * authorizingPrescription only Reference(UZCoreMedicationRequest)
 * receiver only Reference(UZCorePatient or UZCorePractitioner or UZCoreRelatedPerson or UZCoreLocation or UZCorePractitionerRole)

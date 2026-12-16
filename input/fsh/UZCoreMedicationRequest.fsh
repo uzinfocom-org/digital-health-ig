@@ -38,6 +38,7 @@ Description: "Uzbekistan Core profile for MedicationRequest, used to order medic
 
 
 * medication MS
+* medication from MedicationClassificationVS (preferred)
 * medication only CodeableReference(UZCoreMedication)
 
 * subject MS
@@ -133,7 +134,7 @@ SHOULD NOT BE USED:
 * dosageInstruction.doseAndRate ^short = "Amount of medication to be administered"
 
 * dosageInstruction.doseAndRate.doseQuantity MS
-* dosageInstruction.doseAndRate.doseQuantity.code from UCUMUnitsSupplementVS (extensible)
+* dosageInstruction.doseAndRate.doseQuantity.code from MedicationTotalVolumeUnitsVS (extensible)
 
 * dosageInstruction.doseAndRate.doseQuantity.value MS
 

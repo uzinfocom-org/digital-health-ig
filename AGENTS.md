@@ -6,6 +6,10 @@ Before creating or modifying any FHIR profile, extension, value set, code system
 
 Keep `modelling-guidelines.md` (Russian) and `modelling-guidelines.en.md` (English) in sync: change both in the same commit.
 
+## Opening a pull request
+
+Before opening a pull request, follow `.claude/skills/create-dhp-pr/SKILL.md`: it applies the mechanical fixes from the modelling guidelines and the terminology quality checklist to what the branch changes, runs the checks and the build, and then opens the PR.
+
 ## Build Commands
 - **Full build**: `scripts/_build.sh` or `scripts/_genonce.sh` (main build command)
 - **Offline build**: `scripts/_build.sh notx` (build without terminology server)

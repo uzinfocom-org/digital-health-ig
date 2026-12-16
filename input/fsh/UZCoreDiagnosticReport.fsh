@@ -11,7 +11,7 @@ Description: "Uzbekistan Core profile for DiagnosticReport, representing clinica
 * identifier MS
   * ^short = "Identifier for report"
 * basedOn MS
-* basedOn only Reference(ServiceRequest)
+* basedOn only Reference(UZCoreServiceRequest)
   * ^short = "What was requested"
 * status MS
 * status from DiagnosticReportStatusVS

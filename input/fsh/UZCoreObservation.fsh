@@ -9,13 +9,13 @@ Description: "Uzbekistan Core Observation profile, used to represent clinical an
 * identifier MS
 * instantiates[x] MS
 * basedOn MS
-* basedOn only Reference(UZCoreCarePlan or MedicationRequest or ServiceRequest or UZCoreImmunizationRecommendation)
+* basedOn only Reference(UZCoreCarePlan or UZCoreMedicationRequest or UZCoreServiceRequest or UZCoreImmunizationRecommendation)
 * triggeredBy MS
 * triggeredBy.observation only Reference(UZCoreObservation)
 * triggeredBy.type from TriggeredByTypeVS (required)
 * triggeredBy.reason MS
 * partOf MS
-* partOf only Reference(MedicationAdministration or MedicationDispense or UZCoreProcedure or UZCoreImmunization or ImagingStudy)
+* partOf only Reference(UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreProcedure or UZCoreImmunization or ImagingStudy)
 * status MS
 * status from ObservationStatusVS (required)
 * category MS

@@ -8,7 +8,7 @@ UZ Core MedicationKnowledge содержит справочные сведени
 
 #### Каждое UZ Core MedicationKnowledge должно содержать
 
-У базового ресурса MedicationKnowledge нет обязательных элементов верхнего уровня. Этот профиль добавляет один: ровно один `associatedMedication` - ссылку на [UZ Core Medication](StructureDefinition-uz-core-medication.html), к которому относится запись. Каждый передаваемый `cost` должен содержать один период `effectiveDate`, `type`, указывающий, какая это цена, и саму цену в `costMoney`. Если передаётся идентификатор DHP, обязательны и его `system`, и его `value`.
+У базового ресурса MedicationKnowledge нет обязательных элементов верхнего уровня. Этот профиль добавляет один: ровно один `associatedMedication` - ссылку на [UZ Core Medication](StructureDefinition-uz-core-medication.html), к которому относится запись. Каждый передаваемый `cost` должен содержать один период `effectiveDate`, `type`, указывающий, какая это цена, и саму цену в `costMoney`. Каждый передаваемый `regulatory` должен содержать один `regulatoryAuthority` - [UZ Core Organization](StructureDefinition-uz-core-organization.html), которая регулирует препарат. Если передаётся идентификатор DHP, обязательны и его `system`, и его `value`.
 
 #### Каждое UZ Core MedicationKnowledge должно поддерживать
 
@@ -16,6 +16,7 @@ UZ Core MedicationKnowledge содержит справочные сведени
 - `status` - используется ли запись ([active / inactive / entered-in-error](ValueSet-medicationknowledge-status-vs.html));
 - `associatedMedication` - [UZ Core Medication](StructureDefinition-uz-core-medication.html), к которому относится запись;
 - `author` - [UZ Core Organization](StructureDefinition-uz-core-organization.html), которая публикует или ведёт запись;
+- `regulatory` - находится ли препарат под контролем как наркотическое средство или психотропное вещество (`schedule`, из [набора значений режимов контроля](ValueSet-medication-regulatory-schedule-vs.html)), и орган, который его регулирует;
 - каждый `cost` - какая это цена (`type`, из [набора значений типов цен](ValueSet-medicationknowledge-cost-type-vs.html)), период её действия (`effectiveDate`) и сумма.
 
 ### Поиск существующего MedicationKnowledge {#finding}

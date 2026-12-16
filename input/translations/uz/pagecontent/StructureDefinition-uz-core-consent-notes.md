@@ -39,7 +39,7 @@ PUT [base]/Consent/[id]
 If-Match: W/"3"   # oxirgi o'qishdagi ETag; resurs shu vaqtdan beri o'zgargan bo'lsa, 412
 ```
 
-Consent odatda bemor tomonidan portalda belgilanadi. Consent kirishni taqiqlasa, ma'lumot so'rovlari HTTP 403 bilan rad etiladi; mijoz tizimlari bu natijani to'g'ri qayta ishlashi kerak.
+Consent odatda bemor tomonidan portalda belgilanadi. Consent kirishni taqiqlasa, qidiruv yashirilgan yozuvlarsiz HTTP 200 qaytaradi, alohida yozuvni o'qish esa HTTP 403 qaytaradi; mijoz tizimlari ikkala holatni ham to'g'ri qayta ishlashi kerak.
 
 Consent hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
 

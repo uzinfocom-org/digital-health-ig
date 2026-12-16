@@ -8,7 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core MedicationKnowledge quyidagilarga ega bo'lishi shart
 
-Bazaviy MedicationKnowledge resursida yuqori darajadagi majburiy elementlar yo'q. Ushbu profil bittasini qo'shadi: aynan bitta `associatedMedication` - yozuv tegishli bo'lgan [UZ Core Medication](StructureDefinition-uz-core-medication.html) ga havola. Yuborilgan har bir `cost` da bitta `effectiveDate` davri, qaysi narx ekanini bildiruvchi `type` va `costMoney` dagi narxning o'zi bo'lishi shart. DHP identifikatori yuborilganda uning `system` i ham, `value` si ham majburiy.
+Bazaviy MedicationKnowledge resursida yuqori darajadagi majburiy elementlar yo'q. Ushbu profil bittasini qo'shadi: aynan bitta `associatedMedication` - yozuv tegishli bo'lgan [UZ Core Medication](StructureDefinition-uz-core-medication.html) ga havola. Yuborilgan har bir `cost` da bitta `effectiveDate` davri, qaysi narx ekanini bildiruvchi `type` va `costMoney` dagi narxning o'zi bo'lishi shart. Yuborilgan har bir `regulatory` da bitta `regulatoryAuthority` - mahsulotni tartibga soluvchi [UZ Core Organization](StructureDefinition-uz-core-organization.html) bo'lishi shart. DHP identifikatori yuborilganda uning `system` i ham, `value` si ham majburiy.
 
 #### Har bir UZ Core MedicationKnowledge quyidagilarni qo'llab-quvvatlashi shart
 
@@ -16,6 +16,7 @@ Bazaviy MedicationKnowledge resursida yuqori darajadagi majburiy elementlar yo'q
 - `status` - yozuv foydalanishdami ([active / inactive / entered-in-error](ValueSet-medicationknowledge-status-vs.html));
 - `associatedMedication` - yozuv tegishli bo'lgan [UZ Core Medication](StructureDefinition-uz-core-medication.html);
 - `author` - yozuvni e'lon qiluvchi yoki yurituvchi [UZ Core Organization](StructureDefinition-uz-core-organization.html);
+- `regulatory` - mahsulot giyohvandlik vositasi yoki psixotrop modda sifatida nazoratdami (`schedule`, [nazorat rejimlari qiymatlar to'plamidan](ValueSet-medication-regulatory-schedule-vs.html)) va uni tartibga soluvchi organ;
 - har bir `cost` - qaysi narx ekani (`type`, [narx turlari qiymatlar to'plamidan](ValueSet-medicationknowledge-cost-type-vs.html)), amal qilish davri (`effectiveDate`) va summasi.
 
 ### Mavjud MedicationKnowledge ni topish {#finding}

@@ -166,9 +166,9 @@ Mahsulot beshtagacha identifikatorga ega bo'lishi mumkin; faqat o'zingizda borla
 | [GTIN](NamingSystem-global-trade-item-id.html) | `https://mobile-api.aslbelgisi.uz/gtin` | GS1, qadoqdagi global savdo birligi raqami |
 | [Asl Belgisi markirovka identifikatori](NamingSystem-uz-marking-id.html) | `https://mobile-api.aslbelgisi.uz/marking` | Milliy kuzatuv tizimi, har bir seriyalashtirilgan qadoq uchun |
 | [IKPU mahsulot/xizmat kodi](NamingSystem-product-service-id.html) | `https://uzpharminfo.uz/icps` | Milliy mahsulot va xizmatlar tasniflagichi |
-| [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) | `https://uzpharminfo.uz/boxGroupId` | Kuzatuv tizimi, seriyalashtirilgan qadoqlarni karton qutiga birlashtiradi |
+| [UzPharm guruh qadog'i identifikatori](NamingSystem-uz-pharm-box-id.html) | `https://uzpharminfo.uz/boxGroupId` | Farmatsevtika qo'mitasi reyestri, ro'yxatdan o'tgan mahsulot uchun (savdo nomi, dori shakli, dozasi va qadog'i) |
 
-Ro'yxatga olish guvohnomasi, GTIN va IKPU kodi *mahsulotni* tavsiflaydi va har bir qadoqda bir xil; markirovka identifikatori va guruh qadog'i identifikatori *jismoniy qadoq yoki qutini* tavsiflaydi va har bir birlik uchun farq qiladi. Sizga faqat katalog yozuvi kerak bo'lsa, mahsulot darajasidagi identifikatorlarni yuboring.
+Ro'yxatga olish guvohnomasi, GTIN, IKPU kodi va guruh qadog'i identifikatori *mahsulotni* tavsiflaydi va har bir qadoqda bir xil; markirovka identifikatori *jismoniy qadoqni* tavsiflaydi va har bir birlik uchun farq qiladi. Sizga faqat katalog yozuvi kerak bo'lsa, mahsulot darajasidagi identifikatorlarni yuboring.
 
 #### Tarkibiy qismlarni qo'shish
 
@@ -233,6 +233,6 @@ Tarkib muhim bo'lganda - kombinatsiyalangan mahsulot yoki dozaga mos kelishi sha
 }
 ```
 
-`ingredient.item` - bu `CodeableReference`: uning tushunchasi `concept` ostida joylashadi, boshqa [Medication](StructureDefinition-uz-core-medication.html) ga havola esa bir daraja chuqurroqda bo'lardi (`{ "reference": { "reference": "Medication/id" } }`). Farq uchun [Havolalar va CodeableReference lar](how-to-read.html#references-and-codeablereferences)ga qarang. Surat va maxraj birliklari [umumiy hajm birliklari qiymatlar to'plamidan](ValueSet-medication-total-volume-units-vs.html) olinadi - massa va hajm uchun UCUM, `piece` (bitta tabletka, kapsula yoki ampula) kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
+`ingredient.item` - bu `CodeableReference`: uning tushunchasi `concept` ostida joylashadi, boshqa [Medication](StructureDefinition-uz-core-medication.html) ga havola esa bir daraja chuqurroqda bo'lardi (`{ "reference": { "reference": "Medication/id" } }`). Farq uchun [Havolalar va CodeableReference lar](how-to-read.html#references-and-codeablereferences)ga qarang. Surat va maxraj birliklari [dori vositalari birliklari qiymatlar to'plamidan](ValueSet-medication-total-volume-units-vs.html) olinadi - massa va hajm uchun UCUM, `piece` (bitta tabletka, kapsula yoki ampula) kabi sanaladigan birliklar uchun esa mahalliy birliklar kod tizimi.
 
 Misol API chaqiruvlari va "ro'yxatdan o'tkazishdan oldin qidirish" jarayoni uchun ushbu sahifaning pastki qismidagi [Tez boshlash](#quick-start) ga qarang.

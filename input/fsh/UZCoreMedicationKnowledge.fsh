@@ -31,7 +31,20 @@ Description: "Uzbekistan Core MedicationKnowledge profile, used to represent ref
 * author only Reference(UZCoreOrganization)
 * author ^short = "Organization responsible for publishing, approving or maintaining this record in DHP (e.g. SHIF for reimbursement or price ceiling)"
 
+* regulatory MS
+* regulatory ^short = "Regulatory information about the medicinal product, such as its narcotic or psychotropic control status"
 * regulatory.regulatoryAuthority only Reference(UZCoreOrganization)
+* regulatory.schedule MS
+* regulatory.schedule ^short = "Control schedule of the medicinal product, such as narcotic or psychotropic"
+* regulatory.schedule ^slicing.discriminator.type = #value
+* regulatory.schedule ^slicing.discriminator.path = "coding.system"
+* regulatory.schedule ^slicing.rules = #open
+* regulatory.schedule ^slicing.description = "Narcotic and psychotropic control schedules from the medicinal product registry; schedules from other systems are allowed alongside them"
+* regulatory.schedule ^slicing.ordered = false
+* regulatory.schedule contains controlSchedule 0..* MS
+* regulatory.schedule[controlSchedule] from MedicationRegulatoryScheduleVS (required)
+* regulatory.schedule[controlSchedule].coding.system = Canonical(MedicationRegulatoryScheduleCS)
+* regulatory.schedule[controlSchedule] ^short = "Narcotic or psychotropic control schedule from the medicinal product registry; a product can have both"
 * relatedMedicationKnowledge.reference only Reference(UZCoreMedicationKnowledge)
 
 * cost MS
@@ -66,6 +79,31 @@ Usage: #example
 * cost[0].source = "DTSJ"
 * cost[0].costMoney.value = 4500.00
 * cost[0].costMoney.currency = urn:iso:std:iso:4217#UZS
+
+Instance: example-medication-knowledge-psychotropic
+InstanceOf: UZCoreMedicationKnowledge
+Title: "Example UZ Core MedicationKnowledge - Psychotropic Control"
+Description: "Example medication knowledge record for diazepam, which the Pharmaceutical Committee registry lists as psychotropic."
+Usage: #example
+
+* language = #uz
+* identifier[medicationKnowledge].value = "MK-2026-000124"
+
+* status = $medicationknowledge-status#active
+
+* associatedMedication = Reference(Medication/example-medication-diazepam)
+
+* regulatory[0].regulatoryAuthority = Reference(Organization/example-organization-pharmaceutical-committee)
+* regulatory[0].schedule[controlSchedule] = medication-regulatory-schedule-cs#medication-regulatory-schedule-0001-00002 "Psixotrop modda"
+
+Instance: example-organization-pharmaceutical-committee
+InstanceOf: UZCoreOrganization
+Title: "Example UZ Core Organization - Pharmaceutical Committee"
+Description: "Example of the Pharmaceutical Committee as the regulatory authority that keeps the medicinal product registry"
+Usage: #example
+* language = #uz
+* active = true
+* name = "Farmatsevtika qo'mitasi"
 
 Instance: example-organization-shif
 InstanceOf: UZCoreOrganization

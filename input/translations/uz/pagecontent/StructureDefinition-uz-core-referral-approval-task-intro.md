@@ -12,7 +12,7 @@ Har bir Task yo'llanmaga ikki marta havola qilishi shart: `basedOn` da - u bajar
 
 #### Har bir UZ Core Task Referral Approval quyidagilarni qo'llab-quvvatlashi shart
 
-- vazifaning biznes identifikatori (`identifier`, ko'pi bilan bitta);
+- vazifaning biznes identifikatorlari (`identifier`);
 - kelishuv bosqichi (`code`: oilaviy shifokor / mutaxassis / mintaqaviy komissiya / respublika komissiyasi / sug'urta fondi / kasalxonaga yotqizish);
 - vazifa tegishli bo'lgan yo'llanma (`basedOn` va `focus`) va u qismi bo'lgan kattaroq vazifa (`partOf`);
 - hayot sikli holati (`status`: requested / accepted / in-progress / on-hold / completed / rejected / failed va boshqalar) va foydalanuvchilarga ko'rsatiladigan holat (`businessStatus`: ko'rib chiqilmoqda / tasdiqlangan / muddati o'tgan va boshqalar);
