@@ -88,6 +88,6 @@ Include the identifier assigned by the healthcare information system, the time o
 }
 ```
 
-`service` is a `CodeableReference`: its target is nested under `reference`. Use the actual identifier value, occurrence time, quantity, amount and service reference from the source system. The complete FSH example is the [example ChargeItem](ChargeItem-example-charge-item-medication-dispense.html).
+`service` is a `CodeableReference`: its target is nested under `reference`. Use the actual identifier value, occurrence time, quantity, amount and service reference from the source system. The complete example is the [example ChargeItem](ChargeItem-example-charge-item-medication-dispense.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
