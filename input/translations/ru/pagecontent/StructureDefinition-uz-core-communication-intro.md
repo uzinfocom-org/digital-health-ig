@@ -114,6 +114,6 @@ UZ Core Communication фиксирует информацию, передава�
 }
 ```
 
-Полные примеры FSH: [оповещение группе работников](Communication-example-employee-group-alert-communication.html) и [оповещение жителей зоны](Communication-example-zone-alert-communication.html).
+Полные примеры: [оповещение группе работников](Communication-example-employee-group-alert-communication.html) и [оповещение жителей зоны](Communication-example-zone-alert-communication.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

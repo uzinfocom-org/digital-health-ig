@@ -155,6 +155,6 @@ This temporary deferral was lifted before its planned end, so its `period.end` i
 }
 ```
 
-The complete FSH examples are the [minimal flag](Flag-example-donation-minimal-flag.html), the [eligible donor flag](Flag-example-donation-eligible-flag.html), the [temporary medical deferral flag](Flag-example-donation-deferred-flag.html) and the [lifted medical deferral flag](Flag-example-donation-deferral-lifted-flag.html).
+The complete examples are the [minimal flag](Flag-example-donation-minimal-flag.html), the [eligible donor flag](Flag-example-donation-eligible-flag.html), the [temporary medical deferral flag](Flag-example-donation-deferred-flag.html) and the [lifted medical deferral flag](Flag-example-donation-deferral-lifted-flag.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
