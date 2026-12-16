@@ -2,47 +2,95 @@
 
 #### Added
 
-[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems hold the Pharmaceutical Committee device registry risk classes, 403 product types and 48 property types, with Uzbek, Russian and English names. The [manufacturer country](SearchParameter-uz-core-device-manufacturer-country.html) search parameter finds devices by the ISO 3166 country of their manufacturer.
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
 
-[Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) identifies the record a medical information system keeps while a patient is under dispensary observation, so that deregistration and its corrections update the same EpisodeOfCare. The [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) carries it.
-
-[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) has examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells, using blood product type codes.
-
-[UZ Core Flag](StructureDefinition-uz-core-flag.html) has an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html).
-
-[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) have examples of an [internist](Practitioner-example-internist.html) and [their role](PractitionerRole-example-internist-role.html).
-
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) has an [example of a Flag amendment](Provenance-example-flag-amendment-provenance.html) recording who lifted a deferral and when.
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) describes a research study that patients can take part in, such as a voluntary research group a manager creates in the PHR administration panel, with links to the study [questionnaire](Questionnaire-example-research-questionnaire.html) and the [consent text](DocumentReference-example-research-consent-text.html) in `relatedArtifact`, and its recruitment state in `progressStatus.state`, searchable with the new [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter.
 
-[Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches, relates and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, including grouped requests, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) goes from the program PlanDefinition through the `$screening-evaluate` eligibility operation to the patient's plan as a ServiceRequest with `intent = plan`, the questionnaires and results linked to it, and a follow-up order when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
-
 #### Changed
 
-[Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
+[Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `COC`, `HPAYMT` and `CAREMGT`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
 
-[Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner and PractitionerRole now target their UZ Core profiles.
 
-[Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
-
-[Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece. The value set, formerly Medication total volume unit, now gives Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}`, in its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html).
-
-[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
-
-[UZ Core Device](StructureDefinition-uz-core-device.html) takes the registry product type in `type` and the registry property types in `property.type`, with `manufacturerCountry` (an ISO 3166 country) and `riskClass` (the registry risk class) property slices; the CT scanner and copper IUD examples carry them.
-
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
-
-[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) `regulatory.schedule` takes [narcotic and psychotropic](CodeSystem-medication-regulatory-schedule-cs.html) codes from the medicinal product registry.
-
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) accepts [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) and UZ Core Flag in `target`. The [activity value set](ValueSet-provenance-activity-types-vs.html) includes `amend`, with Uzbek and Russian names in the [ISO 21089 supplement](CodeSystem-record-lifecycle-event-cs.html).
-
-The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages code `ServiceRequest.code` under `concept`, use the R5 `reason`, list the real payment type codes and all four priorities, show a TXMK-coded imaging service, cancel open Tasks when a referral is revoked, link the Integrations [Orders](https://dhp.uz/fhir/integrations/en/orders.html) page and drop searches the platform does not support.
+The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
 #### Breaking changes
 
-[UZ Core Flag](StructureDefinition-uz-core-flag.html) marks the [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as Must Support. A system that lifts a blood donor deferral sends the practitioner's justification in it, and a system that receives Flags must store it and show it with the flag.
+[Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
+
+### Version 0.15.0
+
+#### Added
+
+[AuditEvent detail value](CodeSystem-audit-event-detail-value-cs.html) is a new code system for authentication methods and failure reasons in `AuditEvent.entity.detail`, with value sets for [all its values](ValueSet-audit-event-detail-value-vs.html), [authentication methods](ValueSet-audit-event-auth-method-vs.html) and [authentication failure reasons](ValueSet-audit-event-auth-failure-reason-vs.html).
+
+[Device risk class](CodeSystem-device-risk-class-cs.html), [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) code systems are added, with the 4 risk classes, 403 product types and 48 property types from the Pharmaceutical Committee device registry. A new [search parameter](SearchParameter-uz-core-device-manufacturer-country.html) finds devices by manufacturer country.
+
+[Dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) is a new NamingSystem for a patient's dispensary observation record, so that deregistration and later corrections update the same EpisodeOfCare, as in the [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html).
+
+Physiotherapy service code systems for [DMED](CodeSystem-dmed-physiotherapy-service-cs.html) (560 codes) and [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) (97 codes) are added. A [ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) maps 553 DMED codes to SNOMED CT or [physiotherapy procedure codes](CodeSystem-physiotherapy-procedure-cs.html) where those already cover the service, and to DHP codes otherwise. The DHP codes are added to [procedure codes](ValueSet-procedure-code-vs.html) and [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html).
+
+[UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) adds examples of [packed](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [washed](BiologicallyDerivedProduct-example-washed-red-cells.html) and [washed and irradiated](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) red cells.
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) adds an [example of a lifted temporary blood donation deferral](Flag-example-donation-deferral-lifted-flag.html).
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of an [internist](Practitioner-example-internist.html) and [their role](PractitionerRole-example-internist-role.html).
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) adds an [example of a Flag amendment](Provenance-example-flag-amendment-provenance.html) recording who lifted a deferral and when.
+
+[Workflows](workflows.html) add three scenarios. [Patient registration and attachment](workflow-patient-registration.html) finds or creates a patient by PINFL with `Patient/$populate`, picks a doctor with `Organization/$practitioners` and `Practitioner/$specializations`, and attaches the patient, links a parent and child, and detaches the patient with `Patient/$attach`, `$relate` and `$detach`. [Supplies and stock](workflow-supplies.html) requests supplies with SupplyRequest, records the SupplyDelivery, and keeps and counts stock with InventoryItem and InventoryReport. [Population screening](workflow-screening.html) checks eligibility with `$screening-evaluate`, plans the screening as a ServiceRequest with `intent = plan`, links the questionnaires and results to it, and orders follow-up when a finding is positive. The overview also links the Blood Service, Sick Leave, Orders and screening flows in the DHP Integrations IG.
+
+#### Changed
+
+Audit value sets gain codes: [AuditEvent type](ValueSet-audit-event-type-vs.html) adds `110113` (Security Alert), [AuditEvent subtype](ValueSet-audit-event-subtype-vs.html) adds `110137` (User Security Attributes Changed), [AuditEvent role type](ValueSet-audit-participation-role-type-vs.html) adds `110152` (Destination Role ID) and `110153` (Source Role ID), [Purpose of use](ValueSet-audit-purpose-of-use-vs.html) adds `PATADMIN` (patient administration), and [Object role](ValueSet-object-role-vs.html) adds `11` (Security User Entity) and `13` (Security Resource).
+
+[Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
+
+[Coverage types](CodeSystem-coverage-type-cs.html) adds `covtp-0001-00015` (State Health Insurance under Decree No. PF-17), a general code for the DMED value `insurance_17_decree` when no specific fund is named. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
+
+[Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) now links its diagnosis to a new Condition example, with `diagnosis.use` set to `final` (Final).
+
+[Group kind](ValueSet-group-kind-vs.html) adds a risk group with four subgroups: environmental, occupational, product-related and infectious risk.
+
+[Laboratory source system units](CodeSystem-lab-units-cs.html) adds `fl` and `1`, and the [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) maps them to UCUM `fL` (femtoliter) and `1`.
+
+[Location types](CodeSystem-location-types-cs.html) adds 11 departments: blood collection, blood processing and blood component storage and issue for the blood service, and cardiology, burns, neurosurgery, oncohematology, neonatal pathology, cardiac intensive care, neurological intensive care and palliative care.
+
+[Medication total volume local units](CodeSystem-medication-total-volume-local-units-cs.html) get their English names back, which the Russian names had overwritten, and so does `mserv-0004-00002` (Died) in [Encounter discharge disposition](CodeSystem-encounter-discharge-disposition-home-cs.html).
+
+[Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` (family member).
+
+[Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes.
+
+The [DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) adds BiologicallyDerivedProductDispense, Device, InventoryReport and Provenance with their interactions and search parameters, and declares conditional create for 15 more resources, among them ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot and Specimen. The four new resources and 23 existing ones now name their UZ Core profile in `supportedProfile`, and Bundle now supports `delete`.
+
+The [e-Prescription and dispensing](workflow-prescription.html), [e-Referral lifecycle](workflow-referral.html) and [Laboratory order to result](workflow-lab.html) workflows follow the current profiles. e-Prescription shows how the medicine is identified (an INN-only Medication for DMED prescriptions, Pharmaceutical Committee registry identifiers for the dispensed product) and adds MedicationAdministration, the DMED cancellation reason, reimbursement through Claim and ClaimResponse, and the MedicationKnowledge price model. The referral and laboratory pages use the R5 `concept` and `reason` elements, list the current payment type codes and all four priorities, and cancel open Tasks when a referral is revoked.
+
+The [UCUM units supplement](CodeSystem-ucum-units-supp-cs.html) adds Uzbek and Russian names for 35 units.
+
+The [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM, among them the new [registry unit](CodeSystem-unit-of-measurement-cs.html) `1402` (millimole per litre).
+
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+
+[UZ Core Device](StructureDefinition-uz-core-device.html) adds the registry product types to the `type` value set, binds `property.type` to the new [Device property type](ValueSet-device-property-type-vs.html) codes, and adds Must Support `property` slices for `manufacturerCountry` (ISO 3166 country) and `riskClass` (registry risk class). The CT scanner and copper IUD examples show them.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) and [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) allow more than one `identifier`, so that profiles built on them can slice it by `system`.
+
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) adds the [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) extension as Must Support. A system that lifts a blood donor deferral sends the practitioner's justification in it, and a system that receives Flags must store it and show it with the flag.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) makes `regulatory.schedule` Must Support and adds a slice for the new [Medication regulatory schedule](CodeSystem-medication-regulatory-schedule-cs.html) codes from the medicinal product registry, `medication-regulatory-schedule-0001-00001` (Narcotic drug) and `medication-regulatory-schedule-0001-00002` (Psychotropic substance), as in the [diazepam example](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
+
+[UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) binds `doseQuantity` to [Medication unit](ValueSet-medication-total-volume-units-vs.html) instead of UCUM unit, so local units such as `piece` (dona) are allowed. The value set is renamed from Medication total volume unit, and its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html) adds Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}` (milligram per dose). It also recommends ATC and INN codes from [medication classification](ValueSet-medication-classification-vs.html) for `medication` with a preferred binding, as UZ Core MedicationDispense and MedicationAdministration already require, instead of the SNOMED CT example codes inherited from FHIR R5. SNOMED CT codes stay valid.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now also accepts [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) and UZ Core Flag in `target`, and an [example](Provenance-example-medication-request-provenance.html) records the prescriber's signature on a prescription. The [activity value set](ValueSet-provenance-activity-types-vs.html) adds `amend` (Amend (Update) Record Lifecycle Event), with Uzbek and Russian names in the [ISO 21089 supplement](CodeSystem-record-lifecycle-event-cs.html).
+
+[UzPharm box group ID](NamingSystem-uz-pharm-box-id.html) is now described as the Pharmaceutical Committee registry ID of a registered product, as [UZ Core Medication](StructureDefinition-uz-core-medication.html) already says, not as a track-and-trace carton ID.
+
+#### Breaking changes
+
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) now requires `entity.detail.type` from [AuditEvent detail type](ValueSet-audit-event-detail-type-vs.html), which was only an example binding, and coded `entity.detail` values from [AuditEvent detail value](ValueSet-audit-event-detail-value-vs.html), limited to the authentication method or failure reason codes when `entity.detail.type` is one of those. A new [example](AuditEvent-example-auditevent-login-failure.html) shows a failed login.
 
 #### Documentation
 

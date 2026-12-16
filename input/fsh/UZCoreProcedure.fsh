@@ -51,9 +51,9 @@ Description: "Uzbekistan Core Procedure Profile, used for documenting an action 
 * complication ^binding.additional[=].usage.valueCodeableConcept = $sct#116859006 "Transfusion of blood product"
 * complication only CodeableReference(UZCoreCondition)
 
-* basedOn only Reference(UZCoreCarePlan or ServiceRequest)
-* partOf only Reference(UZCoreProcedure or UZCoreObservation or MedicationAdministration)
-* subject only Reference(UZCorePatient or Group or UZCoreDevice or UZCorePractitioner or UZCoreOrganization or UZCoreLocation)
+* basedOn only Reference(UZCoreCarePlan or UZCoreServiceRequest)
+* partOf only Reference(UZCoreProcedure or UZCoreObservation or UZCoreMedicationAdministration)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreDevice or UZCorePractitioner or UZCoreOrganization or UZCoreLocation)
 * encounter only Reference(UZCoreEncounter)
 * recorder only Reference(UZCorePatient or UZCoreRelatedPerson or UZCorePractitioner or UZCorePractitionerRole)
 * performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or CareTeam or UZCoreHealthcareService)

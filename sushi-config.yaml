@@ -9,7 +9,7 @@ name: DHP
 title: Uzbekistan Digital Health Platform
 description: National implementation guide for Uzbekistan using FHIR R5.
 status: draft # draft | active | retired | unknown
-version: 0.14.0
+version: 0.15.0
 fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build
@@ -102,6 +102,8 @@ pages:
     title: Search
   api-access.md:
     title: API access
+    restricted-access.md:
+      title: Restricted access
   components.md:
     title: Components
   changelog.md:
