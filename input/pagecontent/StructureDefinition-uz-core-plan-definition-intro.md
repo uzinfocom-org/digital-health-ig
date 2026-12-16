@@ -132,6 +132,14 @@ In practice the schedule is the `action` list. Each dose is one action with a `l
   ],
   "approvalDate": "2026-08-01",
   "effectivePeriod": { "start": "2026-08-01", "end": "2027-08-01" },
+  "actor": [
+    {
+      "id": "vaccinator",
+      "title": "Vaccinator",
+      "description": "Nurse or doctor who gives the vaccine.",
+      "option": [ { "type": "practitioner" } ]
+    }
+  ],
   "action": [
     {
       "id": "action-1",

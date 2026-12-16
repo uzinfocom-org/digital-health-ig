@@ -171,6 +171,7 @@ Alias: $ucum-units = http://hl7.org/fhir/ValueSet/ucum-units
 Alias: $ucum-vs = http://terminology.hl7.org/ValueSet/ucum-common
 Alias: $unknownpatient = https://dhp.uz/fhir/core/sid/pid/uz/mrt
 Alias: $usage-context-type = http://terminology.hl7.org/CodeSystem/usage-context-type
+Alias: $uz-core-auditevent = https://dhp.uz/fhir/core/StructureDefinition/uz-core-auditevent
 Alias: $uz-core-procedure = https://dhp.uz/fhir/core/StructureDefinition/uz-core-procedure
 Alias: $uz-core-servicerequest = https://dhp.uz/fhir/core/StructureDefinition/uz-core-servicerequest
 Alias: $variable = http://hl7.org/fhir/StructureDefinition/variable

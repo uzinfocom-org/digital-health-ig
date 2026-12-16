@@ -2,7 +2,7 @@ Ushbu ish jarayoni milliy skrining dasturi qanday belgilanishini, platforma bemo
 
 Ishtirokchilar: skrining dasturi rahbari (dastur ta'rifini yuritadi); DHP (muvofiqlikni baholaydi va milliy takliflarni shakllantiradi); klinikaning tibbiy axborot tizimi (TAT) va skriningni o'tkazuvchi tibbiyot xodimlari; keyingi tekshiruvni bajaruvchi tibbiyot tashkiloti.
 
-Asosiy qoida bir jumlada:
+Qisqacha:
 
 > Dastur - bu [PlanDefinition](StructureDefinition-uz-core-plan-definition.html). Bemorning skrining rejasi yoki taklifi - `intent = plan` bo'lgan [ServiceRequest](StructureDefinition-uz-core-servicerequest.html). Skrining davomida qayd etilgan barcha ma'lumotlar `basedOn` orqali ushbu rejaga reference beradi.
 
@@ -71,8 +71,6 @@ POST [base]/Patient/$screening-evaluate
 ```
 
 `program` - faol skrining dasturiga (PlanDefinition) literal reference, bir marta yuboriladi; tur darajasida chaqirilganda `patient` 1 dan 20 martagacha takrorlanadi. PlanDefinition faol skrining dasturi bo'lmasa, server `404` qaytaradi, dastur o'z `effectivePeriod` oralig'idan tashqarida bo'lsa - `business-rule` bilan `409`. Noma'lum parametrlar `400` qaytaradi.
-
-> Muvaffaqiyatli natija tuzilmasi keyinroq tavsiflanadi. Ungacha bemorning ochiq rejalarini to'g'ridan-to'g'ri o'qing (3-qadam).
 
 ### 3. Bemorning skrining rejasi
 
