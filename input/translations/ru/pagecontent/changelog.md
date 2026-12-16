@@ -4,9 +4,13 @@
 
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус и периоды участия. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
+[Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
+
 [Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
 
 #### Изменено
+
+В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `GOV`, `HOPERAT`, `HPRGRP`, `PATRQT` и `TREAT` получили узбекские названия вместо английских.
 
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
 

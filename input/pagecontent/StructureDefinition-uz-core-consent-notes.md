@@ -39,7 +39,7 @@ PUT [base]/Consent/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-Consent is normally set by the patient in the portal. A denied consent causes data requests to be refused with HTTP 403; clients should handle that outcome.
+Consent is normally set by the patient in the portal. When consent denies access, a search returns HTTP 200 without the hidden records and a read of a single record returns HTTP 403; clients should handle both.
 
 Consent is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
 
