@@ -11,14 +11,14 @@ GET [base]/Schedule/[id]
 **Search schedules**
 
 ```
+GET [base]/Schedule?identifier=[system]%7C[value]
 GET [base]/Schedule?actor=PractitionerRole/[id]&active=true
 GET [base]/Schedule?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C408443003
 GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
 GET [base]/Schedule?date=2026-11-02
-GET [base]/Schedule?identifier=[system]%7C[value]
 ```
 
-The first query finds the schedules in use of one practitioner role; the fourth finds the schedules whose planning horizon covers a given day.
+The second query finds the schedules in use of one practitioner role; the fifth finds the schedules whose planning horizon covers a given day.
 
 **Create**
 
@@ -40,7 +40,7 @@ POST [base]/Schedule
 
 **Update** (for example, to stop using a schedule): send the complete resource with `PUT [base]/Schedule/[id]`, set `active` to `false`, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-35) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57) for the full list of supported search parameters.
 
 ### Related
 

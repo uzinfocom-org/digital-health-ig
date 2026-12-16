@@ -15,6 +15,8 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * serviceCategory from AppointmentServiceCategoryVS (preferred)
 * serviceCategory ^short = "Broad category of the services the schedule offers, such as a consultation or diagnostics"
 
+* serviceType only CodeableReference(UZCoreHealthcareService)
+
 * specialty MS
 * specialty from ProfessionSpecializationVS (preferred)
 * specialty ^short = "Medical specialty needed for the services, such as general medical practice"

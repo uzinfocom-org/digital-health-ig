@@ -13,14 +13,14 @@ GET [base]/Schedule/[id]
 **Поиск расписаний**
 
 ```
+GET [base]/Schedule?identifier=[system]%7C[value]
 GET [base]/Schedule?actor=PractitionerRole/[id]&active=true
 GET [base]/Schedule?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C408443003
 GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
 GET [base]/Schedule?date=2026-11-02
-GET [base]/Schedule?identifier=[system]%7C[value]
 ```
 
-Первый запрос находит используемые расписания одной роли медицинского работника; четвёртый - расписания, горизонт планирования которых охватывает заданный день.
+Второй запрос находит используемые расписания одной роли медицинского работника; пятый - расписания, горизонт планирования которых охватывает заданный день.
 
 **Создание**
 
@@ -42,7 +42,7 @@ POST [base]/Schedule
 
 **Обновление** (например, чтобы прекратить использование расписания): отправьте полный ресурс через `PUT [base]/Schedule/[id]`, установите `active` в `false` и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать параллельное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-35).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57).
 
 ### Связанные разделы
 

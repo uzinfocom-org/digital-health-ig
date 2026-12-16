@@ -13,14 +13,14 @@ GET [base]/Schedule/[id]
 **Jadvallarni qidirish**
 
 ```
+GET [base]/Schedule?identifier=[system]%7C[value]
 GET [base]/Schedule?actor=PractitionerRole/[id]&active=true
 GET [base]/Schedule?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C408443003
 GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
 GET [base]/Schedule?date=2026-11-02
-GET [base]/Schedule?identifier=[system]%7C[value]
 ```
 
-Birinchi so'rov bitta tibbiyot xodimi rolining ishlatilayotgan jadvallarini topadi; to'rtinchisi rejalashtirish ufqi berilgan kunni qamrab oladigan jadvallarni topadi.
+Ikkinchi so'rov bitta tibbiyot xodimi rolining ishlatilayotgan jadvallarini topadi; beshinchisi rejalashtirish ufqi berilgan kunni qamrab oladigan jadvallarni topadi.
 
 **Yaratish**
 
@@ -42,7 +42,7 @@ POST [base]/Schedule
 
 **Yangilash** (masalan, jadvaldan foydalanishni to'xtatish uchun): to'liq resursni `PUT [base]/Schedule/[id]` orqali yuboring, `active` ni `false` ga o'zgartiring va o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasini qo'shing, shunda parallel o'zgarish ustidan yozilmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-35) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57) da keltirilgan.
 
 ### Bog'liq bo'limlar
 
