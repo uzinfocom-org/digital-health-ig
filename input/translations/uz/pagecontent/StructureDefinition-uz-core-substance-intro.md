@@ -17,7 +17,7 @@ Bazaviy Substance resursi `instance` (resurs mahsulotning muayyan birligi yoki p
 - resurs muayyan birlik yoki partiya (`instance`: true) yoxud modda turi (false) ekanligi;
 - yozuv holati `status` (active / inactive / entered-in-error);
 - moddaning umumiy toifasi `category`, masalan oziq-ovqat, kimyoviy modda yoki dori vositasi;
-- moddaning yoki mahsulotning o'zi (`code.concept`): SNOMED CT yoki milliy kod, manba tizimdagi nomi `text` da.
+- moddaning yoki mahsulotning o'zi (`code.concept`): uning manba tizimdagi nomi, `text` da.
 
 ### JSON ni bosqichma-bosqich qurish
 
@@ -31,15 +31,10 @@ Quyidagi misollar server qabul qiladigan eng kichik nusxadan sanitariya-epidemio
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "instance": true,
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
-`code` CodeableReference turiga ega: kod `code.concept` da yuboriladi, `code.concept.text` esa manba tizimda ishlatiladigan nomni saqlaydi. SNOMED CT kodini to'liq nomlari `(substance)` bilan tugaydigan moddalar ierarxiyasidan oling. Mos kod bo'lmasa, faqat nomni `text` da yuboring.
+`code` CodeableReference turiga ega. Platforma moddalar uchun kod tizimidan foydalanmaydi, shuning uchun manba tizimdagi nomni majburiy `code.concept.text` da yuboring, `coding` siz.
 
 #### Sanitariya-epidemiologiya laboratoriyasidan oziq-ovqat namunasi
 
@@ -65,12 +60,7 @@ Laboratoriya do'kondan qatiq namunasini oladi va namuna raqamini, qadoqda ko'rsa
   "category": [
     { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/substance-category", "code": "food" } ] }
   ],
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
 Ishlab chiqaruvchi va ishlab chiqarilgan sana HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html) kengaytmasida yuboriladi. Manba tizimda faqat ishlab chiqaruvchi nomi bo'lsa, uni `valueReference.display` da yuboring va Organization resursini yaratmang; ishlab chiqaruvchi tashkilot sifatida ma'lum bo'lsa, uning [UZ Core Organization](StructureDefinition-uz-core-organization.html) resursiga havola qiling. `status` va `category` HL7 kodlaridan foydalanadi, ularning o'zbekcha va ruscha ko'rsatiladigan nomlari DHP qo'shimchalaridan olinadi, shuning uchun `display` ni ko'rsatmaslik mumkin. Namunaning og'irligi yoki hajmi bu yerdagi `quantity` da emas, Specimen resursining `collection.quantity` sida qayd etiladi, Specimen resursining `type` i esa modda kodi emas, balki HL7 v2 0487-jadvalidagi `EFOD` (Environmental, Food) kabi namuna turidir.
@@ -82,6 +72,8 @@ Ishlab chiqaruvchi va ishlab chiqarilgan sana HL7 [manufacturingBatch](https://h
 | Identifikator | `system` | Kim beradi |
 |---|---|---|
 | [Sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | Sanitariya-epidemiologiya xizmatining laboratoriya axborot tizimi |
+
+Namuna raqami - LIS dagi namuna QR-kodining qiymati: namuna olish dalolatnomasining ID si, defis va namunaning dalolatnomadagi tartib raqami, ya'ni `247-1` - 247-dalolatnomaning birinchi namunasi. Mamlakatdagi barcha sanitariya-epidemiologiya laboratoriyalari bitta LIS da ishlaydi, u namuna olish dalolatnomalarini yagona ketma-ketlikda raqamlaydi, shuning uchun namuna raqami faqat bitta laboratoriya ichida emas, butun mamlakat bo'yicha takrorlanmaydi. Laboratoriya dalolatnomani qabul qilganda beradigan tartib raqamini (Dalolatnoma tartib raqami) yubormang: bu raqam Specimen resursining `accessionIdentifier` ida qayd etiladi.
 
 Substance ni xuddi shu namuna raqami bilan qayta yuborish yangisini yaratmasdan mavjud resursni yangilaydi. Laboratoriya namuna olish dalolatnomasini o'chirsa, `status` ni `entered-in-error` ga o'rnating.
 

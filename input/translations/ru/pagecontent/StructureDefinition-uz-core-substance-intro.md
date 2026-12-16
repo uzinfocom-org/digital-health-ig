@@ -17,7 +17,7 @@ UZ Core Substance фиксирует вещество или конкретну�
 - является ли ресурс конкретной единицей или партией (`instance`: true) или видом вещества (false);
 - статус записи `status` (active / inactive / entered-in-error);
 - общую категорию вещества `category`, например пищевое, химическое вещество или лекарственное средство;
-- само вещество или продукт (`code.concept`): код SNOMED CT или национальный код, с наименованием из системы-источника в `text`.
+- само вещество или продукт (`code.concept`): его наименование в системе-источнике, в `text`.
 
 ### Сборка JSON, шаг за шагом
 
@@ -31,15 +31,10 @@ UZ Core Substance фиксирует вещество или конкретну�
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "instance": true,
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
-`code` имеет тип CodeableReference: код передаётся в `code.concept`, а `code.concept.text` сохраняет наименование, используемое в системе-источнике. Берите код SNOMED CT из иерархии веществ, полные названия которой оканчиваются на `(substance)`. Если подходящего кода нет, передавайте только наименование в `text`.
+`code` имеет тип CodeableReference. Платформа не использует кодовую систему для веществ, поэтому передавайте наименование из системы-источника в `code.concept.text`, который обязателен, без `coding`.
 
 #### Проба пищевого продукта из санитарно-эпидемиологической лаборатории
 
@@ -65,12 +60,7 @@ UZ Core Substance фиксирует вещество или конкретну�
   "category": [
     { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/substance-category", "code": "food" } ] }
   ],
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
 Производитель и дата изготовления передаются в расширении HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html). Если в системе-источнике есть только наименование производителя, передайте его в `valueReference.display` и не создавайте ресурс Organization; если производитель известен как организация, сошлитесь на его [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` и `category` используют коды HL7, узбекские и русские отображаемые названия которых берутся из дополнений DHP, поэтому `display` можно не указывать. Вес или объём пробы фиксируется в `collection.quantity` ресурса Specimen, а не в `quantity` здесь, а `type` ресурса Specimen - это тип образца, например `EFOD` (Environmental, Food) из таблицы HL7 v2 0487, а не код вещества.
@@ -82,6 +72,8 @@ UZ Core Substance фиксирует вещество или конкретну�
 | Идентификатор | `system` | Кем выдаётся |
 |---|---|---|
 | [Номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | Лабораторная информационная система санитарно-эпидемиологической службы |
+
+Номер пробы - это значение QR-кода пробы в ЛИС: ID акта отбора проб, дефис и порядковый номер пробы в акте, так что `247-1` - первая проба акта 247. Все санитарно-эпидемиологические лаборатории страны работают в одной ЛИС, которая нумерует акты отбора проб единой последовательностью, поэтому номер пробы уникален по всей стране, а не только в пределах одной лаборатории. Не передавайте порядковый номер (Dalolatnoma tartib raqami), который лаборатория присваивает акту при приёме: этот номер записывается в `accessionIdentifier` ресурса Specimen.
 
 Повторная отправка Substance с тем же номером пробы обновляет существующий ресурс, а не создаёт новый. Если лаборатория удаляет акт отбора пробы, установите `status` в `entered-in-error`.
 

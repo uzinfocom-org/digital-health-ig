@@ -12,7 +12,7 @@ GET [base]/Substance/[id]/_history
 **Поиск**
 ```
 GET [base]/Substance?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample%7C247-1
-GET [base]/Substance?code=http://snomed.info/sct%7C226863004
+GET [base]/Substance?code:text=Qatiq
 GET [base]/Substance?category=food&status=active
 ```
 **Регистрация пробы**
@@ -24,7 +24,7 @@ POST [base]/Substance
   "identifier": [ { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "..." } ],
   "instance": true,
   "status": "active",
-  "code": { "concept": { "coding": [ { "system": "http://snomed.info/sct", "code": "..." } ], "text": "..." } },
+  "code": { "concept": { "text": "..." } },
   ...
 }
 ```

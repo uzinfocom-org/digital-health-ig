@@ -16,7 +16,7 @@ Description: "Uzbekistan Core Substance profile, used to record a substance or a
 * identifier ^slicing.ordered = false
 * identifier contains sanitarySample 0..1 MS
 * identifier[sanitarySample]
-  * ^short = "Sample number assigned by the sanitary-epidemiological laboratory information system"
+  * ^short = "Sample number from the sample's QR code: sampling act ID and the sample's sequence number in the act, such as 247-1; unique nationwide"
   * system 1..1 MS
   * system = $sanitary-sample-number
   * value 1..1 MS
@@ -48,7 +48,9 @@ Description: "Uzbekistan Core Substance profile, used to record a substance or a
 
 * code MS
 * code.concept MS
-* code.concept ^short = "SNOMED CT or national code of the substance or product, with its name from the source system in text"
+* code.concept ^short = "The substance or product, by its name from the source system in text"
+* code.concept.text 1..1 MS
+* code.concept.text ^short = "Name of the substance or product used in the source system"
 
 Instance: example-substance-food-sample
 InstanceOf: UZCoreSubstance
@@ -65,5 +67,4 @@ Usage: #example
 * instance = true
 * status = #active
 * category[substanceCategory] = $substance-category#food
-* code.concept = $sct#226863004 "Yogurt"
 * code.concept.text = "Qatiq"

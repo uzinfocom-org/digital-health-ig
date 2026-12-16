@@ -15,7 +15,7 @@ The base Substance resource requires `instance`, whether the resource describes 
 - whether it is a specific unit or batch (`instance`: true) or a kind of substance (false);
 - the `status` of the record (active / inactive / entered-in-error);
 - the general `category` of the substance, such as food, chemical or drug;
-- the substance or product itself (`code.concept`): a SNOMED CT or national code, with the name used in the source system in `text`.
+- the substance or product itself (`code.concept`): its name in the source system, in `text`.
 
 ### Building the JSON, step by step
 
@@ -30,16 +30,11 @@ The examples below go from the smallest instance the server will accept to a foo
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "instance": true,
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
 
-`code` is a CodeableReference: the code goes in `code.concept`, and `code.concept.text` keeps the name the source system uses. Take the SNOMED CT code from the substance hierarchy, whose fully specified names end in `(substance)`. When no code fits, send the name in `text` alone.
+`code` is a CodeableReference. The platform uses no code system for substances, so send the name the source system uses in `code.concept.text`, which is mandatory, and no `coding`.
 
 #### A food sample from a sanitary-epidemiological laboratory
 
@@ -66,12 +61,7 @@ A laboratory takes a sample of yogurt (qatiq) from a shop and records its sample
   "category": [
     { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/substance-category", "code": "food" } ] }
   ],
-  "code": {
-    "concept": {
-      "coding": [ { "system": "http://snomed.info/sct", "code": "226863004", "display": "Yogurt" } ],
-      "text": "Qatiq"
-    }
-  }
+  "code": { "concept": { "text": "Qatiq" } }
 }
 ```
 
@@ -84,6 +74,8 @@ The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https
 | Identifier | `system` | Issued by |
 |---|---|---|
 | [Sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | The laboratory information system of the sanitary-epidemiological service |
+
+The sample number is the value of the sample's QR code in the LIS: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so `247-1` is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so the sample number is unique nationwide, not only within one laboratory. Do not send the sequence number (Dalolatnoma tartib raqami) that the laboratory gives the act when it receives it: that number is recorded on the Specimen, in `accessionIdentifier`.
 
 Sending a Substance again with the same sample number updates the existing resource instead of creating a new one. When the laboratory deletes the sampling act, set `status` to `entered-in-error`.
 
