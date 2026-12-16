@@ -46,7 +46,7 @@ Description: "Schedule of a general practitioner's office for one working day, o
 * language = #uz
 * active = true
 * serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
-* specialty = profession-specialization-cs#408443003 "Umumiy tibbiy amaliyot"
+* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * name = "Umumiy amaliyot kabineti jadvali"
 * name.extension[+].url = $translation-extension
 * name.extension[=].extension[0].url = "lang"

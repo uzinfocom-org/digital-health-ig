@@ -60,8 +60,8 @@ UZ Core Schedule представляет доступность медицин�
   "specialty": [{
     "coding": [{
       "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs",
-      "code": "408443003",
-      "display": "Umumiy tibbiy amaliyot"
+      "code": "394814009",
+      "display": "Umumiy amaliyot"
     }]
   }],
   "name": "Umumiy amaliyot kabineti jadvali",
