@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента после согласия на участие и ответов на опросник исследования; состояние участия (on-study, ineligible, off-study) берётся из набора [состояний участника исследования](ValueSet-research-subject-state-vs.html) с узбекскими и русскими [переводами](CodeSystem-research-subject-state-cs.html). В UZ Core Consent добавлен пример [согласия на участие в исследовании](Consent-example-research-consent.html).
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента после согласия на участие и ответов на опросник исследования; состояние участия (on-study, ineligible, off-study) берётся из набора [состояний участника исследования](ValueSet-research-subject-state-vs.html) с узбекскими и русскими [переводами](CodeSystem-research-subject-state-cs.html). В UZ Core Consent добавлены примеры [согласия на участие в исследовании](Consent-example-research-consent.html), [того же согласия после выхода пациента](Consent-example-research-consent-inactive.html) и [согласия пациента, не подходящего для участия](Consent-example-research-consent-ineligible.html).
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 

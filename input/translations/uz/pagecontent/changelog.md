@@ -6,7 +6,7 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
-[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) bemorning tadqiqotdagi ishtirokini qayd etadi, masalan bemor Bemor portalida ishtirok etishga rozilik bergan va tadqiqot so'rovnomasiga javob bergandan keyin qo'shiladigan ixtiyoriy tadqiqot guruhida; ishtirok holati (on-study, ineligible, off-study) o'zbekcha va ruscha [tarjimalari](CodeSystem-research-subject-state-cs.html) bilan [tadqiqot ishtirokchisi holatlari](ValueSet-research-subject-state-vs.html) to'plamidan olinadi. UZ Core Consent ga [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html) misoli qo'shildi.
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) bemorning tadqiqotdagi ishtirokini qayd etadi, masalan bemor Bemor portalida ishtirok etishga rozilik bergan va tadqiqot so'rovnomasiga javob bergandan keyin qo'shiladigan ixtiyoriy tadqiqot guruhida; ishtirok holati (on-study, ineligible, off-study) o'zbekcha va ruscha [tarjimalari](CodeSystem-research-subject-state-cs.html) bilan [tadqiqot ishtirokchisi holatlari](ValueSet-research-subject-state-vs.html) to'plamidan olinadi. UZ Core Consent ga [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html), [bemor chiqqandan keyingi o'sha rozilik](Consent-example-research-consent-inactive.html) va [mos kelmagan bemorning roziligi](Consent-example-research-consent-ineligible.html) misollari qo'shildi.
 
 #### O'zgartirildi
 

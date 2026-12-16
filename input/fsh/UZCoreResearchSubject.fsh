@@ -29,8 +29,8 @@ Description: "Uzbekistan Core ResearchSubject profile, used to record the partic
 * study ^short = "Study the patient participates in, such as a voluntary research group"
 
 * subject MS
-* subject only Reference(UZCorePatient)
-* subject ^short = "Patient who participates in the study"
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreSpecimen or UZCoreDevice or UZCoreMedication or Substance or UZCoreBiologicallyDerivedProduct)
+* subject ^short = "Who or what participates in the study, usually the patient"
 
 * consent MS
 * consent only Reference(UZCoreConsent)
@@ -55,27 +55,32 @@ Instance: example-research-subject-ineligible
 InstanceOf: UZCoreResearchSubject
 Usage: #example
 Title: "Example UZ Core ResearchSubject - Ineligible"
-Description: "A patient whose questionnaire answers exclude participation in a voluntary research group; the patient is not included in the group."
+Description: "A patient who gave consent and answered the questionnaire of a voluntary research group, and whose answers exclude participation; the patient is not included in the group."
 * language = #uz
 * status = #active
 * progress.type = $research-subject-state-type#Enrollment
 * progress.subjectState = $research-subject-state#ineligible
-* progress.startDate = "2026-12-09"
+* progress.startDate = "2026-12-10"
 * study = Reference(ResearchStudy/example-voluntary-research-study)
-* subject = Reference(Patient/example-salim)
+* subject = Reference(Patient/example-nodira)
+* consent = Reference(Consent/example-research-consent-ineligible)
 
 Instance: example-research-subject-off-study
 InstanceOf: UZCoreResearchSubject
 Usage: #example
 Title: "Example UZ Core ResearchSubject - Off-study"
-Description: "A patient who left a voluntary research group in the Patient Portal; the participation keeps the dates of joining and leaving."
+Description: "The participation of the joined patient after leaving the voluntary research group in the Patient Portal: progress keeps the on-study state and adds off-study, period keeps the dates of joining and leaving, and the consent is now inactive."
 * language = #uz
 * status = #active
-* progress.type = $research-subject-state-type#Enrollment
-* progress.subjectState = $research-subject-state#off-study
-* progress.startDate = "2027-03-01"
+* progress[0].type = $research-subject-state-type#Enrollment
+* progress[0].subjectState = $research-subject-state#on-study
+* progress[0].startDate = "2026-12-09"
+* progress[0].endDate = "2026-12-15"
+* progress[1].type = $research-subject-state-type#Enrollment
+* progress[1].subjectState = $research-subject-state#off-study
+* progress[1].startDate = "2026-12-15"
 * period.start = "2026-12-09"
-* period.end = "2027-03-01"
+* period.end = "2026-12-15"
 * study = Reference(ResearchStudy/example-voluntary-research-study)
 * subject = Reference(Patient/example-salim)
-* consent = Reference(Consent/example-research-consent)
+* consent = Reference(Consent/example-research-consent-inactive)

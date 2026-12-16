@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core ResearchSubject фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента. Пациент открывает группу, даёт согласие на участие и отвечает на опросник исследования. Если ни один ответ не исключает участие, пациент вступает в группу; иначе в записи об участии фиксируется, что пациент не подходит. Участник - [пациент UZ Core](StructureDefinition-uz-core-patient.html), согласие - [согласие UZ Core](StructureDefinition-uz-core-consent.html), исследование - ресурс ResearchStudy. Когда пациент выходит из группы, в той же записи об участии сохраняется дата выхода.
+UZ Core ResearchSubject фиксирует участие пациента в исследовании, например в добровольной группе исследования, в которую пациент вступает в Портале пациента. Пациент открывает группу, даёт согласие на участие и отвечает на опросник исследования. Если ни один ответ не исключает участие, пациент вступает в группу; иначе в записи об участии фиксируется, что пациент не подходит. Участник - обычно [пациент UZ Core](StructureDefinition-uz-core-patient.html), согласие - [согласие UZ Core](StructureDefinition-uz-core-consent.html), исследование - ресурс ResearchStudy. Когда пациент выходит из группы, в той же записи об участии сохраняется дата выхода.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -16,7 +16,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 - состояние участия в `progress.subjectState` (on-study / ineligible / off-study);
 - период участия `period` - дату вступления и дату выхода пациента;
 - исследование `study`, в котором участвует пациент;
-- участника `subject` - пациента;
+- участника `subject` - обычно пациента;
 - согласие пациента на участие `consent`.
 
 ### Построение JSON шаг за шагом
@@ -74,7 +74,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 
 #### Пациент выходит из группы
 
-Когда пациент выходит, обновляется тот же ResearchSubject: `progress.subjectState` становится `off-study`, а `period.end` хранит дату выхода. Согласие становится неактивным в своём ресурсе Consent:
+Когда пациент выходит, обновляется тот же ResearchSubject: запись `on-study` в `progress` получает `endDate`, новая запись `progress` фиксирует `off-study`, а `period.end` хранит дату выхода. Согласие становится неактивным в своём ресурсе Consent:
 
 ```json
 {
@@ -93,18 +93,33 @@ UZ Core ResearchSubject фиксирует участие пациента в и
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
+        "code": "on-study"
+      }]
+    },
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-15"
+  }, {
+    "type": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state-type",
+        "code": "Enrollment"
+      }]
+    },
+    "subjectState": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
         "code": "off-study"
       }]
     },
-    "startDate": "2027-03-01"
+    "startDate": "2026-12-15"
   }],
-  "period": { "start": "2026-12-09", "end": "2027-03-01" },
+  "period": { "start": "2026-12-09", "end": "2026-12-15" },
   "study": { "reference": "ResearchStudy/example-voluntary-research-study" },
   "subject": { "reference": "Patient/example-salim" },
-  "consent": [{ "reference": "Consent/example-research-consent" }]
+  "consent": [{ "reference": "Consent/example-research-consent-inactive" }]
 }
 ```
 
-Полные примеры: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-off-study.html), а также [согласие на участие в исследовании](Consent-example-research-consent.html).
+Полные примеры: участие пациента, [вступившего в группу](ResearchSubject-example-research-subject-on-study.html), [не подходящего для участия](ResearchSubject-example-research-subject-ineligible.html) и [вышедшего из группы](ResearchSubject-example-research-subject-off-study.html), а также согласия на участие в исследовании: [данное](Consent-example-research-consent.html), [после выхода](Consent-example-research-consent-inactive.html) и [пациента, не подходящего для участия](Consent-example-research-consent-ineligible.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

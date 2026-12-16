@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) records the participation of a patient in a research study, such as a voluntary research group the patient joins in the Patient Portal after giving consent and answering the study questionnaire, with the state of participation (on-study, ineligible, off-study) from the [research subject state](ValueSet-research-subject-state-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-research-subject-state-cs.html). A [research participation consent](Consent-example-research-consent.html) example is added to UZ Core Consent.
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) records the participation of a patient in a research study, such as a voluntary research group the patient joins in the Patient Portal after giving consent and answering the study questionnaire, with the state of participation (on-study, ineligible, off-study) from the [research subject state](ValueSet-research-subject-state-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-research-subject-state-cs.html). UZ Core Consent has examples of a [research participation consent](Consent-example-research-consent.html), the [same consent after the patient left](Consent-example-research-consent-inactive.html) and the [consent of an ineligible patient](Consent-example-research-consent-ineligible.html).
 
 #### Changed
 

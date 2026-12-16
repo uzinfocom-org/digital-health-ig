@@ -72,3 +72,27 @@ Description: "Consent a patient gives in the Patient Portal to participate in a 
 * date = "2026-12-09"
 * grantor = Reference(Patient/example-salim)
 * decision = $consent-provision-type#permit
+
+Instance: example-research-consent-inactive
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation Ended"
+Description: "The research participation consent after the patient left the voluntary research group: the same consent, now inactive."
+* language = #uz
+* status = #inactive
+* subject = Reference(Patient/example-salim)
+* date = "2026-12-09"
+* grantor = Reference(Patient/example-salim)
+* decision = $consent-provision-type#permit
+
+Instance: example-research-consent-ineligible
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation, Ineligible Patient"
+Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group before answering the study questionnaire, whose answers then exclude participation."
+* language = #uz
+* status = #active
+* subject = Reference(Patient/example-nodira)
+* date = "2026-12-10"
+* grantor = Reference(Patient/example-nodira)
+* decision = $consent-provision-type#permit

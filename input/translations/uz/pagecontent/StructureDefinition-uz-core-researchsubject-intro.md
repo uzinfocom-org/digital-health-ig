@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core ResearchSubject bemorning tadqiqotdagi ishtirokini qayd etadi, masalan bemor Bemor portalida qo'shiladigan ixtiyoriy tadqiqot guruhida. Bemor guruhni ochadi, ishtirok etishga rozilik beradi va tadqiqot so'rovnomasiga javob beradi. Agar hech bir javob ishtirokni istisno qilmasa, bemor guruhga qo'shiladi; aks holda ishtirok yozuvida bemor mos kelmasligi qayd etiladi. Ishtirokchi - [UZ Core bemori](StructureDefinition-uz-core-patient.html), rozilik - [UZ Core roziligi](StructureDefinition-uz-core-consent.html), tadqiqot - ResearchStudy resursi. Bemor guruhdan chiqqanda, o'sha ishtirok yozuvida chiqish sanasi saqlanadi.
+UZ Core ResearchSubject bemorning tadqiqotdagi ishtirokini qayd etadi, masalan bemor Bemor portalida qo'shiladigan ixtiyoriy tadqiqot guruhida. Bemor guruhni ochadi, ishtirok etishga rozilik beradi va tadqiqot so'rovnomasiga javob beradi. Agar hech bir javob ishtirokni istisno qilmasa, bemor guruhga qo'shiladi; aks holda ishtirok yozuvida bemor mos kelmasligi qayd etiladi. Ishtirokchi - odatda [UZ Core bemori](StructureDefinition-uz-core-patient.html), rozilik - [UZ Core roziligi](StructureDefinition-uz-core-consent.html), tadqiqot - ResearchStudy resursi. Bemor guruhdan chiqqanda, o'sha ishtirok yozuvida chiqish sanasi saqlanadi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -16,7 +16,7 @@ Har bir ResearchSubject da `status`, tadqiqot `study` va ishtirokchi `subject` b
 - `progress.subjectState` dagi ishtirok holati (on-study / ineligible / off-study);
 - ishtirok davri `period` - bemorning qo'shilgan va chiqqan sanasi;
 - bemor ishtirok etayotgan tadqiqot `study`;
-- ishtirokchi `subject` - bemor;
+- ishtirokchi `subject` - odatda bemor;
 - bemorning ishtirok etishga roziligi `consent`.
 
 ### JSON ni bosqichma-bosqich tuzish
@@ -74,7 +74,7 @@ Bemor rozilik beradi va so'rovnomaga javob beradi, hech bir javob ishtirokni ist
 
 #### Bemor guruhdan chiqadi
 
-Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `off-study` ga o'zgaradi, `period.end` esa chiqish sanasini saqlaydi. Rozilik o'zining Consent resursida faol emas holatiga o'tadi:
+Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress` dagi `on-study` yozuviga `endDate` qo'shiladi, yangi `progress` yozuvi `off-study` ni qayd etadi, `period.end` esa chiqish sanasini saqlaydi. Rozilik o'zining Consent resursida faol emas holatiga o'tadi:
 
 ```json
 {
@@ -93,18 +93,33 @@ Bemor chiqqanda o'sha ResearchSubject yangilanadi: `progress.subjectState` `off-
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
+        "code": "on-study"
+      }]
+    },
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-15"
+  }, {
+    "type": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state-type",
+        "code": "Enrollment"
+      }]
+    },
+    "subjectState": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
         "code": "off-study"
       }]
     },
-    "startDate": "2027-03-01"
+    "startDate": "2026-12-15"
   }],
-  "period": { "start": "2026-12-09", "end": "2027-03-01" },
+  "period": { "start": "2026-12-09", "end": "2026-12-15" },
   "study": { "reference": "ResearchStudy/example-voluntary-research-study" },
   "subject": { "reference": "Patient/example-salim" },
-  "consent": [{ "reference": "Consent/example-research-consent" }]
+  "consent": [{ "reference": "Consent/example-research-consent-inactive" }]
 }
 ```
 
-To'liq misollar: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-off-study.html) bemor ishtiroki, shuningdek [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
+To'liq misollar: [guruhga qo'shilgan](ResearchSubject-example-research-subject-on-study.html), [ishtirok etishga mos kelmagan](ResearchSubject-example-research-subject-ineligible.html) va [guruhdan chiqqan](ResearchSubject-example-research-subject-off-study.html) bemor ishtiroki, shuningdek tadqiqotda ishtirok etishga roziliklar: [berilgan](Consent-example-research-consent.html), [chiqqandan keyingi](Consent-example-research-consent-inactive.html) va [mos kelmagan bemorning](Consent-example-research-consent-ineligible.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
