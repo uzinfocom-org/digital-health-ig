@@ -12,11 +12,13 @@ GET [base]/CareTeam/[id]
 
 **Найти активные команды для пациента и участника**
 
+Если сервер поддерживает поиск по нескольким альтернативным значениям `participant` через запятую, используйте такой запрос:
+
 ```http
-GET [base]/CareTeam?patient=[id]&participant=[id]&status=active
+GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
-Для `participant` указывайте ссылку с типом ресурса, например `PractitionerRole/[role-id]`. Проверьте даты и соответствие запрашивающего в найденных командах по [правилу участия](#participation).
+По [правилу участия](#participation) нужно проверить все три формы указания участника для запрашивающего. Если сервер принимает только одно значение `participant` за запрос, выполните поиск по каждой ссылке и объедините результаты. Затем проверьте даты и соответствие запрашивающего по правилу участия.
 
 **Создать команду**
 
@@ -37,7 +39,7 @@ If-Match: W/"3"
 
 Передайте ресурс CareTeam целиком, включая его `id`. В `If-Match` укажите ETag из последнего чтения. Если версия изменилась, FHIR вернёт `412 Precondition Failed`. Прочитайте актуальную версию и повторите изменение.
 
-CareTeam пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html). В примерах поиска используются стандартные параметры FHIR R5.
+CareTeam пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
 
 ### Связанные разделы
 

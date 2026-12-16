@@ -23,7 +23,7 @@ Jamoa holati `active` bo'lsa va sana `participant.coveragePeriod` ichiga hamda j
 Rejalashtirilgan DHP siyosatiga ko'ra, so'rov yuboruvchi `member` havolasiga quyidagi qoidalardan biri bo'yicha mos kelsa, faol ishtirok [davolash munosabatini](restricted-access.html#treatment-relationship) belgilaydi.
 
 - `Practitioner` ko'rsatilgan tibbiyot xodimiga mos keladi.
-- `PractitionerRole` so'rov yuboruvchining shu rolda ko'rsatilgan tashkilotdagi roliga mos keladi.
+- `PractitionerRole` so'rov yuboruvchi rolda ko'rsatilgan tibbiyot xodimi bo'lsa va shu rolda ko'rsatilgan tashkilot nomidan ishlayotgan bo'lsa, so'rovga mos keladi. `organization` maydoni bo'lmagan rol kirish uchun asos bo'lmaydi.
 - `Organization` shu tashkilot nomidan kirishga ruxsat beradigan rol bilan ish yurituvchi tibbiyot xodimlariga mos keladi.
 
 `Patient`, `RelatedPerson` va ichki `CareTeam` havolalari yordam ko'rsatishning boshqa ishtirokchilarini qayd etadi. CareTeam orqali davolash munosabatini aniqlash uchun DHP yuqoridagi uchta qoidani qo'llaydi. Qaysi yozuvlar va amallar uchun ruxsat berilishini tegishli kirish siyosati belgilaydi.

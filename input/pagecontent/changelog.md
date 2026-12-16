@@ -20,7 +20,7 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 #### Breaking changes
 
-CareTeam references in CarePlan, ChargeItem, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
+CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
 
 | Previous target | New target |
 |---|---|

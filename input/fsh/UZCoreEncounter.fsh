@@ -61,6 +61,7 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * basedOn ^short = "Запрос, который инициировал эту встречу"
 
 * careTeam MS
+* careTeam only Reference(UZCoreCareTeam)
 * careTeam ^short = "Группа(ы), выделенная для участия в этой встрече"
 
 * partOf MS

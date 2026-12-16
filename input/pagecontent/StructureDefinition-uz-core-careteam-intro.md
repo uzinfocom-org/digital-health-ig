@@ -21,7 +21,7 @@ Membership is active on a given date when the team status is `active` and that d
 Under the planned DHP policy, active membership establishes a [treatment relationship](restricted-access.html#treatment-relationship) when the requester matches the `member` reference as follows.
 
 - `Practitioner` matches that practitioner.
-- `PractitionerRole` matches the requester's role at the organization recorded on that role.
+- `PractitionerRole` matches when the requester is the practitioner named in the role and is acting at the organization named in that role. A role without an `organization` provides no basis for access.
 - `Organization` matches practitioners acting for that organization with a role that permits access.
 
 `Patient`, `RelatedPerson` and nested `CareTeam` references can record other participants in care. DHP uses the three matches above to establish a treatment relationship through CareTeam. The applicable access policy determines which records and operations are available.

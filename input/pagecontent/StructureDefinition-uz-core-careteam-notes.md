@@ -10,11 +10,13 @@ GET [base]/CareTeam/[id]
 
 **Find active teams for a patient and member**
 
+If the server supports comma-separated alternatives for `participant`, use this search:
+
 ```http
-GET [base]/CareTeam?patient=[id]&participant=[id]&status=active
+GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
-Use a typed member reference such as `PractitionerRole/[role-id]` for `participant`. Apply the [participation rule](#participation) to the results to check dates and requester matches.
+The [participation rule](#participation) requires checking all three member forms for the requester. If the server supports only one `participant` value per search, run a search for each reference and combine the results. Then apply the participation rule to check dates and requester matches.
 
 **Create a care team**
 
@@ -35,7 +37,7 @@ If-Match: W/"3"
 
 Send the complete updated CareTeam, including its `id`. Use the ETag from the last read in `If-Match`. If the version changed, FHIR returns `412 Precondition Failed`. Read the latest version and reapply your change.
 
-CareTeam is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html). The searches above use standard FHIR R5 search parameters.
+CareTeam is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
 
 ### Related
 

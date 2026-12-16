@@ -20,7 +20,7 @@ ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDi
 
 #### Buzuvchi o'zgarishlar
 
-CarePlan, ChargeItem, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
+CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
 
 | Oldingi havola maqsadi | Yangi havola maqsadi |
 |---|---|

@@ -12,11 +12,13 @@ GET [base]/CareTeam/[id]
 
 **Bemor va ishtirokchi bo'yicha faol jamoalarni qidirish**
 
+Agar server `participant` uchun vergul bilan ajratilgan muqobil qiymatlar bo'yicha qidiruvni qo'llab-quvvatlasa, quyidagi so'rovdan foydalaning:
+
 ```http
-GET [base]/CareTeam?patient=[id]&participant=[id]&status=active
+GET [base]/CareTeam?patient=[patient-id]&participant=Practitioner/[id],PractitionerRole/[role-id],Organization/[org-id]&status=active
 ```
 
-`participant` uchun resurs turi ko'rsatilgan havoladan foydalaning, masalan `PractitionerRole/[role-id]`. Natijalardagi sanalar va so'rov yuboruvchining mosligini [ishtirok qoidasi](#participation) bo'yicha tekshiring.
+[Ishtirok qoidasiga](#participation) ko'ra, so'rov yuboruvchini ishtirokchining uchala shakli bo'yicha tekshiring. Agar server bir so'rovda faqat bitta `participant` qiymatini qabul qilsa, har bir havola bo'yicha alohida qidirib, natijalarni birlashtiring. So'ng sanalar va so'rov yuboruvchining mosligini ishtirok qoidasi bo'yicha tekshiring.
 
 **Jamoa yaratish**
 
@@ -37,7 +39,7 @@ If-Match: W/"3"
 
 CareTeam resursini `id` bilan birga to'liq yuboring. `If-Match` maydonida oxirgi o'qishdagi ETag qiymatini ko'rsating. Versiya o'zgargan bo'lsa, FHIR `412 Precondition Failed` qaytaradi. Joriy versiyani o'qing va o'zgarishni qayta kiriting.
 
-CareTeam hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan. Yuqoridagi qidiruvlar FHIR R5 standart parametrlaridan foydalanadi.
+CareTeam hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
 
 ### Tegishli bo'limlar
 
