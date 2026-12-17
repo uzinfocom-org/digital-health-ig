@@ -17,7 +17,6 @@ Description: "Uzbekistan Core DocumentReference profile, used to reference a doc
 * type ^short = "Kind of document, such as a LOINC document type"
 
 * subject MS
-* subject only Reference(UZCorePatient or UZCorePractitioner or UZCoreGroup or UZCoreDevice or UZCoreOrganization or UZCoreLocation)
 * subject ^short = "Who or what the document is about, such as the patient"
 
 * context only Reference(UZCoreEncounter or UZCoreEpisodeOfCare or Appointment)
@@ -63,13 +62,14 @@ Instance: example-discharge-summary-document
 InstanceOf: UZCoreDocumentReference
 Usage: #example
 Title: "Example UZ Core DocumentReference - Discharge Summary"
-Description: "A patient's discharge summary in PDF, written by the internist and kept in a document store."
+Description: "Salim's discharge summary in PDF, written by the internist who treated him during his hospital stay and kept in a document store."
 * language = #uz
 * status = #current
 * type = $loinc#18842-5 "Discharge Summary"
 * subject = Reference(Patient/example-salim)
+* context = Reference(Encounter/example-salim-inpatient-encounter)
 * date = "2026-12-12T15:30:00+05:00"
-* author = Reference(PractitionerRole/example-internist-role)
+* author = Reference(PractitionerRole/example-hospital-internist-role)
 * content[0].attachment.contentType = #application/pdf
 * content[0].attachment.language = #uz
 * content[0].attachment.url = "https://example.uz/documents/discharge-summary-salim.pdf"

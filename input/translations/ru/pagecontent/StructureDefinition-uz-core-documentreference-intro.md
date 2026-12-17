@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core DocumentReference ссылается на документ любого вида и передаёт его содержимое внутри ресурса или указывает, откуда его можно скачать, например выписной эпикриз пациента в PDF или текст согласия на участие в добровольной группе исследования с версией. Текст согласия менеджер вводит в административной панели PHR, и система присваивает ему версию. Пациент читает текст в Портале пациента перед вступлением в группу, а [UZ Core Consent](StructureDefinition-uz-core-consent.html) пациента ссылается на прочитанную версию. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может фиксировать, кто подписал документ, а [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) может ссылаться на изображения через `media`.
+UZ Core DocumentReference ссылается на документ любого вида и передаёт его содержимое внутри ресурса или указывает, откуда его можно скачать, например выписной эпикриз пациента в PDF или текст согласия на участие в добровольной группе исследования с версией. Текст согласия менеджер вводит в административной панели PHR, и система присваивает ему версию. Пациент читает текст в Портале пациента и нажимает «согласен» перед вступлением в группу, а [UZ Core Consent](StructureDefinition-uz-core-consent.html) пациента ссылается на прочитанную версию в `policyText`. Отдельной подписанной формы нет, поэтому Consent не использует `sourceReference`. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может фиксировать, кто подписал документ, а [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) может ссылаться на изображения через `media`.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -42,7 +42,7 @@ UZ Core DocumentReference ссылается на документ любого 
 
 #### Документ пациента
 
-Выписной эпикриз указывает свой вид в `type` кодом LOINC, пациента в `subject` и врача в `author`. PDF хранится в хранилище документов, и `attachment.url` указывает на него:
+Выписной эпикриз указывает свой вид в `type` кодом LOINC, пациента в `subject`, госпитализацию, по итогам которой он составлен, в `context` и лечившего врача в `author`. PDF хранится в хранилище документов, и `attachment.url` указывает на него:
 
 ```json
 {
@@ -56,8 +56,9 @@ UZ Core DocumentReference ссылается на документ любого 
     "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
   },
   "subject": { "reference": "Patient/example-salim" },
+  "context": [{ "reference": "Encounter/example-salim-inpatient-encounter" }],
   "date": "2026-12-12T15:30:00+05:00",
-  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "author": [{ "reference": "PractitionerRole/example-hospital-internist-role" }],
   "content": [{
     "attachment": {
       "contentType": "application/pdf",

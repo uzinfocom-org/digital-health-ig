@@ -1,4 +1,4 @@
-UZ Core DocumentReference references a document of any kind and carries its content inline or points to where it can be downloaded, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group. For the consent text, a manager enters the text in the PHR administration panel, and the system assigns it a version. A patient reads the text in the Patient Portal before joining the group, and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to the version that was read. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can record who signed a document, and [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) can link images through `media`.
+UZ Core DocumentReference references a document of any kind and carries its content inline or points to where it can be downloaded, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group. For the consent text, a manager enters the text in the PHR administration panel, and the system assigns it a version. A patient reads the text in the Patient Portal and taps "agree" before joining the group, and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to the version that was read in `policyText`. There is no separate signed form, so the Consent does not use `sourceReference`. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can record who signed a document, and [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) can link images through `media`.
 
 ### Mandatory and Must Support data elements
 
@@ -40,7 +40,7 @@ The smallest valid DocumentReference carries its `status` and an `attachment`:
 
 #### A patient's document
 
-A discharge summary names its kind in `type` with a LOINC code, the patient in `subject` and the doctor in `author`. The PDF stays in a document store, and `attachment.url` points to it:
+A discharge summary names its kind in `type` with a LOINC code, the patient in `subject`, the hospital stay it summarises in `context` and the doctor who treated the patient in `author`. The PDF stays in a document store, and `attachment.url` points to it:
 
 ```json
 {
@@ -54,8 +54,9 @@ A discharge summary names its kind in `type` with a LOINC code, the patient in `
     "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
   },
   "subject": { "reference": "Patient/example-salim" },
+  "context": [{ "reference": "Encounter/example-salim-inpatient-encounter" }],
   "date": "2026-12-12T15:30:00+05:00",
-  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "author": [{ "reference": "PractitionerRole/example-hospital-internist-role" }],
   "content": [{
     "attachment": {
       "contentType": "application/pdf",

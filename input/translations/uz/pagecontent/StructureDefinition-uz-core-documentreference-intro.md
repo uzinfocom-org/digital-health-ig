@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core DocumentReference istalgan turdagi hujjatga havola beradi va uning mazmunini resurs ichida uzatadi yoki uni qayerdan yuklab olish mumkinligini ko'rsatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizi yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matni. Rozilik matnini menejer PHR boshqaruv panelida kiritadi va tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi va bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi o'qilgan versiyaga havola beradi. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) hujjatni kim imzolaganini qayd etishi, [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) esa `media` orqali tasvirlarga havola berishi mumkin.
+UZ Core DocumentReference istalgan turdagi hujjatga havola beradi va uning mazmunini resurs ichida uzatadi yoki uni qayerdan yuklab olish mumkinligini ko'rsatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizi yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matni. Rozilik matnini menejer PHR boshqaruv panelida kiritadi va tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi va «roziman» tugmasini bosadi, bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi esa `policyText` da o'qilgan versiyaga havola beradi. Alohida imzolangan shakl yo'q, shuning uchun Consent `sourceReference` dan foydalanmaydi. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) hujjatni kim imzolaganini qayd etishi, [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) esa `media` orqali tasvirlarga havola berishi mumkin.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -42,7 +42,7 @@ Eng kichik yaroqli DocumentReference da `status` va `attachment` bo'ladi:
 
 #### Bemor hujjati
 
-Chiqarish epikrizi o'z turini `type` da LOINC kodi bilan, bemorni `subject` da va shifokorni `author` da ko'rsatadi. PDF hujjatlar omborida saqlanadi va `attachment.url` unga havola beradi:
+Chiqarish epikrizi o'z turini `type` da LOINC kodi bilan, bemorni `subject` da, epikriz yozilgan statsionar davolanishni `context` da va bemorni davolagan shifokorni `author` da ko'rsatadi. PDF hujjatlar omborida saqlanadi va `attachment.url` unga havola beradi:
 
 ```json
 {
@@ -56,8 +56,9 @@ Chiqarish epikrizi o'z turini `type` da LOINC kodi bilan, bemorni `subject` da v
     "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
   },
   "subject": { "reference": "Patient/example-salim" },
+  "context": [{ "reference": "Encounter/example-salim-inpatient-encounter" }],
   "date": "2026-12-12T15:30:00+05:00",
-  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "author": [{ "reference": "PractitionerRole/example-hospital-internist-role" }],
   "content": [{
     "attachment": {
       "contentType": "application/pdf",
