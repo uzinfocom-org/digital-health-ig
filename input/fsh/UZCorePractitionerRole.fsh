@@ -104,7 +104,7 @@ Usage: #example
 * language = #uz
 * active = true
 * practitioner = Reference(Practitioner/example-general-practitioner)
-* organization = Reference(Organization/example-organization)
+* organization = Reference(Organization/xonobod-medical-association)
 * code = position-and-profession-cs#2211.1 "Umumiy amaliyot vrachi"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 
