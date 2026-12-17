@@ -1,0 +1,9 @@
+CODE,UZ,RU,EN,Definition,https://terminology.dhp.uz/fhir/core/ValueSet/task-codes-vs
+approve-family-doctor,Oilaviy shifokorning roziligi,Утверждение семейного врача,Approval by family doctor,https://dhp.uz/fhir/core/CodeSystem-task-codes-cs.html,
+approve-specialist,Mutaxassisning roziligi,Утверждение узкого специалиста,Approval by specialist,,
+approve-regional-commission,Mintaqaviy komissiyaning roziligi,Утверждение региональной комиссии,Approval by regional commission,,
+approve-national-commission,Respublika komissiyasining roziligi,Утверждение республиканской комиссии,Approval by national commission,,
+approve-hospitalization,Kasalxonaga yotqizishni tasdiqlash,Утверждение госпитализации,Hospitalization approval,,
+approve-insurance-fund,Sug'urta fondi tomonidan tasdiqlash,Утверждение фондом страхования,Approval by insurance fund,,
+evidence-request,Dalil yig'ish so'rovi,Запрос на сбор доказательств,Evidence collection request,,
+evidence-basis,Dalil yig'ish so'rovining asosi,Основание запроса на сбор доказательств,Basis of the evidence collection request,,
