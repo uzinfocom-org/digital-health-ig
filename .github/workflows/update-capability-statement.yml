@@ -114,7 +114,9 @@ jobs:
           if [ -z "$EXISTING_PR" ]; then
             gh pr create \
               --title "Update DHP Capability Statement" \
-              --body "Automated update of CapabilityStatement from playground.dhp.uz/fhir/metadata" \
+              --body "Automated update of CapabilityStatement from playground.dhp.uz/fhir/metadata.
+
+          Before merging, check the profile intro and notes pages (en, ru, uz) of every resource this update adds or changes: replace any \"not yet listed in the CapabilityStatement\" text with links to its entry, and make the documented searches match the search parameters it now lists." \
               --base main \
               --head "$BRANCH_NAME"
           else

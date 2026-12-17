@@ -90,6 +90,6 @@ UZ Core ChargeItem фиксирует оплачиваемую позицию: �
 }
 ```
 
-`service` имеет тип `CodeableReference`: целевая ссылка находится внутри `reference`. Используйте фактические идентификатор, время, количество, сумму и ссылку на услугу из исходной системы. Полный пример FSH: [пример ChargeItem](ChargeItem-example-charge-item-medication-dispense.html).
+`service` имеет тип `CodeableReference`: целевая ссылка находится внутри `reference`. Используйте фактические идентификатор, время, количество, сумму и ссылку на услугу из исходной системы. Полный пример: [пример ChargeItem](ChargeItem-example-charge-item-medication-dispense.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу этой страницы.

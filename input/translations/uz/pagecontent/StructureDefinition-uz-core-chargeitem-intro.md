@@ -90,6 +90,6 @@ Tibbiy axborot tizimi bergan identifikator, hisob vaqti, miqdor va summa hamda d
 }
 ```
 
-`service` elementi `CodeableReference` turida: maqsadli havola `reference` ichiga joylanadi. Manba tizimdagi haqiqiy identifikator, vaqt, miqdor, summa va xizmat havolasidan foydalaning. To'liq FSH misoli: [ChargeItem namunasi](ChargeItem-example-charge-item-medication-dispense.html).
+`service` elementi `CodeableReference` turida: maqsadli havola `reference` ichiga joylanadi. Manba tizimdagi haqiqiy identifikator, vaqt, miqdor, summa va xizmat havolasidan foydalaning. To'liq misol: [ChargeItem namunasi](ChargeItem-example-charge-item-medication-dispense.html).
 
 API chaqiruvlari misollari ushbu sahifa pastidagi [Tez boshlash](#quick-start) bo'limida keltirilgan.
