@@ -1,12 +1,10 @@
-Ushbu jarayon tibbiy axborot tizimi (MIS) bemorni qanday aniqlashi yoki ro'yxatga olishi hamda bemor qaysi poliklinika va qaysi oilaviy shifokorga biriktirilganini qanday qayd etishini ko'rsatadi. Odatda MIS aynan shundan boshlaydi, chunki har bir klinik resurs [Patient](StructureDefinition-uz-core-patient.html) ga havola qiladi. Asosiy qoida bir jumlada quyidagicha:
+Ushbu jarayon tibbiy axborot tizimi (MIS) bemorni qanday aniqlashi yoki ro'yxatga olishi hamda bemor qaysi poliklinika va qaysi oilaviy shifokorga biriktirilganini qanday qayd etishini ko'rsatadi. Odatda MIS aynan shundan boshlaydi, chunki har bir klinik resurs [Patient](StructureDefinition-uz-core-patient.html) ga havola qiladi. Qisqacha:
 
-> Patient resursini bemorning so'zlaridan qo'lda tuzmang. [Patient/$populate](OperationDefinition-patient-populate.html) ni PINFL (yoki hujjat) bilan chaqiring, platforma esa Patient ni davlat reyestrlari ma'lumotlari asosida topadi yoki yaratadi. Biriktirish shu Patient da saqlanadi va Patient ni `PUT` orqali tahrirlash bilan emas, balki [$attach](OperationDefinition-patient-attach.html) va [$detach](OperationDefinition-patient-detach.html) orqali o'zgartiriladi.
+> Patient resursini bemorning so'zlaridan qo'lda tuzmang. [Patient/$populate](OperationDefinition-patient-populate.html) ni PINFL (yoki hujjat) bilan chaqiring, platforma esa Patient ni davlat reyestrlari ma'lumotlari asosida topadi yoki yaratadi. Bemorning poliklinika va oilaviy shifokorga biriktirilishi shu Patient da saqlanadi va Patient ni `PUT` orqali tahrirlash bilan emas, balki [$attach](OperationDefinition-patient-attach.html) va [$detach](OperationDefinition-patient-detach.html) orqali o'zgartiriladi.
 
 Ishtirokchilar: ro'yxatga olish bo'limidagi MIS; tashkilotlar va tibbiyot xodimlarini asosiy ma'lumotlar reyestri bo'yicha tekshiradigan platforma (DHP); platforma MIS nomidan murojaat qiladigan jismoniy shaxslarning davlat reyestrlari va Adliya vazirligining bolalar reyestri.
 
 <div>{% include patient-registration-sequence.svg %}</div><br clear="all"/>
-
-Quyidagi barcha operatsiyalar playground va production [endpointlarining](api-access.html#endpoints) [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) ida e'lon qilingan. Patient/$populate, $attach, $detach va $relate uchun OperationDefinition lar hozircha `draft` statusida, shuning uchun ularning tafsilotlari o'zgarishi mumkin.
 
 ### 1. Bemorni topish yoki yaratish
 
@@ -98,8 +96,6 @@ Biriktirishning bir tomonini o'zgartirish ikkinchi tomoniga ta'sir qiladi:
 
 `attachmentDate` - `YYYY-MM-DD` formatidagi to'liq sana, faqat `organization` bilan birga qabul qilinadi va kelajakdagi sana ham, allaqachon saqlangan sanadan oldingi sana ham bo'lishi mumkin emas.
 
-> Server bemor poliklinikani yiliga faqat bir marta o'zgartirishi mumkinligi qoidasini nazorat qilmaydi, tibbiyot xodimi tashkilotda ishlashini tekshirmaydi va `Patient.active` hamda `Patient.deceased[x]` ni hisobga olmaydi. MIS bularni chaqiruvdan oldin tekshiradi: saqlangan biriktirish sanasini Patient dan o'qing, shifokor uchun esa 2-qadamdan foydalaning.
-
 Poliklinika yoki shifokorga biriktirilgan bemorlar ro'yxatini olish uchun:
 
 ```
@@ -122,9 +118,9 @@ POST [base]/Patient/[parent-id]/$relate
 
 - `relationship` sukut bo'yicha `http://terminology.hl7.org/CodeSystem/v3-RoleCode` tizimidagi `GUARD` (vasiy) ga teng; ma'lum bo'lsa, `MTH` (ona) yoki `FTH` (ota) ni yuboring.
 - `link = true` qo'shimcha ravishda ota-onaning Patient resursiga RelatedPerson ga ishora qiluvchi `type = seealso` (shuningdek qarang) bilan `Patient.link` qo'shadi.
-- Javob `collection` turidagi Bundle: RelatedPerson, bolaning Patient resursi, ota-onaning Patient resursi (faqat `link` `true` bo'lsa va yozuv muvaffaqiyatli bo'lsa) va har doim oxirida turadigan OperationOutcome.
+- Muvaffaqiyatli bo'lsa, javob HTTP `200` bilan `collection` turidagi Bundle: RelatedPerson, bolaning Patient resursi, ota-onaning Patient resursi (faqat `link` `true` bo'lsa va yozuv muvaffaqiyatli bo'lsa) va har doim oxirida turadigan OperationOutcome.
 
-> $relate har doim `200` bilan javob beradi. Yakuniy OperationOutcome ning severity qiymatini tekshiring: `error` hech narsa yaratilmaganini va Bundle faqat shu OperationOutcome ni saqlashini bildiradi. Tasdiqlanmagan qarindoshlik `business-rule` (biznes qoidasi buzilishi) bo'lib, bunda bolaning Patient resursi yaratilmaydi.
+> Rad etilganda $relate HTTP xato kodi va Bundle o'rniga OperationOutcome bilan javob beradi; sabab `issue.diagnostics` da ko'rsatiladi, bog'lanish yaratilmaydi. Qarindoshlik tasdiqlanmasa, bolaning Patient resursi yaratilmaydi.
 
 Chaqiruv ota-ona PINFL i va bola juftligi bo'yicha idempotent: mavjud faol bog'lanish o'zgarishsiz qaytariladi, lekin qarindoshlik har safar qayta tekshiriladi. Bog'lanish faqat qarindoshlikni qayd etadi va o'z-o'zidan bolaning ma'lumotlariga kirish huquqini bermaydi. Ota-onaning bolalarini topish uchun:
 
@@ -157,7 +153,15 @@ Faqat poliklinikadan yoki faqat shifokordan chiqarish qo'llab-quvvatlanmaydi; bi
 | `structure` (tuzilma xatosi), HTTP `400` | $attach; $detach | bitta parametr uchun ham `valueReference`, ham `valueIdentifier` yuborilgan; `reason` `valueCodeableConcept` sifatida yuborilmagan |
 | `not-found` (topilmadi), HTTP `422` | $attach | tashkilot yoki tibbiyot xodimi mavjud emas |
 | HTTP `412` | $attach, $detach | Patient o'qish va yozish orasida o'zgargan; uni qayta o'qing va takrorlang |
-| severity `error`, HTTP `200` | $relate | bog'lanish rad etilgan; hech narsa yaratilmagan |
+| `structure` (tuzilma xatosi), `required` (majburiy element yo'q), `value` (element qiymati noto'g'ri), HTTP `400` | $relate | so'rov tanasi yoki ota-onaning id si noto'g'ri, `childIdentifier` yo'q, bolaning PINFL tekshiruvdan o'tmagan yoki `relationship` kodi bo'sh; so'rovni tuzating |
+| `value` (element qiymati noto'g'ri), HTTP `400` | $relate | bolaning PINFL ida kun yoki oy `00`, bola esa platformada hali yo'q: avval uni $populate orqali `birthDate` bilan yarating; yoki jismoniy shaxslarning davlat reyestrlari bola bo'yicha so'rovni rad etgan |
+| `not-found` (topilmadi), HTTP `404` | $relate | ota-onaning Patient resursi mavjud emas yoki bolaning PINFL ni na platforma, na jismoniy shaxslarning davlat reyestrlari biladi |
+| `deleted` (o'chirilgan), HTTP `410` | $relate | ota-onaning Patient resursi o'chirilgan |
+| `conflict` (versiyalar ziddiyati), HTTP `409` | $relate | bolaning PINFL ni bitta yozuvga bir ma'noda moslab bo'lmaydi |
+| `business-rule` (biznes qoidasi buzilishi), HTTP `422` | $relate | qarindoshlik tasdiqlanmagan, ota-onada PINFL yo'q yoki bolaning PINFL ota-onanikiga teng |
+| `processing` (qayta ishlash xatosi), `invalid` (noto'g'ri tarkib), HTTP `422` | $relate | bolaning Patient resursini jismoniy shaxslarning davlat reyestrlari yozuvidan yaratib bo'lmadi |
+| reyestrlardan kelgan issue kodi (odatda `processing`), HTTP `422` yoki `409` | $relate | jismoniy shaxslarning davlat reyestrlari bola bo'yicha so'rovni rad etgan; ularning statusi va issue kodi o'zgarishsiz uzatiladi |
+| `transient` (vaqtinchalik xato), HTTP `503` | $relate | Adliya vazirligining bolalar reyestri yoki jismoniy shaxslarning davlat reyestrlari mavjud emas; keyinroq qayta urinib ko'ring |
 
 ### Bog'liq materiallar
 

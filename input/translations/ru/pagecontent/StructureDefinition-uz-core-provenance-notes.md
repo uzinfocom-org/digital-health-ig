@@ -25,7 +25,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 Чтобы получить запись вместе с её происхождением за один вызов, используйте обратное включение, например `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Provenance пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-52).
 
 ### Связанные материалы
 

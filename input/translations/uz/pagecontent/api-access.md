@@ -28,6 +28,8 @@ DHP FHIR API'lariga kirish OAuth 2.0 standarti bo'yicha markazlashtirilgan Singl
 
 Mijozni ro'yxatdan o'tkazish, avtorizatsiya oqimlari, kirish tokenlarini olish va ulardan foydalanish hamda xatolik javoblari SSO serverida to'liq hujjatlashtirilgan: [sso.dhp.uz/docs](https://sso.dhp.uz/docs).
 
+Bemorlarni qidirish, yashirilgan klinik yozuvlar va foydalanish maqsadlari bo'yicha birinchi bosqichda rejalashtirilgan qoidalar [Cheklangan kirish](restricted-access.html) sahifasida keltirilgan.
+
 ### Tranzaksiyalar
 
 FHIR [tranzaksiyalari](https://hl7.org/fhir/http.html#transaction) bir nechta resursni bitta atomar so'rovda yuborish imkonini beradi. Yoki barcha operatsiyalar muvaffaqiyatli bajariladi, yoki hech biri qo'llanilmaydi - qisman natijalar bo'lmaydi.

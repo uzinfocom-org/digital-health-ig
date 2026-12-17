@@ -43,7 +43,7 @@ PUT [base]/BiologicallyDerivedProductDispense/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-BiologicallyDerivedProductDispense hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#BiologicallyDerivedProductDispense1-6) da keltirilgan.
 
 ### Aloqador
 

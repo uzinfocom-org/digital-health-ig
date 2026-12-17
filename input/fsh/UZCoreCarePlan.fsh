@@ -53,7 +53,7 @@ Description: "Uzbekistan Core CarePlan profile, used to describe how one or more
 
 * activity MS
 * activity.performedActivity MS
-* activity.performedActivity only CodeableReference(UZCoreProcedure or UZCoreImmunization or UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreObservation or UZCoreDiagnosticReport or UZCoreEncounter or UZCoreSupplyDelivery or NutritionIntake or Communication)
+* activity.performedActivity only CodeableReference(UZCoreProcedure or UZCoreImmunization or UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreObservation or UZCoreDiagnosticReport or UZCoreEncounter or UZCoreSupplyDelivery or NutritionIntake or UZCoreCommunication)
 * activity.performedActivity ^short = "Event that was performed as part of this activity"
 * activity.progress MS
 * activity.plannedActivityReference MS

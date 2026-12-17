@@ -112,6 +112,6 @@ When a manager assigns a level to a zone, the alert goes to the patients who liv
 }
 ```
 
-The complete FSH examples are the [employee group alert](Communication-example-employee-group-alert-communication.html) and the [zone residents alert](Communication-example-zone-alert-communication.html).
+The complete examples are the [employee group alert](Communication-example-employee-group-alert-communication.html) and the [zone residents alert](Communication-example-zone-alert-communication.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

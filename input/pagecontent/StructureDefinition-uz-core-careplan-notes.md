@@ -37,7 +37,7 @@ POST [base]/CarePlan
 
 **Update** (for example, to add an activity or complete the plan): send the complete resource with `PUT [base]/CarePlan/[id]` and an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-7) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#CarePlan1-8) for the full list of supported search parameters.
 
 ### Related
 

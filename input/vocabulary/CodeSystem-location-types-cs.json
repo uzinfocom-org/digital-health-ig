@@ -2051,6 +2051,160 @@
           "value": "Department of virology"
         }
       ]
+    },
+    {
+      "code": "organ0001.00146",
+      "display": "Qon tayyorlash boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Отделение заготовки крови"
+        },
+        {
+          "language": "en",
+          "value": "Blood collection department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00147",
+      "display": "Qonni qayta ishlash boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Отделение переработки крови"
+        },
+        {
+          "language": "en",
+          "value": "Blood processing department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00148",
+      "display": "Qon komponentlarini saqlash va berish ekspeditsiyasi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Экспедиция хранения компонентов крови"
+        },
+        {
+          "language": "en",
+          "value": "Blood component storage and issue department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00149",
+      "display": "Kardiologiya boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Кардиологическое отделение"
+        },
+        {
+          "language": "en",
+          "value": "Department of Cardiology"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00150",
+      "display": "Kuyish boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Ожоговое отделение"
+        },
+        {
+          "language": "en",
+          "value": "Burns Department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00151",
+      "display": "Neyroxirurgiya boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Нейрохирургическое отделение"
+        },
+        {
+          "language": "en",
+          "value": "Department of Neurosurgery"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00152",
+      "display": "Onkogematologiya boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Онкогематологическое отделение"
+        },
+        {
+          "language": "en",
+          "value": "Department of Oncohematology"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00153",
+      "display": "Chaqaloqlar patologiyasi boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Отделение патологии новорожденных"
+        },
+        {
+          "language": "en",
+          "value": "Department of Neonatal Pathology"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00154",
+      "display": "Kardioreanimatsiya boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Кардиореанимационное отделение"
+        },
+        {
+          "language": "en",
+          "value": "Cardiac Intensive Care Department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00155",
+      "display": "Neyroreanimatsiya boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Нейрореанимационное отделение"
+        },
+        {
+          "language": "en",
+          "value": "Neurological Intensive Care Department"
+        }
+      ]
+    },
+    {
+      "code": "organ0001.00156",
+      "display": "Palliativ yordam boʻlimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Паллиативное отделение"
+        },
+        {
+          "language": "en",
+          "value": "Palliative Care Department"
+        }
+      ]
     }
   ],
   "experimental": true,
@@ -2058,5 +2212,5 @@
   "publisher": "Uzinfocom",
   "language": "uz",
   "caseSensitive": true,
-  "count": 146
+  "count": 157
 }
