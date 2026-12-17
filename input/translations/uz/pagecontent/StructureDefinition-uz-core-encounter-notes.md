@@ -30,9 +30,12 @@ POST [base]/Encounter
   "resourceType": "Encounter",
   "meta": { "profile": [ "https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter" ] },
   "status": "in-progress",
-  "class": [ { "coding": [ { "code": "IMP" } ] } ],
-  "subject": { "reference": "Patient/[id]" },
-  ...
+  "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP" }] }],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00004"
+  }] }],
+  "subject": { "reference": "Patient/[id]" }
 }
 ```
 
