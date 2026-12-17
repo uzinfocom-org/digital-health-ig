@@ -16,6 +16,7 @@ GET [base]/Provenance/[id]
 
 ```
 GET [base]/Provenance?target=DocumentReference/[id]
+GET [base]/Provenance?target=Flag/[id]
 GET [base]/Provenance?patient=Patient/[id]
 GET [base]/Provenance?patient=Patient/[id]&agent=PractitionerRole/[id]
 GET [base]/Provenance?patient=Patient/[id]&when=ge2025-01-01
@@ -24,7 +25,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 Чтобы получить запись вместе с её происхождением за один вызов, используйте обратное включение, например `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Provenance пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-52).
 
 ### Связанные материалы
 

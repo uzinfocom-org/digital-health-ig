@@ -134,6 +134,14 @@ PlanDefinition в основном создаётся один раз и счи�
   ],
   "approvalDate": "2026-08-01",
   "effectivePeriod": { "start": "2026-08-01", "end": "2027-08-01" },
+  "actor": [
+    {
+      "id": "vaccinator",
+      "title": "Vaccinator",
+      "description": "Nurse or doctor who gives the vaccine.",
+      "option": [ { "type": "practitioner" } ]
+    }
+  ],
   "action": [
     {
       "id": "action-1",

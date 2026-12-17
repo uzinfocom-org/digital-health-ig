@@ -385,8 +385,7 @@ Description: "Identifier system used for EpisodeOfCare resources within the Uzbe
 
 Instance: uz-pharm-box-id
 InstanceOf: NamingSystem
-Description: "Naming system for the box-level aggregation identifier used to group serialized pharmaceutical 
-packs into a shipping/carton unit within Uzbekistan's national track-and-trace program "
+Description: "NamingSystem for the Pharmaceutical Committee registry identifier of a registered medicinal product."
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uz-pharm-box-id"
 * name = "UzbekistanPharmBoxGroupID"
@@ -395,13 +394,13 @@ Usage: #definition
 * date = "2025-10-06"
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan."
-* description = "Box-level aggregate identifier for serialized pharmaceutical packaging in Uzbekistan's track-and-trace system."
+* description = "Pharmaceutical Committee medicine registry identifier (box_group_id) of a registered product: its trade name, dosage form, strength and pack."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Use as Identifier.system for box-level aggregation (pharm box group ID) in Uzbekistan's pharma track-and-trace."
+* usage = "Use as Identifier.system in Medication.identifier for the box_group_id of a Pharmaceutical Committee registry record: it names the registered product, not one pack or carton."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $uzpharmBoxGroupID
 * uniqueId[=].preferred = true
-* uniqueId[=].comment = "Canonical URI to populate Identifier.system when recording a pharm box group ID."
+* uniqueId[=].comment = "Canonical URI to populate Identifier.system when recording a registry box_group_id."
 
 Instance: uz-pharm-device-item-id
 InstanceOf: NamingSystem
@@ -880,4 +879,59 @@ Usage: #definition
 * usage = "Used in ChargeItem.identifier to uniquely identify a charge item recorded by a healthcare information system, such as the charge for a dispensed medication or a provided service."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $charge-item-identifier
+* uniqueId[=].preferred = true
+
+Instance: uzb-dispensary-registration-number
+InstanceOf: NamingSystem
+Description: "Dispensary registration record numbers assigned by medical information systems in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-dispensary-registration-number"
+* name = "UzbekistanDispensaryRegistrationNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-02"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* type = $identifier-type#FILL "Filler Identifier"
+* description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in EpisodeOfCare.identifier for the period of dispensary observation, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones. Values must be unique across information systems that keep dispensary registers, using coordinated allocation or an issuer-qualified value."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dispensary-registration-number
+* uniqueId[=].preferred = true
+
+Instance: uzb-health-program
+InstanceOf: NamingSystem
+Description: "National health program a resource was created under"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-health-program"
+* name = "UzbekistanHealthProgram"
+* status = #active
+* kind = #identifier
+* date = "2026-11-25"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the national health program - screening, vaccination, dispensary follow-up and so on - under which a resource was created. One system serves every national program; programs run by private providers are not in it. The value is a program id that the Ministry of Health assigns, unique and never reused. It identifies the program and is not a code: values already in use that match a SNOMED CT concept or a ScreeningCodeCS code are ids only, and the program's PlanDefinition describes what it covers. The values of national screening programs are listed in ScreeningProgramTypeVS."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used on the PlanDefinition and ActivityDefinition of a program and on the clinical and workflow resources created under it, repeated when a resource belongs to several programs. Programs that screen for the same condition but are run by different systems are different programs with different values. Not used on Patient, Practitioner, PractitionerRole or Organization. Every resource in a program carries the same value, so it does not replace the resource's own business identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = "https://dhp.uz/fhir/core/sid/prg/uz/program"
+* uniqueId[=].preferred = true
+
+Instance: uzb-sanitary-sample-number
+InstanceOf: NamingSystem
+Description: "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-sanitary-sample-number"
+* name = "UzbekistanSanitarySampleNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-07"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the sample numbers that the laboratory information system (LIS) of the sanitary-epidemiological service assigns to the samples listed in a sampling act, such as a sample of a food product. The number is the value of the sample's QR code: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so 247-1 is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so a sample number is unique nationwide and not only within one laboratory. It is not the sequence number (Dalolatnoma tartib raqami) that a laboratory gives the act when it receives it."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Substance.identifier for the sampled product. Sending a Substance again with the same number updates the existing resource instead of creating a new one."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $sanitary-sample-number
 * uniqueId[=].preferred = true

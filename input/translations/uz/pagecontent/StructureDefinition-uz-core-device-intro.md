@@ -15,8 +15,9 @@ Asosiy Device resursida majburiy elementlar yo'q va ushbu profil ham ularni qo's
 - identifikator, har doim o'z `system` i bilan yuboriladi ([Identifikatorlar](identifiers.html) ga qarang), masalan ro'yxatga olish guvohnomasi raqami, `period` da berilgan va amal qilish muddati tugaydigan sanalari bilan;
 - yozuv holati `status` (active / inactive / entered-in-error) va buyumdan foydalanish mumkinligi `availabilityStatus` (available / lost / damaged / destroyed);
 - `displayName` va har bir `name` - uning `value` qiymati, `type` turi (ro'yxatdan o'tgan, foydalanuvchiga qulay yoki bemor tomonidan bildirilgan nom) va `display` belgisi bilan;
-- buyum turi `type` (SNOMED CT tushunchasi va Farmatsevtika qo'mitasi reyestridagi ro'yxatdan o'tgan model, [quyidagi jadvalga](#registry-codes) qarang) va umumiyroq toifasi `category`;
+- buyum turi `type` (SNOMED CT tushunchasi, Farmatsevtika qo'mitasi reyestridagi mahsulot turi va ro'yxatdan o'tgan model, [quyidagi jadvalga](#registry-codes) qarang) va umumiyroq toifasi `category`;
 - `manufacturer`, `modelNumber` va `partNumber`;
+- ishlab chiqaruvchi mamlakati (`manufacturer-country` turidagi `property`, ISO 3166 mamlakat kodi) va reyestrdagi xavf sinfi (`risk-class` turidagi `property`);
 - `serialNumber`, `lotNumber`, `manufactureDate` va `expirationDate`;
 - egasi `owner` - [Organization](StructureDefinition-uz-core-organization.html) ga havola - va joyi `location` - [Location](StructureDefinition-uz-core-location.html) ga havola;
 - buyum uchun `contact` aloqa ma'lumotlari va matnli `note` izohlari.
@@ -34,6 +35,9 @@ GET [base]/Device?type=http://snomed.info/sct|54953005&organization=Organization
 
 # by registered model in the Pharmaceutical Committee registry
 GET [base]/Device?type=https://uzpharminfo.uz/deviceItemId|10452
+
+# by manufacturer country (ISO 3166)
+GET [base]/Device?manufacturer-country=urn:iso:std:iso:3166|DE
 
 # by manufacturer and model, or by batch
 GET [base]/Device?manufacturer=Siemens Healthineers&model=SOMATOM Edge

@@ -51,9 +51,9 @@ Description: "Uzbekistan Core Procedure Profile, used for documenting an action 
 * complication ^binding.additional[=].usage.valueCodeableConcept = $sct#116859006 "Transfusion of blood product"
 * complication only CodeableReference(UZCoreCondition)
 
-* basedOn only Reference(UZCoreCarePlan or ServiceRequest)
-* partOf only Reference(UZCoreProcedure or UZCoreObservation or MedicationAdministration)
-* subject only Reference(UZCorePatient or Group or UZCoreDevice or UZCorePractitioner or UZCoreOrganization or UZCoreLocation)
+* basedOn only Reference(UZCoreCarePlan or UZCoreServiceRequest)
+* partOf only Reference(UZCoreProcedure or UZCoreObservation or UZCoreMedicationAdministration)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreDevice or UZCorePractitioner or UZCoreOrganization or UZCoreLocation)
 * encounter only Reference(UZCoreEncounter)
 * recorder only Reference(UZCorePatient or UZCoreRelatedPerson or UZCorePractitioner or UZCorePractitionerRole)
 * performer.actor only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or CareTeam or UZCoreHealthcareService)
@@ -137,3 +137,16 @@ Usage: #example
 * subject = Reference(example-david) "David Davidov"
 * encounter = Reference(example-physiotherapy-encounter)
 * recordedDate = "2025-05-15"
+
+Instance: example-mammography-procedure
+InstanceOf: UZCoreProcedure
+Usage: #example
+Title: "Example UZ Core Procedure - Bilateral Mammography"
+Description: "Bilateral mammography performed in response to an imaging order."
+* language = #uz
+* status = #completed
+* code = TXMKCS#4037885 "Mammografiya"
+* subject = Reference(example-nodira)
+* encounter = Reference(example-mammography-encounter)
+* basedOn = Reference(example-mammography-order)
+* occurrenceDateTime = "2026-11-27T09:00:00+05:00"
