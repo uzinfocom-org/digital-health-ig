@@ -167,7 +167,10 @@ Poliklinika yurak-qon tomir xavfi yuqori bo'lgan bemorlarni xavf guruhida kuzata
     {
       "extension": [{
         "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
-        "valueCodeableConcept": { "text": "Temporarily left the country" }
+        "valueCodeableConcept": {
+          "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-member-exclusion-reason-cs", "code": "other" }],
+          "text": "Temporarily left the country"
+        }
       }],
       "entity": { "reference": "Patient/example-emma" },
       "period": { "start": "2026-03-02", "end": "2026-09-14" },

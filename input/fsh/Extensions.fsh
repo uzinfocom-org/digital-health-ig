@@ -266,3 +266,4 @@ Context: Group.member
 * value[x] 1..
 * value[x] only CodeableConcept
 * value[x] ^short = "Reason for the exclusion, as a code and text"
+* value[x] from GroupMemberExclusionReasonVS (extensible)

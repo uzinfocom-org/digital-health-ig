@@ -120,6 +120,7 @@ Usage: #example
 * member[1].period.start = "2026-03-02"
 * member[1].period.end = "2026-09-14"
 * member[1].inactive = true
+* member[1].extension[exclusionReason].valueCodeableConcept = GroupMemberExclusionReasonCS#other
 * member[1].extension[exclusionReason].valueCodeableConcept.text = "Temporarily left the country"
 
 Instance: example-employee-group
