@@ -111,6 +111,7 @@ Usage: #example
 * code = GroupKindCS#group-0001-00014
 * code.text = "Risk group"
 * name = "High cardiovascular risk patients"
+* description = "Patients at high cardiovascular risk followed up by the polyclinic"
 * quantity = 1
 * managingEntity = Reference(example-organization)
 * member[0].entity = Reference(example-salim)
@@ -120,7 +121,7 @@ Usage: #example
 * member[1].period.start = "2026-03-02"
 * member[1].period.end = "2026-09-14"
 * member[1].inactive = true
-* member[1].extension[exclusionReason].valueCodeableConcept = GroupMemberExclusionReasonCS#other
+* member[1].extension[exclusionReason].valueCodeableConcept = $sct#74964007
 * member[1].extension[exclusionReason].valueCodeableConcept.text = "Temporarily left the country"
 
 Instance: example-employee-group

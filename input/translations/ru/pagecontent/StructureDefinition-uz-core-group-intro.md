@@ -140,7 +140,7 @@ UZ Core Group описывает набор людей или других су�
 
 #### Вывод пациента из группы риска
 
-Поликлиника наблюдает пациентов с высоким сердечно-сосудистым риском в группе риска. Когда менеджер выводит пациента из группы, например на время его пребывания за границей, член группы остаётся в списке с `inactive` = `true` и `period.end`, равным дате исключения, а расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы указывает причину. `quantity` учитывает только активного члена группы:
+Поликлиника наблюдает пациентов с высоким сердечно-сосудистым риском в группе риска. Когда менеджер выводит пациента из группы, например на время его пребывания за границей, закройте членство, как описано выше, и укажите причину в расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы:
 
 ```json
 {
@@ -168,7 +168,7 @@ UZ Core Group описывает набор людей или других су�
       "extension": [{
         "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
         "valueCodeableConcept": {
-          "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-member-exclusion-reason-cs", "code": "other" }],
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
           "text": "Temporarily left the country"
         }
       }],

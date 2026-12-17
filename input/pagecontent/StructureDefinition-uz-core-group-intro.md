@@ -138,7 +138,7 @@ Retrieving the data of every member in one request through the Bulk Data Access 
 
 #### Taking a patient out of a risk group
 
-A polyclinic follows patients at high cardiovascular risk in a risk group. When the manager takes a patient out of the group, for example while the patient is abroad, the member stays in the list with `inactive` set to `true` and `period.end` set to the date of exclusion, and the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member says why. `quantity` counts only the active member:
+A polyclinic follows patients at high cardiovascular risk in a risk group. When the manager takes a patient out of the group, for example while the patient is abroad, close the membership as described above and record why in the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member:
 
 ```json
 {
@@ -166,7 +166,7 @@ A polyclinic follows patients at high cardiovascular risk in a risk group. When 
       "extension": [{
         "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
         "valueCodeableConcept": {
-          "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-member-exclusion-reason-cs", "code": "other" }],
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
           "text": "Temporarily left the country"
         }
       }],

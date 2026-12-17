@@ -4,6 +4,8 @@
 
 [DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
 
+[Group member exclusion reason](StructureDefinition-group-member-exclusion-reason.html) is a new extension on `Group.member` that records why a member was taken out of a group, such as when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`. The reason is coded from the new [Group member exclusion reason](ValueSet-group-member-exclusion-reason-vs.html) value set (extensible binding): SNOMED CT `723510000` entered in error and `74964007` other, with Uzbek and Russian names in their [supplement](CodeSystem-group-member-exclusion-reason-snomed-cs.html), and the local code `group-0002-00001` for a member who no longer meets the group criteria, from the new [Group member exclusion reason](CodeSystem-group-member-exclusion-reason-cs.html) code system. Details go in `text`.
+
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
@@ -28,7 +30,7 @@ References to ServiceRequest, Group, MedicationRequest, MedicationAdministration
 
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) records why a member was taken out of the group in the new [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member`, for example when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`. The extension is Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html). The reason is coded from the new [group member exclusion reason](ValueSet-group-member-exclusion-reason-vs.html) value set (extensible binding), with details in `text`.
+[UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
 #### Breaking changes
 

@@ -140,7 +140,7 @@ Bulk Data Access dagi [Group eksporti](https://hl7.org/fhir/uv/bulkdata/en/expor
 
 #### Bemorni xavf guruhidan chiqarish
 
-Poliklinika yurak-qon tomir xavfi yuqori bo'lgan bemorlarni xavf guruhida kuzatadi. Menejer bemorni guruhdan chiqarganda, masalan bemor chet elda bo'lgan vaqtda, a'zo ro'yxatda `inactive` = `true` va chiqarilgan sanaga teng `period.end` bilan qoladi, a'zodagi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasi esa sababini ko'rsatadi. `quantity` faqat faol a'zoni hisoblaydi:
+Poliklinika yurak-qon tomir xavfi yuqori bo'lgan bemorlarni xavf guruhida kuzatadi. Menejer bemorni guruhdan chiqarganda, masalan bemor chet elda bo'lgan vaqtda, a'zolikni yuqorida tavsiflanganidek yoping va sababini a'zodagi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida ko'rsating:
 
 ```json
 {
@@ -168,7 +168,7 @@ Poliklinika yurak-qon tomir xavfi yuqori bo'lgan bemorlarni xavf guruhida kuzata
       "extension": [{
         "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
         "valueCodeableConcept": {
-          "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-member-exclusion-reason-cs", "code": "other" }],
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
           "text": "Temporarily left the country"
         }
       }],

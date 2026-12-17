@@ -257,7 +257,7 @@ Context: DeviceUsage
 Extension: GroupMemberExclusionReason
 Id: group-member-exclusion-reason
 Title: "Group member exclusion reason"
-Description: "Reason why a member was taken out of a group, for example why a manager excluded a patient from a temporary risk group in the PHR administration panel. The member is not removed from the group: `inactive` is set to `true` and `period.end` keeps the date of exclusion. FHIR R5 Group.member has no element for the reason."
+Description: "Reason why a member was taken out of a group, such as why a manager excluded a patient from a temporary risk group. The member is not removed from the group: `inactive` is set to `true` and `period.end` keeps the date of exclusion. FHIR R5 Group.member has no element for the reason."
 Context: Group.member
 
 * ^experimental = true
