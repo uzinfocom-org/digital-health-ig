@@ -8,6 +8,10 @@
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matnini; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
 
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
+
+[UZ Core Slot](StructureDefinition-uz-core-slot.html) jadvaldagi qabulga yozilish mumkin bo'lgan yoki band yoki bloklangan vaqt oralig'ini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokorining 30 daqiqalik qabuli. Uning `serviceCategory` si [TXMK xizmat kategoriyalari](ValueSet-txmk-service-categories-vs.html) dan, `specialty` si [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html) dan, `appointmentType` va `status` esa o'zbekcha va ruscha nomlari supplement'larida bo'lgan HL7 [qabul turi](ValueSet-appointment-type-vs.html) va [slot holati](ValueSet-slot-status-vs.html) dan olinadi.
+
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) moddani yoki mahsulotning muayyan birligi yoxud partiyasini qayd etadi, masalan sanitariya-epidemiologiya laboratoriyasi olgan oziq-ovqat namunasini, ishlab chiqaruvchisi va ishlab chiqarilgan sanasi bilan HL7 `manufacturingBatch` kengaytmasida. Uni `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` tizimidagi [sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) identifikatsiya qiladi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [holati](ValueSet-substance-status-vs.html) va [toifasi](ValueSet-substance-category-vs.html) HL7 kodlaridan foydalanadi, o'zbekcha va ruscha nomlari qo'shimchalarda.
 
 #### O'zgartirildi
@@ -15,6 +19,12 @@
 [Act reason supplement](CodeSystem-actreason-cs.html) ichida `COC`, `HPAYMT` va `CAREMGT` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
+
+[Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
+
+[Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
