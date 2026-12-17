@@ -95,3 +95,15 @@ Usage: #example
 * practitioner = Reference(Practitioner/example-internist)
 * code = position-and-profession-cs#2212.113 "Vrach terapevt"
 * specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"
+
+Instance: example-general-practitioner-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - General Practitioner"
+Description: "The general practitioner role of a family polyclinic doctor who offers slots for appointment booking"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-general-practitioner)
+* organization = Reference(Organization/example-organization)
+* code = position-and-profession-cs#2211.1 "Umumiy amaliyot vrachi"
+* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"

@@ -8,6 +8,10 @@
 
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
 
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
+
+[UZ Core Slot](StructureDefinition-uz-core-slot.html) represents a period of time in a schedule that can be booked for an appointment or is busy or blocked, such as a 30-minute visit to a general practitioner offered for online booking. Its `serviceCategory` comes from the [TXMK service categories](ValueSet-txmk-service-categories-vs.html), its `specialty` from [Profession specializations](ValueSet-profession-specialization-vs.html), and its `appointmentType` and `status` from the HL7 [appointment type](ValueSet-appointment-type-vs.html) and [slot status](ValueSet-slot-status-vs.html), with Uzbek and Russian names in their supplements.
+
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) records a substance or a specific unit or batch of a product, such as a food sample taken by a sanitary-epidemiological laboratory, with its manufacturer and manufacturing date in the HL7 `manufacturingBatch` extension. The [sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [status](ValueSet-substance-status-vs.html) and [category](ValueSet-substance-category-vs.html) use HL7 codes, with Uzbek and Russian names in their supplements.
 
 #### Changed
