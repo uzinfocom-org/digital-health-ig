@@ -32,7 +32,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
   * who only Reference(UZCorePractitionerRole)
 
 Instance: example-pdf-document
-InstanceOf: DocumentReference
+InstanceOf: UZCoreDocumentReference
 Description: "Example of a PDF document signed via oneID"
 Usage: #example
 * status = #current
