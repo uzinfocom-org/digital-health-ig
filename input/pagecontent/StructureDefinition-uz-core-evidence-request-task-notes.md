@@ -30,22 +30,28 @@ POST [base]/Task
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "authoredOn": "[date]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
 }
 ```
 
-**Update** (to mark the request as completed or to cancel it): send the complete resource with `PUT [base]/Task/[id]` - set `status` to `completed` and add a `note`, or set `status` to `cancelled` or `entered-in-error` and add a `statusReason` - and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
+**Update** (to mark the request as completed or to cancel it): send the complete resource with `PUT [base]/Task/[id]` - set `status` to `completed`, set `lastModified` to the completion date and add a `note`, or set `status` to `cancelled` or `entered-in-error`, add a `statusReason` and set `lastModified` to the cancellation date - and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-65) for the full list of supported search parameters.
 
 ### Related
 

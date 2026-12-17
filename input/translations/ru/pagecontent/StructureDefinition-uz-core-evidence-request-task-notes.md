@@ -32,22 +32,28 @@ POST [base]/Task
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "authoredOn": "[date]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
 }
 ```
 
-**Обновление** (чтобы отметить выполнение или отменить запрос): отправьте полный ресурс через `PUT [base]/Task/[id]` - установите `status` в `completed` и добавьте `note` либо установите `status` в `cancelled` или `entered-in-error` и добавьте `statusReason` - и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
+**Обновление** (чтобы отметить выполнение или отменить запрос): отправьте полный ресурс через `PUT [base]/Task/[id]` - установите `status` в `completed`, запишите дату выполнения в `lastModified` и добавьте `note` либо установите `status` в `cancelled` или `entered-in-error`, добавьте `statusReason` и запишите дату отмены в `lastModified` - и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-65).
 
 ### Связанные разделы
 

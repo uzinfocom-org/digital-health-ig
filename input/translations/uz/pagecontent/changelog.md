@@ -12,7 +12,7 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) moddani yoki mahsulotning muayyan birligi yoxud partiyasini qayd etadi, masalan sanitariya-epidemiologiya laboratoriyasi olgan oziq-ovqat namunasini, ishlab chiqaruvchisi va ishlab chiqarilgan sanasi bilan HL7 `manufacturingBatch` kengaytmasida. Uni `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` tizimidagi [sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) identifikatsiya qiladi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [holati](ValueSet-substance-status-vs.html) va [toifasi](ValueSet-substance-category-vs.html) HL7 kodlaridan foydalanadi, o'zbekcha va ruscha nomlari qo'shimchalarda.
 
-[UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tanlangan bemor holatlari yoki namunalar tahlili natijalari asosida yaratadigan dalil yig'ish so'rovini qayd etadi; [vazifa kodlari](CodeSystem-task-codes-cs.html) ga `evidence-request` va `evidence-basis` qo'shildi.
+[UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tanlangan bemor holatlari yoki namunalar tahlili natijalari asosida yaratadigan dalil yig'ish so'rovini qayd etadi; [vazifa kodlari](CodeSystem-task-codes-cs.html) ga `evidence-request` qo'shildi, yangi [vazifa kirish ma'lumotlari turi](CodeSystem-task-input-type-cs.html) kodlar tizimi esa `input` dagi har bir holat yoki natijani belgilovchi `evidence-basis` ni o'z ichiga oladi.
 
 #### O'zgartirildi
 

@@ -15,6 +15,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 - the `statusReason` when the request is cancelled;
 - the date the request was created (`authoredOn`);
+- the date the request was completed or cancelled (`lastModified`);
 - a `note` with a comment when the request is marked as completed.
 
 ### Statuses
@@ -46,12 +47,18 @@ A new request carries the status `requested`, the fixed `intent` and `code`, the
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
@@ -60,7 +67,7 @@ A new request carries the status `requested`, the fixed `intent` and `code`, the
 
 #### A completed request
 
-The request is based on a patient case and a test result. When the employee marks it as completed, the status becomes `completed` and the comment goes into `note`. The text is in Uzbek, so the resource sets `language` to `uz`:
+The request is based on a patient case and a test result. When the employee marks it as completed, the status becomes `completed`, the completion date goes into `lastModified` and the comment goes into `note`. The text is in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -72,18 +79,29 @@ The request is based on a patient case and a test result. When the employee mark
   "status": "completed",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request", "display": "Dalil yig'ish so'rovi" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-15",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/example-headache" }
   }, {
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Observation/cbc-panel-example" }
   }],
@@ -93,12 +111,13 @@ The request is based on a patient case and a test result. When the employee mark
 
 #### A cancelled request
 
-To cancel, the status becomes `cancelled` (or `entered-in-error`) and the reason goes into `statusReason`. Only the changed elements are shown:
+To cancel, the status becomes `cancelled` (or `entered-in-error`) the reason goes into `statusReason` and the cancellation date goes into `lastModified`. Only the changed elements are shown:
 
 ```json
 {
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } }
+  "statusReason": { "concept": { "text": "Dublikat" } },
+  "lastModified": "2026-12-10"
 }
 ```
 

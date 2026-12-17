@@ -32,22 +32,28 @@ POST [base]/Task
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "authoredOn": "[date]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
 }
 ```
 
-**Yangilash** (so'rovni bajarilgan deb belgilash yoki bekor qilish uchun): to'liq resursni `PUT [base]/Task/[id]` orqali yuboring - `status` ni `completed` ga o'zgartirib `note` qo'shing yoki `status` ni `cancelled` yoki `entered-in-error` ga o'zgartirib `statusReason` qo'shing - va bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
+**Yangilash** (so'rovni bajarilgan deb belgilash yoki bekor qilish uchun): to'liq resursni `PUT [base]/Task/[id]` orqali yuboring - `status` ni `completed` ga o'zgartirib, bajarilgan sanani `lastModified` ga yozib `note` qo'shing yoki `status` ni `cancelled` yoki `entered-in-error` ga o'zgartirib, `statusReason` qo'shib bekor qilingan sanani `lastModified` ga yozing - va bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-61) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-65) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

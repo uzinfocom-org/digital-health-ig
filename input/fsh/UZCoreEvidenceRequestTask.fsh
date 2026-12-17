@@ -11,7 +11,7 @@ Description: "Uzbekistan Core Task Evidence Request profile, used to record a re
 * status ^short = "Status of the request, such as requested, completed, cancelled or entered-in-error"
 
 * statusReason MS
-* statusReason ^short = "Reason the request was cancelled"
+* statusReason ^short = "Reason the request was cancelled or entered in error"
 
 * intent MS
 * intent from TaskIntentVS (required)
@@ -29,14 +29,21 @@ Description: "Uzbekistan Core Task Evidence Request profile, used to record a re
 * authoredOn MS
 * authoredOn ^short = "Date the request was created"
 
+* lastModified MS
+* lastModified ^short = "Date the request was completed or cancelled"
+
 * input 1..* MS
-* input ^short = "Basis of the request: selected patient cases or specimen test results"
-* input.type MS
-* input.type = task-codes-cs#evidence-basis
-* input.type ^short = "Always basis of the evidence collection request"
-* input.value[x] MS
-* input.value[x] only Reference(UZCoreCondition or UZCoreObservation)
-* input.value[x] ^short = "Patient case or specimen test result"
+* input ^short = "Inputs of the request, with at least one basis"
+* input.type from TaskInputTypeVS (extensible)
+* input ^slicing.discriminator.type = #value
+* input ^slicing.discriminator.path = "type"
+* input ^slicing.rules = #open
+* input ^slicing.description = "Inputs by type"
+* input contains basis 1..* MS
+* input[basis] ^short = "Patient case or specimen test result the request is based on"
+* input[basis].type = task-input-type-cs#evidence-basis
+* input[basis].value[x] MS
+* input[basis].value[x] only Reference(UZCoreCondition or UZCoreObservation)
 
 * note MS
 * note ^short = "Comment added when the request is marked as completed"
@@ -52,8 +59,9 @@ Description: "A request to collect evidence that a Ministry of Health employee c
 * code = task-codes-cs#evidence-request "Dalil yig'ish so'rovi"
 * description = "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak"
 * authoredOn = "2026-12-09"
-* input[0].type = task-codes-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
-* input[=].valueReference = Reference(Condition/example-headache)
-* input[+].type = task-codes-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
-* input[=].valueReference = Reference(Observation/cbc-panel-example)
+* lastModified = "2026-12-15"
+* input[basis][0].type = task-input-type-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
+* input[basis][=].valueReference = Reference(Condition/example-headache)
+* input[basis][+].type = task-input-type-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
+* input[basis][=].valueReference = Reference(Observation/cbc-panel-example)
 * note[0].text = "Dalillar yig'ildi"

@@ -17,6 +17,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 - so'rov bekor qilinganda `statusReason` sababi;
 - so'rov yaratilgan sana (`authoredOn`);
+- so'rov bajarilgan yoki bekor qilingan sana (`lastModified`);
 - so'rov bajarilgan deb belgilanganda izohli `note`.
 
 ### Holatlar
@@ -47,12 +48,18 @@ Yangi so'rovda `requested` holati, belgilangan `intent` va `code`, `description`
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
@@ -61,7 +68,7 @@ Yangi so'rovda `requested` holati, belgilangan `intent` va `code`, `description`
 
 #### Bajarilgan so'rov
 
-So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb belgilaganda holat `completed` ga o'zgaradi, izoh esa `note` ga yoziladi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb belgilaganda holat `completed` ga o'zgaradi, bajarilgan sana `lastModified` ga, izoh esa `note` ga yoziladi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
@@ -73,18 +80,29 @@ So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb be
   "status": "completed",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request", "display": "Dalil yig'ish so'rovi" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-15",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/example-headache" }
   }, {
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Observation/cbc-panel-example" }
   }],
@@ -94,12 +112,13 @@ So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb be
 
 #### Bekor qilingan so'rov
 
-Bekor qilishda holat `cancelled` (yoki `entered-in-error`) ga o'zgaradi, sabab esa `statusReason` ga yoziladi. Faqat o'zgargan elementlar ko'rsatilgan:
+Bekor qilishda holat `cancelled` (yoki `entered-in-error`) ga o'zgaradi, sabab `statusReason` ga, bekor qilingan sana esa `lastModified` ga yoziladi. Faqat o'zgargan elementlar ko'rsatilgan:
 
 ```json
 {
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } }
+  "statusReason": { "concept": { "text": "Dublikat" } },
+  "lastModified": "2026-12-10"
 }
 ```
 

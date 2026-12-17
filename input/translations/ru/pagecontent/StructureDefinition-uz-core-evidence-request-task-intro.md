@@ -17,6 +17,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 - причину `statusReason` при отмене запроса;
 - дату создания запроса (`authoredOn`);
+- дату выполнения или отмены запроса (`lastModified`);
 - `note` с комментарием при отметке о выполнении.
 
 ### Статусы
@@ -47,12 +48,18 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
   "status": "requested",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request"
+    }]
   },
   "description": "[subject and description]",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/[id]" }
   }]
@@ -61,7 +68,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 #### Выполненный запрос
 
-Запрос основан на случае пациента и результате исследования. Когда сотрудник отмечает выполнение, статус становится `completed`, а комментарий записывается в `note`. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
+Запрос основан на случае пациента и результате исследования. Когда сотрудник отмечает выполнение, статус становится `completed`, дата выполнения записывается в `lastModified`, а комментарий - в `note`. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
 
 ```json
 {
@@ -73,18 +80,29 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
   "status": "completed",
   "intent": "order",
   "code": {
-    "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-request", "display": "Dalil yig'ish so'rovi" }]
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-15",
   "input": [{
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Condition/example-headache" }
   }, {
     "type": {
-      "coding": [{ "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs", "code": "evidence-basis" }]
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
     },
     "valueReference": { "reference": "Observation/cbc-panel-example" }
   }],
@@ -94,12 +112,13 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 #### Отменённый запрос
 
-При отмене статус становится `cancelled` (или `entered-in-error`), а причина записывается в `statusReason`. Показаны только изменённые элементы:
+При отмене статус становится `cancelled` (или `entered-in-error`), причина записывается в `statusReason`, а дата отмены - в `lastModified`. Показаны только изменённые элементы:
 
 ```json
 {
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } }
+  "statusReason": { "concept": { "text": "Dublikat" } },
+  "lastModified": "2026-12-10"
 }
 ```
 
