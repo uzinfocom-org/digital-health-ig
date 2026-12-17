@@ -8,17 +8,23 @@
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) describes a research study that patients can take part in, such as a voluntary research group a manager creates in the PHR administration panel, with links to the study [questionnaire](Questionnaire-example-research-questionnaire.html) and the [consent text](DocumentReference-example-research-consent-text.html) in `relatedArtifact`, and its recruitment state in `progressStatus.state`, searchable with the new [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) tells the questionnaire from the consent text.
 
+[UZ Core Substance](StructureDefinition-uz-core-substance.html) records a substance or a specific unit or batch of a product, such as a food sample taken by a sanitary-epidemiological laboratory, with its manufacturer and manufacturing date in the HL7 `manufacturingBatch` extension. The [sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [status](ValueSet-substance-status-vs.html) and [category](ValueSet-substance-category-vs.html) use HL7 codes, with Uzbek and Russian names in their supplements.
+
 #### Changed
 
 [Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `COC`, `HPAYMT` and `CAREMGT`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
 
-References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner and PractitionerRole now target their UZ Core profiles.
+References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole and Substance now target their UZ Core profiles.
 
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
 #### Breaking changes
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
+
+#### Documentation
+
+The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search InventoryReport.
 
 ### Version 0.15.0
 
