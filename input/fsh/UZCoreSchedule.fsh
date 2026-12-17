@@ -12,7 +12,7 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * active ^short = "Whether the schedule is in use; false when it is no longer used"
 
 * serviceCategory MS
-* serviceCategory from AppointmentServiceCategoryVS (preferred)
+* serviceCategory from TXMKServiceCategoriesVS (preferred)
 * serviceCategory ^short = "Broad category of the services the schedule offers, such as a consultation or diagnostics"
 
 * serviceType only CodeableReference(UZCoreHealthcareService)
@@ -45,7 +45,7 @@ Title: "Example UZ Core Schedule - General Practitioner's Office"
 Description: "Schedule of a general practitioner's office for one working day, offered for appointment booking."
 * language = #uz
 * active = true
-* serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * name = "Umumiy amaliyot kabineti jadvali"
 * name.extension[+].url = $translation-extension

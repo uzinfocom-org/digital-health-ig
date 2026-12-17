@@ -16,7 +16,7 @@ GET [base]/Schedule/[id]
 GET [base]/Schedule?identifier=[system]%7C[value]
 GET [base]/Schedule?actor=PractitionerRole/[id]&active=true
 GET [base]/Schedule?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C394814009
-GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
+GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs%7CA01
 GET [base]/Schedule?date=2026-11-02
 ```
 

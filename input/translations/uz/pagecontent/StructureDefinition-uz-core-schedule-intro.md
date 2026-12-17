@@ -40,7 +40,7 @@ Eng kichik yaroqli Schedule o'zining `actor` ini ko'rsatadi, bu yerda - tibbiyot
 
 #### Umumiy amaliyot shifokori kabinetining jadvali
 
-Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi: yozilish uchun xizmat toifalari mahalliy kod tizimidan `serviceCategory` va kasb mutaxassisliklari kod tizimidan `specialty`. Unda bir nechta `actor` bo'lishi mumkin - bu yerda tibbiyot xodimi roli va kabinet. `planningHorizon` jadval qamrab oladigan davrni beradi; uning ichidagi yozilish oraliqlari - Slot. Mahalliy kodlarning ko'rsatiladigan nomlari va `name` hamda `comment` o'zbek tilida, shuning uchun resursda `language` `uz` ga teng, `translation` kengaytmasi esa ruscha `name` va `comment` ni beradi:
+Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi: TXMK xizmat toifalaridan `serviceCategory` va kasb mutaxassisliklari kod tizimidan `specialty`. Unda bir nechta `actor` bo'lishi mumkin - bu yerda tibbiyot xodimi roli va kabinet. `planningHorizon` jadval qamrab oladigan davrni beradi; uning ichidagi yozilish oraliqlari - Slot. Mahalliy kodlarning ko'rsatiladigan nomlari va `name` hamda `comment` o'zbek tilida, shuning uchun resursda `language` `uz` ga teng, `translation` kengaytmasi esa ruscha `name` va `comment` ni beradi:
 
 ```json
 {
@@ -52,9 +52,9 @@ Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi:
   "active": true,
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{

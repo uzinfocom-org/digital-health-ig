@@ -38,7 +38,7 @@ The smallest valid Schedule names its `actor`, here a practitioner role:
 
 #### The schedule of a general practitioner's office
 
-A schedule offered for booking tells a patient what can be booked in it: the `serviceCategory` from the local appointment service category code system and the `specialty` from the profession specializations code system. It can hold more than one `actor` - here the practitioner role and the room. `planningHorizon` gives the period the schedule covers; the bookable periods within it are Slots. The displays of the local codes and the `name` and `comment` are in Uzbek, so the resource sets `language` to `uz`, and the `translation` extension carries the Russian `name` and `comment`:
+A schedule offered for booking tells a patient what can be booked in it: the `serviceCategory` from the TXMK service categories and the `specialty` from the profession specializations code system. It can hold more than one `actor` - here the practitioner role and the room. `planningHorizon` gives the period the schedule covers; the bookable periods within it are Slots. The displays of the local codes and the `name` and `comment` are in Uzbek, so the resource sets `language` to `uz`, and the `translation` extension carries the Russian `name` and `comment`:
 
 ```json
 {
@@ -50,9 +50,9 @@ A schedule offered for booking tells a patient what can be booked in it: the `se
   "active": true,
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{
