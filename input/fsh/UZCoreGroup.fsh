@@ -45,6 +45,8 @@ Description: "Uzbekistan Core Group profile, used to represent a defined collect
 * member.entity only Reference(CareTeam or UZCoreDevice or UZCoreGroup or UZCoreHealthcareService or UZCoreLocation or UZCoreOrganization or UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or UZCoreSpecimen)
 * member.period MS
 * member.inactive MS
+* member.extension contains GroupMemberExclusionReason named exclusionReason 0..1 MS
+* member.extension[exclusionReason] ^short = "Reason the member was taken out of the group, as a code and text"
 
 
 Instance: example-diabetes-screening-target-group
@@ -96,6 +98,31 @@ Usage: #example
 * member[1].entity = Reference(example-emma)
 * member[1].period.start = "2026-02-03"
 * member[1].inactive = false
+
+Instance: example-cardiovascular-risk-group
+InstanceOf: UZCoreGroup
+Title: "Example UZ Core Group - Cardiovascular risk group"
+Description: "Enumerated risk group of patients at high cardiovascular risk followed by the polyclinic, with one patient taken out of the group while temporarily abroad"
+Usage: #example
+* language = #en
+* active = true
+* type = #person
+* membership = #enumerated
+* code = GroupKindCS#group-0001-00014
+* code.text = "Risk group"
+* name = "High cardiovascular risk patients"
+* description = "Patients at high cardiovascular risk followed up by the polyclinic"
+* quantity = 1
+* managingEntity = Reference(example-organization)
+* member[0].entity = Reference(example-salim)
+* member[0].period.start = "2026-03-02"
+* member[0].inactive = false
+* member[1].entity = Reference(example-emma)
+* member[1].period.start = "2026-03-02"
+* member[1].period.end = "2026-09-14"
+* member[1].inactive = true
+* member[1].extension[exclusionReason].valueCodeableConcept = $sct#74964007
+* member[1].extension[exclusionReason].valueCodeableConcept.text = "Temporarily left the country"
 
 Instance: example-employee-group
 InstanceOf: UZCoreGroup

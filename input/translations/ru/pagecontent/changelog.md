@@ -12,9 +12,13 @@
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 
+[Причина исключения члена группы](StructureDefinition-group-member-exclusion-reason.html) - новое расширение `Group.member`, которое хранит причину, по которой член группы выведен из неё, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`. Причина кодируется из нового набора значений [причин исключения члена группы](ValueSet-group-member-exclusion-reason-vs.html) (расширяемая привязка): SNOMED CT `723510000` «добавлен ошибочно» и `74964007` «другое» с узбекскими и русскими названиями в их [дополнении](CodeSystem-group-member-exclusion-reason-snomed-cs.html), а также локальный код `group-0002-00001` для члена группы, который больше не соответствует её критериям, из новой кодовой системы [причин исключения члена группы](CodeSystem-group-member-exclusion-reason-cs.html). Подробности - в `text`.
+
 [Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
 
 #### Изменено
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 

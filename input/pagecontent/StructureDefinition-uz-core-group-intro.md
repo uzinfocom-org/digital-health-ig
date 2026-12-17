@@ -17,7 +17,7 @@ The profile adds no mandatory elements of its own; the required ones come from t
 - the `name`, a `description` and the number of members (`quantity`);
 - the organization or person who manages the group (`managingEntity`);
 - the characteristics that include or exclude members (`characteristic`, with its `code`, value, `exclude` flag and `period`);
-- the listed members (`member`, with the `entity`, the `period` of membership and the `inactive` flag).
+- the listed members (`member`, with the `entity`, the `period` of membership, the `inactive` flag and the reason for exclusion in the `exclusionReason` extension).
 
 ### Definitional and enumerated groups
 
@@ -135,5 +135,47 @@ Patients who received a measles-containing vaccine at the polyclinic in the firs
 To take someone out of the cohort without losing the history, set `inactive` to `true` and close their `period` rather than removing the entry. Keep `quantity` equal to the number of active members. `managingEntity` is the Organization, Practitioner, PractitionerRole or RelatedPerson responsible for the group.
 
 Retrieving the data of every member in one request through the Bulk Data Access [Group export](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) (`GET [base]/Group/[id]/$export`) is planned but not yet available.
+
+#### Taking a patient out of a risk group
+
+A polyclinic follows patients at high cardiovascular risk in a risk group. When the manager takes a patient out of the group, for example while the patient is abroad, close the membership as described above and record why in the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on the member:
+
+```json
+{
+  "resourceType": "Group",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-group"] },
+  "active": true,
+  "type": "person",
+  "membership": "enumerated",
+  "code": {
+    "coding": [
+      { "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-kind-cs", "code": "group-0001-00014" }
+    ],
+    "text": "Risk group"
+  },
+  "name": "High cardiovascular risk patients",
+  "quantity": 1,
+  "managingEntity": { "reference": "Organization/example-organization" },
+  "member": [
+    {
+      "entity": { "reference": "Patient/example-salim" },
+      "period": { "start": "2026-03-02" },
+      "inactive": false
+    },
+    {
+      "extension": [{
+        "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+        "valueCodeableConcept": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
+          "text": "Temporarily left the country"
+        }
+      }],
+      "entity": { "reference": "Patient/example-emma" },
+      "period": { "start": "2026-03-02", "end": "2026-09-14" },
+      "inactive": true
+    }
+  ]
+}
+```
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
