@@ -25,6 +25,7 @@ Description: "Uzbekistan Core Slot profile, used to represent a period of time i
 * appointmentType ^short = "Kind of appointment the slot is for: routine, walk-in, check-up, follow-up or emergency"
 
 * schedule MS
+* schedule only Reference(UZCoreSchedule)
 * schedule ^short = "Schedule the slot belongs to: whose time it is, such as a practitioner's or a diagnostic room's"
 
 * status MS
@@ -56,7 +57,7 @@ Description: "A free 30-minute routine consultation slot in a general practition
 * serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#ROUTINE
-* schedule = Reference(Schedule/example-schedule)
+* schedule = Reference(Schedule/example-gp-schedule)
 * status = #free
 * start = "2026-11-02T09:00:00+05:00"
 * end = "2026-11-02T09:30:00+05:00"
@@ -70,7 +71,7 @@ Description: "A 30-minute follow-up slot in a general practitioner's schedule th
 * serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#FOLLOWUP
-* schedule = Reference(Schedule/example-schedule)
+* schedule = Reference(Schedule/example-gp-schedule)
 * status = #busy
 * start = "2026-11-02T09:30:00+05:00"
 * end = "2026-11-02T10:00:00+05:00"

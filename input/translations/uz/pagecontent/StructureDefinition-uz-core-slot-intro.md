@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core Slot jadvaldagi qabulga yozilish mumkin bo'lgan yoki allaqachon band yoki bloklangan vaqt oralig'ini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokorining 30 daqiqalik qabuli. Har bir slot jadvalga (Schedule) tegishli bo'lib, u bu kimning vaqti ekanini ko'rsatadi - masalan [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Location](StructureDefinition-uz-core-location.html) yoki [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). Qabulga yozuv (Appointment) `Appointment.slot` orqali bir yoki bir nechta slotni egallaydi.
+UZ Core Slot jadvaldagi qabulga yozilish mumkin bo'lgan yoki allaqachon band yoki bloklangan vaqt oralig'ini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokorining 30 daqiqalik qabuli. Har bir slot jadvalga ([UZ Core Schedule](StructureDefinition-uz-core-schedule.html)) tegishli bo'lib, u bu kimning vaqti ekanini ko'rsatadi - masalan [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Location](StructureDefinition-uz-core-location.html) yoki [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). Qabulga yozuv (Appointment) `Appointment.slot` orqali bir yoki bir nechta slotni egallaydi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -32,7 +32,7 @@ Eng kichik yaroqli Slot da jadval `schedule`, `status`, shuningdek boshlanish va
   "meta": {
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-slot"]
   },
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -70,7 +70,7 @@ Yozilish uchun taklif qilingan slot bemorga unda nimaga yozilish mumkinligini ay
       "code": "ROUTINE"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -108,7 +108,7 @@ Slotga qabul yozilgach, uning `status` i `busy` ga aylanadi. `overbooked` slotga
       "code": "FOLLOWUP"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "busy",
   "start": "2026-11-02T09:30:00+05:00",
   "end": "2026-11-02T10:00:00+05:00",
@@ -117,6 +117,6 @@ Slotga qabul yozilgach, uning `status` i `busy` ga aylanadi. `overbooked` slotga
 }
 ```
 
-To'liq misollar: [bo'sh slot](Slot-example-slot-free.html) va [band slot](Slot-example-slot-busy.html), ikkalasi ham [umumiy amaliyot shifokori jadvalida](Schedule-example-schedule.html).
+To'liq misollar: [bo'sh slot](Slot-example-slot-free.html) va [band slot](Slot-example-slot-busy.html), ikkalasi ham [umumiy amaliyot shifokori jadvalida](Schedule-example-gp-schedule.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

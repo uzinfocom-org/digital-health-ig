@@ -1,4 +1,4 @@
-UZ Core Slot represents a period of time in a schedule that can be booked for an appointment, or that is already busy or blocked, such as a 30-minute visit to a general practitioner offered for online booking. Each slot belongs to a Schedule, which says whose time it is - for example a [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), a [UZ Core Location](StructureDefinition-uz-core-location.html) or a [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). An Appointment books one or more slots through `Appointment.slot`.
+UZ Core Slot represents a period of time in a schedule that can be booked for an appointment, or that is already busy or blocked, such as a 30-minute visit to a general practitioner offered for online booking. Each slot belongs to a [UZ Core Schedule](StructureDefinition-uz-core-schedule.html), which says whose time it is - for example a [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), a [UZ Core Location](StructureDefinition-uz-core-location.html) or a [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). An Appointment books one or more slots through `Appointment.slot`.
 
 ### Mandatory and Must Support data elements
 
@@ -30,7 +30,7 @@ The smallest valid Slot names its `schedule`, its `status` and when it starts an
   "meta": {
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-slot"]
   },
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -68,7 +68,7 @@ A slot offered for booking tells a patient what can be booked in it: the `servic
       "code": "ROUTINE"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -106,7 +106,7 @@ Once an appointment is booked into the slot, its `status` becomes `busy`. `overb
       "code": "FOLLOWUP"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "busy",
   "start": "2026-11-02T09:30:00+05:00",
   "end": "2026-11-02T10:00:00+05:00",
@@ -115,6 +115,6 @@ Once an appointment is booked into the slot, its `status` becomes `busy`. `overb
 }
 ```
 
-The complete examples are the [free slot](Slot-example-slot-free.html) and the [booked slot](Slot-example-slot-busy.html), both in the [general practitioner's schedule](Schedule-example-schedule.html).
+The complete examples are the [free slot](Slot-example-slot-free.html) and the [booked slot](Slot-example-slot-busy.html), both in the [general practitioner's schedule](Schedule-example-gp-schedule.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

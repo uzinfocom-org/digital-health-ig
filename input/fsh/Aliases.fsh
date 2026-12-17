@@ -301,3 +301,4 @@ Alias: $substance-status = http://hl7.org/fhir/substance-status
 Alias: $substance-category = http://terminology.hl7.org/CodeSystem/substance-category
 Alias: $medication-manufacturingBatch = http://hl7.org/fhir/StructureDefinition/medication-manufacturingBatch
 Alias: $sanitary-sample-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample
+Alias: $schedule-identifier = https://dhp.uz/fhir/core/sid/doc/uz/schedule
