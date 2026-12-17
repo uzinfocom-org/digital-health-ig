@@ -115,6 +115,6 @@ Once an appointment is booked into the slot, its `status` becomes `busy`. `overb
 }
 ```
 
-The complete FSH examples are the [free slot](Slot-example-slot-free.html) and the [booked slot](Slot-example-slot-busy.html), both in the [general practitioner's schedule](Schedule-example-schedule.html).
+The complete examples are the [free slot](Slot-example-slot-free.html) and the [booked slot](Slot-example-slot-busy.html), both in the [general practitioner's schedule](Schedule-example-schedule.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

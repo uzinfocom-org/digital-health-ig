@@ -117,6 +117,6 @@ UZ Core Slot представляет интервал времени в рас�
 }
 ```
 
-Полные примеры FSH: [свободный слот](Slot-example-slot-free.html) и [занятый слот](Slot-example-slot-busy.html), оба в [расписании врача общей практики](Schedule-example-schedule.html).
+Полные примеры: [свободный слот](Slot-example-slot-free.html) и [занятый слот](Slot-example-slot-busy.html), оба в [расписании врача общей практики](Schedule-example-schedule.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

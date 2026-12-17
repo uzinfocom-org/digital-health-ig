@@ -117,6 +117,6 @@ Slotga qabul yozilgach, uning `status` i `busy` ga aylanadi. `overbooked` slotga
 }
 ```
 
-To'liq FSH misollari: [bo'sh slot](Slot-example-slot-free.html) va [band slot](Slot-example-slot-busy.html), ikkalasi ham [umumiy amaliyot shifokori jadvalida](Schedule-example-schedule.html).
+To'liq misollar: [bo'sh slot](Slot-example-slot-free.html) va [band slot](Slot-example-slot-busy.html), ikkalasi ham [umumiy amaliyot shifokori jadvalida](Schedule-example-schedule.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
