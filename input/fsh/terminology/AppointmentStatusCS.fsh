@@ -34,3 +34,23 @@ Description: "Appointment status supplement with translations in Uzbek and Russi
   * ^designation[=].value = "Kutish ro'yxatida"
   * ^designation[+].language = #ru
   * ^designation[=].value = "В листе ожидания"
+* #proposed
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "Taklif qilingan"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Предложена"
+* #pending
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "Tasdiqlanish kutilmoqda"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Ожидает подтверждения"
+* #arrived
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "Bemor keldi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Пациент прибыл"
+* #checked-in
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "Ro'yxatdan o'tgan"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Зарегистрирована"

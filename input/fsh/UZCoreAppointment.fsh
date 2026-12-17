@@ -8,27 +8,38 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 * ^publisher = "Uzinfocom"
 
 * identifier MS
+* identifier ^slicing.discriminator.type = #value
+* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.rules = #open
+* identifier ^slicing.description = "Identifiers of the appointment in source systems"
+* identifier ^slicing.ordered = false
+* identifier contains appointment 0..1 MS
+* identifier[appointment]
+  * ^short = "Appointment identifier: source system and appointment ID in it, such as dmed-6004649"
+  * system 1..1 MS
+  * system = $appointment-identifier
+  * value 1..1 MS
 
 * status MS
 * status from AppointmentStatusVS (required)
 
 * cancellationReason MS
-* cancellationReason from AppointmentCancellationReasonVS (required)
+* cancellationReason from AppointmentCancellationReasonVS (extensible)
 
 * class MS
 * class from EncounterClassVS (preferred)
 
-// * serviceCategory MS
-// * serviceCategory from AppointmentServiceCategoryVS (preferred)
+* serviceCategory MS
+* serviceCategory from TXMKServiceCategoriesVS (preferred)
 
 * specialty MS
 * specialty from ProfessionSpecializationVS (preferred)
 
-// * appointmentType MS
-// * appointmentType from AppointmentTypeVS (preferred)
+* appointmentType MS
+* appointmentType from AppointmentTypeVS (preferred)
 
 * reason MS
-* reason from EncounterReasonUseVS (preferred)
+* reason from AppointmentReasonVS (preferred)
 * reason only CodeableReference(UZCoreCondition or UZCoreProcedure or UZCoreObservation or UZCoreImmunizationRecommendation)
 
 * priority MS
@@ -40,6 +51,7 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 * end MS
 * minutesDuration MS
 * slot MS
+* slot only Reference(UZCoreSlot)
 * created MS
 * cancellationDate MS
 * subject MS
@@ -50,56 +62,60 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 * participant.period MS
 * participant.actor MS
 * participant.actor only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCorePractitionerRole or CareTeam or UZCoreRelatedPerson or UZCoreDevice or UZCoreHealthcareService or UZCoreLocation)
-* recurrenceId MS
-* recurrenceTemplate.timezone MS
 
 Instance: example-appointment
 InstanceOf: UZCoreAppointment
 Title: "Example UZ Core Appointment"
-Description: "A booked weekly outpatient appointment for a general practitioner consultation in Tashkent"
+Description: "A follow-up consultation with a general practitioner in Tashkent, booked in DMED into a slot of the practitioner's schedule"
 Usage: #example
 * language = #en
+* identifier[appointment].system = $appointment-identifier
+* identifier[appointment].value = "dmed-6004649"
 * status = #booked
 * class[0] = $v3-ActCode#AMB
+* serviceCategory = TXMKCS#A01
 * specialty = profession-specialization-cs#394814009 "General practice"
+* appointmentType = $v2-0276#FOLLOWUP
 * reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Disease"
 * reason[0].reference = Reference(example-headache)
-* reason[1].concept = encounter-reason-use-cs#mserv-0002-00001 "Disease"
-* reason[1].reference = Reference(example-procedure)
 * priority = $v3ActPriority#R
-* start = "2026-11-02T09:00:00+05:00"
-* end = "2026-11-02T09:30:00+05:00"
+* start = "2026-11-02T09:30:00+05:00"
+* end = "2026-11-02T10:00:00+05:00"
 * minutesDuration = 30
+* slot = Reference(example-slot-busy)
+* created = "2026-10-26T14:20:00+05:00"
 * subject = Reference(example-patient)
-* participant.status = #accepted
-* participant.actor = Reference(example-practitioner)
-* participant.type = $v3-ParticipationType#ATND "attender"
-* participant.period
-  * start = "2026-11-02T09:00:00+05:00"
-  * end = "2026-11-02T09:30:00+05:00"
-* recurrenceTemplate[0].timezone = https://www.iana.org/time-zones#Asia/Tashkent "Asia/Tashkent"
-* recurrenceTemplate[0].recurrenceType = http://unitsofmeasure.org#wk "week"
-* recurrenceTemplate[0].weeklyTemplate.monday = true
+* participant[0].actor = Reference(example-patient)
+* participant[0].status = #accepted
+* participant[1].type = $v3-ParticipationType#ATND "attender"
+* participant[1].actor = Reference(example-general-practitioner-role)
+* participant[1].status = #accepted
 
 Instance: example-appointment-cancelled
 InstanceOf: UZCoreAppointment
 Title: "Example UZ Core Appointment - Cancelled"
-Description: "A booked outpatient appointment canceled by the patient through the reminder system"
+Description: "A routine general practitioner consultation that the patient cancelled through the reminder system the day before"
 Usage: #example
 * language = #en
+* identifier[appointment].system = $appointment-identifier
+* identifier[appointment].value = "dmed-6004650"
 * status = #cancelled
 * cancellationReason = appointment-cancellation-reason-cs#apcan-0001-00002 "Cancellation through the reminder system"
 * class[0] = $v3-ActCode#AMB
+* serviceCategory = TXMKCS#A01
 * specialty = profession-specialization-cs#394814009 "General practice"
+* appointmentType = $v2-0276#ROUTINE
 * reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Disease"
 * reason[0].reference = Reference(example-headache)
 * priority = $v3ActPriority#R
+* start = "2026-11-02T09:00:00+05:00"
+* end = "2026-11-02T09:30:00+05:00"
+* minutesDuration = 30
+* created = "2026-10-26T14:20:00+05:00"
 * cancellationDate = "2026-11-01T09:00:00+05:00"
 * subject = Reference(example-patient)
-* participant.status = #accepted
-* participant.actor = Reference(example-practitioner)
-* participant.type = $v3-ParticipationType#ATND "attender"
-* participant.period
-  * start = "2026-11-02T09:00:00+05:00"
-  * end = "2026-11-02T09:30:00+05:00"
-
+* participant[0].actor = Reference(example-patient)
+* participant[0].status = #accepted
+* participant[1].type = $v3-ParticipationType#ATND "attender"
+* participant[1].actor = Reference(example-general-practitioner-role)
+* participant[1].status = #accepted

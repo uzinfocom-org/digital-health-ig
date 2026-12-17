@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core Appointment](StructureDefinition-uz-core-appointment.html) defines planned patient visits, reusing the guide's encounter class and participant terminology, with national appointment type, time zone and [appointment cancellation reason](ValueSet-appointment-cancellation-reason-vs.html) codes. [Appointment status](ValueSet-appointment-status-vs.html) adds Uzbek and Russian translations for the FHIR status codes.
+[UZ Core Appointment](StructureDefinition-uz-core-appointment.html) represents a planned visit of a patient, such as a follow-up consultation with a general practitioner booked into a [UZ Core Slot](StructureDefinition-uz-core-slot.html). Like the slot, its `serviceCategory` comes from the [TXMK service categories](ValueSet-txmk-service-categories-vs.html), its `specialty` from [Profession specializations](ValueSet-profession-specialization-vs.html) and its `appointmentType` from the HL7 [appointment type](ValueSet-appointment-type-vs.html). Its `reason` comes from the new [appointment reason](ValueSet-appointment-reason-vs.html) value set, which combines the encounter reason and encounter purpose codes. Its [status](ValueSet-appointment-status-vs.html) uses the HL7 codes with Uzbek and Russian names in a supplement, and its [cancellation reason](ValueSet-appointment-cancellation-reason-vs.html) comes from a new local code system with Uzbek, Russian and English names. Its [appointment identifier](NamingSystem-uzb-appointment-identifier.html) is the source system's name and the appointment's ID in it, such as `dmed-6004649`.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
 
@@ -19,6 +19,8 @@
 [Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `COC`, `HPAYMT` and `CAREMGT`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
 
 [Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names to five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse) and multiple organ failure from a new [supplement](CodeSystem-condition-code-snomed-cs.html), and cardiac arrhythmia and bleeding from the [ambulance call reason supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept it.
 
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
