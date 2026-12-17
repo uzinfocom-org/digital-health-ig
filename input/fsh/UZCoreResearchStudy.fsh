@@ -6,20 +6,26 @@ Description: "Uzbekistan Core ResearchStudy profile, used to describe a research
 * ^experimental = true
 * ^status = #active
 
-* title MS
-* title ^short = "Name of the study that patients see, such as a study of cardiovascular diseases"
+* insert MultilingualTitle(Study)
 
 * status MS
 * status from PublicationStatusVS (required)
 * status ^short = "Status of the study; active studies are shown to patients in the Patient Portal"
 
 * progressStatus MS
-* progressStatus ^short = "Recruitment status of the study"
+* progressStatus ^short = "Timeline of the recruitment state; the current state is the entry with actual = true and no period.end"
 * progressStatus.state MS
-* progressStatus.state ^short = "Recruitment state, such as recruiting while patients can join the study and closed-to-accrual when the study no longer accepts patients"
+* progressStatus.state ^short = "Recruitment state: recruiting while patients can join the study, closed-to-accrual when the study no longer accepts patients"
+* progressStatus.actual MS
+* progressStatus.actual ^short = "true for a state that has happened, as all states set by the PHR administration panel are"
+* progressStatus.period MS
+* progressStatus.period ^short = "When the study was in this state; period.end is set when the state is replaced by the next one"
 
-* description MS
-* description ^short = "Short description of the study: who it is for and what participation gives"
+* descriptionSummary MS
+* descriptionSummary ^short = "Short description that patients see in the Patient Portal: who the study is for and what participation gives (in Uzbek language)"
+* descriptionSummary.extension contains $translation-extension named translation 0..* MS
+* descriptionSummary.extension[translation] ^short = "Short description in Russian and Karakalpak languages"
+* description ^short = "Full description of the study, such as a study abstract (optional)"
 
 * relatedArtifact MS
 * relatedArtifact ^short = "Artifacts the study uses, such as the study questionnaire and the text of the consent to participate"
@@ -54,9 +60,17 @@ Title: "Example UZ Core ResearchStudy - Voluntary Research Group"
 Description: "A voluntary research group created by a manager in the PHR administration panel; patients see it in the Patient Portal, give consent and answer its questionnaire to join."
 * language = #uz
 * title = "Yurak-qon tomir kasalliklari tadqiqoti"
+  * extension[translation][+]
+    * extension[lang].valueCode = #ru
+    * extension[content].valueString = "Исследование сердечно-сосудистых заболеваний"
 * status = #active
 * progressStatus[0].state = $research-study-status#recruiting
-* description = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
+* progressStatus[0].actual = true
+* progressStatus[0].period.start = "2026-12-01"
+* descriptionSummary = "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi."
+  * extension[translation][+]
+    * extension[lang].valueCode = #ru
+    * extension[content].valueString = "Исследование для пациентов старше 40 лет. Участники проходят бесплатное обследование."
 * relatedArtifact[questionnaire].type = #depends-on
 * relatedArtifact[questionnaire].classifier = $research-study-artifact#questionnaire
 * relatedArtifact[questionnaire].display = "Tadqiqot so'rovnomasi"
@@ -64,7 +78,30 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * relatedArtifact[consentText].type = #depends-on
 * relatedArtifact[consentText].classifier = $research-study-artifact#consent-text
 * relatedArtifact[consentText].display = "Ishtirok etishga rozilik matni"
-* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-research-consent-text)
+* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-research-consent-text-v2)
+
+Instance: example-closed-research-study
+InstanceOf: UZCoreResearchStudy
+Usage: #example
+Title: "Example UZ Core ResearchStudy - Recruitment Closed"
+Description: "A voluntary research group whose manager closed recruitment in the PHR administration panel. The earlier recruiting entry stays in progressStatus with a period.end; the current state is closed-to-accrual, so the Patient Portal no longer offers the study to new patients."
+* language = #uz
+* title = "Qandli diabet xavfi tadqiqoti"
+  * extension[translation][+]
+    * extension[lang].valueCode = #ru
+    * extension[content].valueString = "Исследование риска сахарного диабета"
+* status = #active
+* progressStatus[0].state = $research-study-status#recruiting
+* progressStatus[0].actual = true
+* progressStatus[0].period.start = "2026-09-01"
+* progressStatus[0].period.end = "2026-11-30"
+* progressStatus[1].state = $research-study-status#closed-to-accrual
+* progressStatus[1].actual = true
+* progressStatus[1].period.start = "2026-11-30"
+* descriptionSummary = "Tadqiqot qandli diabet xavfi yuqori bo'lgan bemorlar uchun."
+  * extension[translation][+]
+    * extension[lang].valueCode = #ru
+    * extension[content].valueString = "Исследование для пациентов с высоким риском сахарного диабета."
 
 Instance: example-research-questionnaire
 InstanceOf: UZCoreQuestionnaire
@@ -99,12 +136,33 @@ Description: "Questionnaire of a voluntary research group; an answer that exclud
 Instance: example-research-consent-text
 InstanceOf: DocumentReference
 Usage: #example
-Title: "Example DocumentReference - Research Consent Text"
-Description: "Versioned text of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining."
+Title: "Example DocumentReference - Research Consent Text, First Wording"
+Description: "First wording of the consent to participate in a voluntary research group. It is never edited: when the manager changed the wording, a new DocumentReference replaced it and this one became superseded. Patients who agreed to this wording keep a reference to it."
 * language = #uz
-* status = #current
+* identifier.system = "https://terminology.dhp.uz/fhir/core/NamingSystem/research-consent-text-id"
+* identifier.value = "cardiovascular-study-consent"
+* status = #superseded
 * version = "1.0.0"
+* type = $loinc#59284-0 "Consent Document"
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
 * content[0].attachment.title = "Ishtirok etishga rozilik matni"
 * content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLg=="
+
+Instance: example-research-consent-text-v2
+InstanceOf: DocumentReference
+Usage: #example
+Title: "Example DocumentReference - Research Consent Text, Current Wording"
+Description: "Current wording of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining. It replaces the first wording and shares its identifier."
+* language = #uz
+* identifier.system = "https://terminology.dhp.uz/fhir/core/NamingSystem/research-consent-text-id"
+* identifier.value = "cardiovascular-study-consent"
+* status = #current
+* version = "2.0.0"
+* type = $loinc#59284-0 "Consent Document"
+* relatesTo[0].code = http://hl7.org/fhir/document-relationship-type#replaces
+* relatesTo[0].target = Reference(DocumentReference/example-research-consent-text)
+* content[0].attachment.contentType = #text/plain
+* content[0].attachment.language = #uz
+* content[0].attachment.title = "Ishtirok etishga rozilik matni"
+* content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLiBNYSdsdW1vdGxhcmltIGZhcWF0IHRhZHFpcW90IHVjaHVuIGlzaGxhdGlsYWRpLg=="

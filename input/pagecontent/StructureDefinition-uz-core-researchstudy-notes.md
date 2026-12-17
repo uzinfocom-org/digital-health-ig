@@ -15,7 +15,7 @@ GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/resear
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 searches `progressStatus.state` only in composite parameters, such as `progress-status-state-actual`.
+The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 searches `progressStatus.state` only in composite parameters, such as `progress-status-state-actual`. The parameter matches only the current recruitment state (the entry with `actual` = `true` and no `period.end`), so studies that recruited earlier and are now closed are not returned.
 
 **Create**
 
@@ -35,9 +35,11 @@ POST [base]/ResearchStudy
         "system": "http://hl7.org/fhir/research-study-status",
         "code": "recruiting"
       }]
-    }
+    },
+    "actual": true,
+    "period": { "start": "[date recruitment opened]" }
   }],
-  "description": "[who the study is for and what participation gives]",
+  "descriptionSummary": "[who the study is for and what participation gives]",
   "relatedArtifact": [{
     "type": "depends-on",
     "classifier": [{
@@ -61,6 +63,8 @@ POST [base]/ResearchStudy
 ```
 
 **Update** (for example, to correct the description): send the complete resource with `PUT [base]/ResearchStudy/[id]` and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
+
+**Close recruitment**: read the study, set `period.end` on the current `recruiting` entry of `progressStatus`, add a `closed-to-accrual` entry with `actual` = `true` and `period.start`, and send the complete resource with `PUT` and `If-Match` as above.
 
 ResearchStudy is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters and the UZ Core search parameter `progress-state`.
 

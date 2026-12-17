@@ -12,11 +12,19 @@ Har bir ResearchStudy da `status` bo'ladi (asosiy FHIR R5 da majburiy).
 
 #### Har bir UZ Core ResearchStudy qo'llab-quvvatlashi shart
 
-- bemorlar ko'radigan tadqiqot nomi `title`;
+- bemorlar ko'radigan tadqiqot nomi `title`, `translation` kengaytmasida rus va qoraqalpoq tillaridagi tarjimalari bilan;
 - tadqiqot holati `status` (faol tadqiqotlar bemorlarga ko'rsatiladi);
-- `progressStatus.state` dagi qabul holati: bemorlar qo'shila olganda `recruiting`, tadqiqot boshqa bemor qabul qilmaganda `closed-to-accrual`;
-- tavsif `description` - tadqiqot kim uchun va ishtirok nima beradi;
+- `progressStatus` dagi qabul holati tarixi: har bir yozuvda `state`, `actual` = `true` va `period` bor; joriy holat - `actual` = `true` va `period.end` siz yozuv ([Qabul holati](#recruitment-state) ga qarang);
+- bemorlar ko'radigan qisqa tavsif `descriptionSummary` - tadqiqot kim uchun va ishtirok nima beradi, `translation` kengaytmasidagi tarjimalar bilan; `description` ixtiyoriy va to'liq tavsifni, masalan tadqiqot annotatsiyasini saqlaydi;
 - tadqiqot foydalanadigan resurslar `relatedArtifact` da, masalan kanonik URL va versiya bo'yicha tadqiqot so'rovnomasi va havola bo'yicha rozilik matni, har biri `classifier` kodi bilan.
+
+### Qabul holati {#recruitment-state}
+
+PHR boshqaruv paneli ikkita qabul holatini qo'yadi. Menejer tadqiqotni yaratganda u `status` = `active` va `state` = `recruiting`, `actual` = `true` va `period.start` bilan bitta `progressStatus` yozuvini oladi. Menejer qabulni yopganda panel `recruiting` yozuviga `period.end` ni qo'yadi va `actual` = `true` va `period.start` bilan `closed-to-accrual` yozuvini qo'shadi; shundan keyin Bemor portali tadqiqotni yangi bemorlarga taklif qilmaydi. `status` `active` bo'lib qoladi. PHR `active` va `enrolling-by-invitation` qabul holatlaridan va `retired` holatidan foydalanmaydi. [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri faqat joriy yozuvni hisobga oladi, shuning uchun yopilgan tadqiqot `progress-state=recruiting` bo'yicha topilmaydi; [qabuli yopilgan tadqiqot misoli](ResearchStudy-example-closed-research-study.html) ga qarang.
+
+### Rozilik matni tahrirlari
+
+Rozilik matnining har bir tahriri LOINC `59284-0` «Consent Document» `type` li alohida DocumentReference bo'lib, u hech qachon tahrirlanmaydi. Menejer matnni o'zgartirganda eskisiga havola qiluvchi `relatesTo.code` = `replaces` bilan yangi DocumentReference yaratiladi; eskisi `status` = `superseded` ni oladi, ikkalasida bir xil `identifier` bo'ladi. Tadqiqotning `relatedArtifact` i joriy tahrirga havola qiladi; oldingi tahrirga rozilik bergan bemorlar unga havolani saqlab qoladi. [Birinchi tahrir](DocumentReference-example-research-consent-text.html) va [joriy tahrir](DocumentReference-example-research-consent-text-v2.html) ga qarang.
 
 ### JSON ni bosqichma-bosqich tuzish
 
@@ -38,7 +46,7 @@ Eng kichik yaroqli ResearchStudy da `status` bo'ladi:
 
 #### Ixtiyoriy tadqiqot guruhi
 
-Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.state` da `recruiting` qabul holatini qo'yadi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi qaysi biri ekanini ko'rsatadi, `questionnaire` yoki `consent-text`, shuning uchun mijoz ularni ajratish uchun har bir resursni ochishi shart emas. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+Menejer guruhga `title` nomi va `descriptionSummary` qisqa tavsifini beradi, `progressStatus` da `actual` = `true` va boshlanish sanasi bilan `recruiting` qabul holatini qo'yadi hamda `relatedArtifact` da so'rovnoma va rozilik matnini bog'laydi. So'rovnoma kanonik resurs, shuning uchun u `resource` da `url|version` ko'rinishida beriladi; rozilik matni DocumentReference, shuning uchun u `resourceReference` da beriladi. Ikkalasining turi `depends-on`: bemor rozilik matni va so'rovnomasiz qo'shila olmaydi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi qaysi biri ekanini ko'rsatadi, `questionnaire` yoki `consent-text`, shuning uchun mijoz ularni ajratish uchun har bir resursni ochishi shart emas. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
@@ -55,9 +63,11 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.
         "system": "http://hl7.org/fhir/research-study-status",
         "code": "recruiting"
       }]
-    }
+    },
+    "actual": true,
+    "period": { "start": "2026-12-01" }
   }],
-  "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
+  "descriptionSummary": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
     "classifier": [{
@@ -77,11 +87,11 @@ Menejer guruhga `title` nomi va `description` tavsifini beradi, `progressStatus.
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
+    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
   }]
 }
 ```
 
-To'liq misollar: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-research-consent-text.html).
+To'liq misollar: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html), rozilik matnining [joriy](DocumentReference-example-research-consent-text-v2.html) va [birinchi](DocumentReference-example-research-consent-text.html) tahriri hamda [qabuli yopilgan tadqiqot](ResearchStudy-example-closed-research-study.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

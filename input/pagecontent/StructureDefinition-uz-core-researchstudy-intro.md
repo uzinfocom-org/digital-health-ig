@@ -10,11 +10,19 @@ Every ResearchStudy must carry a `status` (mandatory in base FHIR R5).
 
 #### Each UZ Core ResearchStudy Must Support
 
-- the `title` of the study that patients see;
+- the `title` of the study that patients see, with Russian and Karakalpak translations in the `translation` extension;
 - the `status` of the study (active studies are shown to patients);
-- the recruitment state in `progressStatus.state`: `recruiting` while patients can join, `closed-to-accrual` when the study no longer accepts patients;
-- the `description` - who the study is for and what participation gives;
+- the recruitment state as a timeline in `progressStatus`: each entry has a `state`, `actual` = `true` and a `period`; the current state is the entry with `actual` = `true` and no `period.end` (see [Recruitment state](#recruitment-state));
+- the short description patients see in `descriptionSummary` - who the study is for and what participation gives, with translations in the `translation` extension; `description` is optional and holds a full description, such as a study abstract;
 - the artifacts the study uses in `relatedArtifact`, such as the study questionnaire by its canonical URL and version and the consent text by a reference, each marked with a `classifier`.
+
+### Recruitment state {#recruitment-state}
+
+The PHR administration panel sets two recruitment states. When a manager creates a study, it gets `status` = `active` and one `progressStatus` entry with `state` = `recruiting`, `actual` = `true` and `period.start`. When the manager closes recruitment, the panel sets `period.end` on the `recruiting` entry and adds a `closed-to-accrual` entry with `actual` = `true` and `period.start`; the Patient Portal then stops offering the study to new patients. `status` stays `active`. The PHR does not use the `active` or `enrolling-by-invitation` recruitment states or the `retired` status. The [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter matches only the current entry, so a closed study is not found by `progress-state=recruiting`; see the [closed study example](ResearchStudy-example-closed-research-study.html).
+
+### Consent text wording
+
+Each wording of the consent text is its own DocumentReference with `type` LOINC `59284-0` "Consent Document", and it is never edited. When the manager changes the wording, a new DocumentReference is created with `relatesTo.code` = `replaces` pointing to the old one; the old one gets `status` = `superseded`, and both share the same `identifier`. The study's `relatedArtifact` points to the current wording; patients who agreed to an earlier wording keep a reference to it. See the [first wording](DocumentReference-example-research-consent-text.html) and the [current wording](DocumentReference-example-research-consent-text-v2.html).
 
 ### Building the JSON, step by step
 
@@ -36,7 +44,7 @@ The smallest valid ResearchStudy carries its `status`:
 
 #### A voluntary research group
 
-A manager gives the group a `title` and a `description`, sets the recruitment state `recruiting` in `progressStatus.state` and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) says which is which, `questionnaire` or `consent-text`, so a client does not have to read each artifact to tell them apart. The text is in Uzbek, so the resource sets `language` to `uz`:
+A manager gives the group a `title` and a short `descriptionSummary`, sets the recruitment state `recruiting` in `progressStatus` with `actual` = `true` and the start date and links the questionnaire and the consent text in `relatedArtifact`. The questionnaire is a canonical resource, so it goes in `resource` as `url|version`; the consent text is a DocumentReference, so it goes in `resourceReference`. Both have the type `depends-on`: a patient cannot join without the consent text and the questionnaire. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) says which is which, `questionnaire` or `consent-text`, so a client does not have to read each artifact to tell them apart. The text is in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -53,9 +61,11 @@ A manager gives the group a `title` and a `description`, sets the recruitment st
         "system": "http://hl7.org/fhir/research-study-status",
         "code": "recruiting"
       }]
-    }
+    },
+    "actual": true,
+    "period": { "start": "2026-12-01" }
   }],
-  "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
+  "descriptionSummary": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
     "classifier": [{
@@ -75,11 +85,11 @@ A manager gives the group a `title` and a `description`, sets the recruitment st
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
+    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
   }]
 }
 ```
 
-The complete examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html) and its [consent text](DocumentReference-example-research-consent-text.html).
+The complete examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html), the [current](DocumentReference-example-research-consent-text-v2.html) and [first](DocumentReference-example-research-consent-text.html) wording of its consent text, and a [study with recruitment closed](ResearchStudy-example-closed-research-study.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

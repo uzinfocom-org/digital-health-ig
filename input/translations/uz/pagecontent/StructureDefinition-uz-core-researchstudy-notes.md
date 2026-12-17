@@ -17,7 +17,7 @@ GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/resear
 GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-Birinchi so'rov Bemor portali bemorlarga ko'rsatadigan tadqiqotlarni qaytaradi: faol va qabul ochiq. U UZ Core ning [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametridan foydalanadi, chunki asosiy FHIR R5 da `progressStatus.state` bo'yicha faqat tarkibiy qidiruv parametrlari bor, masalan `progress-status-state-actual`.
+Birinchi so'rov Bemor portali bemorlarga ko'rsatadigan tadqiqotlarni qaytaradi: faol va qabul ochiq. U UZ Core ning [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametridan foydalanadi, chunki asosiy FHIR R5 da `progressStatus.state` bo'yicha faqat tarkibiy qidiruv parametrlari bor, masalan `progress-status-state-actual`. Parametr faqat joriy qabul holatini hisobga oladi (`actual` = `true` va `period.end` siz yozuv), shuning uchun qabuli yopilgan tadqiqotlar qaytarilmaydi.
 
 **Yaratish**
 
@@ -37,9 +37,11 @@ POST [base]/ResearchStudy
         "system": "http://hl7.org/fhir/research-study-status",
         "code": "recruiting"
       }]
-    }
+    },
+    "actual": true,
+    "period": { "start": "[date recruitment opened]" }
   }],
-  "description": "[who the study is for and what participation gives]",
+  "descriptionSummary": "[who the study is for and what participation gives]",
   "relatedArtifact": [{
     "type": "depends-on",
     "classifier": [{
@@ -63,6 +65,8 @@ POST [base]/ResearchStudy
 ```
 
 **Yangilash** (masalan, tavsifni tuzatish uchun): to'liq resursni `PUT [base]/ResearchStudy/[id]` orqali yuboring va bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
+
+**Qabulni yopish**: tadqiqotni o'qing, `progressStatus` dagi joriy `recruiting` yozuviga `period.end` ni qo'ying, `actual` = `true` va `period.start` bilan `closed-to-accrual` yozuvini qo'shing va to'liq resursni yuqoridagidek `PUT` va `If-Match` bilan yuboring.
 
 ResearchStudy hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan va UZ Core ning `progress-state` qidiruv parametridan foydalanadi.
 

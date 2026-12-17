@@ -12,11 +12,19 @@ UZ Core ResearchStudy описывает исследование, в котор
 
 #### Каждый UZ Core ResearchStudy должен поддерживать
 
-- название исследования `title`, которое видят пациенты;
+- название исследования `title`, которое видят пациенты, с переводами на русский и каракалпакский языки в расширении `translation`;
 - статус исследования `status` (активные исследования показываются пациентам);
-- состояние набора `progressStatus.state`: `recruiting`, пока пациенты могут вступить, `closed-to-accrual`, когда исследование больше не принимает пациентов;
-- описание `description` - для кого исследование и что даёт участие;
+- состояние набора как история в `progressStatus`: у каждой записи есть `state`, `actual` = `true` и `period`; текущее состояние - запись с `actual` = `true` и без `period.end` (см. [Состояние набора](#recruitment-state));
+- краткое описание `descriptionSummary`, которое видят пациенты, - для кого исследование и что даёт участие, с переводами в расширении `translation`; `description` необязателен и содержит полное описание, например аннотацию исследования;
 - ресурсы, которые использует исследование, в `relatedArtifact`, например опросник исследования по каноническому URL и версии и текст согласия по ссылке, каждый с кодом `classifier`.
+
+### Состояние набора {#recruitment-state}
+
+Административная панель PHR задаёт два состояния набора. Когда менеджер создаёт исследование, оно получает `status` = `active` и одну запись `progressStatus` с `state` = `recruiting`, `actual` = `true` и `period.start`. Когда менеджер закрывает набор, панель задаёт `period.end` у записи `recruiting` и добавляет запись `closed-to-accrual` с `actual` = `true` и `period.start`; после этого Портал пациента больше не предлагает исследование новым пациентам. `status` остаётся `active`. PHR не использует состояния набора `active` и `enrolling-by-invitation` и статус `retired`. Параметр поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) учитывает только текущую запись, поэтому закрытое исследование не находится по `progress-state=recruiting`; см. [пример закрытого исследования](ResearchStudy-example-closed-research-study.html).
+
+### Редакции текста согласия
+
+Каждая редакция текста согласия - отдельный DocumentReference с `type` LOINC `59284-0` «Consent Document», и он никогда не редактируется. Когда менеджер меняет текст, создаётся новый DocumentReference с `relatesTo.code` = `replaces`, который ссылается на прежний; прежний получает `status` = `superseded`, у обоих один и тот же `identifier`. `relatedArtifact` исследования ссылается на текущую редакцию; пациенты, согласившиеся с прежней редакцией, сохраняют ссылку на неё. См. [первую редакцию](DocumentReference-example-research-consent-text.html) и [текущую редакцию](DocumentReference-example-research-consent-text-v2.html).
 
 ### Построение JSON шаг за шагом
 
@@ -38,7 +46,7 @@ UZ Core ResearchStudy описывает исследование, в котор
 
 #### Добровольная группа исследования
 
-Менеджер задаёт группе название `title` и описание `description`, указывает состояние набора `recruiting` в `progressStatus.state` и связывает опросник и текст согласия в `relatedArtifact`. Опросник - канонический ресурс, поэтому он указывается в `resource` как `url|version`; текст согласия - DocumentReference, поэтому он указывается в `resourceReference`. У обоих тип `depends-on`: пациент не может вступить без текста согласия и опросника. Код `classifier` из [артефактов исследования](CodeSystem-research-study-artifact-cs.html) показывает, что есть что, `questionnaire` или `consent-text`, поэтому клиенту не нужно открывать каждый ресурс, чтобы их различить. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
+Менеджер задаёт группе название `title` и краткое описание `descriptionSummary`, указывает состояние набора `recruiting` в `progressStatus` с `actual` = `true` и датой начала и связывает опросник и текст согласия в `relatedArtifact`. Опросник - канонический ресурс, поэтому он указывается в `resource` как `url|version`; текст согласия - DocumentReference, поэтому он указывается в `resourceReference`. У обоих тип `depends-on`: пациент не может вступить без текста согласия и опросника. Код `classifier` из [артефактов исследования](CodeSystem-research-study-artifact-cs.html) показывает, что есть что, `questionnaire` или `consent-text`, поэтому клиенту не нужно открывать каждый ресурс, чтобы их различить. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
 
 ```json
 {
@@ -55,9 +63,11 @@ UZ Core ResearchStudy описывает исследование, в котор
         "system": "http://hl7.org/fhir/research-study-status",
         "code": "recruiting"
       }]
-    }
+    },
+    "actual": true,
+    "period": { "start": "2026-12-01" }
   }],
-  "description": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
+  "descriptionSummary": "Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.",
   "relatedArtifact": [{
     "type": "depends-on",
     "classifier": [{
@@ -77,11 +87,11 @@ UZ Core ResearchStudy описывает исследование, в котор
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text" }
+    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
   }]
 }
 ```
 
-Полные примеры: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html) и [текст согласия](DocumentReference-example-research-consent-text.html).
+Полные примеры: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html), [текущая](DocumentReference-example-research-consent-text-v2.html) и [первая](DocumentReference-example-research-consent-text.html) редакции текста согласия и [исследование с закрытым набором](ResearchStudy-example-closed-research-study.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.
