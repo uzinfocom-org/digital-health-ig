@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core DocumentReference ссылается на документ и передаёт его содержимое, например текст согласия на участие в добровольной группе исследования с версией. Менеджер вводит текст согласия в административной панели PHR, система присваивает ему версию. Пациент читает текст в Портале пациента перед вступлением в группу, а [UZ Core Consent](StructureDefinition-uz-core-consent.html) пациента ссылается на прочитанную версию.
+UZ Core DocumentReference ссылается на документ любого вида и передаёт его содержимое внутри ресурса или указывает, откуда его можно скачать, например выписной эпикриз пациента в PDF или текст согласия на участие в добровольной группе исследования с версией. Текст согласия менеджер вводит в административной панели PHR, и система присваивает ему версию. Пациент читает текст в Портале пациента перед вступлением в группу, а [UZ Core Consent](StructureDefinition-uz-core-consent.html) пациента ссылается на прочитанную версию. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может фиксировать, кто подписал документ, а [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) может ссылаться на изображения через `media`.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -14,11 +14,14 @@ UZ Core DocumentReference ссылается на документ и перед
 
 - версию документа `version` (для текста согласия - версию, которую присваивает система);
 - статус `status` (current / superseded / entered-in-error);
-- документ в `content.attachment` - формат (`contentType`), язык (`language`), содержимое в `data` и название `title`.
+- вид документа в `type`, например тип документа LOINC (выписной эпикриз, документ согласия);
+- о ком или о чём документ, в `subject` (обычно пациент);
+- когда создана ссылка на документ (`date`) и кто написал документ (`author`);
+- документ в `content.attachment` - формат (`contentType`), язык (`language`), содержимое внутри ресурса в `data` или ссылку в `url` и название `title`.
 
 ### Построение JSON шаг за шагом
 
-Примеры ниже идут от минимальной ссылки на документ к тексту согласия с версией. В каждом примере этот профиль указан в `meta.profile`.
+Примеры ниже идут от минимальной ссылки на документ к документу пациента и тексту согласия с версией. В каждом примере этот профиль указан в `meta.profile`.
 
 #### Минимальная ссылка на документ
 
@@ -37,9 +40,38 @@ UZ Core DocumentReference ссылается на документ и перед
 }
 ```
 
+#### Документ пациента
+
+Выписной эпикриз указывает свой вид в `type` кодом LOINC, пациента в `subject` и врача в `author`. PDF хранится в хранилище документов, и `attachment.url` указывает на него:
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
+  },
+  "subject": { "reference": "Patient/example-salim" },
+  "date": "2026-12-12T15:30:00+05:00",
+  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "content": [{
+    "attachment": {
+      "contentType": "application/pdf",
+      "language": "uz",
+      "url": "https://example.uz/documents/discharge-summary-salim.pdf",
+      "title": "Kasalxonadan chiqarish epikrizi"
+    }
+  }]
+}
+```
+
 #### Текст согласия с версией
 
-Текст согласия содержит версию `version` и сам текст в `attachment.data` в кодировке base64. Здесь это текст «Men tadqiqotda ishtirok etishga roziman.». Текст на узбекском языке, поэтому и в ресурсе, и во вложении `language` равен `uz`:
+Текст согласия не относится к одному пациенту, поэтому `subject` в нём нет. Он содержит версию `version` и сам текст в `attachment.data` в кодировке base64. Здесь это текст «Men tadqiqotda ishtirok etishga roziman.». Текст на узбекском языке, поэтому и в ресурсе, и во вложении `language` равен `uz`:
 
 ```json
 {
@@ -50,6 +82,10 @@ UZ Core DocumentReference ссылается на документ и перед
   "language": "uz",
   "version": "1.0.0",
   "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "date": "2026-12-09T10:00:00+05:00",
   "content": [{
     "attachment": {
       "contentType": "text/plain",
@@ -61,6 +97,6 @@ UZ Core DocumentReference ссылается на документ и перед
 }
 ```
 
-Полный пример: [текст согласия на участие в исследовании](DocumentReference-example-consent-text-document.html).
+Полные примеры: [выписной эпикриз](DocumentReference-example-discharge-summary-document.html) и [текст согласия на участие в исследовании](DocumentReference-example-consent-text-document.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

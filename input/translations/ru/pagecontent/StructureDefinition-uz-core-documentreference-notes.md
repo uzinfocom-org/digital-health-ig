@@ -15,9 +15,12 @@ GET [base]/DocumentReference/[id]
 **Поиск документов**
 
 ```
-GET [base]/DocumentReference?identifier=[system]%7C[value]
-GET [base]/DocumentReference?status=current
+GET [base]/DocumentReference?patient=Patient/[id]
+GET [base]/DocumentReference?patient=Patient/[id]&type=http://loinc.org%7C18842-5
+GET [base]/DocumentReference?type=http://loinc.org%7C59284-0&status=current
 ```
+
+Второй запрос находит выписные эпикризы пациента, третий - действующие тексты согласий.
 
 **Создание**
 
@@ -29,13 +32,18 @@ POST [base]/DocumentReference
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1.0.0",
   "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
+  },
+  "subject": { "reference": "Patient/[id]" },
+  "date": "[dateTime]",
+  "author": [{ "reference": "PractitionerRole/[id]" }],
   "content": [{
     "attachment": {
-      "contentType": "text/plain",
+      "contentType": "application/pdf",
       "language": "uz",
-      "data": "[text in base64]",
+      "url": "[url of the document]",
       "title": "[title]"
     }
   }]
@@ -49,4 +57,6 @@ DocumentReference пока не указан в [CapabilityStatement](Capability
 ### Связанные разделы
 
 - [UZ Core Consent](StructureDefinition-uz-core-consent.html)
+- [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html)
+- [UZ Core Provenance](StructureDefinition-uz-core-provenance.html)
 - [Как читать это руководство](how-to-read.html) &middot; [Must Support](must-support.html) &middot; [Общие рекомендации](general-guidance.html)

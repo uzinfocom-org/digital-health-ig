@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ и передаёт его содержимое, например текст согласия на участие в добровольной группе исследования с версией; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия на участие в добровольной группе исследования с версией; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
 

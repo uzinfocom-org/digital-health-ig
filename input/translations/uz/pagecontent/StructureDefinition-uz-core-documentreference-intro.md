@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core DocumentReference hujjatga havola beradi va uning mazmunini uzatadi, masalan ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matnini. Menejer rozilik matnini PHR boshqaruv panelida kiritadi, tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi, bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi esa o'qilgan versiyaga havola beradi.
+UZ Core DocumentReference istalgan turdagi hujjatga havola beradi va uning mazmunini resurs ichida uzatadi yoki uni qayerdan yuklab olish mumkinligini ko'rsatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizi yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matni. Rozilik matnini menejer PHR boshqaruv panelida kiritadi va tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi va bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi o'qilgan versiyaga havola beradi. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) hujjatni kim imzolaganini qayd etishi, [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) esa `media` orqali tasvirlarga havola berishi mumkin.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -14,11 +14,14 @@ Har bir DocumentReference da `status` va `attachment` ga ega kamida bitta `conte
 
 - hujjat versiyasi `version` (rozilik matni uchun - tizim beradigan versiya);
 - holat `status` (current / superseded / entered-in-error);
-- `content.attachment` dagi hujjat - formati (`contentType`), tili (`language`), `data` dagi mazmuni va nomi `title`.
+- `type` dagi hujjat turi, masalan LOINC hujjat turi (chiqarish epikrizi, rozilik hujjati);
+- hujjat kim yoki nima haqida ekanligi, `subject` da (odatda bemor);
+- hujjat havolasi qachon yaratilgani (`date`) va hujjatni kim yozgani (`author`);
+- `content.attachment` dagi hujjat - formati (`contentType`), tili (`language`), resurs ichidagi mazmuni `data` da yoki havolasi `url` da va nomi `title`.
 
 ### JSON ni bosqichma-bosqich tuzish
 
-Quyidagi misollar minimal hujjat havolasidan versiyali rozilik matniga qadar boradi. Har bir misolda ushbu profil `meta.profile` da ko'rsatilgan.
+Quyidagi misollar minimal hujjat havolasidan bemor hujjatiga va versiyali rozilik matniga qadar boradi. Har bir misolda ushbu profil `meta.profile` da ko'rsatilgan.
 
 #### Minimal hujjat havolasi
 
@@ -37,9 +40,38 @@ Eng kichik yaroqli DocumentReference da `status` va `attachment` bo'ladi:
 }
 ```
 
+#### Bemor hujjati
+
+Chiqarish epikrizi o'z turini `type` da LOINC kodi bilan, bemorni `subject` da va shifokorni `author` da ko'rsatadi. PDF hujjatlar omborida saqlanadi va `attachment.url` unga havola beradi:
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
+  },
+  "subject": { "reference": "Patient/example-salim" },
+  "date": "2026-12-12T15:30:00+05:00",
+  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "content": [{
+    "attachment": {
+      "contentType": "application/pdf",
+      "language": "uz",
+      "url": "https://example.uz/documents/discharge-summary-salim.pdf",
+      "title": "Kasalxonadan chiqarish epikrizi"
+    }
+  }]
+}
+```
+
 #### Versiyali rozilik matni
 
-Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida matnning o'zi bo'ladi. Bu yerda matn «Men tadqiqotda ishtirok etishga roziman.». Matn o'zbek tilida, shuning uchun resursda ham, ilovada ham `language` `uz` ga teng:
+Rozilik matni bitta bemorga tegishli emas, shuning uchun unda `subject` yo'q. Unda `version` versiyasi va `attachment.data` da base64 ko'rinishida matnning o'zi bo'ladi. Bu yerda matn «Men tadqiqotda ishtirok etishga roziman.». Matn o'zbek tilida, shuning uchun resursda ham, ilovada ham `language` `uz` ga teng:
 
 ```json
 {
@@ -50,6 +82,10 @@ Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida 
   "language": "uz",
   "version": "1.0.0",
   "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "date": "2026-12-09T10:00:00+05:00",
   "content": [{
     "attachment": {
       "contentType": "text/plain",
@@ -61,6 +97,6 @@ Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida 
 }
 ```
 
-To'liq misol: [tadqiqotda ishtirok etishga rozilik matni](DocumentReference-example-consent-text-document.html).
+To'liq misollar: [chiqarish epikrizi](DocumentReference-example-discharge-summary-document.html) va [tadqiqotda ishtirok etishga rozilik matni](DocumentReference-example-consent-text-document.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

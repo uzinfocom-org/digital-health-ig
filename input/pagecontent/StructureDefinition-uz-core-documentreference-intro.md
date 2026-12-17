@@ -1,4 +1,4 @@
-UZ Core DocumentReference references a document and carries its content, such as the versioned text of the consent to participate in a voluntary research group. A manager enters the consent text in the PHR administration panel, and the system assigns it a version. A patient reads the text in the Patient Portal before joining the group, and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to the version that was read.
+UZ Core DocumentReference references a document of any kind and carries its content inline or points to where it can be downloaded, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group. For the consent text, a manager enters the text in the PHR administration panel, and the system assigns it a version. A patient reads the text in the Patient Portal before joining the group, and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to the version that was read. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can record who signed a document, and [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) can link images through `media`.
 
 ### Mandatory and Must Support data elements
 
@@ -12,11 +12,14 @@ Every DocumentReference must carry a `status` and at least one `content` with it
 
 - the `version` of the document (for a consent text, the version the system assigns);
 - the `status` (current / superseded / entered-in-error);
-- the document in `content.attachment` - its format (`contentType`), `language`, the content in `data` and the `title`.
+- the kind of document in `type`, such as a LOINC document type (discharge summary, consent document);
+- who or what the document is about in `subject` (usually the patient);
+- when the document reference was created (`date`) and who wrote the document (`author`);
+- the document in `content.attachment` - its format (`contentType`), `language`, the content inline in `data` or a link in `url`, and the `title`.
 
 ### Building the JSON, step by step
 
-The examples below go from a minimal document reference to a versioned consent text. Each example names this profile in `meta.profile`.
+The examples below go from a minimal document reference to a patient's document and a versioned consent text. Each example names this profile in `meta.profile`.
 
 #### A minimal document reference
 
@@ -35,9 +38,38 @@ The smallest valid DocumentReference carries its `status` and an `attachment`:
 }
 ```
 
+#### A patient's document
+
+A discharge summary names its kind in `type` with a LOINC code, the patient in `subject` and the doctor in `author`. The PDF stays in a document store, and `attachment.url` points to it:
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "18842-5", "display": "Discharge Summary" }]
+  },
+  "subject": { "reference": "Patient/example-salim" },
+  "date": "2026-12-12T15:30:00+05:00",
+  "author": [{ "reference": "PractitionerRole/example-internist-role" }],
+  "content": [{
+    "attachment": {
+      "contentType": "application/pdf",
+      "language": "uz",
+      "url": "https://example.uz/documents/discharge-summary-salim.pdf",
+      "title": "Kasalxonadan chiqarish epikrizi"
+    }
+  }]
+}
+```
+
 #### A versioned consent text
 
-The consent text carries its `version` and the text itself in `attachment.data`, encoded in base64. This text reads "Men tadqiqotda ishtirok etishga roziman." The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
+The consent text is not about one patient, so it has no `subject`. It carries its `version` and the text itself in `attachment.data`, encoded in base64. This text reads "Men tadqiqotda ishtirok etishga roziman.". The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
 
 ```json
 {
@@ -48,6 +80,10 @@ The consent text carries its `version` and the text itself in `attachment.data`,
   "language": "uz",
   "version": "1.0.0",
   "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "date": "2026-12-09T10:00:00+05:00",
   "content": [{
     "attachment": {
       "contentType": "text/plain",
@@ -59,6 +95,6 @@ The consent text carries its `version` and the text itself in `attachment.data`,
 }
 ```
 
-The complete example is the [research consent text](DocumentReference-example-consent-text-document.html).
+The complete examples are the [discharge summary](DocumentReference-example-discharge-summary-document.html) and the [research consent text](DocumentReference-example-consent-text-document.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
