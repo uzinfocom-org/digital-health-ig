@@ -32,7 +32,7 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 
 * specialty MS
 * specialty from ProfessionSpecializationVS (preferred)
-* specialty ^short = "Medical specialty needed for the services, such as general medical practice"
+* specialty ^short = "Medical specialty needed for the services, such as general practice"
 
 * insert MultilingualName(Schedule)
 
