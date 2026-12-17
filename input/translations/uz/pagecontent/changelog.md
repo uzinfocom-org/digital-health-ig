@@ -18,6 +18,12 @@
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
+[Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
+
+[Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
+
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 #### Buzuvchi o'zgarishlar
