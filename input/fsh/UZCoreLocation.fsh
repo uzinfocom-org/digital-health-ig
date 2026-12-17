@@ -129,7 +129,7 @@ Instance: example-gp-office-room
 InstanceOf: UZCoreLocation
 Usage: #example
 Title: "Example UZ Core Location - General Practitioner's Office Room"
-Description: "The room of a family polyclinic where a general practitioner receives patients, used as an actor of the general practitioner's office schedule."
+Description: "The consultation room where a general practitioner receives patients, used as an actor of the general practitioner's office schedule."
 * language = #uz
 * status = #active
 * mode = #instance
