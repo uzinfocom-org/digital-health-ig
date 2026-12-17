@@ -134,11 +134,11 @@ POST [base]/InventoryItem
 
 > Руководство пока не определяет, создаёт ли получатель после поставки между двумя организациями собственный InventoryItem или обновляется запись поставщика. Согласуйте это с командой DHP, прежде чем полагаться на один из вариантов.
 
-### 6. Подсчёт запасов (планируется)
+### 6. Подсчёт запасов
 
 Подсчёт запасов в месте хранения - это `InventoryReport`. `countType = snapshot` показывает количество в наличии; `countType = difference` показывает, сколько поступило или выбыло, с `operationType`, например `invop-0001-00001` (Приход), и причиной в `operationTypeReason`, например `invrs-0001-00004` (Поступление) или `invrs-0001-00010` (Списание: истёк срок годности). Каждый `inventoryListing` указывает подсчитанное место хранения в `location`.
 
-> Профиль InventoryReport опубликован, но ни тестовый, ни промышленный сервер пока не принимают InventoryReport: его нет в их CapabilityStatement. До тех пор текущие запасы считываются из InventoryItem.
+Взаимодействия и параметры поиска InventoryReport, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30).
 
 ### 7. Получение данных
 
@@ -149,13 +149,14 @@ GET [base]/SupplyDelivery?receiver=Organization/[id]&status=in-progress
 GET [base]/SupplyDelivery?patient=Patient/[id]
 GET [base]/InventoryItem?subject=Patient/[id]
 GET [base]/InventoryItem?identifier=https://dhp.uz/fhir/core/sid/doc/uz/inventory-item|TDH-WH-2026-0315
+GET [base]/InventoryReport?item-reference=Medication/[id]
 ```
 
 На серверах нет параметров поиска по `basedOn` поставки, по `inventoryStatus` позиции или по месту её хранения. Ищите по `receiver`, `patient` или `subject` и фильтруйте по этим элементам в своём клиенте. Органы управления здравоохранением читают те же ресурсы, чтобы строить картину доступности ресурсов в разрезе регионов и организаций.
 
 ### Оборудование
 
-Медицинское оборудование - это [Device](StructureDefinition-uz-core-device.html): `owner` - организация, которой оно принадлежит, `location` - где оно находится, `availabilityStatus` - можно ли им пользоваться сейчас: `available` (Доступен), `damaged` (Повреждён), `lost` (Утерян) или `destroyed` (Уничтожен). Неисправное оборудование - это Device с `availabilityStatus = damaged`. Профиль Device опубликован, но Device пока нет в CapabilityStatement серверов.
+Медицинское оборудование - это [Device](StructureDefinition-uz-core-device.html): `owner` - организация, которой оно принадлежит, `location` - где оно находится, `availabilityStatus` - можно ли им пользоваться сейчас: `available` (Доступен), `damaged` (Повреждён), `lost` (Утерян) или `destroyed` (Уничтожен). Неисправное оборудование - это Device с `availabilityStatus = damaged`. Взаимодействия и параметры поиска Device, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-17).
 
 Консолидация других критически важных запасов (реанимационные койки, доступные врачи по специальностям) и перечень лекарственных средств и медицинских изделий, предоставляемых государством бесплатно или на льготных условиях, входят в компонент [Поставки](components.html#supplies), но процесса для них в этом руководстве пока нет.
 
