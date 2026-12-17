@@ -20,9 +20,15 @@
 
 [Dispanser kuzatuvi misoli](EpisodeOfCare-example-dispensary-observation-episode.html) tasdiqlangan tashxisga `diagnosis.condition.reference` orqali, `diagnosis.use = final` bilan havola qiladi; tegishli Condition misoli qo'shildi.
 
+[Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining uchta mahalliy sababi bilan to'ldirildi: `emer6-0001-00003` surunkali kasallik, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi.
+
+[Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun yangi [qo'shimcha](CodeSystem-condition-code-snomed-cs.html) da o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi), poliorgan yetishmovchiligi, yurak ritmining buzilishi va qon ketishi.
+
 [Moliyalashtirish turlari](CodeSystem-coverage-type-cs.html) DMED `insurance_17_decree` uchun PF-17 bo'yicha umumiy `covtp-0001-00015` kodi bilan to'ldirildi: manba aniq jamg'armani ko'rsatmaydi. Alohida jamg'armalarning uchta mavjud kodi saqlandi, ularning ruscha nomlarida farmon endi УП-17 deb yozilgan.
 
 [Qon mahsuloti turlari](ValueSet-blood-product-type-snomed-vs.html) yuvilgan, muzlatilgan va eritilgan eritrotsitlar uchun beshta SNOMED CT kodi bilan to'ldirildi; ularning o'zbekcha va ruscha nomlari [supplement](CodeSystem-blood-product-type-snomed-cs.html) da berilgan.
+
+[ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-screening-sct-cs.html) berilgan.
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyishga beshta reaksiya namunasi qo'shildi.
 

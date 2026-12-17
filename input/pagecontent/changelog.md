@@ -20,11 +20,17 @@
 
 [Blood product type](ValueSet-blood-product-type-snomed-vs.html) adds five SNOMED CT codes for washed, frozen and thawed red cells, with Uzbek and Russian names in its [supplement](CodeSystem-blood-product-type-snomed-cs.html).
 
+[Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names, in a new [supplement](CodeSystem-condition-code-snomed-cs.html), for five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse), multiple organ failure, cardiac arrhythmia and bleeding.
+
 [Coverage types](CodeSystem-coverage-type-cs.html) adds the general PF-17 financing code `covtp-0001-00015` for DMED `insurance_17_decree`, which does not identify a specific fund. The three existing fund-specific codes are kept, and their Russian names now write the decree as УП-17.
 
 [Dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) links its established diagnosis through `diagnosis.condition.reference`, with `diagnosis.use = final`, to a matching Condition example.
 
+[Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds three local ambulance call reasons: `emer6-0001-00003` chronic disease, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination.
+
 [Route of administration](ValueSet-route-code-vs.html) adds Uzbek and Russian names for 34 SNOMED CT routes, [UCUM units](CodeSystem-ucum-units-supp-cs.html) for 35 units, and the [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM. [Relationship type](ValueSet-relationship-type-vs.html) adds `FAMMEMB` family member. [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) `doseQuantity` takes [medication units](ValueSet-medication-total-volume-units-vs.html), such as a piece. The value set, formerly Medication total volume unit, now gives Uzbek and Russian names for 31 more UCUM units, such as `mg/{dose}`, in its [supplement](CodeSystem-medication-total-volume-ucum-units-cs.html).
+
+[ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) lists SNOMED CT `715537001` transportation by ambulance, for ordering ambulance transport, with Uzbek and Russian names in its [supplement](CodeSystem-screening-sct-cs.html).
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
 
