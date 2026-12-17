@@ -21,15 +21,3 @@ Description: "Condition code supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "Полиорганная недостаточность"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Poliorgan yetishmovchiligi"
-
-* #698247007 "Cardiac arrhythmia"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Нарушение сердечного ритма (аритмия)"
-  * ^designation[+].language = #uz
-  * ^designation[=].value = "Yurak ritmining buzilishi (aritmiya)"
-
-* #131148009 "Bleeding"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Кровотечение"
-  * ^designation[+].language = #uz
-  * ^designation[=].value = "Qon ketishi"

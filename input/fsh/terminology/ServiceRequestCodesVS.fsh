@@ -6,6 +6,8 @@ Description: "Defines the set of codes that may be used in ServiceRequest to spe
 * ^experimental = true
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(ScreeningSctCS)
+* ^extension[+].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(EncounterTypeAmbulanceSCTCS)
 
 * include codes from system $loinc where CLASSTYPE = "1"
 * include codes from system lab-pan-cs
@@ -36,7 +38,7 @@ Description: "Defines the set of codes that may be used in ServiceRequest to spe
 * $sct#440068009 "Home visit for newborn care and assessment"
 * $sct#410620009 "Well child visit"
 
-// Hospital referral and ambulance transport, with translations from ScreeningSctCS.
+// Hospital referral, with translations from ScreeningSctCS, and ambulance transport, with translations from EncounterTypeAmbulanceSCTCS.
 * $sct#310449005 "Referral to hospital"
 * $sct#715537001 "Transportation by ambulance"
 

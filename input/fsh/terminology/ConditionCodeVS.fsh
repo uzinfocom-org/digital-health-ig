@@ -6,6 +6,8 @@ Description: "Codes for conditions, allowing use of both ICD-10 and SNOMED CT as
 * ^experimental = true
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(ConditionCodeSnomedCS)
+* ^extension[+].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(EncounterReasonUseAmbulanceSCTCS)
 
 * include codes from system $icd-10
 

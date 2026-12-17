@@ -95,9 +95,3 @@ Description: "Screening and home visit supplement with translations in Uzbek and
   * ^designation[=].value = "Направление в больницу"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Shifoxonaga yo'llanma"
-
-* #715537001 "Transportation by ambulance"
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "Перевозка машиной скорой медицинской помощи"
-  * ^designation[+].language = #uz
-  * ^designation[=].value = "Tez tibbiy yordam transportida tashish"

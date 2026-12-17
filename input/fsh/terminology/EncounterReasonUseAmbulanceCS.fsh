@@ -167,12 +167,6 @@ Description: "Local CodeSystem defining reasons for ambulance calls recorded by 
   * ^designation[+].language = #ru
   * ^designation[=].value = "Высокая температура (выше 39°C)"
 
-* #emer6-0001-00003 "Surunkali kasallik"
-  * ^designation[0].language = #en
-  * ^designation[=].value = "Chronic disease"
-  * ^designation[+].language = #ru
-  * ^designation[=].value = "Хроническое заболевание"
-
 * #emer6-0001-00004 "To'satdan yuz bergan kasallik"
   * ^designation[0].language = #en
   * ^designation[=].value = "Sudden onset of illness"
