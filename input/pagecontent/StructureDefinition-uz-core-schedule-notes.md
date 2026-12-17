@@ -11,7 +11,7 @@ GET [base]/Schedule/[id]
 **Search schedules**
 
 ```
-GET [base]/Schedule?identifier=[system]%7C[value]
+GET [base]/Schedule?identifier=https://dhp.uz/fhir/core/sid/doc/uz/schedule%7Cdmed-doctor-38059-20261102
 GET [base]/Schedule?actor=PractitionerRole/[id]&active=true
 GET [base]/Schedule?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C394814009
 GET [base]/Schedule?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs%7CA01

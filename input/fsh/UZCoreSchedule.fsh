@@ -8,6 +8,19 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * ^date = "2026-11-26"
 * ^publisher = "Uzinfocom"
 
+* identifier MS
+* identifier ^slicing.discriminator.type = #value
+* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.rules = #open
+* identifier ^slicing.description = "Identifiers of the schedule in source systems"
+* identifier ^slicing.ordered = false
+* identifier contains schedule 0..1 MS
+* identifier[schedule]
+  * ^short = "Schedule identifier: source system, practitioner ID in it and the day covered, such as dmed-doctor-38059-20261102"
+  * system 1..1 MS
+  * system = $schedule-identifier
+  * value 1..1 MS
+
 * active MS
 * active ^short = "Whether the schedule is in use; false when it is no longer used"
 
@@ -21,10 +34,7 @@ Description: "Uzbekistan Core Schedule profile, used to represent the availabili
 * specialty from ProfessionSpecializationVS (preferred)
 * specialty ^short = "Medical specialty needed for the services, such as general medical practice"
 
-* name MS
-* name ^short = "Name of the schedule shown to users, such as the general practitioner's office schedule (in Uzbek language)"
-* name.extension contains $translation-extension named translation 0..* MS
-* name.extension[translation] ^short = "Schedule name (in Russian and Karakalpak languages)"
+* insert MultilingualName(Schedule)
 
 * actor MS
 * actor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or CareTeam or UZCoreRelatedPerson or UZCoreDevice or UZCoreHealthcareService or UZCoreLocation)
@@ -44,6 +54,8 @@ Usage: #example
 Title: "Example UZ Core Schedule - General Practitioner's Office"
 Description: "Schedule of a general practitioner's office for one working day, offered for appointment booking."
 * language = #uz
+* identifier[schedule].system = $schedule-identifier
+* identifier[schedule].value = "dmed-doctor-38059-20261102"
 * active = true
 * serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"

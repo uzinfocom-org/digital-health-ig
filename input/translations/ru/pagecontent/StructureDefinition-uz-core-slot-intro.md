@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core Slot представляет интервал времени в расписании, доступный для записи на приём либо уже занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Каждый слот принадлежит расписанию (Schedule), которое указывает, чьё это время, - например [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Location](StructureDefinition-uz-core-location.html) или [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). Запись на приём (Appointment) занимает один или несколько слотов через `Appointment.slot`.
+UZ Core Slot представляет интервал времени в расписании, доступный для записи на приём либо уже занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Каждый слот принадлежит расписанию ([UZ Core Schedule](StructureDefinition-uz-core-schedule.html)), которое указывает, чьё это время, - например [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [UZ Core Location](StructureDefinition-uz-core-location.html) или [UZ Core HealthcareService](StructureDefinition-uz-core-healthcareservice.html). Запись на приём (Appointment) занимает один или несколько слотов через `Appointment.slot`.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -32,7 +32,7 @@ UZ Core Slot представляет интервал времени в рас�
   "meta": {
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-slot"]
   },
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -70,7 +70,7 @@ UZ Core Slot представляет интервал времени в рас�
       "code": "ROUTINE"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "free",
   "start": "2026-11-02T09:00:00+05:00",
   "end": "2026-11-02T09:30:00+05:00"
@@ -108,7 +108,7 @@ UZ Core Slot представляет интервал времени в рас�
       "code": "FOLLOWUP"
     }]
   }],
-  "schedule": { "reference": "Schedule/example-schedule" },
+  "schedule": { "reference": "Schedule/example-gp-schedule" },
   "status": "busy",
   "start": "2026-11-02T09:30:00+05:00",
   "end": "2026-11-02T10:00:00+05:00",
@@ -117,6 +117,6 @@ UZ Core Slot представляет интервал времени в рас�
 }
 ```
 
-Полные примеры: [свободный слот](Slot-example-slot-free.html) и [занятый слот](Slot-example-slot-busy.html), оба в [расписании врача общей практики](Schedule-example-schedule.html).
+Полные примеры: [свободный слот](Slot-example-slot-free.html) и [занятый слот](Slot-example-slot-busy.html), оба в [расписании врача общей практики](Schedule-example-gp-schedule.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

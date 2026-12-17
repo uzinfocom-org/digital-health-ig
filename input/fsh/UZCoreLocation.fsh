@@ -140,4 +140,4 @@ Description: "The consultation room where a general practitioner receives patien
       * valueCode = #ru
     * extension[content][+]
       * valueString = "Кабинет общей практики, комната 12"
-* managingOrganization = Reference(Organization/example-organization)
+* managingOrganization = Reference(Organization/xonobod-medical-association)
