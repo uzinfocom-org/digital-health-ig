@@ -2,9 +2,45 @@
 
 #### Добавлено
 
+[UZ Core Slot](StructureDefinition-uz-core-slot.html) представляет интервал времени в расписании, доступный для записи на приём либо занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` и `status` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html) и [статуса слота](ValueSet-slot-status-vs.html) с узбекскими и русскими названиями в их дополнениях.
+
+[UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
+
 [UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) фиксирует запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR на основании выбранных случаев пациентов или результатов исследований проб; в [коды задач](CodeSystem-task-codes-cs.html) добавлены `evidence-request` и `evidence-basis`.
 
-Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов с новыми кодами типов продуктов крови.
+Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html).
+
+[Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
+
+[Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
+
+#### Изменено
+
+В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
+
+[Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+[Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
+
+[Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
+
+Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole и Substance теперь указывают на их профили UZ Core.
+
+#### Несовместимые изменения
+
+[Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
+
+#### Документация
+
+Страницы [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) и [Provenance](StructureDefinition-uz-core-provenance.html) и процесс [Поставки и запасы](workflow-supplies.html) ссылаются на их записи в CapabilityStatement вместо утверждения, что серверы их пока не поддерживают, и показывают поиск InventoryReport.
+
+### Версия 0.15.0
+
+#### Добавлено
+
+Для [UZ Core BiologicallyDerivedProduct](StructureDefinition-uz-core-biologically-derived-product.html) добавлены примеры [эритроцитарной массы](BiologicallyDerivedProduct-example-packed-red-blood-cells.html), [отмытых](BiologicallyDerivedProduct-example-washed-red-cells.html) и [отмытых облучённых](BiologicallyDerivedProduct-example-washed-irradiated-red-cells.html) эритроцитов.
 
 Для [UZ Core Flag](StructureDefinition-uz-core-flag.html) добавлен [пример снятого временного отвода от донорства крови](Flag-example-donation-deferral-lifted-flag.html).
 
@@ -12,37 +48,65 @@
 
 Для [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) добавлен [пример изменения Flag](Provenance-example-flag-amendment-provenance.html) с тем, кто и когда снял отвод.
 
-[Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) идентифицирует запись, которую медицинская информационная система ведёт, пока пациент состоит на диспансерном наблюдении, чтобы снятие с учёта и его исправления обновляли тот же EpisodeOfCare. Он указан в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
+Добавлена система кодов [значение детали AuditEvent](CodeSystem-audit-event-detail-value-cs.html) с методами и причинами сбоя аутентификации для `AuditEvent.entity.detail` и наборы значений для [всех её значений](ValueSet-audit-event-detail-value-vs.html), [методов аутентификации](ValueSet-audit-event-auth-method-vs.html) и [причин сбоя аутентификации](ValueSet-audit-event-auth-failure-reason-vs.html).
 
-[Рабочие процессы](workflows.html) дополнены тремя сценариями. [Регистрация и прикрепление пациента](workflow-patient-registration.html): поиск или создание пациента по PINFL через `Patient/$populate`, выбор врача через `Organization/$practitioners` и `Practitioner/$specializations`, прикрепление, связь родителя и ребёнка и открепление через `Patient/$attach`, `$relate` и `$detach`. [Поставки и запасы](workflow-supplies.html): запрос предметов снабжения через SupplyRequest, включая сгруппированные запросы, фиксация SupplyDelivery, учёт и подсчёт запасов в InventoryItem и InventoryReport. [Популяционный скрининг](workflow-screening.html): от программы в PlanDefinition через операцию оценки `$screening-evaluate` к плану пациента в виде ServiceRequest с `intent = plan`, связанным с ним опросникам и результатам и назначению дальнейшего обследования при положительной находке. Обзор также ссылается на процессы Службы крови, Листка нетрудоспособности, Заказов и скрининга в DHP Integrations IG.
+Добавлены системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) с 4 классами риска, 403 типами продукции и 48 типами свойств из реестра изделий Фармкомитета. Новый [параметр поиска](SearchParameter-uz-core-device-manufacturer-country.html) находит изделия по стране производителя.
 
-Системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) содержат классы риска, 403 типа продукции и 48 типов свойств из реестра изделий Фармкомитета с узбекскими, русскими и английскими названиями. Параметр поиска [страна производителя](SearchParameter-uz-core-device-manufacturer-country.html) находит изделия по стране производителя по ISO 3166.
+Добавлены системы кодов физиотерапевтических услуг [DMED](CodeSystem-dmed-physiotherapy-service-cs.html) (560 кодов) и [DHP](CodeSystem-dhp-physiotherapy-service-cs.html) (97 кодов). [ConceptMap](ConceptMap-dmed-physiotherapy-service-to-dhp-cm.html) сопоставляет 553 кода DMED со SNOMED CT или с [кодами физиотерапевтических процедур](CodeSystem-physiotherapy-procedure-cs.html), если там уже есть такая услуга, а в остальных случаях - с кодами DHP. Коды DHP добавлены в [коды процедур](ValueSet-procedure-code-vs.html) и [процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html).
+
+[Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) - новая NamingSystem для записи диспансерного наблюдения пациента, чтобы снятие с учёта и последующие исправления обновляли тот же EpisodeOfCare, как в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
+
+[Рабочие процессы](workflows.html) дополнены тремя сценариями. [Регистрация и прикрепление пациента](workflow-patient-registration.html): поиск или создание пациента по PINFL через `Patient/$populate`, выбор врача через `Organization/$practitioners` и `Practitioner/$specializations`, прикрепление, связь родителя и ребёнка и открепление через `Patient/$attach`, `$relate` и `$detach`. [Поставки и запасы](workflow-supplies.html): запрос предметов снабжения через SupplyRequest, фиксация SupplyDelivery, учёт и подсчёт запасов в InventoryItem и InventoryReport. [Популяционный скрининг](workflow-screening.html): проверка права на скрининг через `$screening-evaluate`, план скрининга в виде ServiceRequest с `intent = plan`, связанные с ним опросники и результаты и назначение дальнейшего обследования при положительной находке. Обзор также ссылается на процессы Службы крови, Листка нетрудоспособности, Заказов и скрининга в DHP Integrations IG.
 
 #### Изменено
 
+[CapabilityStatement DHP](CapabilityStatement-DHPCapabilityStatement.html) добавляет BiologicallyDerivedProductDispense, Device, InventoryReport и Provenance с их взаимодействиями и параметрами поиска и объявляет условное создание (conditional create) ещё для 15 ресурсов, среди них ActivityDefinition, AdverseEvent, BiologicallyDerivedProduct, CarePlan, Communication, DiagnosticReport, Immunization, PlanDefinition, Slot и Specimen. Четыре новых ресурса и ещё 23 существующих теперь указывают свой профиль UZ Core в `supportedProfile`, а Bundle теперь поддерживает `delete`.
+
+[ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) теперь описан как идентификатор зарегистрированного препарата в реестре Фармацевтического комитета, как уже сказано в [UZ Core Medication](StructureDefinition-uz-core-medication.html), а не как ID короба в системе прослеживаемости.
+
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
-[UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
+[UZ Core Device](StructureDefinition-uz-core-device.html) добавляет типы продукции из реестра в набор значений `type`, привязывает `property.type` к новым кодам [типа свойства изделия](ValueSet-device-property-type-vs.html) и добавляет срезы `property` с Must Support для `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра). Их показывают примеры КТ-сканера и медной ВМС.
 
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
-[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств.
+[UZ Core Flag](StructureDefinition-uz-core-flag.html) получил расширение [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) с Must Support. Система, снимающая отвод донора крови, передаёт в нём обоснование врача, а система, получающая Flag, должна сохранять его и показывать вместе с отметкой.
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) отмечает `regulatory.schedule` как Must Support и добавляет срез для новых кодов [режима контроля лекарственного средства](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств: `medication-regulatory-schedule-0001-00001` («Наркотическое средство») и `medication-regulatory-schedule-0001-00002` («Психотропное вещество»), как в [примере диазепама](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
 
-[Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
+[UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) привязывает `doseQuantity` к набору значений [единиц лекарственного средства](ValueSet-medication-total-volume-units-vs.html) вместо единиц UCUM, поэтому допустимы и локальные единицы, например `piece` («штука»). Набор значений переименован из «Единицы общего объёма лекарственного средства», а его [дополнение](CodeSystem-medication-total-volume-ucum-units-cs.html) добавляет узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}` («миллиграмм на дозу»). Для `medication` теперь рекомендуются коды ATC и INN из [классификации лекарственных средств](ValueSet-medication-classification-vs.html) с привязкой preferred, как уже требуют UZ Core MedicationDispense и MedicationAdministration, вместо примерных кодов SNOMED CT, унаследованных из FHIR R5. Коды SNOMED CT остаются допустимыми.
 
-[Путь введения](ValueSet-route-code-vs.html): узбекские и русские названия для 34 путей SNOMED CT, [единицы UCUM](CodeSystem-ucum-units-supp-cs.html) - для 35 единиц, [карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра. [Тип родства](ValueSet-relationship-type-vs.html) дополнен `FAMMEMB` «член семьи». `doseQuantity` в [UZ Core MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) принимает [единицы лекарственных средств](ValueSet-medication-total-volume-units-vs.html), например штуку. Этот набор значений, ранее «Единицы общего объёма лекарственного средства», даёт в своём [дополнении](CodeSystem-medication-total-volume-ucum-units-cs.html) узбекские и русские названия ещё для 31 единицы UCUM, например `mg/{dose}`.
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) теперь допускает в `target` также [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag, а [пример](Provenance-example-medication-request-provenance.html) фиксирует подпись врача под рецептом. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` («Изменение») с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
+
+[Вид группы](ValueSet-group-kind-vs.html) дополнен группой риска с четырьмя подгруппами: экологического, профессионального, связанного с продукцией и инфекционного риска.
+
+[Дополнение единиц UCUM](CodeSystem-ucum-units-supp-cs.html) добавляет узбекские и русские названия для 35 единиц.
+
+[Единицы измерения исходных лабораторных систем](CodeSystem-lab-units-cs.html) дополнены кодами `fl` и `1`, а [ConceptMap](ConceptMap-lab-units-to-ucum-cm.html) сопоставляет их с кодами UCUM `fL` (фемтолитр) и `1`.
+
+[Карта единиц измерения](ConceptMap-unit-of-measurement-cm.html) переводит в UCUM ещё 18 единиц реестра, в том числе новую [единицу реестра](CodeSystem-unit-of-measurement-cs.html) `1402` (миллимоль на литр).
+
+[Местным единицам общего объёма лекарственного средства](CodeSystem-medication-total-volume-local-units-cs.html) возвращены английские названия, которые перезаписали русские, как и коду `mserv-0004-00002` («Умер») в [исходе госпитализации](CodeSystem-encounter-discharge-disposition-home-cs.html).
+
+Наборы значений аудита дополнены кодами: [тип AuditEvent](ValueSet-audit-event-type-vs.html) - `110113` («Оповещение безопасности»), [подтип AuditEvent](ValueSet-audit-event-subtype-vs.html) - `110137` («Изменены атрибуты безопасности пользователя»), [тип роли AuditEvent](ValueSet-audit-participation-role-type-vs.html) - `110152` («Идентификатор роли получателя») и `110153` («Идентификатор исходной роли»), [цель использования](ValueSet-audit-purpose-of-use-vs.html) - `PATADMIN` («администрирование пациента»), [роль объекта](ValueSet-object-role-vs.html) - `11` («Пользователь системы безопасности») и `13` («Ресурс безопасности»).
+
+[Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) теперь ссылается на новый пример Condition как на диагноз, с `diagnosis.use` = `final` (Final).
+
+Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования используют элементы R5 `concept` и `reason`, перечисляют актуальные коды видов оплаты и все четыре приоритета и отменяют открытые Task при отзыве направления.
+
+[Путь введения](ValueSet-route-code-vs.html) получил узбекские и русские названия для 34 путей SNOMED CT.
+
+[Тип родства](ValueSet-relationship-type-vs.html) дополнен кодом `FAMMEMB` («Член семьи»).
+
+[Типы мест](CodeSystem-location-types-cs.html) дополнены 11 отделениями: заготовки крови, переработки крови и экспедицией хранения компонентов крови в службе крови, а также кардиологическим, ожоговым, нейрохирургическим, онкогематологическим, кардиореанимационным, нейрореанимационным, паллиативным отделениями и отделением патологии новорождённых.
 
 [Типы продуктов крови](ValueSet-blood-product-type-snomed-vs.html) дополнены пятью кодами SNOMED CT для отмытых, замороженных и размороженных эритроцитов с узбекскими и русскими названиями в [дополнении](CodeSystem-blood-product-type-snomed-cs.html).
 
-[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены общим кодом финансирования по УП-17 `covtp-0001-00015` для DMED `insurance_17_decree`, который не определяет конкретный фонд. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
-
-Процессы [Электронный рецепт и отпуск лекарственного средства](workflow-prescription.html), [Жизненный цикл электронного направления](workflow-referral.html) и [От назначения лабораторного исследования до получения результата](workflow-lab.html) приведены в соответствие с текущими профилями. Процесс электронного рецепта показывает, как указывается лекарственное средство (Medication только с кодом МНН для рецептов DMED, идентификаторы реестра Фармкомитета для отпущенного препарата), и добавляет MedicationAdministration, причину отмены рецепта DMED, возмещение через Claim и ClaimResponse и модель цен MedicationKnowledge. Страницы направления и лабораторного исследования кодируют `ServiceRequest.code` внутри `concept`, используют `reason` из R5, перечисляют реальные коды видов оплаты и все четыре приоритета, показывают услугу визуализации в кодах TXMK, переводят открытые Task в `cancelled` при отзыве направления, ссылаются на страницу [Заказы](https://dhp.uz/fhir/integrations/ru/orders.html) в Integrations IG и больше не показывают поиски, которые платформа не поддерживает.
+[Типы финансирования](CodeSystem-coverage-type-cs.html) дополнены кодом `covtp-0001-00015` («Государственное медицинское страхование по Указу № УП-17») - общим кодом для значения DMED `insurance_17_decree`, когда конкретный фонд не указан. Три существующих кода отдельных фондов сохранены, в их русских названиях указ теперь записан как УП-17.
 
 #### Несовместимые изменения
 
-В [UZ Core Flag](StructureDefinition-uz-core-flag.html) расширение [workflow-statusReason](https://hl7.org/fhir/extensions/StructureDefinition-workflow-statusReason.html) отмечено как Must Support. Система, снимающая отвод донора крови, передаёт в нём обоснование врача, а система, получающая Flag, должна сохранять его и показывать вместе с отметкой.
+[UZ Core AuditEvent](StructureDefinition-uz-core-auditevent.html) теперь требует `entity.detail.type` из [типа детали AuditEvent](ValueSet-audit-event-detail-type-vs.html), где раньше была лишь примерная привязка, и кодированные значения `entity.detail` из [значения детали AuditEvent](ValueSet-audit-event-detail-value-vs.html), причём для типов детали метода и причины сбоя аутентификации - только из соответствующих кодов. Новый [пример](AuditEvent-example-auditevent-login-failure.html) показывает неудачный вход.
 
 #### Документация
 

@@ -186,3 +186,20 @@ Usage: #example
   * given = "Bobur"
   * suffix = "Rustamovich"
 * gender = #male
+
+Instance: example-general-practitioner
+InstanceOf: UZCorePractitioner
+Title: "Example UZ Core Practitioner - General Practitioner"
+Description: "A general practitioner at a family polyclinic whose visits patients book online"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000009"
+* active = true
+* name
+  * use = #official
+  * text = "Yusupova Nodira Alisherovna"
+  * family = "Yusupova"
+  * given = "Nodira"
+  * suffix = "Alisherovna"
+* gender = #female

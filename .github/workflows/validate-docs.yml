@@ -21,11 +21,20 @@ jobs:
 
   ig-publisher:
     runs-on: ubuntu-latest
-    env:
-      JAVA_TOOL_OPTIONS: "-Xmx8g"
 
     steps:
       - uses: actions/checkout@v7
+
+      # The publisher keeps its Java heap while it runs Jekyll, and together they outgrow
+      # the runner's 16 GB RAM and 3 GB zram swap, which hangs the runner until GitHub drops it.
+      - name: Add swap space
+        run: |
+          sudo mkdir -p /mnt
+          sudo fallocate -l 10G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          swapon --show
 
       - name: Install Jekyll
         run: sudo gem install jekyll
@@ -46,7 +55,7 @@ jobs:
 
       - name: Check that the IG builds successfully
         run: |
-          java -Dfile.encoding=UTF-8 -Xmx10g -jar input-cache/publisher.jar -ig .
+          java -Dfile.encoding=UTF-8 -Xmx10g -XX:MaxHeapFreeRatio=30 -XX:MinHeapFreeRatio=10 -jar input-cache/publisher.jar -ig .
           echo "✅ IG built successfully"
 
       - name: Check QA report

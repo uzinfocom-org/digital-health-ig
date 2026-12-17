@@ -12,62 +12,77 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией в сфере здравоохранения"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health information operations"
+  * ^designation[=].value = "sog'liqni saqlash sohasida axborot bilan ishlash"
 * #GOV
   * ^designation[0].language = #ru
   * ^designation[=].value = "правительство"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "government"
+  * ^designation[=].value = "hukumat"
 * #HDIRECT
   * ^designation[0].language = #ru
   * ^designation[=].value = "каталог (управление каталогом пациентов)"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "catalogue (patient catalogue management)"
+  * ^designation[=].value = "katalog (bemorlar katalogini boshqarish)"
 * #HPRGRP
   * ^designation[0].language = #ru
   * ^designation[=].value = "отчетность по программе здравоохранения"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health program reporting"
+  * ^designation[=].value = "sog'liqni saqlash dasturi bo'yicha hisobot"
 * #HSYSADMIN
   * ^designation[0].language = #ru
   * ^designation[=].value = "администрация системы здравоохранения"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health system administration"
-* #RECORDMGT
-  * ^designation[0].language = #ru
-  * ^designation[=].value = "управление медицинскими записями"
-  * ^designation[+].language = #uz
-  * ^designation[=].value = "medical records management"
+  * ^designation[=].value = "sog'liqni saqlash tizimini boshqarish"
 * #PATRQT
   * ^designation[0].language = #ru
   * ^designation[=].value = "пациент запросил"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "patient requested"
+  * ^designation[=].value = "bemor so'roviga ko'ra"
 * #FAMRQT
   * ^designation[0].language = #ru
   * ^designation[=].value = "семья запросила"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "family requested"
+  * ^designation[=].value = "oila so'roviga ko'ra"
 * #PWATRNY
   * ^designation[0].language = #ru
   * ^designation[=].value = "законный представитель пациента запросил"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "patient's legal representative requested"
+  * ^designation[=].value = "bemorning qonuniy vakili so'roviga ko'ra"
 * #DISASTER
   * ^designation[0].language = #ru
   * ^designation[=].value = "катастрофа"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "disaster"
+  * ^designation[=].value = "ofat"
 * #TREAT
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией для оказания медицинской помощи"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "health care information operations"
+  * ^designation[=].value = "tibbiy yordam ko'rsatish uchun axborot bilan ishlash"
 * #ETREAT
   * ^designation[0].language = #ru
   * ^designation[=].value = "операции с информацией для оказания экстренной медицинской помощи"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "emergency health care information operations"
+  * ^designation[=].value = "shoshilinch tibbiy yordam ko'rsatish uchun axborot bilan ishlash"
+* #PATADMIN
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "администрирование пациента"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "bemor ma'muriyati"
+* #COC
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "координация медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordamni muvofiqlashtirish"
+* #HPAYMT
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "оплата медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordam uchun to'lov"
+* #CAREMGT
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "управление качеством и эффективностью медицинской помощи"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "tibbiy yordam sifati va samaradorligini boshqarish"
 
 
 

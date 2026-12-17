@@ -616,3 +616,16 @@ Description: "Illustrative cold storage shelf at the Andijan blood station, refe
 * name = "Cold storage, shelf 3"
 * description = "Shelf 3 in the blood station's refrigerated blood product storage area."
 * managingOrganization = Reference(andijan-station)
+
+Instance: example-schedule
+InstanceOf: Schedule
+Usage: #example
+Title: "Example Schedule - General Practitioner"
+Description: "Schedule of a general practitioner whose slots are offered for appointment booking."
+* language = #uz
+* active = true
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
+* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
+* actor = Reference(PractitionerRole/example-general-practitioner-role)
+* planningHorizon.start = "2026-11-02T08:00:00+05:00"
+* planningHorizon.end = "2026-11-30T18:00:00+05:00"

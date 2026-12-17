@@ -13,4 +13,6 @@ Thumbs.db
 /_gencontinuous.*
 /_updatePublisher.*
 
-.claude/
+# local Claude Code state; the shared skills are committed
+.claude/*
+!.claude/skills/

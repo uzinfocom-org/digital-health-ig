@@ -157,6 +157,6 @@ Bu vaqtincha chetlatish rejalashtirilgan muddatidan oldin bekor qilingan, shunin
 }
 ```
 
-To'liq FSH misollari: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html), [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html) va [bekor qilingan tibbiy chetlatish belgisi](Flag-example-donation-deferral-lifted-flag.html).
+To'liq misollar: [minimal belgi](Flag-example-donation-minimal-flag.html), [ruxsat belgisi](Flag-example-donation-eligible-flag.html), [vaqtincha tibbiy chetlatish belgisi](Flag-example-donation-deferred-flag.html) va [bekor qilingan tibbiy chetlatish belgisi](Flag-example-donation-deferral-lifted-flag.html).
 
 API chaqiruvlari misollari uchun ushbu sahifaning pastidagi [Tez boshlash](#quick-start) bo'limiga qarang.
