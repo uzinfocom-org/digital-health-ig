@@ -11,7 +11,7 @@ Description: "Uzbekistan Core Slot profile, used to represent a period of time i
 * obeys uzcore-slot-1
 
 * serviceCategory MS
-* serviceCategory from AppointmentServiceCategoryVS (preferred)
+* serviceCategory from TXMKServiceCategoriesVS (preferred)
 * serviceCategory ^short = "Broad category of the service that can be booked in this slot, such as a consultation or diagnostics"
 
 * serviceType only CodeableReference(UZCoreHealthcareService)
@@ -53,7 +53,7 @@ Usage: #example
 Title: "Example UZ Core Slot - Free Consultation Slot"
 Description: "A free 30-minute routine consultation slot in a general practitioner's schedule, open for booking."
 * language = #uz
-* serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#ROUTINE
 * schedule = Reference(Schedule/example-schedule)
@@ -67,7 +67,7 @@ Usage: #example
 Title: "Example UZ Core Slot - Booked Follow-up Slot"
 Description: "A 30-minute follow-up slot in a general practitioner's schedule that has already been booked."
 * language = #uz
-* serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#FOLLOWUP
 * schedule = Reference(Schedule/example-schedule)

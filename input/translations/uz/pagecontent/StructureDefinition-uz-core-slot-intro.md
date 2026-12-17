@@ -41,7 +41,7 @@ Eng kichik yaroqli Slot da jadval `schedule`, `status`, shuningdek boshlanish va
 
 #### Yozilish uchun ochiq bo'sh slot
 
-Yozilish uchun taklif qilingan slot bemorga unda nimaga yozilish mumkinligini aytadi: yozilish uchun xizmat toifalari mahalliy kod tizimidan `serviceCategory`, kasb mutaxassisliklari kod tizimidan `specialty` va HL7 v2 qabul turi `appointmentType`. Mahalliy kodlarning ko'rsatiladigan nomlari o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
+Yozilish uchun taklif qilingan slot bemorga unda nimaga yozilish mumkinligini aytadi: TXMK xizmat kategoriyalaridan `serviceCategory`, kasb mutaxassisliklari kod tizimidan `specialty` va HL7 v2 qabul turi `appointmentType`. Mahalliy kodlarning ko'rsatiladigan nomlari o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
@@ -52,9 +52,9 @@ Yozilish uchun taklif qilingan slot bemorga unda nimaga yozilish mumkinligini ay
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{
@@ -90,9 +90,9 @@ Slotga qabul yozilgach, uning `status` i `busy` ga aylanadi. `overbooked` slotga
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{

@@ -41,7 +41,7 @@ UZ Core Slot представляет интервал времени в рас�
 
 #### Свободный слот, открытый для записи
 
-Слот, предлагаемый для записи, сообщает пациенту, на что можно записаться: категорию услуги `serviceCategory` из локальной системы кодов категорий услуг для записи, специальность `specialty` из системы кодов специализаций профессий и тип приёма HL7 v2 `appointmentType`. Отображаемые названия локальных кодов - на узбекском языке, поэтому в ресурсе `language` равно `uz`:
+Слот, предлагаемый для записи, сообщает пациенту, на что можно записаться: категорию услуги `serviceCategory` из категорий услуг TXMK, специальность `specialty` из системы кодов специализаций профессий и тип приёма HL7 v2 `appointmentType`. Отображаемые названия локальных кодов - на узбекском языке, поэтому в ресурсе `language` равно `uz`:
 
 ```json
 {
@@ -52,9 +52,9 @@ UZ Core Slot представляет интервал времени в рас�
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{
@@ -90,9 +90,9 @@ UZ Core Slot представляет интервал времени в рас�
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{

@@ -13,7 +13,7 @@ GET [base]/Slot/[id]
 ```
 GET [base]/Slot?identifier=[system]%7C[value]
 GET [base]/Slot?specialty=https://terminology.dhp.uz/fhir/core/CodeSystem/profession-specialization-cs%7C394814009&status=free
-GET [base]/Slot?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs%7C270
+GET [base]/Slot?service-category=https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs%7CA01
 GET [base]/Slot?schedule=Schedule/[id]&status=free&start=ge2026-11-02&start=lt2026-11-03
 ```
 

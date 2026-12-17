@@ -624,7 +624,7 @@ Title: "Example Schedule - General Practitioner"
 Description: "Schedule of a general practitioner whose slots are offered for appointment booking."
 * language = #uz
 * active = true
-* serviceCategory = appointment-service-category-cs#270 "Konsultatsiya"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * actor = Reference(PractitionerRole/example-general-practitioner-role)
 * planningHorizon.start = "2026-11-02T08:00:00+05:00"

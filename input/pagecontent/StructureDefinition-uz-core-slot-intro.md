@@ -39,7 +39,7 @@ The smallest valid Slot names its `schedule`, its `status` and when it starts an
 
 #### A free slot open for booking
 
-A slot offered for booking tells a patient what can be booked in it: the `serviceCategory` from the local appointment service category code system, the `specialty` from the profession specializations code system and the HL7 v2 `appointmentType`. The displays of the local codes are in Uzbek, so the resource sets `language` to `uz`:
+A slot offered for booking tells a patient what can be booked in it: the `serviceCategory` from the TXMK service categories, the `specialty` from the profession specializations code system and the HL7 v2 `appointmentType`. The displays of the local codes are in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -50,9 +50,9 @@ A slot offered for booking tells a patient what can be booked in it: the `servic
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{
@@ -88,9 +88,9 @@ Once an appointment is booked into the slot, its `status` becomes `busy`. `overb
   "language": "uz",
   "serviceCategory": [{
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-service-category-cs",
-      "code": "270",
-      "display": "Konsultatsiya"
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/txmk-cs",
+      "code": "A01",
+      "display": "Shifokor qabullari va konsultatsiyalari"
     }]
   }],
   "specialty": [{
