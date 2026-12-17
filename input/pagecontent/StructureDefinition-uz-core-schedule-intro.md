@@ -93,6 +93,6 @@ A schedule offered for booking tells a patient what can be booked in it: the `se
 }
 ```
 
-The complete FSH example is the [general practitioner's office schedule](Schedule-example-gp-schedule.html).
+The complete example is the [general practitioner's office schedule](Schedule-example-gp-schedule.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

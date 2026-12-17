@@ -114,6 +114,6 @@ Menejer hududga daraja berganda, ogohlantirishni u yerda yashovchi bemorlar olad
 }
 ```
 
-To'liq FSH misollari: [xodimlar guruhiga ogohlantirish](Communication-example-employee-group-alert-communication.html) va [hudud aholisiga ogohlantirish](Communication-example-zone-alert-communication.html).
+To'liq misollar: [xodimlar guruhiga ogohlantirish](Communication-example-employee-group-alert-communication.html) va [hudud aholisiga ogohlantirish](Communication-example-zone-alert-communication.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

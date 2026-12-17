@@ -23,7 +23,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 To retrieve a record together with its provenance in one call, use a reverse include, for example `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Provenance is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-52) for the full list of supported search parameters.
 
 ### Related
 

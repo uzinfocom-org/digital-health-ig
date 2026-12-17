@@ -95,6 +95,6 @@ Yozilish uchun ochilgan jadval bemorga unda nimaga yozilish mumkinligini aytadi:
 }
 ```
 
-To'liq FSH misoli: [umumiy amaliyot shifokori kabinetining jadvali](Schedule-example-gp-schedule.html).
+To'liq misol: [umumiy amaliyot shifokori kabinetining jadvali](Schedule-example-gp-schedule.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
