@@ -16,7 +16,7 @@
 
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
-[UZ Core Group](StructureDefinition-uz-core-group.html) a'zoning guruhdan chiqarilish sababini `member` dagi yangi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Kengaytma Must Support: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
+[UZ Core Group](StructureDefinition-uz-core-group.html) a'zoning guruhdan chiqarilish sababini `member` dagi yangi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Kengaytma Must Support: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi. Sabab yangi [guruh a'zosini chiqarish sababi](ValueSet-group-member-exclusion-reason-vs.html) qiymatlar to'plamidan kodlanadi (kengaytiriladigan bog'lanish), tafsilotlar `text` da.
 
 #### Buzuvchi o'zgarishlar
 
