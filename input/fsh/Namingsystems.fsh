@@ -935,3 +935,21 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $sanitary-sample-number
 * uniqueId[=].preferred = true
+
+Instance: uzb-schedule-identifier
+InstanceOf: NamingSystem
+Description: "Schedule identifiers assigned when medical information systems send schedules to DHP"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-schedule-identifier"
+* name = "UzbekistanScheduleIdentifier"
+* status = #active
+* kind = #identifier
+* date = "2026-12-17"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the identifiers of the schedules that medical information systems send to DHP. The converter that sends a source system's schedules to DHP assigns the identifier: the source system's name, the ID of the practitioner in that system and the day the schedule covers, so dmed-doctor-38059-20261102 is the schedule of DMED doctor 38059 for 2 November 2026. DMED sends one schedule per practitioner per day. The source system's name at the start keeps the identifiers of different systems apart, so an identifier is unique nationwide."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Schedule.identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $schedule-identifier
+* uniqueId[=].preferred = true
