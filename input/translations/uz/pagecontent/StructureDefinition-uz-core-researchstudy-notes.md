@@ -14,10 +14,9 @@ GET [base]/ResearchStudy/[id]
 
 ```
 GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/research-study-status%7Crecruiting
-GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-Birinchi so'rov Bemor portali bemorlarga ko'rsatadigan tadqiqotlarni qaytaradi: faol va qabul ochiq. U UZ Core ning [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametridan foydalanadi, chunki asosiy FHIR R5 da `progressStatus.state` bo'yicha faqat tarkibiy qidiruv parametrlari bor, masalan `progress-status-state-actual`. Parametr faqat joriy qabul holatini hisobga oladi (`actual` = `true` va `period.end` siz yozuv), shuning uchun qabuli yopilgan tadqiqotlar qaytarilmaydi.
+Bu so'rov Bemor portali bemorlarga ko'rsatadigan tadqiqotlarni qaytaradi: faol va qabul ochiq. U UZ Core ning [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametridan foydalanadi, chunki asosiy FHIR R5 da `progressStatus.state` bo'yicha faqat tarkibiy qidiruv parametrlari bor, masalan `progress-status-state-actual`. Parametr faqat joriy qabul holatini hisobga oladi (`actual` = `true` va `period.end` siz yozuv), shuning uchun qabuli yopilgan tadqiqotlar qaytarilmaydi.
 
 **Yaratish**
 

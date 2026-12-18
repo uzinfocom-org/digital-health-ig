@@ -12,10 +12,9 @@ GET [base]/ResearchStudy/[id]
 
 ```
 GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/research-study-status%7Crecruiting
-GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-The first query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 searches `progressStatus.state` only in composite parameters, such as `progress-status-state-actual`. The parameter matches only the current recruitment state (the entry with `actual` = `true` and no `period.end`), so studies that recruited earlier and are now closed are not returned.
+This query lists the studies the Patient Portal shows to patients: active and recruiting. It uses the UZ Core search parameter [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), because base FHIR R5 searches `progressStatus.state` only in composite parameters, such as `progress-status-state-actual`. The parameter matches only the current recruitment state (the entry with `actual` = `true` and no `period.end`), so studies that recruited earlier and are now closed are not returned.
 
 **Create**
 

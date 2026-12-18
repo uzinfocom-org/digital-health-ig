@@ -14,10 +14,9 @@ GET [base]/ResearchStudy/[id]
 
 ```
 GET [base]/ResearchStudy?status=active&progress-state=http://hl7.org/fhir/research-study-status%7Crecruiting
-GET [base]/ResearchStudy?identifier=[system]%7C[value]
 ```
 
-Первый запрос возвращает исследования, которые Портал пациента показывает пациентам: активные и с открытым набором. Он использует параметр поиска UZ Core [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), так как в базовом FHIR R5 поиск по `progressStatus.state` есть только в составных параметрах, например `progress-status-state-actual`. Параметр учитывает только текущее состояние набора (запись с `actual` = `true` и без `period.end`), поэтому исследования, набор в которые уже закрыт, не возвращаются.
+Этот запрос возвращает исследования, которые Портал пациента показывает пациентам: активные и с открытым набором. Он использует параметр поиска UZ Core [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html), так как в базовом FHIR R5 поиск по `progressStatus.state` есть только в составных параметрах, например `progress-status-state-actual`. Параметр учитывает только текущее состояние набора (запись с `actual` = `true` и без `period.end`), поэтому исследования, набор в которые уже закрыт, не возвращаются.
 
 **Создание**
 
