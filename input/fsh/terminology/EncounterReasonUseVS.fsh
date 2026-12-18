@@ -50,3 +50,4 @@ Description: "Encounter reason uses"
 * include $sct#214031005
 * include $sct#698247007
 * include $sct#22298006
+* include $sct#27624003
