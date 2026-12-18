@@ -8,7 +8,7 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
 
 ### Davolash munosabati {#treatment-relationship}
 
-Kirish tokenida ko'rsatilgan tibbiyot xodimi kirishga ruxsat beruvchi holatdagi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilsa, davolash munosabati yuzaga keladi. Kirishga ruxsat beruvchi holatdagi `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Jadvalda tashrifning o'zi holatiga qarab qaysi amallarga ruxsat berishi ko'rsatilgan.
+Kirish tokenida ko'rsatilgan tibbiyot xodimi kirishga ruxsat beruvchi holatdagi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilsa, davolash munosabati yuzaga keladi. Ochiq `Encounter` (`in-progress` yoki `on-hold`) tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Jadvalda tashrifning o'zi holatiga qarab qaysi amallarga ruxsat berishi ko'rsatilgan.
 
 | `Encounter.status` | Kirish |
 |---|---|
