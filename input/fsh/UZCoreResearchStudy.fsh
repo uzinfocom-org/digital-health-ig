@@ -145,10 +145,8 @@ Instance: example-research-consent-text
 InstanceOf: DocumentReference
 Usage: #example
 Title: "Example DocumentReference - Research Consent Text, First Wording"
-Description: "First wording of the consent to participate in a voluntary research group. It is never edited: when the manager changed the wording, a new DocumentReference replaced it and this one became superseded. Patients who agreed to this wording keep a reference to it."
+Description: "First wording of the consent to participate in a voluntary research group. It is never edited: the wording changed, so the new wording went in a new DocumentReference that replaced it and this one became superseded. Patients who agreed to this wording keep a reference to it."
 * language = #uz
-* identifier.system = $research-consent-text-number
-* identifier.value = "cardiovascular-study-consent"
 * status = #superseded
 * version = "1.0.0"
 * type = $loinc#59284-0 "Consent Document"
@@ -162,10 +160,8 @@ Instance: example-research-consent-text-v2
 InstanceOf: DocumentReference
 Usage: #example
 Title: "Example DocumentReference - Research Consent Text, Current Wording"
-Description: "Current wording of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining. It replaces the first wording and shares its identifier."
+Description: "Current wording of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining. It replaces the first wording."
 * language = #uz
-* identifier.system = $research-consent-text-number
-* identifier.value = "cardiovascular-study-consent"
 * status = #current
 * version = "2.0.0"
 * type = $loinc#59284-0 "Consent Document"
@@ -213,8 +209,6 @@ Usage: #example
 Title: "Example DocumentReference - Diabetes Research Consent Text"
 Description: "Consent text of the diabetes risk research group, which patients agreed to before recruitment closed."
 * language = #uz
-* identifier.system = $research-consent-text-number
-* identifier.value = "diabetes-risk-study-consent"
 * status = #current
 * version = "1.0.0"
 * type = $loinc#59284-0 "Consent Document"

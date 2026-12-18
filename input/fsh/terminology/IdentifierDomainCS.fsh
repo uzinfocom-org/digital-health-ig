@@ -170,13 +170,6 @@ Description: """
       * ^property[=].valueString = Canonical(uzb-medication-knowledge-number)
       * ^property[+].code = #notSelectable
       * ^property[=].valueBoolean = false
-    * #https://dhp.uz/fhir/core/sid/doc/uz/research-consent-text "Identifiers of research study consent texts assigned by the PHR administration panel in Uzbekistan"
-      * ^property[0].code = #country
-      * ^property[=].valueCoding = $iso-3166#UZ
-      * ^property[+].code = #naming-system
-      * ^property[=].valueString = Canonical(uzb-research-consent-text-number)
-      * ^property[+].code = #notSelectable
-      * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample "Sample numbers assigned by sanitary-epidemiological laboratories in Uzbekistan"
       * ^property[0].code = #country
       * ^property[=].valueCoding = $iso-3166#UZ
