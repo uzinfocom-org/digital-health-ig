@@ -20,7 +20,7 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires a national visit class and a recorded end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires a national visit class and a recorded end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, prescription, narcology, psychiatry, and forms 066 and 096 workflows.
 
 | Element | Previous rule | New rule |
 |---|---|---|
