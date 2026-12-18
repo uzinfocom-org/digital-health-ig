@@ -6,11 +6,11 @@ The behaviour described here is planned and is not live yet.
 
 ### Treatment relationship {#treatment-relationship}
 
-A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access. Access to sensitive records requires separate authorization. A referral alone does not create a treatment relationship. The `Encounter` status determines what the requester can do.
+A requester has a treatment relationship with a patient through an eligible [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`. An open `Encounter` (`in-progress` or `on-hold`) also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access. Access to sensitive records requires separate authorization. A referral alone does not create a treatment relationship. The table shows which actions the encounter itself allows at each status.
 
 | `Encounter.status` | Access |
 |---|---|
-| `planned` | Read |
+| `planned` | None |
 | `in-progress`, `on-hold` | Read and write |
 | `discharged`, `completed`, `discontinued` | Read within the access window after the encounter ends, write for 2 days after it ends |
 | `cancelled`, `entered-in-error`, `unknown` | None |

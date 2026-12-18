@@ -8,11 +8,11 @@ DHP ограничивает данные пациента, которые ви�
 
 ### Лечебная связь {#treatment-relationship}
 
-Лечебную связь с пациентом даёт [`Encounter`](StructureDefinition-uz-core-encounter.html), в котором медицинский работник из токена доступа указан в `Encounter.participant`, или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором этот работник указан как `EpisodeOfCare.careManager`. Открытый `Encounter` также даёт лечебную связь медицинским работникам, чья организация указана в `Encounter.serviceProvider` и чья роль позволяет получить доступ. Для доступа к чувствительным записям требуется отдельное разрешение. Само по себе направление не создаёт лечебную связь. Разрешённые действия зависят от статуса `Encounter`.
+Лечебную связь с пациентом даёт визит ([`Encounter`](StructureDefinition-uz-core-encounter.html)) с подходящим статусом, в котором медицинский работник из токена доступа указан в `Encounter.participant`, или открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором этот работник указан как `EpisodeOfCare.careManager`. Открытый визит (`in-progress` или `on-hold`) также даёт лечебную связь медицинским работникам, чья организация указана в `Encounter.serviceProvider` и чья роль позволяет получить доступ. Для доступа к чувствительным записям требуется отдельное разрешение. Само по себе направление не создаёт лечебную связь. В таблице указано, какие действия разрешает сам визит в зависимости от его статуса.
 
 | `Encounter.status` | Доступ |
 |---|---|
-| `planned` | Чтение |
+| `planned` | Нет доступа |
 | `in-progress`, `on-hold` | Чтение и запись |
 | `discharged`, `completed`, `discontinued` | Чтение в окне доступа после окончания визита, запись в течение 2 дней после окончания |
 | `cancelled`, `entered-in-error`, `unknown` | Нет доступа |

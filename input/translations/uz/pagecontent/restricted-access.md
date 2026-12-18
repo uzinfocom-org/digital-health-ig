@@ -8,11 +8,11 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
 
 ### Davolash munosabati {#treatment-relationship}
 
-Davolash munosabati kirish tokenida ko'rsatilgan tibbiyot xodimi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilganda yuzaga keladi. Ochiq `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Ruxsat etilgan amallar `Encounter` holatiga bog'liq.
+Kirish tokenida ko'rsatilgan tibbiyot xodimi kirishga ruxsat beruvchi holatdagi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilsa, davolash munosabati yuzaga keladi. Ochiq `Encounter` (`in-progress` yoki `on-hold`) tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Jadvalda tashrifning o'zi holatiga qarab qaysi amallarga ruxsat berishi ko'rsatilgan.
 
 | `Encounter.status` | Kirish |
 |---|---|
-| `planned` | O'qish |
+| `planned` | Kirish yo'q |
 | `in-progress`, `on-hold` | O'qish va yozish |
 | `discharged`, `completed`, `discontinued` | Tashrif tugaganidan keyin kirish oynasi davomida o'qish, tugaganidan keyin 2 kun davomida yozish |
 | `cancelled`, `entered-in-error`, `unknown` | Kirish yo'q |
