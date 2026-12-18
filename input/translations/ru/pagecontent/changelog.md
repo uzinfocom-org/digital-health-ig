@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов с обязательной датой начала. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
+
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) представляет доступность медицинских работников, помещений, оборудования или услуг на горизонте планирования, например расписание кабинета врача общей практики, открытое для онлайн-записи; интервалы для записи внутри него - это [UZ Core Slot](StructureDefinition-uz-core-slot.html). Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), а `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html). Его идентифицирует [идентификатор расписания](NamingSystem-uzb-schedule-identifier.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/schedule`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [пример](Schedule-example-gp-schedule.html) - расписание врача общей практики и [его кабинета](Location-example-gp-office-room.html).
 
 [UZ Core Slot](StructureDefinition-uz-core-slot.html) представляет интервал времени в расписании, доступный для записи на приём либо занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` и `status` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html) и [статуса слота](ValueSet-slot-status-vs.html) с узбекскими и русскими названиями в их дополнениях.
@@ -31,6 +33,12 @@
 #### Несовместимые изменения
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
+
+Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
+
+| Прежняя цель ссылки | Новая цель ссылки |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 #### Документация
 

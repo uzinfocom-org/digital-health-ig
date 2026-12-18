@@ -6,6 +6,8 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
+
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
 
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) rejalashtirish ufqida tibbiyot xodimlari, xonalar, uskunalar yoki xizmatlarning mavjudligini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokori kabinetining jadvali; uning ichidagi yozilish oraliqlari - [UZ Core Slot](StructureDefinition-uz-core-slot.html). Uning `serviceCategory` si [TXMK xizmat kategoriyalari](ValueSet-txmk-service-categories-vs.html) dan, `specialty` si esa [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html) dan olinadi. U [jadval identifikatori](NamingSystem-uzb-schedule-identifier.html) bilan `https://dhp.uz/fhir/core/sid/doc/uz/schedule` tizimida aniqlanadi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [namunasi](Schedule-example-gp-schedule.html) - umumiy amaliyot shifokori va [uning kabineti](Location-example-gp-office-room.html) jadvali.
@@ -29,6 +31,12 @@
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 #### Buzuvchi o'zgarishlar
+
+CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
+
+| Oldingi havola maqsadi | Yangi havola maqsadi |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 

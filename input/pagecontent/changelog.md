@@ -6,6 +6,8 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation, with a required start date. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
+
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
 
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) represents the availability of practitioners, rooms, devices or services over a planning horizon, such as the schedule of a general practitioner's office offered for online booking; the bookable periods within it are [UZ Core Slots](StructureDefinition-uz-core-slot.html). Its `serviceCategory` comes from the [TXMK service categories](ValueSet-txmk-service-categories-vs.html) and its `specialty` from [Profession specializations](ValueSet-profession-specialization-vs.html). The [schedule identifier](NamingSystem-uzb-schedule-identifier.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/schedule`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [example](Schedule-example-gp-schedule.html) is the schedule of a general practitioner and [their office room](Location-example-gp-office-room.html).
@@ -29,6 +31,12 @@ References to ServiceRequest, Group, MedicationRequest, MedicationAdministration
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
 #### Breaking changes
+
+CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
+
+| Previous target | New target |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
