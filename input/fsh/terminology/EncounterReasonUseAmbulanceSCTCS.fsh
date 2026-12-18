@@ -201,3 +201,9 @@ Description: "Encounter reason for ambulance SNOMED CT supplement with translati
   * ^designation[=].value = "Инфаркт миокарда"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Miokard infarkti"
+
+* #27624003 "Chronic disease"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Хроническое заболевание"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Surunkali kasallik"

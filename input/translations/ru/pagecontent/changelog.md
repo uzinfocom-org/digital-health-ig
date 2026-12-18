@@ -4,6 +4,8 @@
 
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
+[UZ Core Schedule](StructureDefinition-uz-core-schedule.html) представляет доступность медицинских работников, помещений, оборудования или услуг на горизонте планирования, например расписание кабинета врача общей практики, открытое для онлайн-записи; интервалы для записи внутри него - это [UZ Core Slot](StructureDefinition-uz-core-slot.html). Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), а `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html). Его идентифицирует [идентификатор расписания](NamingSystem-uzb-schedule-identifier.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/schedule`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [пример](Schedule-example-gp-schedule.html) - расписание врача общей практики и [его кабинета](Location-example-gp-office-room.html).
+
 [UZ Core Slot](StructureDefinition-uz-core-slot.html) представляет интервал времени в расписании, доступный для записи на приём либо занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` и `status` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html) и [статуса слота](ValueSet-slot-status-vs.html) с узбекскими и русскими названиями в их дополнениях.
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) фиксирует вещество или конкретную единицу либо партию продукции, например пробу пищевого продукта, взятую санитарно-эпидемиологической лабораторией, с производителем и датой изготовления в расширении HL7 `manufacturingBatch`. Его идентифицирует [номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [статус](ValueSet-substance-status-vs.html) и [категория](ValueSet-substance-category-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях.
@@ -18,7 +20,13 @@
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
+[Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
+[Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
+
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
+
+[Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
 Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole и Substance теперь указывают на их профили UZ Core.
 
