@@ -56,7 +56,7 @@ Description: "Research subject state supplement with translations in Uzbek and R
   * ^designation[0].language = #ru
   * ^designation[=].value = "Вне исследования"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "Tadqiqotdan chiqarilgan"
+  * ^designation[=].value = "Tadqiqotdan tashqarida"
 
 * #follow-up
   * ^designation[0].language = #ru

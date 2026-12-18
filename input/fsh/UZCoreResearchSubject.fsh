@@ -29,7 +29,7 @@ Description: "Uzbekistan Core ResearchSubject profile, used to record the partic
 * study ^short = "Study the patient participates in, such as a voluntary research group"
 
 * subject MS
-* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreSpecimen or UZCoreDevice or UZCoreMedication or Substance or UZCoreBiologicallyDerivedProduct)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCoreSpecimen or UZCoreDevice or UZCoreMedication or UZCoreSubstance or UZCoreBiologicallyDerivedProduct)
 * subject ^short = "Who or what participates in the study, usually the patient"
 
 * consent MS
