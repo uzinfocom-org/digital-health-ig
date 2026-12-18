@@ -15,7 +15,6 @@ GET [base]/ResearchSubject/[id]
 ```
 GET [base]/ResearchSubject?subject=Patient/[id]
 GET [base]/ResearchSubject?study=ResearchStudy/[id]
-GET [base]/ResearchSubject?identifier=[system]%7C[value]
 ```
 
 Первый запрос возвращает группы исследования, в которых участвует пациент, как их показывает Портал пациента; второй - участников исследования.
@@ -31,6 +30,12 @@ POST [base]/ResearchSubject
   },
   "status": "active",
   "progress": [{
+    "type": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state-type",
+        "code": "Enrollment"
+      }]
+    },
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
@@ -45,7 +50,7 @@ POST [base]/ResearchSubject
 }
 ```
 
-**Обновление** (например, когда пациент выходит из группы): отправьте полный ресурс через `PUT [base]/ResearchSubject/[id]`, установите `progress.subjectState` в `off-study` и `period.end` в дату выхода и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
+**Обновление** (например, когда пациент выходит из группы): отправьте полный ресурс через `PUT [base]/ResearchSubject/[id]`, укажите `endDate` у записи `on-study` в `progress`, добавьте новую запись `progress` с `subjectState` `off-study`, установите `period.end` в дату выхода и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
 ResearchSubject пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
 

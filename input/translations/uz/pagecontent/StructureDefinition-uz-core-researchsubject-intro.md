@@ -41,7 +41,7 @@ Eng kichik yaroqli ResearchSubject da `status`, `study` va `subject` bo'ladi:
 
 #### Bemor ixtiyoriy tadqiqot guruhiga qo'shiladi
 
-Bemor rozilik beradi va so'rovnomaga javob beradi, hech bir javob ishtirokni istisno qilmaydi. Ishtirok yozuvida `progress` da `on-study` holati, `period.start` da qo'shilish sanasi va rozilik qayd etiladi. `status` `active` bo'lib qoladi: bu yozuvning holati, ishtirokning borishi esa `progress.subjectState` da beriladi. Agar javob ishtirokni istisno qilsa, `progress.subjectState` `ineligible` bo'ladi, `period` esa to'ldirilmaydi:
+Bemor rozilik beradi va so'rovnomaga javob beradi, hech bir javob ishtirokni istisno qilmaydi. Ishtirok yozuvida `progress` da `on-study` holati, `period.start` da qo'shilish sanasi va rozilik qayd etiladi. `status` `active` bo'lib qoladi: bu yozuvning holati, ishtirokning borishi esa `progress.subjectState` da beriladi. Agar javob ishtirokni istisno qilsa, `progress.subjectState` `ineligible` bo'ladi, `period` to'ldirilmaydi, javoblar saqlanadi, rozilik esa nofaol bo'ladi:
 
 ```json
 {

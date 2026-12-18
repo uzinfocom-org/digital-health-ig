@@ -15,7 +15,6 @@ GET [base]/ResearchSubject/[id]
 ```
 GET [base]/ResearchSubject?subject=Patient/[id]
 GET [base]/ResearchSubject?study=ResearchStudy/[id]
-GET [base]/ResearchSubject?identifier=[system]%7C[value]
 ```
 
 Birinchi so'rov bemor ishtirok etayotgan tadqiqot guruhlarini Bemor portali ko'rsatgandek qaytaradi; ikkinchisi - tadqiqot ishtirokchilarini.
@@ -31,6 +30,12 @@ POST [base]/ResearchSubject
   },
   "status": "active",
   "progress": [{
+    "type": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/research-subject-state-type",
+        "code": "Enrollment"
+      }]
+    },
     "subjectState": {
       "coding": [{
         "system": "http://terminology.hl7.org/CodeSystem/research-subject-state",
@@ -45,7 +50,7 @@ POST [base]/ResearchSubject
 }
 ```
 
-**Yangilash** (masalan, bemor guruhdan chiqqanda): to'liq resursni `PUT [base]/ResearchSubject/[id]` orqali yuboring, `progress.subjectState` ni `off-study` ga va `period.end` ni chiqish sanasiga o'zgartiring hamda bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
+**Yangilash** (masalan, bemor guruhdan chiqqanda): to'liq resursni `PUT [base]/ResearchSubject/[id]` orqali yuboring, `progress` dagi `on-study` yozuviga `endDate` qo'shing, `subjectState` qiymati `off-study` bo'lgan yangi `progress` yozuvini qo'shing, `period.end` ni chiqish sanasiga o'zgartiring hamda bir vaqtdagi o'zgarish ustidan yozilmasligi uchun o'qilgan versiya bilan `If-Match` sarlavhasini qo'shing.
 
 ResearchSubject hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
 

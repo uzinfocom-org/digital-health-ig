@@ -99,13 +99,15 @@ Instance: example-research-consent-ineligible
 InstanceOf: UZCoreConsent
 Usage: #example
 Title: "Example UZ Core Consent - Research Participation, Ineligible Patient"
-Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group before answering the study questionnaire, whose answers then exclude participation."
+Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group before answering the study questionnaire, whose answers then exclude participation: the answers are kept and the consent is now inactive."
 * language = #uz
-* status = #active
+* status = #inactive
 * category = $consentscope#research
 * subject = Reference(Patient/example-nodira)
 * date = "2026-12-10"
-* period.start = "2026-12-10"
+* period
+  * start = "2026-12-10"
+  * end = "2026-12-10"
 * grantor = Reference(Patient/example-nodira)
 * regulatoryBasis = ConsentPolicyCS#uz-LRU-547
 * decision = $consent-provision-type#permit

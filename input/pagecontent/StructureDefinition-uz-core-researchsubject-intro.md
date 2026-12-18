@@ -39,7 +39,7 @@ The smallest valid ResearchSubject carries its `status`, the `study` and the `su
 
 #### A patient joins a voluntary research group
 
-The patient gives consent and answers the questionnaire, and no answer excludes participation. The participation records the state `on-study` in `progress`, the date of joining in `period.start` and the consent. `status` stays `active`: it is the status of the record, and the course of participation is in `progress.subjectState`. If an answer excludes participation, `progress.subjectState` is `ineligible` and `period` is not filled:
+The patient gives consent and answers the questionnaire, and no answer excludes participation. The participation records the state `on-study` in `progress`, the date of joining in `period.start` and the consent. `status` stays `active`: it is the status of the record, and the course of participation is in `progress.subjectState`. If an answer excludes participation, `progress.subjectState` is `ineligible`, `period` is not filled, the answers are kept and the consent becomes inactive:
 
 ```json
 {
