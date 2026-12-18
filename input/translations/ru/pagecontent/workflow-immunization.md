@@ -36,7 +36,7 @@ GET [base]/Immunization?patient=Patient/[id]&status=completed
 
 - Медицинский регистратор записывает пациента и создаёт Encounter со `status = planned`. `subject` указывает на пациента, `serviceProvider` - на клинику, а `participant` содержит регистратора и назначенную медсестру. После этого пациент появляется в рабочем списке этой медсестры.
 - Медсестра открывает визит для первичного приёма и переводит тот же Encounter в `status = in-progress`, указывая `reason` визита и `actualPeriod`.
-- Семейный врач осматривает пациента в рамках того же Encounter, просматривает или создаёт [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html) и связывает её с Encounter, установив в `Encounter.reason` reference на эту рекомендацию. По завершении консультации Encounter переводится в `status = completed`.
+- Семейный врач осматривает пациента в рамках того же Encounter, просматривает или создаёт [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html) и связывает её с Encounter, установив в `Encounter.reason` reference на эту рекомендацию. По завершении консультации установите `status = completed` и укажите фактическое время окончания в `actualPeriod.end`.
 
 ```
 # регистратор записывает пациента (консультационный Encounter)
@@ -45,6 +45,11 @@ POST [base]/Encounter
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
   "status": "planned",
+  "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB" }] }],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00001"
+  }] }],
   "subject": { "reference": "Patient/[id]" },
   "serviceProvider": { "reference": "Organization/[clinic]" },
   "participant": [{ "actor": { "reference": "Practitioner/[nurse]" } }]
@@ -54,7 +59,7 @@ POST [base]/Encounter
 PUT [base]/Encounter/[id]    # status -> in-progress, заполнить reason и actualPeriod
 
 # врач связывает рекомендацию и завершает консультацию
-PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed
+PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed, заполнить actualPeriod.end
 ```
 
 ### 4. Введение дозы

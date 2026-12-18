@@ -32,6 +32,13 @@ ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDi
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida haqiqiy tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, elektron retseptlar, narkologiya, psixiatriya hamda 066 va 096 shakllariga oid misollarni yangilash kerak.
+
+| Element | Avvalgi qoida | Yangi qoida |
+|---|---|---|
+| `class[dhpClass]` | Ixtiyoriy | Kamida bitta milliy sinf |
+| `actualPeriod.end` | Barcha holatlar uchun ixtiyoriy | `discharged`, `completed` va `discontinued` uchun majburiy |
+
 #### Hujjatlashtirish
 
 [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va InventoryReport ni qidirishni ko'rsatadi.

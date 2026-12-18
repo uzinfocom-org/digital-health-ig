@@ -15,14 +15,14 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * status from EncounterStatusVS (required)
 * status ^short = "Текущее состояние встречи"
 
-* class MS
+* class 1..* MS
 * class from EncounterClassVS (preferred)
 * class ^slicing.discriminator.type = #value
 * class ^slicing.discriminator.path = "$this"
 * class ^slicing.rules = #open
-* class ^slicing.description = "Encounter classes from the national value set; codes from other systems are allowed alongside them"
+* class ^slicing.description = "At least one class from the national value set is required; classes from other systems may be included alongside it"
 * class ^slicing.ordered = false
-* class contains dhpClass 0..* MS
+* class contains dhpClass 1..* MS
 * class[dhpClass] from EncounterClassVS (required)
 * class[dhpClass] ^short = "Encounter class from the national value set"
 * class ^short = "Классификация встречи с пациентом"
@@ -72,7 +72,8 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * participant MS
 * participant ^short = "Список участников, участвовавших во встрече"
 * participant.actor MS
-* participant.actor ^short = "Лицо, устройство или служба, участвующее во встрече"
+* participant.actor ^short = "Person, device or service participating in the encounter"
+* participant.actor ^comment = "To identify a participating practitioner for the Encounter-based treatment relationship, reference a Practitioner or PractitionerRole. For PractitionerRole, the access check also matches the organization. Other actor types can record participation in the encounter."
 * participant.period MS
 * participant.period ^short = "Период времени во время встречи, в котором участвовал участник"
 * participant
@@ -98,6 +99,8 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 
 * actualPeriod MS
 * actualPeriod ^short = "Фактическое время начала и окончания встречи"
+* actualPeriod.end MS
+* obeys uzcore-enc-1
 
 * plannedStartDate MS
 * plannedStartDate ^short = "Планируемая дата/время начала (или дата приема) встречи"
@@ -139,6 +142,11 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * location.location 1..1 MS
 * location.location ^short = "Место, где происходит встреча"
 
+Invariant: uzcore-enc-1
+Description: "Encounter.actualPeriod.end must have a value when the status is discharged, completed or discontinued."
+Severity: #error
+Expression: "(status in ('discharged' | 'completed' | 'discontinued')) implies actualPeriod.end.where(hasValue()).exists()"
+
 // Instance for UzCoreEncounter
 
 Instance: example-encounter
@@ -147,7 +155,7 @@ Title: "Example Encounter"
 Description: "Example of an psychiatric encounter"
 Usage: #example
 * status = #completed "Completed"
-* class = $v3-ActCode#IMP
+* class[dhpClass] = $v3-ActCode#IMP
 * priority = $v3ActPriority#EM
 * type[0] = encounter-type-cs#mserv-0001-00004  "Treatment services"
 * serviceType[0] = Reference(example-healthcareservice)
