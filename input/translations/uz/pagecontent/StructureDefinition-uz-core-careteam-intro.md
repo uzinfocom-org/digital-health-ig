@@ -8,7 +8,7 @@ Quyidagi elementlar majburiy yoki ma'lumot mavjud bo'lganda qo'llab-quvvatlanish
 
 #### UZ Core CareTeam uchun majburiy elementlar
 
-Har bir jamoada `status` va `subject` maydonida [bemorga havola](StructureDefinition-uz-core-patient.html) bo'lishi kerak. Har bir ishtirokchida `member` orqali havola va `start` bilan `coveragePeriod` bo'lishi kerak.
+Har bir jamoada `status` va `subject` maydonida [bemorga havola](StructureDefinition-uz-core-patient.html) bo'lishi kerak. Har bir ishtirokchi uchun `member` havolasi va `start` maydonida boshlanish sanasi ko'rsatilgan `coveragePeriod` bo'lishi kerak. Sana nima uchun yo'qligini bildiruvchi kengaytma sana qiymatining o'rnini bosa olmaydi.
 
 #### UZ Core CareTeam qo'llab-quvvatlashi kerak bo'lgan elementlar
 

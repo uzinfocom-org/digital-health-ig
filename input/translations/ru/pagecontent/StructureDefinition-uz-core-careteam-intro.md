@@ -8,7 +8,7 @@ UZ Core CareTeam описывает, кто участвует в оказани
 
 #### Обязательные элементы UZ Core CareTeam
 
-В каждой команде указываются `status` и ссылка на [пациента](StructureDefinition-uz-core-patient.html) в `subject`. Для каждого участника нужна ссылка `member` и период `coveragePeriod` с датой начала `start`.
+В каждой команде указываются `status` и ссылка на [пациента](StructureDefinition-uz-core-patient.html) в `subject`. Для каждого участника нужны ссылка `member` и период `coveragePeriod` с указанной датой начала в `start`. Расширение с причиной отсутствия даты не заменяет само значение.
 
 #### Поддерживаемые элементы UZ Core CareTeam
 

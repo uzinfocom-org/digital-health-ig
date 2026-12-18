@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation, with a required start date. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
 

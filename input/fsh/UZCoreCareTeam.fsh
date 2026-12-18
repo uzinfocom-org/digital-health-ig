@@ -17,8 +17,14 @@ Description: "Uzbekistan Core CareTeam profile, used to document the people and 
   * coveragePeriod ^short = "Period of the member's participation in the care team"
   * coveragePeriod.start 1..1 MS
   * coveragePeriod.end MS
+  * coveragePeriod obeys uzcore-ctm-1
 * reason only CodeableReference(UZCoreCondition)
 * managingOrganization only Reference(UZCoreOrganization)
+
+Invariant: uzcore-ctm-1
+Description: "The participant's coverage period must have a start value."
+Severity: #error
+Expression: "start.hasValue()"
 
 Instance: example-careteam-membership
 InstanceOf: UZCoreCareTeam

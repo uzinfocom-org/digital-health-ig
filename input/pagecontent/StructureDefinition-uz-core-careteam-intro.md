@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core CareTeam Must Have
 
-Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) in `subject`. Each participant has a `member` reference and a `coveragePeriod` with a `start`.
+Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) in `subject`. Each participant has a `member` reference and a `coveragePeriod` with a value in `start`. An extension explaining a missing date does not satisfy this requirement.
 
 #### Each UZ Core CareTeam Must Support
 
