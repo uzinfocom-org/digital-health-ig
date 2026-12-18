@@ -953,3 +953,21 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $schedule-identifier
 * uniqueId[=].preferred = true
+
+Instance: uzb-research-consent-text-number
+InstanceOf: NamingSystem
+Description: "Identifiers of research study consent texts assigned by the PHR administration panel in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-research-consent-text-number"
+* name = "UzbekistanResearchConsentTextNumber"
+* status = #active
+* kind = #identifier
+* date = "2026-12-17"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the identifiers that the PHR administration panel assigns to the consent text of a research study, such as a voluntary research group. The panel is the only system that creates these texts, so an identifier is unique nationwide. Every wording of the same consent text carries the same identifier: when a manager changes the wording, the new DocumentReference keeps the identifier of the one it replaces."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in DocumentReference.identifier for the consent text that a ResearchStudy links in relatedArtifact. Search by this identifier returns all wordings of the text; the one with status current is the wording in use."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $research-consent-text-number
+* uniqueId[=].preferred = true

@@ -35,7 +35,7 @@ Description: "Uzbekistan Core ResearchStudy profile, used to describe a research
 * relatedArtifact.resource ^short = "Artifact referred to by its canonical URL and version (url|version), such as the study questionnaire"
 * relatedArtifact.resourceReference MS
 * relatedArtifact.resourceReference ^short = "Artifact referred to by a reference, such as the versioned text of the consent to participate (DocumentReference)"
-* relatedArtifact.classifier from ResearchStudyArtifactVS (extensible)
+* relatedArtifact.classifier from ResearchStudyArtifactVS (preferred)
 * relatedArtifact ^slicing.discriminator.type = #value
 * relatedArtifact ^slicing.discriminator.path = "classifier"
 * relatedArtifact ^slicing.rules = #open
@@ -102,6 +102,14 @@ Description: "A voluntary research group whose manager closed recruitment in the
   * extension[translation][+]
     * extension[lang].valueCode = #ru
     * extension[content].valueString = "Исследование для пациентов с высоким риском сахарного диабета."
+* relatedArtifact[questionnaire].type = #depends-on
+* relatedArtifact[questionnaire].classifier = $research-study-artifact#questionnaire
+* relatedArtifact[questionnaire].display = "Tadqiqot so'rovnomasi"
+* relatedArtifact[questionnaire].resource = "https://dhp.uz/fhir/core/Questionnaire/example-diabetes-research-questionnaire|1.0.0"
+* relatedArtifact[consentText].type = #depends-on
+* relatedArtifact[consentText].classifier = $research-study-artifact#consent-text
+* relatedArtifact[consentText].display = "Ishtirok etishga rozilik matni"
+* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-diabetes-research-consent-text)
 
 Instance: example-research-questionnaire
 InstanceOf: UZCoreQuestionnaire
@@ -139,11 +147,12 @@ Usage: #example
 Title: "Example DocumentReference - Research Consent Text, First Wording"
 Description: "First wording of the consent to participate in a voluntary research group. It is never edited: when the manager changed the wording, a new DocumentReference replaced it and this one became superseded. Patients who agreed to this wording keep a reference to it."
 * language = #uz
-* identifier.system = "https://terminology.dhp.uz/fhir/core/NamingSystem/research-consent-text-id"
+* identifier.system = $research-consent-text-number
 * identifier.value = "cardiovascular-study-consent"
 * status = #superseded
 * version = "1.0.0"
 * type = $loinc#59284-0 "Consent Document"
+* date = "2026-12-01T09:00:00+05:00"
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
 * content[0].attachment.title = "Ishtirok etishga rozilik matni"
@@ -155,14 +164,62 @@ Usage: #example
 Title: "Example DocumentReference - Research Consent Text, Current Wording"
 Description: "Current wording of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining. It replaces the first wording and shares its identifier."
 * language = #uz
-* identifier.system = "https://terminology.dhp.uz/fhir/core/NamingSystem/research-consent-text-id"
+* identifier.system = $research-consent-text-number
 * identifier.value = "cardiovascular-study-consent"
 * status = #current
 * version = "2.0.0"
 * type = $loinc#59284-0 "Consent Document"
-* relatesTo[0].code = http://hl7.org/fhir/document-relationship-type#replaces
+* date = "2026-12-10T11:30:00+05:00"
+* relatesTo[0].code = $document-relationship-type#replaces
 * relatesTo[0].target = Reference(DocumentReference/example-research-consent-text)
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
 * content[0].attachment.title = "Ishtirok etishga rozilik matni"
 * content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLiBNYSdsdW1vdGxhcmltIGZhcWF0IHRhZHFpcW90IHVjaHVuIGlzaGxhdGlsYWRpLg=="
+
+Instance: example-diabetes-research-questionnaire
+InstanceOf: UZCoreQuestionnaire
+Usage: #example
+Title: "Example UZ Core Questionnaire - Diabetes Risk Research Group"
+Description: "Questionnaire of the diabetes risk research group whose recruitment is closed; an answer that excludes participation makes the patient ineligible."
+* url = "https://dhp.uz/fhir/core/Questionnaire/example-diabetes-research-questionnaire"
+* version = "1.0.0"
+* name = "ExampleDiabetesResearchQuestionnaire"
+* language = #uz
+* status = #active
+* subjectType = #Patient
+* title = "Qandli diabet xavfi tadqiqoti so'rovnomasi"
+  * extension[$translation-extension][+]
+    * extension[lang].valueCode = #ru
+    * extension[content].valueString = "Опросник исследования риска сахарного диабета"
+  * extension[$translation-extension][+]
+    * extension[lang].valueCode = #en
+    * extension[content].valueString = "Diabetes risk study questionnaire"
+* item[+]
+  * linkId = "relative-with-diabetes"
+  * text = "Yaqin qarindoshlaringiz orasida qandli diabet bilan og'riganlar bormi?"
+    * extension[$translation-extension][+]
+      * extension[lang].valueCode = #ru
+      * extension[content].valueString = "Есть ли среди ваших близких родственников больные сахарным диабетом?"
+    * extension[$translation-extension][+]
+      * extension[lang].valueCode = #en
+      * extension[content].valueString = "Does a close relative of yours have diabetes?"
+  * type = #boolean
+  * required = true
+
+Instance: example-diabetes-research-consent-text
+InstanceOf: DocumentReference
+Usage: #example
+Title: "Example DocumentReference - Diabetes Research Consent Text"
+Description: "Consent text of the diabetes risk research group, which patients agreed to before recruitment closed."
+* language = #uz
+* identifier.system = $research-consent-text-number
+* identifier.value = "diabetes-risk-study-consent"
+* status = #current
+* version = "1.0.0"
+* type = $loinc#59284-0 "Consent Document"
+* date = "2026-09-01T09:00:00+05:00"
+* content[0].attachment.contentType = #text/plain
+* content[0].attachment.language = #uz
+* content[0].attachment.title = "Ishtirok etishga rozilik matni"
+* content[0].attachment.data = "TWVuIHFhbmRsaSBkaWFiZXQgeGF2ZmkgdGFkcWlxb3RpZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLg=="
