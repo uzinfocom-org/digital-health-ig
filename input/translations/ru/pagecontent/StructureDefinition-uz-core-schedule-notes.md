@@ -42,7 +42,7 @@ POST [base]/Schedule
 
 **Обновление** (например, чтобы прекратить использование расписания): отправьте полный ресурс через `PUT [base]/Schedule/[id]`, установите `active` в `false` и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать параллельное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-59).
 
 ### Связанные разделы
 
