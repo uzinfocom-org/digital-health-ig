@@ -138,7 +138,7 @@ An expired unit keeps `status = active` and moves `inventoryStatus` to `expired`
 
 A stock count at a location is an `InventoryReport`. `countType = snapshot` states how much is on hand; `countType = difference` states how much was added or removed, with `operationType` such as `invop-0001-00001` (Addition) and a reason in `operationTypeReason` such as `invrs-0001-00004` (New receipt) or `invrs-0001-00010` (Write-off: expired). Each `inventoryListing` names the `location` counted.
 
-The InventoryReport interactions and search parameters the servers support are listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30).
+The InventoryReport interactions and search parameters the servers support are listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-32).
 
 ### 7. Read it back
 
@@ -156,7 +156,7 @@ The servers have no search parameter for a delivery's `basedOn`, an item's `inve
 
 ### Equipment
 
-Medical equipment is a [Device](StructureDefinition-uz-core-device.html): `owner` is the organization that holds it, `location` where it stands, and `availabilityStatus` whether it can be used now: `available` (Available), `damaged` (Damaged), `lost` (Lost) or `destroyed` (Destroyed). Faulty equipment is a Device with `availabilityStatus = damaged`. The Device interactions and search parameters the servers support are listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-17).
+Medical equipment is a [Device](StructureDefinition-uz-core-device.html): `owner` is the organization that holds it, `location` where it stands, and `availabilityStatus` whether it can be used now: `available` (Available), `damaged` (Damaged), `lost` (Lost) or `destroyed` (Destroyed). Faulty equipment is a Device with `availabilityStatus = damaged`. The Device interactions and search parameters the servers support are listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-18).
 
 Consolidation of other critical stock (intensive care beds, doctors available by specialty) and the list of medicines and devices the state provides free or on preferential terms are part of the [Supplies](components.html#supplies) component but have no workflow in this guide yet.
 

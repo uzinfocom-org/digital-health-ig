@@ -138,7 +138,7 @@ POST [base]/InventoryItem
 
 Подсчёт запасов в месте хранения - это `InventoryReport`. `countType = snapshot` показывает количество в наличии; `countType = difference` показывает, сколько поступило или выбыло, с `operationType`, например `invop-0001-00001` (Приход), и причиной в `operationTypeReason`, например `invrs-0001-00004` (Поступление) или `invrs-0001-00010` (Списание: истёк срок годности). Каждый `inventoryListing` указывает подсчитанное место хранения в `location`.
 
-Взаимодействия и параметры поиска InventoryReport, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30).
+Взаимодействия и параметры поиска InventoryReport, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-32).
 
 ### 7. Получение данных
 
@@ -156,7 +156,7 @@ GET [base]/InventoryReport?item-reference=Medication/[id]
 
 ### Оборудование
 
-Медицинское оборудование - это [Device](StructureDefinition-uz-core-device.html): `owner` - организация, которой оно принадлежит, `location` - где оно находится, `availabilityStatus` - можно ли им пользоваться сейчас: `available` (Доступен), `damaged` (Повреждён), `lost` (Утерян) или `destroyed` (Уничтожен). Неисправное оборудование - это Device с `availabilityStatus = damaged`. Взаимодействия и параметры поиска Device, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-17).
+Медицинское оборудование - это [Device](StructureDefinition-uz-core-device.html): `owner` - организация, которой оно принадлежит, `location` - где оно находится, `availabilityStatus` - можно ли им пользоваться сейчас: `available` (Доступен), `damaged` (Повреждён), `lost` (Утерян) или `destroyed` (Уничтожен). Неисправное оборудование - это Device с `availabilityStatus = damaged`. Взаимодействия и параметры поиска Device, которые поддерживают серверы, перечислены в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-18).
 
 Консолидация других критически важных запасов (реанимационные койки, доступные врачи по специальностям) и перечень лекарственных средств и медицинских изделий, предоставляемых государством бесплатно или на льготных условиях, входят в компонент [Поставки](components.html#supplies), но процесса для них в этом руководстве пока нет.
 

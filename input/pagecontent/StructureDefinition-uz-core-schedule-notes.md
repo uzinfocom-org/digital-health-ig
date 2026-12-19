@@ -40,7 +40,7 @@ POST [base]/Schedule
 
 **Update** (for example, to stop using a schedule): send the complete resource with `PUT [base]/Schedule/[id]`, set `active` to `false`, and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-59) for the full list of supported search parameters.
 
 ### Related
 
