@@ -1,0 +1,15 @@
+Name,,,Flags,,Cardinality,Example,Document,Type,Description & Constraints
+ResearchStudy,,,TU,,,,,DomainResource,"Исследование, например добровольная группа исследования, которую менеджер создаёт в административной панели PHR и в которую пациенты вступают в Портале пациента"
+identifier,,,Σ,,0..*,,,Identifier,Идентификатор исследования
+title,,,Σ S,D,0..1,Yurak-qon tomir kasalliklari tadqiqoti,,string,"Название исследования, например «Исследование сердечно-сосудистых заболеваний»; пациент видит его в Портале пациента"
+status,,,?! Σ S,D,1..1,active,,code,"Статус исследования: active — исследование показывается пациентам в Портале пациента
+Binding: PublicationStatusVS (Required)"
+progressStatus,,,S,D,0..*,,,BackboneElement,Состояние набора в исследование
+,state,,S,D,1..1,recruiting,,CodeableConcept,"Состояние набора: recruiting — пациенты могут вступить в исследование; closed-to-accrual — исследование больше не принимает пациентов
+Binding: http://hl7.org/fhir/ValueSet/research-study-status (Extensible, базовый справочник FHIR)"
+description,,,S,D,0..1,Tadqiqot 40 yoshdan oshgan bemorlar uchun. Ishtirokchilar bepul tekshiruvdan o'tadi.,,markdown,Краткое описание: для кого исследование и что даёт участие
+relatedArtifact,,,S,D,0..*,,,RelatedArtifact,Ссылки на опросник исследования и текст согласия на участие
+,type,,S,D,1..1,depends-on,,code,"Вид связи, например depends-on — для участия нужны опросник и текст согласия
+Binding: http://hl7.org/fhir/ValueSet/related-artifact-type (Required, базовый справочник FHIR)"
+,resource,,S,D,0..1,https://dhp.uz/fhir/core/Questionnaire/example-research-questionnaire|1.0,,canonical(Resource),"Ресурс, на который ссылается исследование, по адресу и версии (url|version), например опросник исследования (UZ Core Questionnaire)"
+,resourceReference,,S,D,0..1,DocumentReference/example-research-consent-text,,Reference(Resource),"Ресурс, на который ссылается исследование, по ссылке, например текст согласия на участие с версией (DocumentReference)"
