@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core DocumentReference istalgan turdagi hujjatga havola beradi va uning mazmunini resurs ichida uzatadi yoki uni qayerdan yuklab olish mumkinligini ko'rsatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizi yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matni. Rozilik matnini menejer PHR boshqaruv panelida kiritadi va tizim unga versiya beradi. Bemor guruhga qo'shilishdan oldin matnni Bemor portalida o'qiydi va «roziman» tugmasini bosadi, bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi esa `policyText` da o'qilgan versiyaga havola beradi. Alohida imzolangan shakl yo'q, shuning uchun Consent `sourceReference` dan foydalanmaydi. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) hujjatni kim imzolaganini qayd etishi, [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) esa `media` orqali tasvirlarga havola berishi mumkin.
+UZ Core DocumentReference istalgan turdagi hujjatga havola beradi va uning mazmunini resurs ichida uzatadi yoki uni qayerdan yuklab olish mumkinligini ko'rsatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizi yoki bemorlar rozilik beradigan rozilik matni. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) hujjatni kim imzolaganini qayd etishi, [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) esa `media` orqali tasvirlarga havola berishi mumkin.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -72,7 +72,7 @@ Chiqarish epikrizi o'z turini `type` da LOINC kodi bilan, bemorni `subject` da, 
 
 #### Versiyali rozilik matni
 
-Rozilik matni bitta bemorga tegishli emas, shuning uchun unda `subject` yo'q. Unda `version` versiyasi va `attachment.data` da base64 ko'rinishida matnning o'zi bo'ladi. Bu yerda matn «Men tadqiqotda ishtirok etishga roziman.». Matn o'zbek tilida, shuning uchun resursda ham, ilovada ham `language` `uz` ga teng:
+Rozilik matni, masalan ixtiyoriy tadqiqot guruhida ishtirok etishga rozilik, bitta bemorga tegishli emas, shuning uchun unda `subject` yo'q. Menejer matnni PHR boshqaruv panelida kiritadi va tizim unga `version` versiyasini beradi. Bemor matnni Bemor portalida o'qiydi va «roziman» tugmasini bosadi, bemorning [UZ Core Consent](StructureDefinition-uz-core-consent.html) resursi esa `policyText` da shu versiyaga havola beradi. Alohida imzolangan shakl yo'q, shuning uchun Consent `sourceReference` dan foydalanmaydi. DocumentReference matnning o'zini `attachment.data` da base64 ko'rinishida uzatadi. Bu yerda matn «Men tadqiqotda ishtirok etishga roziman.». Matn o'zbek tilida, shuning uchun resursda ham, ilovada ham `language` `uz` ga teng:
 
 ```json
 {

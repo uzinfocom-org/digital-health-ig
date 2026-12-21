@@ -1,4 +1,4 @@
-UZ Core DocumentReference references a document of any kind and carries its content inline or points to where it can be downloaded, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group. For the consent text, a manager enters the text in the PHR administration panel, and the system assigns it a version. A patient reads the text in the Patient Portal and taps "agree" before joining the group, and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to the version that was read in `policyText`. There is no separate signed form, so the Consent does not use `sourceReference`. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can record who signed a document, and [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) can link images through `media`.
+UZ Core DocumentReference references a document of any kind and carries its content inline or points to where it can be downloaded, such as a patient's discharge summary in PDF or the text of a consent that patients agree to. [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can record who signed a document, and [UZ Core DiagnosticReport](StructureDefinition-uz-core-diagnostic-report.html) can link images through `media`.
 
 ### Mandatory and Must Support data elements
 
@@ -70,7 +70,7 @@ A discharge summary names its kind in `type` with a LOINC code, the patient in `
 
 #### A versioned consent text
 
-The consent text is not about one patient, so it has no `subject`. It carries its `version` and the text itself in `attachment.data`, encoded in base64. This text reads "Men tadqiqotda ishtirok etishga roziman.". The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
+A consent text, such as the consent to join a voluntary research group, is not about one patient, so it has no `subject`. A manager enters the text in the PHR administration panel and the system assigns it a `version`. A patient reads the text in the Patient Portal and taps "agree", and the patient's [UZ Core Consent](StructureDefinition-uz-core-consent.html) points to that version in `policyText`. There is no separate signed form, so the Consent does not use `sourceReference`. The DocumentReference carries the text itself in `attachment.data`, encoded in base64. This text reads "Men tadqiqotda ishtirok etishga roziman.". The text is in Uzbek, so both the resource and the attachment set `language` to `uz`:
 
 ```json
 {

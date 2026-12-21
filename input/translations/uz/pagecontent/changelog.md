@@ -6,7 +6,7 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
-[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki ixtiyoriy tadqiqot guruhida ishtirok etishga versiyali rozilik matnini; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
 

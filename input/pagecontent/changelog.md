@@ -6,7 +6,7 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
-[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) references a document of any kind and carries or links its content, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group, with the [document reference status](ValueSet-document-reference-status-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-document-reference-status-cs.html).
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) references a document of any kind and carries or links its content, such as a patient's discharge summary in PDF or the versioned text of a consent that patients agree to, with the [document reference status](ValueSet-document-reference-status-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-document-reference-status-cs.html).
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
 

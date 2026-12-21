@@ -2,7 +2,7 @@ Profile: UZCoreDocumentReference
 Parent: DocumentReference
 Id: uz-core-documentreference
 Title: "UZ Core DocumentReference"
-Description: "Uzbekistan Core DocumentReference profile, used to reference a document of any kind and carry or point to its content, such as a patient's discharge summary in PDF or the versioned text of the consent to participate in a voluntary research group that a patient reads in the Patient Portal"
+Description: "Uzbekistan Core DocumentReference profile, used to reference a document of any kind and carry or point to its content, such as a patient's discharge summary in PDF or the versioned text of a consent that patients agree to"
 * ^experimental = true
 * ^status = #active
 
