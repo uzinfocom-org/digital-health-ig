@@ -8,10 +8,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 #### Каждый UZ Core Task Evidence Request должен содержать
 
-- `status` и `intent`, который всегда равен `order` (обязательны в базовом FHIR R5);
-- `code`, который всегда равен `evidence-request`;
-- `description` - тему и описание запроса;
-- хотя бы один `input` - случай пациента или результат исследования пробы, на основании которого создан запрос.
+Каждый запрос содержит `status`, `intent`, который всегда равен `order` (оба обязательны в базовом FHIR R5), `code`, который всегда равен `evidence-request`, `description` с темой и описанием запроса и хотя бы один `input` - случай пациента или результат исследования пробы, на основании которого создан запрос.
 
 #### Каждый UZ Core Task Evidence Request должен поддерживать
 
@@ -112,16 +109,40 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 #### Отменённый запрос
 
-При отмене статус становится `cancelled` (или `entered-in-error`), причина записывается в `statusReason`, а дата отмены - в `lastModified`. Показаны только изменённые элементы:
+При отмене статус становится `cancelled` (или `entered-in-error`), причина записывается в `statusReason`, а дата отмены - в `lastModified`. Текст на узбекском языке, поэтому в ресурсе `language` равен `uz`:
 
 ```json
 {
+  "resourceType": "Task",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-evidence-request-task"]
+  },
+  "language": "uz",
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } },
-  "lastModified": "2026-12-10"
+  "statusReason": { "concept": { "text": "So'rov endi kerak emas" } },
+  "intent": "order",
+  "code": {
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
+  },
+  "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
+  "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-10",
+  "input": [{
+    "type": {
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
+    },
+    "valueReference": { "reference": "Condition/example-headache" }
+  }]
 }
 ```
 
-Полный пример FSH: [запрос на сбор доказательств](Task-example-evidence-request.html).
+Полный пример: [запрос на сбор доказательств](Task-example-evidence-request.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

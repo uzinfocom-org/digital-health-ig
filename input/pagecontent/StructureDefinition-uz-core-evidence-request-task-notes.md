@@ -36,7 +36,7 @@ POST [base]/Task
     }]
   },
   "description": "[subject and description]",
-  "authoredOn": "[date]",
+  "authoredOn": "2026-12-09",
   "input": [{
     "type": {
       "coding": [{

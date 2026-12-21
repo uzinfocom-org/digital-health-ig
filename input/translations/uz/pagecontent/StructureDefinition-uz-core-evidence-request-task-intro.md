@@ -8,10 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core Task Evidence Request da bo'lishi shart
 
-- `status` va har doim `order` ga teng `intent` (asosiy FHIR R5 da majburiy);
-- har doim `evidence-request` ga teng `code`;
-- `description` - so'rov mavzusi va tavsifi;
-- kamida bitta `input` - so'rov asosi bo'lgan bemor holati yoki namuna tahlili natijasi.
+Har bir so'rovda `status`, har doim `order` ga teng `intent` (ikkalasi ham asosiy FHIR R5 da majburiy), har doim `evidence-request` ga teng `code`, so'rov mavzusi va tavsifi yozilgan `description` hamda kamida bitta `input` - so'rov asosi bo'lgan bemor holati yoki namuna tahlili natijasi bo'lishi shart.
 
 #### Har bir UZ Core Task Evidence Request qo'llab-quvvatlashi shart
 
@@ -112,16 +109,40 @@ So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb be
 
 #### Bekor qilingan so'rov
 
-Bekor qilishda holat `cancelled` (yoki `entered-in-error`) ga o'zgaradi, sabab `statusReason` ga, bekor qilingan sana esa `lastModified` ga yoziladi. Faqat o'zgargan elementlar ko'rsatilgan:
+Bekor qilishda holat `cancelled` (yoki `entered-in-error`) ga o'zgaradi, sabab `statusReason` ga, bekor qilingan sana esa `lastModified` ga yoziladi. Matn o'zbek tilida, shuning uchun resursda `language` `uz` ga teng:
 
 ```json
 {
+  "resourceType": "Task",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-evidence-request-task"]
+  },
+  "language": "uz",
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } },
-  "lastModified": "2026-12-10"
+  "statusReason": { "concept": { "text": "So'rov endi kerak emas" } },
+  "intent": "order",
+  "code": {
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
+  },
+  "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
+  "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-10",
+  "input": [{
+    "type": {
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
+    },
+    "valueReference": { "reference": "Condition/example-headache" }
+  }]
 }
 ```
 
-To'liq FSH misoli: [dalil yig'ish so'rovi](Task-example-evidence-request.html).
+To'liq misol: [dalil yig'ish so'rovi](Task-example-evidence-request.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

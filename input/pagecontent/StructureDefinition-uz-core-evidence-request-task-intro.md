@@ -6,10 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Task Evidence Request Must Have
 
-- a `status` and an `intent`, which is always `order` (mandatory in base FHIR R5);
-- a `code`, which is always `evidence-request`;
-- a `description` - the subject and description of the request;
-- at least one `input` - a patient case or a specimen test result that is the basis of the request.
+Every request has a `status`, an `intent` that is always `order` (both mandatory in base FHIR R5), a `code` that is always `evidence-request`, a `description` with the subject and description of the request, and at least one `input` - a patient case or a specimen test result that the request is based on.
 
 #### Each UZ Core Task Evidence Request Must Support
 
@@ -111,16 +108,40 @@ The request is based on a patient case and a test result. When the employee mark
 
 #### A cancelled request
 
-To cancel, the status becomes `cancelled` (or `entered-in-error`) the reason goes into `statusReason` and the cancellation date goes into `lastModified`. Only the changed elements are shown:
+To cancel, the status becomes `cancelled` (or `entered-in-error`), the reason goes into `statusReason` and the cancellation date goes into `lastModified`. The text is in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
+  "resourceType": "Task",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-evidence-request-task"]
+  },
+  "language": "uz",
   "status": "cancelled",
-  "statusReason": { "concept": { "text": "Dublikat" } },
-  "lastModified": "2026-12-10"
+  "statusReason": { "concept": { "text": "So'rov endi kerak emas" } },
+  "intent": "order",
+  "code": {
+    "coding": [{
+      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+      "code": "evidence-request",
+      "display": "Dalil yig'ish so'rovi"
+    }]
+  },
+  "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
+  "authoredOn": "2026-12-09",
+  "lastModified": "2026-12-10",
+  "input": [{
+    "type": {
+      "coding": [{
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+        "code": "evidence-basis"
+      }]
+    },
+    "valueReference": { "reference": "Condition/example-headache" }
+  }]
 }
 ```
 
-The complete FSH example is the [evidence request](Task-example-evidence-request.html).
+The complete example is the [evidence request](Task-example-evidence-request.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
