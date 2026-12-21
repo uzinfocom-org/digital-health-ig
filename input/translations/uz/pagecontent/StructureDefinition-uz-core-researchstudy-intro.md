@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core ResearchStudy bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan ixtiyoriy tadqiqot guruhini. Menejer guruhni PHR boshqaruv panelida yaratadi: nomi, tadqiqot kim uchun ekanligi va ishtirok nima berishi haqida qisqa tavsif, versiyali ishtirok etishga rozilik matni va tadqiqot so'rovnomasi. Qabul ochiq bo'lgan faol tadqiqotlar bemorlarga Bemor portalida ko'rsatiladi. Rozilik bergan va so'rovnomaga javob bergan bemor ishtirokchiga aylanadi - bu ResearchSubject da qayd etiladi; so'rovnoma - [UZ Core so'rovnomasi](StructureDefinition-uz-core-questionnaire.html), rozilik matni - DocumentReference resursi.
+UZ Core ResearchStudy bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan ixtiyoriy tadqiqot guruhini. Menejer guruhni PHR boshqaruv panelida yaratadi: nomi, tadqiqot kim uchun ekanligi va ishtirok nima berishi haqida qisqa tavsif, versiyali ishtirok etishga rozilik matni va tadqiqot so'rovnomasi. Qabul ochiq bo'lgan faol tadqiqotlar bemorlarga Bemor portalida ko'rsatiladi. Rozilik bergan va so'rovnomaga javob bergan bemor ishtirokchiga aylanadi - bu ResearchSubject da qayd etiladi; so'rovnoma - [UZ Core so'rovnomasi](StructureDefinition-uz-core-questionnaire.html), rozilik matni - [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html).
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -24,7 +24,7 @@ PHR boshqaruv paneli ikkita qabul holatini qo'yadi. Menejer tadqiqotni yaratgand
 
 ### Rozilik matni tahrirlari
 
-Rozilik matnining har bir tahriri LOINC `59284-0` «Consent Document» `type` li alohida DocumentReference bo'lib, u hech qachon tahrirlanmaydi. Matn o'zgarsa, yangi tahrir eskisiga havola qiluvchi `relatesTo.code` = `replaces` bilan yangi DocumentReference da beriladi; eskisi `status` = `superseded` ni oladi. Tadqiqotning `relatedArtifact` i joriy tahrirga havola qiladi; oldingi tahrirga rozilik bergan bemorlar unga havolani saqlab qoladi. Bemor guruhga qo'shilganda Bemor portali rozilikni [UZ Core Consent](StructureDefinition-uz-core-consent.html) sifatida yozadi: uning `policyText` i bemor o'qigan aynan shu tahrirga havola qiladi, bemorning ResearchSubject i esa `consent` da shu rozilikka havola qiladi. Bemor tadqiqotdan chiqqanda yoki javobi bo'yicha ishtirok etishga mos kelmaganda rozilik `inactive` bo'ladi. [Birinchi tahrir](DocumentReference-example-research-consent-text.html) va [joriy tahrir](DocumentReference-example-research-consent-text-v2.html) ga qarang.
+Rozilik matnining har bir tahriri LOINC `59284-0` «Consent Document» `type` li alohida DocumentReference bo'lib, u hech qachon tahrirlanmaydi. Matn o'zgarsa, yangi tahrir eskisiga havola qiluvchi `relatesTo.code` = `replaces` bilan yangi DocumentReference da beriladi; eskisi `status` = `superseded` ni oladi. Tadqiqotning `relatedArtifact` i joriy tahrirga havola qiladi; oldingi tahrirga rozilik bergan bemorlar unga havolani saqlab qoladi. Bemor guruhga qo'shilganda Bemor portali rozilikni [UZ Core Consent](StructureDefinition-uz-core-consent.html) sifatida yozadi: uning `policyText` i bemor o'qigan aynan shu tahrirga havola qiladi, bemorning ResearchSubject i esa `consent` da shu rozilikka havola qiladi. Bemor tadqiqotdan chiqqanda yoki javobi bo'yicha ishtirok etishga mos kelmaganda rozilik `inactive` bo'ladi. [Birinchi tahrir](DocumentReference-example-consent-text-document.html) va [joriy tahrir](DocumentReference-example-consent-text-document-v2.html) ga qarang.
 
 ### JSON ni bosqichma-bosqich tuzish
 
@@ -87,11 +87,11 @@ Menejer guruhga `title` nomi va `descriptionSummary` qisqa tavsifini beradi, `pr
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
+    "resourceReference": { "reference": "DocumentReference/example-consent-text-document-v2" }
   }]
 }
 ```
 
-To'liq misollar: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html), rozilik matnining [joriy](DocumentReference-example-research-consent-text-v2.html) va [birinchi](DocumentReference-example-research-consent-text.html) tahriri hamda [qabuli yopilgan tadqiqot](ResearchStudy-example-closed-research-study.html).
+To'liq misollar: [ixtiyoriy tadqiqot guruhi](ResearchStudy-example-voluntary-research-study.html), uning [so'rovnomasi](Questionnaire-example-research-questionnaire.html), rozilik matnining [joriy](DocumentReference-example-consent-text-document-v2.html) va [birinchi](DocumentReference-example-consent-text-document.html) tahriri hamda [qabuli yopilgan tadqiqot](ResearchStudy-example-closed-research-study.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
