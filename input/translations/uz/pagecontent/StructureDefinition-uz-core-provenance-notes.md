@@ -25,7 +25,7 @@ GET [base]/Provenance?entity=DocumentReference/[id]
 
 Yozuvni uning provenance ma'lumoti bilan birga bitta so'rovda olish uchun teskari include (reverse include) dan foydalaning, masalan `GET [base]/DocumentReference?_id=[id]&_revinclude=Provenance:target`.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-52) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Provenance1-57) da keltirilgan.
 
 ### Aloqador
 

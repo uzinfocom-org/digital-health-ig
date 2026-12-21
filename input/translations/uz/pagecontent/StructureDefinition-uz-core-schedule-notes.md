@@ -42,7 +42,7 @@ POST [base]/Schedule
 
 **Yangilash** (masalan, jadvaldan foydalanishni to'xtatish uchun): to'liq resursni `PUT [base]/Schedule/[id]` orqali yuboring, `active` ni `false` ga o'zgartiring va o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasini qo'shing, shunda parallel o'zgarish ustidan yozilmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-57) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Schedule1-62) da keltirilgan.
 
 ### Bog'liq bo'limlar
 

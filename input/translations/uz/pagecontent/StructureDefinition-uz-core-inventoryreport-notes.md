@@ -46,7 +46,7 @@ POST [base]/InventoryReport
 
 **Yangilash** (masalan, hisobotni `entered-in-error` deb belgilash uchun): to'liq resursni `PUT [base]/InventoryReport/[id]` orqali, o'qilgan versiyani o'z ichiga olgan `If-Match` sarlavhasi bilan yuboring, shunda parallel o'zgarish ustidan yozilmaydi.
 
-Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) da keltirilgan.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-35) da keltirilgan.
 
 ### Bog'liq materiallar
 

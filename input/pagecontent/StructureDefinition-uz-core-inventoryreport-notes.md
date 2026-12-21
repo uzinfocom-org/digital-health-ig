@@ -44,7 +44,7 @@ POST [base]/InventoryReport
 
 **Update** (for example, to mark a report `entered-in-error`): send the complete resource with `PUT [base]/InventoryReport/[id]` and an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-35) for the full list of supported search parameters.
 
 ### Related
 
