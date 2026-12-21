@@ -10,6 +10,7 @@ Every request has a `status`, an `intent` that is always `order` (both mandatory
 
 #### Each UZ Core Task Evidence Request Must Support
 
+- the Ministry of Health employee who created the request (`requester`);
 - the `statusReason` when the request is cancelled;
 - the date the request was created (`authoredOn`);
 - the date the request was completed or cancelled (`lastModified`);
@@ -85,6 +86,7 @@ The request is based on a patient case and a test result. When the employee mark
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-15",
   "input": [{
     "type": {
@@ -130,6 +132,7 @@ To cancel, the status becomes `cancelled` (or `entered-in-error`), the reason go
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-10",
   "input": [{
     "type": {

@@ -29,6 +29,10 @@ Description: "Uzbekistan Core Task Evidence Request profile, used to record a re
 * authoredOn MS
 * authoredOn ^short = "Date the request was created"
 
+* requester MS
+* requester only Reference(UZCorePractitionerRole or UZCorePractitioner)
+* requester ^short = "Ministry of Health employee who created the request"
+
 * lastModified MS
 * lastModified ^short = "Date the request was completed or cancelled"
 
@@ -59,6 +63,7 @@ Description: "A request to collect evidence that a Ministry of Health employee c
 * code = task-codes-cs#evidence-request "Dalil yig'ish so'rovi"
 * description = "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak"
 * authoredOn = "2026-12-09"
+* requester = Reference(PractitionerRole/example-practitionerrole)
 * lastModified = "2026-12-15"
 * input[basis][0].type = task-input-type-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
 * input[basis][=].valueReference = Reference(Condition/example-headache)

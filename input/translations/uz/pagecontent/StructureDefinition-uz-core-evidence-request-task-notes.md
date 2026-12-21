@@ -39,6 +39,7 @@ POST [base]/Task
   },
   "description": "[subject and description]",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "input": [{
     "type": {
       "coding": [{

@@ -12,6 +12,7 @@ Har bir so'rovda `status`, har doim `order` ga teng `intent` (ikkalasi ham asosi
 
 #### Har bir UZ Core Task Evidence Request qo'llab-quvvatlashi shart
 
+- so'rovni yaratgan Sog'liqni saqlash vazirligi xodimi (`requester`);
 - so'rov bekor qilinganda `statusReason` sababi;
 - so'rov yaratilgan sana (`authoredOn`);
 - so'rov bajarilgan yoki bekor qilingan sana (`lastModified`);
@@ -87,6 +88,7 @@ So'rov bemor holati va tahlil natijasiga asoslangan. Xodim uni bajarilgan deb be
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-15",
   "input": [{
     "type": {
@@ -132,6 +134,7 @@ Bekor qilishda holat `cancelled` (yoki `entered-in-error`) ga o'zgaradi, sabab `
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-10",
   "input": [{
     "type": {

@@ -12,6 +12,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 
 #### Каждый UZ Core Task Evidence Request должен поддерживать
 
+- сотрудника Министерства здравоохранения, создавшего запрос (`requester`);
 - причину `statusReason` при отмене запроса;
 - дату создания запроса (`authoredOn`);
 - дату выполнения или отмены запроса (`lastModified`);
@@ -87,6 +88,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-15",
   "input": [{
     "type": {
@@ -132,6 +134,7 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
   },
   "description": "Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak",
   "authoredOn": "2026-12-09",
+  "requester": { "reference": "PractitionerRole/example-practitionerrole" },
   "lastModified": "2026-12-10",
   "input": [{
     "type": {
