@@ -4,9 +4,15 @@
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
 
+[Guruh a'zosini chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) - `Group.member` uchun yangi kengaytma bo'lib, a'zoning guruhdan chiqarilish sababini saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Sabab yangi [guruh a'zosini chiqarish sababi](ValueSet-group-member-exclusion-reason-vs.html) qiymatlar to'plamidan kodlanadi (kengaytiriladigan bog'lanish): SNOMED CT `723510000` «xato bilan qo'shilgan» va `74964007` «boshqa», o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-group-member-exclusion-reason-snomed-cs.html), hamda guruh mezonlariga endi mos kelmaydigan a'zo uchun yangi [guruh a'zosini chiqarish sababi](CodeSystem-group-member-exclusion-reason-cs.html) kod tizimidagi mahalliy `group-0002-00001` kodi. Tafsilotlar `text` da.
+
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
 [UZ Core Appointment](StructureDefinition-uz-core-appointment.html) bemorning rejalashtirilgan tashrifini ifodalaydi, masalan [UZ Core Slot](StructureDefinition-uz-core-slot.html)ga yozilgan umumiy amaliyot shifokorining takroriy konsultatsiyasi. Slotdagi kabi uning `serviceCategory` elementi [TXMK xizmat toifalari](ValueSet-txmk-service-categories-vs.html)dan, `specialty` [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html)dan, `appointmentType` esa HL7 [qabul turi](ValueSet-appointment-type-vs.html)dan olinadi. Uning `reason` elementi uchrashuv sabablari va maqsadlari kodlarini birlashtiruvchi yangi [qabul sababi](ValueSet-appointment-reason-vs.html) qiymatlar to'plamidan olinadi. Uning [holati](ValueSet-appointment-status-vs.html) qo'shimchasida o'zbekcha va ruscha nomlari bo'lgan HL7 kodlaridan foydalanadi, [bekor qilish sababi](ValueSet-appointment-cancellation-reason-vs.html) esa o'zbekcha, ruscha va inglizcha nomli yangi mahalliy kod tizimidan olinadi. Uning [qabul identifikatori](NamingSystem-uzb-appointment-identifier.html) manba tizim nomi va undagi qabul ID sidan iborat, masalan `dmed-6004649`.
+
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa holatlari](ValueSet-care-team-status-vs.html) o'zbek va rus tillaridagi nomlari bilan HL7 kodlaridan foydalanadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
+
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini, bunda yangi versiya oldingisini [almashtiradi](DocumentReference-example-consent-text-document-v2.html), bemorning [Consent](Consent-example-research-consent-text-agreed.html) resursi esa u o'qigan versiyaga havola beradi; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
 
@@ -30,9 +36,17 @@
 
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
-ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
 #### Buzuvchi o'zgarishlar
+
+CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
+
+| Oldingi havola maqsadi | Yangi havola maqsadi |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 

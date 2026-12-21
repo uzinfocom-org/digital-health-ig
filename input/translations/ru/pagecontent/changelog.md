@@ -4,6 +4,10 @@
 
 [UZ Core Appointment](StructureDefinition-uz-core-appointment.html) представляет запланированный визит пациента, например повторную консультацию врача общей практики, записанную в [UZ Core Slot](StructureDefinition-uz-core-slot.html). Как и у слота, его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html). Его `reason` берётся из нового набора значений [причин записи на приём](ValueSet-appointment-reason-vs.html), объединяющего коды причин и целей встречи. Его [статус](ValueSet-appointment-status-vs.html) использует коды HL7 с узбекскими и русскими названиями в дополнении, а [причина отмены](ValueSet-appointment-cancellation-reason-vs.html) берётся из новой локальной системы кодов с узбекскими, русскими и английскими названиями. Его [идентификатор записи](NamingSystem-uzb-appointment-identifier.html) - название системы-источника и ID записи в ней, например `dmed-6004649`.
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов с обязательной датой начала. Для [статусов команды](ValueSet-care-team-status-vs.html) используются коды HL7 с названиями на русском и узбекском языках. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
+
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия пациента с версией, где новая версия [заменяет](DocumentReference-example-consent-text-document-v2.html) предыдущую, а [Consent](Consent-example-research-consent-text-agreed.html) пациента указывает на прочитанную им версию; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
+
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) представляет доступность медицинских работников, помещений, оборудования или услуг на горизонте планирования, например расписание кабинета врача общей практики, открытое для онлайн-записи; интервалы для записи внутри него - это [UZ Core Slot](StructureDefinition-uz-core-slot.html). Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), а `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html). Его идентифицирует [идентификатор расписания](NamingSystem-uzb-schedule-identifier.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/schedule`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [пример](Schedule-example-gp-schedule.html) - расписание врача общей практики и [его кабинета](Location-example-gp-office-room.html).
 
 [UZ Core Slot](StructureDefinition-uz-core-slot.html) представляет интервал времени в расписании, доступный для записи на приём либо занятый или заблокированный, например 30-минутный приём у врача общей практики, открытый для онлайн-записи. Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` и `status` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html) и [статуса слота](ValueSet-slot-status-vs.html) с узбекскими и русскими названиями в их дополнениях.
@@ -14,9 +18,13 @@
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 
+[Причина исключения члена группы](StructureDefinition-group-member-exclusion-reason.html) - новое расширение `Group.member`, которое хранит причину, по которой член группы выведен из неё, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`. Причина кодируется из нового набора значений [причин исключения члена группы](ValueSet-group-member-exclusion-reason-vs.html) (расширяемая привязка): SNOMED CT `723510000` «добавлен ошибочно» и `74964007` «другое» с узбекскими и русскими названиями в их [дополнении](CodeSystem-group-member-exclusion-reason-snomed-cs.html), а также локальный код `group-0002-00001` для члена группы, который больше не соответствует её критериям, из новой кодовой системы [причин исключения члена группы](CodeSystem-group-member-exclusion-reason-cs.html). Подробности - в `text`.
+
 [Статус в реестре](ValueSet-registry-status-vs.html) показывает, состоит ли пациент на учёте в реестре, снят с учёта или никогда не состоял на учёте, и использует коды новой локальной системы кодов [Registry status](CodeSystem-registry-status-cs.html) с названиями на узбекском, русском и английском языках.
 
 #### Изменено
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `COC`, `HPAYMT` и `CAREMGT`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
@@ -30,11 +38,17 @@
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
-Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole и Substance теперь указывают на их профили UZ Core.
+Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse и Substance теперь указывают на их профили UZ Core.
 
 #### Несовместимые изменения
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
+
+Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
+
+| Прежняя цель ссылки | Новая цель ссылки |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 #### Документация
 

@@ -109,11 +109,22 @@ against `main`:
 
 ```bash
 git push -u origin HEAD
-gh pr create --base main --title "<what changes, under 70 characters>" --body "<one or two sentences: what and why>"
+gh pr create --base main --title "<what changes, under 70 characters>" --body "<one or two sentences: what and why>
+
+Checked: <what was done>"
 ```
 
 Keep the description to one or two sentences. Link a related issue if there is
 one.
+
+End the description with a "Checked:" line, a sentence or two on what this
+run actually did, so the maintainer can see it on the PR: the guideline
+sections whose fixes were applied, the `pr-checks.sh` result, and the "What I
+did" note from `review-dhp-pr` if that skill was run too. Leave out the build
+and CI script results, which the PR's CI status already shows. For example:
+"Checked: applied §3 and §5.7 fixes, pr-checks.sh clean, review-dhp-pr walked
+§5.1 and §5.7 and compared the notes with Location." Name only what was done,
+and say what was skipped and why.
 
 Then tell the user what you fixed in stage 3, the judgement items you left, and
 the PR link.
