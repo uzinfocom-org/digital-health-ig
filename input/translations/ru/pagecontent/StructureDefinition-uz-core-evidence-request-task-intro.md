@@ -26,7 +26,9 @@ UZ Core Task Evidence Request фиксирует запрос на сбор до
 | `cancelled` | запрос больше не нужен |
 | `entered-in-error` | запрос создан ошибочно (неверное основание, дубликат) |
 
-Допустимые переходы: `requested` → `completed`, `cancelled` или `entered-in-error`. Записи не удаляются, вместо этого меняется статус.
+Запрос создаётся со статусом `requested` и переходит в один из трёх конечных статусов. Записи не удаляются, вместо этого меняется статус:
+
+<div>{% include evidence-request-task-states.svg %}</div><br clear="all"/>
 
 ### Построение JSON шаг за шагом
 

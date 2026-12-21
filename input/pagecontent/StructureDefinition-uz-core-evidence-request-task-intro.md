@@ -24,7 +24,9 @@ Every request has a `status`, an `intent` that is always `order` (both mandatory
 | `cancelled` | the request is no longer needed |
 | `entered-in-error` | the request was created by mistake (wrong basis, duplicate) |
 
-Allowed transitions: `requested` → `completed`, `cancelled` or `entered-in-error`. Records are not deleted; the status changes instead.
+A request starts as `requested` and moves to one of the three final statuses. Records are not deleted; the status changes instead:
+
+<div>{% include evidence-request-task-states.svg %}</div><br clear="all"/>
 
 ### Building the JSON, step by step
 

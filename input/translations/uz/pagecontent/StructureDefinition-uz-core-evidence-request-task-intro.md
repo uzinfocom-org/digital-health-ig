@@ -26,7 +26,9 @@ Har bir so'rovda `status`, har doim `order` ga teng `intent` (ikkalasi ham asosi
 | `cancelled` | so'rov endi kerak emas |
 | `entered-in-error` | so'rov xato bilan yaratilgan (noto'g'ri asos, dublikat) |
 
-Ruxsat etilgan o'tishlar: `requested` → `completed`, `cancelled` yoki `entered-in-error`. Yozuvlar o'chirilmaydi, buning o'rniga holat o'zgaradi.
+So'rov `requested` holati bilan yaratiladi va uchta yakuniy holatdan biriga o'tadi. Yozuvlar o'chirilmaydi, buning o'rniga holat o'zgaradi:
+
+<div>{% include evidence-request-task-states.svg %}</div><br clear="all"/>
 
 ### JSON ni bosqichma-bosqich tuzish
 
