@@ -133,6 +133,6 @@ Menejer matnni o'zgartirganda tizim eskisini yangilamaydi, balki keyingi `versio
 }
 ```
 
-To'liq misollar: [chiqarish epikrizi](DocumentReference-example-discharge-summary-document.html), tadqiqotda ishtirok etishga rozilik matnining [1.0.0 versiyasi](DocumentReference-example-consent-text-document.html) va [1.1.0 versiyasi](DocumentReference-example-consent-text-document-v2.html), hamda `policyText` da 1.0.0 versiyaga havola beradigan [Consent](Consent-example-research-consent-text-agreed.html).
+To'liq misollar: [chiqarish epikrizi](DocumentReference-example-discharge-summary-document.html), tadqiqotda ishtirok etishga rozilik matnining [1.0.0 versiyasi](DocumentReference-example-consent-text-document.html) va [1.1.0 versiyasi](DocumentReference-example-consent-text-document-v2.html), hamda `policyText` da 1.0.0 versiyaga havola beradigan [Consent](Consent-example-research-consent.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.
