@@ -17,6 +17,11 @@ Description: "Uzbekistan Core Consent profile, used to manage patient consent fo
 * sourceAttachment
   * url and creation MS
 
+* sourceReference only Reference(UZCoreConsent or UZCoreDocumentReference or Contract or UZCoreQuestionnaireResponse)
+
+* policyText only Reference(UZCoreDocumentReference)
+* policyText ^short = "Text of the consent the patient read, such as a version of a research consent text"
+
 * regulatoryBasis from ConsentPolicyVS (preferred)
 * regulatoryBasis ^slicing.discriminator.type = #value
 * regulatoryBasis ^slicing.discriminator.path = "$this"
@@ -60,3 +65,19 @@ Usage: #example
   * period 
     * start = "2025-02-15T14:02:52+05:00"
     * end = "2026-02-15T14:02:52+05:00"
+
+Instance: example-research-consent-text-agreed
+InstanceOf: UZCoreConsent
+Title: "Example UZ Core Consent - Agreement to a Research Consent Text"
+Description: "Salim's consent to participate in a voluntary research group, given by tapping agree in the Patient Portal after reading version 1.0.0 of the consent text, which policyText points to."
+Usage: #example
+* language = #uz
+* status = #active
+* subject = Reference(Patient/example-salim)
+* date = "2026-12-10"
+* period.start = "2026-12-10"
+* grantor = Reference(Patient/example-salim)
+* regulatoryBasis = ConsentPolicyCS#uz-LRU-547
+* policyText = Reference(DocumentReference/example-consent-text-document)
+* decision = $consent-provision-type#permit
+* provision.purpose = $v3-ActReason#HRESCH

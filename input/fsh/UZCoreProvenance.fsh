@@ -10,7 +10,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
 
 * target and occurredDateTime and activity and patient and agent and entity and signature MS
 
-* target only Reference(UZCoreMedication or UZCoreMedicationRequest or UZCoreMedicationDispense or UZCoreMedicationAdministration or UZCoreDeviceRequest or UZCoreFlag or DocumentReference or Bundle or ImagingStudy)
+* target only Reference(UZCoreMedication or UZCoreMedicationRequest or UZCoreMedicationDispense or UZCoreMedicationAdministration or UZCoreDeviceRequest or UZCoreFlag or UZCoreDocumentReference or Bundle or ImagingStudy)
 * activity from ProvenanceActivityTypesVS (required)
 * agent
   * type and who MS
@@ -32,7 +32,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
   * who only Reference(UZCorePractitionerRole)
 
 Instance: example-pdf-document
-InstanceOf: DocumentReference
+InstanceOf: UZCoreDocumentReference
 Description: "Example of a PDF document signed via oneID"
 Usage: #example
 * status = #current
