@@ -61,7 +61,7 @@ Description: "Uzbekistan Core Observation profile, used to represent clinical an
 * hasMember MS
 * hasMember only Reference(UZCoreObservation or UZCoreQuestionnaireResponse)
 * derivedFrom MS
-* derivedFrom only Reference(DocumentReference or ImagingStudy or UZCoreQuestionnaireResponse or UZCoreObservation)
+* derivedFrom only Reference(UZCoreDocumentReference or ImagingStudy or UZCoreQuestionnaireResponse or UZCoreObservation)
 * component MS
 * component.code MS
 * component.code from ObservationCodesVS (preferred)

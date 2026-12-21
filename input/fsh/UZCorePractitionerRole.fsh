@@ -107,3 +107,15 @@ Usage: #example
 * organization = Reference(Organization/xonobod-medical-association)
 * code = position-and-profession-cs#2211.1 "Umumiy amaliyot vrachi"
 * specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
+
+Instance: example-hospital-internist-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Hospital Internist"
+Description: "The internist role of a doctor in the inpatient department of the Xonobod city medical association"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-hospital-internist)
+* organization = Reference(Organization/xonobod-medical-association)
+* code = position-and-profession-cs#2212.113 "Vrach terapevt"
+* specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"

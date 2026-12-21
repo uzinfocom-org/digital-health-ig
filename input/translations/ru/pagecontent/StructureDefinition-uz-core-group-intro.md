@@ -19,7 +19,7 @@ UZ Core Group описывает набор людей или других су�
 - название `name`, описание `description` и число членов (`quantity`);
 - организацию или лицо, управляющее группой (`managingEntity`);
 - характеристики, которые включают или исключают членов (`characteristic`, с её `code`, значением, флагом `exclude` и периодом `period`);
-- перечисленных членов (`member`, с сущностью `entity`, периодом членства `period` и флагом `inactive`).
+- перечисленных членов (`member`, с сущностью `entity`, периодом членства `period`, флагом `inactive` и причиной исключения в расширении `exclusionReason`).
 
 ### Определяемые и перечисляемые группы
 
@@ -137,5 +137,47 @@ UZ Core Group описывает набор людей или других су�
 Чтобы вывести человека из когорты, не теряя истории, установите `inactive` в `true` и закройте его `period`, а не удаляйте запись. Поддерживайте `quantity` равным числу активных членов. `managingEntity` - это Organization, Practitioner, PractitionerRole или RelatedPerson, ответственные за группу.
 
 Получение данных всех членов одним запросом через [экспорт Group](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) из Bulk Data Access (`GET [base]/Group/[id]/$export`) запланировано, но пока недоступно.
+
+#### Вывод пациента из группы риска
+
+Поликлиника наблюдает пациентов с высоким сердечно-сосудистым риском в группе риска. Когда менеджер выводит пациента из группы, например на время его пребывания за границей, закройте членство, как описано выше, и укажите причину в расширении [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у члена группы:
+
+```json
+{
+  "resourceType": "Group",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-group"] },
+  "active": true,
+  "type": "person",
+  "membership": "enumerated",
+  "code": {
+    "coding": [
+      { "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-kind-cs", "code": "group-0001-00014" }
+    ],
+    "text": "Risk group"
+  },
+  "name": "High cardiovascular risk patients",
+  "quantity": 1,
+  "managingEntity": { "reference": "Organization/example-organization" },
+  "member": [
+    {
+      "entity": { "reference": "Patient/example-salim" },
+      "period": { "start": "2026-03-02" },
+      "inactive": false
+    },
+    {
+      "extension": [{
+        "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+        "valueCodeableConcept": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
+          "text": "Temporarily left the country"
+        }
+      }],
+      "entity": { "reference": "Patient/example-emma" },
+      "period": { "start": "2026-03-02", "end": "2026-09-14" },
+      "inactive": true
+    }
+  ]
+}
+```
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу этой страницы.
