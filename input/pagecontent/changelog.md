@@ -24,6 +24,8 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) records a substance or a specific unit or batch of a product, such as a food sample taken by a sanitary-epidemiological laboratory, with its manufacturer and manufacturing date in the HL7 `manufacturingBatch` extension. The [sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) identifies it, in the system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample`, which the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) lists. Its [status](ValueSet-substance-status-vs.html) and [category](ValueSet-substance-category-vs.html) use HL7 codes, with Uzbek and Russian names in their supplements.
 
+[UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) records a request to collect evidence that a Ministry of Health employee creates in the PHR administration panel based on selected patient cases or specimen test results; the [task codes](CodeSystem-task-codes-cs.html) gain `evidence-request`, and the new [task input type](CodeSystem-task-input-type-cs.html) code system holds `evidence-basis`, which marks each case or result in `input`.
+
 #### Changed
 
 [Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `CAREMGT`, `COC`, `HPAYMT` and `HRESCH`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
