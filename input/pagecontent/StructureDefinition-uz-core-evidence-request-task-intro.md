@@ -23,7 +23,6 @@ Every request has a `status`, an `intent` that is always `order` (both mandatory
 | `completed` | the employee marks the request as completed |
 | `cancelled` | the request is no longer needed |
 | `entered-in-error` | the request was created by mistake (wrong basis, duplicate) |
-{:}
 
 Allowed transitions: `requested` → `completed`, `cancelled` or `entered-in-error`. Records are not deleted; the status changes instead.
 
