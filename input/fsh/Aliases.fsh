@@ -49,7 +49,6 @@ Alias: $document-relationship-type = http://hl7.org/fhir/document-relationship-t
 Alias: $dhp-socioeconomic-cs = http://hl7.org/fhir/dhp/CodeSystem/socioeconomic-observation-usage
 Alias: $dicom-dcm = http://dicom.nema.org/resources/ontology/DCM
 Alias: $diplomaticpassport = https://dhp.uz/fhir/core/sid/pid/uz/ppn/dp
-Alias: $document-relationship-type = http://hl7.org/fhir/document-relationship-type
 Alias: $document-reference-status = http://hl7.org/fhir/document-reference-status
 Alias: $driverslicense = https://dhp.uz/fhir/core/sid/pid/uz/dl
 Alias: $ee-mpi-socialhistory-education-level = https://fhir.ee/mpi/StructureDefinition/ee-mpi-socialhistory-education-level
