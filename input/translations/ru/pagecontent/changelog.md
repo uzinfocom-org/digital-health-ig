@@ -2,7 +2,7 @@
 
 #### Добавлено
 
-[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия пациента с версией; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия пациента с версией, где новая версия [заменяет](DocumentReference-example-consent-text-document-v2.html) предыдущую, а [Consent](Consent-example-research-consent-text-agreed.html) пациента указывает на прочитанную им версию; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
 
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) представляет доступность медицинских работников, помещений, оборудования или услуг на горизонте планирования, например расписание кабинета врача общей практики, открытое для онлайн-записи; интервалы для записи внутри него - это [UZ Core Slot](StructureDefinition-uz-core-slot.html). Его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), а `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html). Его идентифицирует [идентификатор расписания](NamingSystem-uzb-schedule-identifier.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/schedule`, которую перечисляет [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). Его [пример](Schedule-example-gp-schedule.html) - расписание врача общей практики и [его кабинета](Location-example-gp-office-room.html).
 
@@ -28,7 +28,7 @@
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
-Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole и Substance теперь указывают на их профили UZ Core.
+Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse и Substance теперь указывают на их профили UZ Core.
 
 #### Несовместимые изменения
 

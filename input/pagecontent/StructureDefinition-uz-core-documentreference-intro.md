@@ -12,6 +12,7 @@ Every DocumentReference must carry a `status` and at least one `content` with it
 
 - the `version` of the document (for a consent text, the version the system assigns);
 - the `status` (current / superseded / entered-in-error);
+- the previous version a new version replaces, in `relatesTo` with the code `replaces` and the `target`;
 - the kind of document in `type`, such as a LOINC document type (discharge summary, consent document);
 - who or what the document is about in `subject` (usually the patient);
 - when the document reference was created (`date`) and who wrote the document (`author`);
@@ -96,6 +97,40 @@ A consent text, such as the consent to join a voluntary research group, is not a
 }
 ```
 
-The complete examples are the [discharge summary](DocumentReference-example-discharge-summary-document.html) and the [research consent text](DocumentReference-example-consent-text-document.html).
+#### A new version of the consent text
+
+When the manager changes the text, the system creates a new DocumentReference with the next `version` instead of updating the old one, so each patient's Consent keeps pointing to the text that patient read. The new version names the one it replaces in `relatesTo` with the code `replaces`, and the old version's `status` becomes `superseded`. This text reads "Men tadqiqotda ixtiyoriy ishtirok etishga roziman.":
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "version": "1.1.0",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "relatesTo": [{
+    "code": {
+      "coding": [{ "system": "http://hl7.org/fhir/document-relationship-type", "code": "replaces" }]
+    },
+    "target": { "reference": "DocumentReference/example-consent-text-document" }
+  }],
+  "date": "2026-12-20T10:00:00+05:00",
+  "content": [{
+    "attachment": {
+      "contentType": "text/plain",
+      "language": "uz",
+      "data": "TWVuIHRhZHFpcW90ZGEgaXh0aXlvcml5IGlzaHRpcm9rIGV0aXNoZ2Egcm96aW1hbi4=",
+      "title": "Ishtirok etishga rozilik matni"
+    }
+  }]
+}
+```
+
+The complete examples are the [discharge summary](DocumentReference-example-discharge-summary-document.html), the research consent text in [version 1.0.0](DocumentReference-example-consent-text-document.html) and [version 1.1.0](DocumentReference-example-consent-text-document-v2.html), and the [Consent](Consent-example-research-consent-text-agreed.html) that points to version 1.0.0 in `policyText`.
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

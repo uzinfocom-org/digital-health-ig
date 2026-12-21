@@ -17,9 +17,18 @@ Description: "Uzbekistan Core DocumentReference profile, used to reference a doc
 * type ^short = "Kind of document, such as a LOINC document type"
 
 * subject MS
+* subject only Reference(UZCorePatient or UZCorePractitioner or UZCoreGroup or UZCoreDevice or UZCoreOrganization or UZCoreLocation)
 * subject ^short = "Who or what the document is about, such as the patient"
 
 * context only Reference(UZCoreEncounter or UZCoreEpisodeOfCare or Appointment)
+
+* relatesTo MS
+* relatesTo ^short = "Other document this one relates to, such as the previous version it replaces"
+* relatesTo.code MS
+* relatesTo.code ^short = "How the documents relate, such as replaces for a new version"
+* relatesTo.target MS
+* relatesTo.target only Reference(UZCoreDocumentReference)
+* relatesTo.target ^short = "The related document, such as the previous version"
 
 * date MS
 * date ^short = "When this document reference was created"
@@ -47,15 +56,32 @@ Instance: example-consent-text-document
 InstanceOf: UZCoreDocumentReference
 Usage: #example
 Title: "Example UZ Core DocumentReference - Research Consent Text"
-Description: "Versioned text of the consent to participate in a voluntary research group, which a manager enters in the PHR administration panel and a patient reads in the Patient Portal before joining."
+Description: "Version 1.0.0 of the text of the consent to participate in a voluntary research group, which a manager enters in the PHR administration panel and a patient reads in the Patient Portal before joining. Version 1.1.0 has replaced it, so its status is superseded."
 * language = #uz
 * version = "1.0.0"
-* status = #current
+* status = #superseded
 * type = $loinc#59284-0 "Consent Document"
 * date = "2026-12-09T10:00:00+05:00"
 * content[0].attachment.contentType = #text/plain
 * content[0].attachment.language = #uz
 * content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLg=="
+* content[0].attachment.title = "Ishtirok etishga rozilik matni"
+
+Instance: example-consent-text-document-v2
+InstanceOf: UZCoreDocumentReference
+Usage: #example
+Title: "Example UZ Core DocumentReference - Research Consent Text, New Version"
+Description: "Version 1.1.0 of the text of the consent to participate in a voluntary research group, which replaces version 1.0.0. Patients who agreed to version 1.0.0 keep their Consent pointing to that version."
+* language = #uz
+* version = "1.1.0"
+* status = #current
+* type = $loinc#59284-0 "Consent Document"
+* relatesTo[0].code = $document-relationship-type#replaces
+* relatesTo[0].target = Reference(DocumentReference/example-consent-text-document)
+* date = "2026-12-20T10:00:00+05:00"
+* content[0].attachment.contentType = #text/plain
+* content[0].attachment.language = #uz
+* content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXh0aXlvcml5IGlzaHRpcm9rIGV0aXNoZ2Egcm96aW1hbi4="
 * content[0].attachment.title = "Ishtirok etishga rozilik matni"
 
 Instance: example-discharge-summary-document

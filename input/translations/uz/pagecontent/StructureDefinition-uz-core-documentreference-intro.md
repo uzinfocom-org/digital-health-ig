@@ -14,6 +14,7 @@ Har bir DocumentReference da `status` va `attachment` ga ega kamida bitta `conte
 
 - hujjat versiyasi `version` (rozilik matni uchun - tizim beradigan versiya);
 - holat `status` (current / superseded / entered-in-error);
+- yangi versiya almashtiradigan oldingi versiya, `relatesTo` da `replaces` kodi va `target` havolasi bilan;
 - `type` dagi hujjat turi, masalan LOINC hujjat turi (chiqarish epikrizi, rozilik hujjati);
 - hujjat kim yoki nima haqida ekanligi, `subject` da (odatda bemor);
 - hujjat havolasi qachon yaratilgani (`date`) va hujjatni kim yozgani (`author`);
@@ -98,6 +99,40 @@ Rozilik matni, masalan ixtiyoriy tadqiqot guruhida ishtirok etishga rozilik, bit
 }
 ```
 
-To'liq misollar: [chiqarish epikrizi](DocumentReference-example-discharge-summary-document.html) va [tadqiqotda ishtirok etishga rozilik matni](DocumentReference-example-consent-text-document.html).
+#### Rozilik matnining yangi versiyasi
+
+Menejer matnni o'zgartirganda tizim eskisini yangilamaydi, balki keyingi `version` bilan yangi DocumentReference yaratadi, shuning uchun har bir bemorning Consent resursi o'sha bemor o'qigan matnga havola berishda davom etadi. Yangi versiya o'zi almashtiradigan versiyani `relatesTo` da `replaces` kodi bilan ko'rsatadi, eski versiyaning `status` holati esa `superseded` bo'ladi. Bu yerda matn «Men tadqiqotda ixtiyoriy ishtirok etishga roziman.»:
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "version": "1.1.0",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "relatesTo": [{
+    "code": {
+      "coding": [{ "system": "http://hl7.org/fhir/document-relationship-type", "code": "replaces" }]
+    },
+    "target": { "reference": "DocumentReference/example-consent-text-document" }
+  }],
+  "date": "2026-12-20T10:00:00+05:00",
+  "content": [{
+    "attachment": {
+      "contentType": "text/plain",
+      "language": "uz",
+      "data": "TWVuIHRhZHFpcW90ZGEgaXh0aXlvcml5IGlzaHRpcm9rIGV0aXNoZ2Egcm96aW1hbi4=",
+      "title": "Ishtirok etishga rozilik matni"
+    }
+  }]
+}
+```
+
+To'liq misollar: [chiqarish epikrizi](DocumentReference-example-discharge-summary-document.html), tadqiqotda ishtirok etishga rozilik matnining [1.0.0 versiyasi](DocumentReference-example-consent-text-document.html) va [1.1.0 versiyasi](DocumentReference-example-consent-text-document-v2.html), hamda `policyText` da 1.0.0 versiyaga havola beradigan [Consent](Consent-example-research-consent-text-agreed.html).
 
 API chaqiruvlari misollari sahifa pastidagi [Tezkor boshlash](#quick-start) bo'limida keltirilgan.

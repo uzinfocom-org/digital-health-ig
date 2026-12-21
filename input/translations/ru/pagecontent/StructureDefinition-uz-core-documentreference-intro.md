@@ -14,6 +14,7 @@ UZ Core DocumentReference ссылается на документ любого 
 
 - версию документа `version` (для текста согласия - версию, которую присваивает система);
 - статус `status` (current / superseded / entered-in-error);
+- предыдущую версию, которую заменяет новая, в `relatesTo` с кодом `replaces` и ссылкой `target`;
 - вид документа в `type`, например тип документа LOINC (выписной эпикриз, документ согласия);
 - о ком или о чём документ, в `subject` (обычно пациент);
 - когда создана ссылка на документ (`date`) и кто написал документ (`author`);
@@ -98,6 +99,40 @@ UZ Core DocumentReference ссылается на документ любого 
 }
 ```
 
-Полные примеры: [выписной эпикриз](DocumentReference-example-discharge-summary-document.html) и [текст согласия на участие в исследовании](DocumentReference-example-consent-text-document.html).
+#### Новая версия текста согласия
+
+Когда менеджер меняет текст, система создаёт новый DocumentReference со следующей версией `version`, а не обновляет старый, поэтому Consent каждого пациента продолжает указывать на текст, который этот пациент прочитал. Новая версия указывает заменяемую в `relatesTo` с кодом `replaces`, а статус `status` старой версии становится `superseded`. Здесь это текст «Men tadqiqotda ixtiyoriy ishtirok etishga roziman.»:
+
+```json
+{
+  "resourceType": "DocumentReference",
+  "meta": {
+    "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
+  },
+  "language": "uz",
+  "version": "1.1.0",
+  "status": "current",
+  "type": {
+    "coding": [{ "system": "http://loinc.org", "code": "59284-0", "display": "Consent Document" }]
+  },
+  "relatesTo": [{
+    "code": {
+      "coding": [{ "system": "http://hl7.org/fhir/document-relationship-type", "code": "replaces" }]
+    },
+    "target": { "reference": "DocumentReference/example-consent-text-document" }
+  }],
+  "date": "2026-12-20T10:00:00+05:00",
+  "content": [{
+    "attachment": {
+      "contentType": "text/plain",
+      "language": "uz",
+      "data": "TWVuIHRhZHFpcW90ZGEgaXh0aXlvcml5IGlzaHRpcm9rIGV0aXNoZ2Egcm96aW1hbi4=",
+      "title": "Ishtirok etishga rozilik matni"
+    }
+  }]
+}
+```
+
+Полные примеры: [выписной эпикриз](DocumentReference-example-discharge-summary-document.html), текст согласия на участие в исследовании в [версии 1.0.0](DocumentReference-example-consent-text-document.html) и [версии 1.1.0](DocumentReference-example-consent-text-document-v2.html), а также [Consent](Consent-example-research-consent-text-agreed.html), который указывает на версию 1.0.0 в `policyText`.
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.
