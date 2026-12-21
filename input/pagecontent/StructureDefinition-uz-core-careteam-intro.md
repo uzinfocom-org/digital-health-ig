@@ -18,7 +18,7 @@ Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.ht
 
 Membership is active on a given date when the team status is `active` and that date falls within `participant.coveragePeriod` and within `CareTeam.period` when the team period is present. Both specified boundaries of a [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) are inclusive. With no participant `end`, membership runs from `start` while the team is active and within its applicable dates.
 
-Under the planned DHP policy, active membership establishes a [treatment relationship](restricted-access.html#treatment-relationship) when the requester matches the `member` reference as follows.
+Active membership establishes a [treatment relationship](restricted-access.html#treatment-relationship) when the requester matches the `member` reference as follows.
 
 - `Practitioner` matches that practitioner.
 - `PractitionerRole` matches when the requester is the practitioner named in the role and is acting at the organization named in that role. A role without an `organization` provides no basis for access.

@@ -20,7 +20,7 @@ Har bir jamoada `status` va `subject` maydonida [bemorga havola](StructureDefini
 
 Jamoa holati `active` bo'lsa va sana `participant.coveragePeriod` ichiga hamda jamoa davri ko'rsatilgan bo'lsa, `CareTeam.period` ichiga tushsa, ishtirok shu sanada faol hisoblanadi. [FHIR Period](https://hl7.org/fhir/R5/datatypes-definitions.html#Period) davrining ko'rsatilgan ikkala chegarasi ham davrga kiradi. Ishtirokchining `end` maydoni bo'lmasa, ishtirok `start` dan boshlanadi va jamoa faol bo'lib, sana ko'rsatilgan jamoa davriga to'g'ri kelganicha davom etadi.
 
-Rejalashtirilgan DHP siyosatiga ko'ra, so'rov yuboruvchi `member` havolasiga quyidagi qoidalardan biri bo'yicha mos kelsa, faol ishtirok [davolash munosabatini](restricted-access.html#treatment-relationship) belgilaydi.
+So'rov yuboruvchi `member` havolasiga quyidagi qoidalardan biri bo'yicha mos kelsa, faol ishtirok [davolash munosabatini](restricted-access.html#treatment-relationship) belgilaydi.
 
 - `Practitioner` ko'rsatilgan tibbiyot xodimiga mos keladi.
 - `PractitionerRole` so'rov yuboruvchi rolda ko'rsatilgan tibbiyot xodimi bo'lsa va shu rolda ko'rsatilgan tashkilot nomidan ishlayotgan bo'lsa, so'rovga mos keladi. `organization` maydoni bo'lmagan rol kirish uchun asos bo'lmaydi.

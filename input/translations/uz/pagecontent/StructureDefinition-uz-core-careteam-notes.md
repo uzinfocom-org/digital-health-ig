@@ -2,7 +2,7 @@
 
 ### Tezkor boshlash {#quick-start}
 
-Ushbu profil uchun keng tarqalgan API o'zaro ta'sirlari. So'rovlar JWT kirish tokenini talab qiladi - [Xavfsizlik va autentifikatsiya](api-access.html#security) bo'limiga qarang. `[base]` - bu [FHIR server bazaviy URL manzili](api-access.html#endpoints); `|` belgisi identifikator tizimini uning qiymatidan ajratadi va URL'da `%7C` ko'rinishida kodlanishi shart. Quyida DHPda CareTeam bilan rejalashtirilgan amallar ko'rsatilgan.
+Ushbu profil uchun keng tarqalgan API o'zaro ta'sirlari. So'rovlar JWT kirish tokenini talab qiladi - [Xavfsizlik va autentifikatsiya](api-access.html#security) bo'limiga qarang. `[base]` - bu [FHIR server bazaviy URL manzili](api-access.html#endpoints); `|` belgisi identifikator tizimini uning qiymatidan ajratadi va URL'da `%7C` ko'rinishida kodlanishi shart.
 
 **Jamoani server id bo'yicha o'qish**
 
