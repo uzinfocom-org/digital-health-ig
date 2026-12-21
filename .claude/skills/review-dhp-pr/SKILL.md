@@ -215,3 +215,12 @@ If a finding is genuinely trivial (a typo, a stale alias, a version bump) the
 maintainer's habit is to fix it directly on the branch and note that in the
 review rather than send it back. Do this only when asked to; otherwise list such
 items under a "trivial, happy to fix these myself" heading.
+
+End the review with a short "What I did" note, a few lines naming what each
+stage actually covered, so the maintainer can see how deep the review went.
+Name the stage 2 result, which guideline sections and taxonomy categories you
+checked, which agents you ran, which codes you looked up and which existing
+pages you compared against, for example: "Stage 2: pr-checks.sh clean. Stage 3:
+walked guidelines §5.1 and §5.7, compared the notes with Location, looked up
+the two care-team-status codes, ran the guidelines reviewer agent." Leave out
+what you skipped rather than claiming it, and say why if a stage was skipped.

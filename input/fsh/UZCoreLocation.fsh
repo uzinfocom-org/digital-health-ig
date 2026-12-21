@@ -124,3 +124,20 @@ Description: "A mahalla for which a manager has set a public health alert level 
 * address.district = "1726294"
 * address.state = "1726"
 * address.country = "UZ"
+
+Instance: example-gp-office-room
+InstanceOf: UZCoreLocation
+Usage: #example
+Title: "Example UZ Core Location - General Practitioner's Office Room"
+Description: "The consultation room where a general practitioner receives patients, used as an actor of the general practitioner's office schedule."
+* language = #uz
+* status = #active
+* mode = #instance
+* form = $location-physical-type#ro
+* name = "Umumiy amaliyot kabineti, 12-xona"
+  * extension[translation][0]
+    * extension[lang][0]
+      * valueCode = #ru
+    * extension[content][+]
+      * valueString = "Кабинет общей практики, комната 12"
+* managingOrganization = Reference(Organization/xonobod-medical-association)

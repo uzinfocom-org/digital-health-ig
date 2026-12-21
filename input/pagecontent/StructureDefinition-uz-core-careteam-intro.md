@@ -1,4 +1,4 @@
-UZ Core CareTeam records who participates in a patient's care and when. A [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) or [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html) can reference the team. The patient is identified by `subject`.
+UZ Core CareTeam records who participates in a patient's care and when. Other profiles reference the team, for example [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) and [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html). The patient is identified by `subject`.
 
 ### Mandatory and Must Support data elements
 
@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core CareTeam Must Have
 
-Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) in `subject`. Each participant has a `member` reference and a `coveragePeriod` with a `start`.
+Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.html) in `subject`. Each participant has a `member` reference and a `coveragePeriod` with a value in `start`. An extension explaining a missing date does not satisfy this requirement.
 
 #### Each UZ Core CareTeam Must Support
 

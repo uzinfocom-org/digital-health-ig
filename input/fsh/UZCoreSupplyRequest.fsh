@@ -93,7 +93,7 @@ Description: "Uzbekistan Core SupplyRequest profile, used to represent requests 
 
 
 * reason MS
-* reason only CodeableReference(UZCoreCondition or UZCoreObservation or UZCoreDiagnosticReport or DocumentReference)
+* reason only CodeableReference(UZCoreCondition or UZCoreObservation or UZCoreDiagnosticReport or UZCoreDocumentReference)
 
 
 * deliverTo MS
