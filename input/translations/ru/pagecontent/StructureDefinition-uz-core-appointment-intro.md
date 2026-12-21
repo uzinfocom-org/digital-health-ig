@@ -49,7 +49,7 @@ UZ Core Appointment представляет запланированное вз
 
 #### Записанная консультация
 
-Подтверждённая запись содержит [идентификатор записи](NamingSystem-uzb-appointment-identifier.html) - название системы-источника и ID записи в ней, например `dmed-6004649`, - и указывает вид визита: класс `class` из классов встреч, `serviceCategory` из категорий услуг TXMK, `specialty` из специализаций профессий и HL7 v2 `appointmentType`. `slot` ссылается на [UZ Core Slot](StructureDefinition-uz-core-slot.html), который запись занимает в расписании врача, а врач участвует через свою PractitionerRole. `reason` имеет тип `CodeableReference`: он может содержать код, ссылку на состояние пациента или и то, и другое. Отображаемые названия локальных кодов приведены на узбекском языке, поэтому ресурс задаёт `language` равным `uz`:
+Подтверждённая запись содержит [идентификатор записи](NamingSystem-uzb-appointment-identifier.html) (см. [ниже](#identifier-slices)) - название системы-источника и ID записи в ней, например `dmed-6004649`, - и указывает вид визита: класс `class` из классов встреч, `serviceCategory` из категорий услуг TXMK, `specialty` из специализаций профессий и HL7 v2 `appointmentType`. `slot` ссылается на [UZ Core Slot](StructureDefinition-uz-core-slot.html), который запись занимает в расписании врача, а врач участвует через свою PractitionerRole. `reason` имеет тип `CodeableReference`: он может содержать код, ссылку на состояние пациента или и то, и другое. Отображаемые названия локальных кодов приведены на узбекском языке, поэтому ресурс задаёт `language` равным `uz`:
 
 ```json
 {
@@ -131,6 +131,14 @@ UZ Core Appointment представляет запланированное вз
   }]
 }
 ```
+
+#### Идентификатор записи {#identifier-slices}
+
+`identifier` разделён на срезы по URI `system`, поэтому система должна совпадать точно:
+
+| Идентификатор | `system` | Кем выдаётся |
+|---|---|---|
+| [Идентификатор записи](NamingSystem-uzb-appointment-identifier.html) | `https://dhp.uz/fhir/core/sid/doc/uz/appointment` | Конвертер, передающий записи на приём медицинской информационной системы в DHP |
 
 Полные примеры - [подтверждённая запись](Appointment-example-appointment.html) и [отменённая запись](Appointment-example-appointment-cancelled.html).
 

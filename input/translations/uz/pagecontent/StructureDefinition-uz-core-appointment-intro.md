@@ -49,7 +49,7 @@ Eng kichik yaroqli Appointment da `status` va o'z `status` iga ega bitta ishtiro
 
 #### Yozilgan konsultatsiya
 
-Tasdiqlangan qabul [qabul identifikatorini](NamingSystem-uzb-appointment-identifier.html) o'z ichiga oladi - manba tizim nomi va undagi qabul ID si, masalan `dmed-6004649` - va tashrif turini ko'rsatadi: uchrashuv sinflaridan `class`, TXMK xizmat toifalaridan `serviceCategory`, kasb mutaxassisliklaridan `specialty` va HL7 v2 `appointmentType`. `slot` qabul shifokor jadvalida egallagan [UZ Core Slot](StructureDefinition-uz-core-slot.html)ga havola qiladi, shifokor esa o'zining PractitionerRole i orqali ishtirok etadi. `reason` `CodeableReference` turida: unda kod, bemor holatiga havola yoki ikkalasi ham bo'lishi mumkin. Mahalliy kodlarning ko'rsatiladigan nomlari o'zbek tilida, shuning uchun resurs `language` ni `uz` ga tenglashtiradi:
+Tasdiqlangan qabul [qabul identifikatorini](NamingSystem-uzb-appointment-identifier.html) ([quyida](#identifier-slices) qarang) o'z ichiga oladi - manba tizim nomi va undagi qabul ID si, masalan `dmed-6004649` - va tashrif turini ko'rsatadi: uchrashuv sinflaridan `class`, TXMK xizmat toifalaridan `serviceCategory`, kasb mutaxassisliklaridan `specialty` va HL7 v2 `appointmentType`. `slot` qabul shifokor jadvalida egallagan [UZ Core Slot](StructureDefinition-uz-core-slot.html)ga havola qiladi, shifokor esa o'zining PractitionerRole i orqali ishtirok etadi. `reason` `CodeableReference` turida: unda kod, bemor holatiga havola yoki ikkalasi ham bo'lishi mumkin. Mahalliy kodlarning ko'rsatiladigan nomlari o'zbek tilida, shuning uchun resurs `language` ni `uz` ga tenglashtiradi:
 
 ```json
 {
@@ -131,6 +131,14 @@ Qabul bekor qilinganda uning `status` i `cancelled` ga aylanadi, `cancellationDa
   }]
 }
 ```
+
+#### Qabul identifikatori {#identifier-slices}
+
+`identifier` `system` URI bo'yicha bo'laklarga ajratilgan, shuning uchun tizim aniq mos kelishi kerak:
+
+| Identifikator | `system` | Kim beradi |
+|---|---|---|
+| [Qabul identifikatori](NamingSystem-uzb-appointment-identifier.html) | `https://dhp.uz/fhir/core/sid/doc/uz/appointment` | Tibbiyot axborot tizimining qabullarini DHP ga yuboruvchi konverter |
 
 To'liq misollar - [tasdiqlangan qabul](Appointment-example-appointment.html) va [bekor qilingan qabul](Appointment-example-appointment-cancelled.html).
 

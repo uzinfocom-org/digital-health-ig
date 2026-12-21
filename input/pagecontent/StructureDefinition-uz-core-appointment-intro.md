@@ -47,7 +47,7 @@ The smallest valid Appointment has a `status` and one `participant` with its own
 
 #### A booked consultation
 
-A booked appointment carries its [appointment identifier](NamingSystem-uzb-appointment-identifier.html) - the source system's name and the appointment's ID in it, such as `dmed-6004649` - and says what kind of visit it is: the `class` from the encounter classes, the `serviceCategory` from the TXMK service categories, the `specialty` from the profession specializations and the HL7 v2 `appointmentType`. `slot` points to the [UZ Core Slot](StructureDefinition-uz-core-slot.html) it takes in the practitioner's schedule, and the practitioner takes part through their PractitionerRole. `reason` is a `CodeableReference`: it can carry a code, a reference to the patient's condition, or both. The displays of the local codes are in Uzbek, so the resource sets `language` to `uz`:
+A booked appointment carries its [appointment identifier](NamingSystem-uzb-appointment-identifier.html) (see [below](#identifier-slices)) - the source system's name and the appointment's ID in it, such as `dmed-6004649` - and says what kind of visit it is: the `class` from the encounter classes, the `serviceCategory` from the TXMK service categories, the `specialty` from the profession specializations and the HL7 v2 `appointmentType`. `slot` points to the [UZ Core Slot](StructureDefinition-uz-core-slot.html) it takes in the practitioner's schedule, and the practitioner takes part through their PractitionerRole. `reason` is a `CodeableReference`: it can carry a code, a reference to the patient's condition, or both. The displays of the local codes are in Uzbek, so the resource sets `language` to `uz`:
 
 ```json
 {
@@ -129,6 +129,14 @@ When an appointment is cancelled, its `status` becomes `cancelled`, `cancellatio
   }]
 }
 ```
+
+#### The appointment identifier {#identifier-slices}
+
+`identifier` is sliced by its `system` URI, so the system must match exactly:
+
+| Identifier | `system` | Issued by |
+|---|---|---|
+| [Appointment identifier](NamingSystem-uzb-appointment-identifier.html) | `https://dhp.uz/fhir/core/sid/doc/uz/appointment` | The converter that sends a medical information system's appointments to DHP |
 
 The complete examples are the [booked appointment](Appointment-example-appointment.html) and the [cancelled appointment](Appointment-example-appointment-cancelled.html).
 

@@ -15,7 +15,7 @@ GET [base]/Appointment/[id]
 ```
 GET [base]/Appointment?identifier=https://dhp.uz/fhir/core/sid/doc/uz/appointment%7Cdmed-6004649
 GET [base]/Appointment?patient=Patient/[id]&status=booked&date=ge2026-11-02
-GET [base]/Appointment?practitioner=PractitionerRole/[id]&date=ge2026-11-02&date=lt2026-11-03
+GET [base]/Appointment?actor=PractitionerRole/[id]&date=ge2026-11-02&date=lt2026-11-03
 GET [base]/Appointment?slot=Slot/[id]
 ```
 

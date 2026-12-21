@@ -35,6 +35,8 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 * specialty MS
 * specialty from ProfessionSpecializationVS (preferred)
 
+* serviceType only CodeableReference(UZCoreHealthcareService)
+
 * appointmentType MS
 * appointmentType from AppointmentTypeVS (preferred)
 
@@ -47,6 +49,7 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 
 * description MS
 * replaces MS
+* replaces only Reference(UZCoreAppointment)
 * start MS
 * end MS
 * minutesDuration MS
@@ -61,22 +64,22 @@ Description: "Uzbekistan Core Appointment profile, used to represent a planned i
 * participant.type from EncounterParticipantTypeVS (extensible)
 * participant.period MS
 * participant.actor MS
-* participant.actor only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCorePractitionerRole or CareTeam or UZCoreRelatedPerson or UZCoreDevice or UZCoreHealthcareService or UZCoreLocation)
+* participant.actor only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCorePractitionerRole or UZCoreCareTeam or UZCoreRelatedPerson or UZCoreDevice or UZCoreHealthcareService or UZCoreLocation)
 
 Instance: example-appointment
 InstanceOf: UZCoreAppointment
-Title: "Example UZ Core Appointment"
-Description: "A follow-up consultation with a general practitioner in Tashkent, booked in DMED into a slot of the practitioner's schedule"
+Title: "Example UZ Core Appointment - Booked Follow-up Consultation"
+Description: "A follow-up consultation with a general practitioner in Xonobod, booked in DMED into a slot of the practitioner's schedule"
 Usage: #example
-* language = #en
+* language = #uz
 * identifier[appointment].system = $appointment-identifier
 * identifier[appointment].value = "dmed-6004649"
 * status = #booked
 * class[0] = $v3-ActCode#AMB
-* serviceCategory = TXMKCS#A01
-* specialty = profession-specialization-cs#394814009 "General practice"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
+* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#FOLLOWUP
-* reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Disease"
+* reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Kasallik"
 * reason[0].reference = Reference(example-headache)
 * priority = $v3ActPriority#R
 * start = "2026-11-02T09:30:00+05:00"
@@ -87,7 +90,7 @@ Usage: #example
 * subject = Reference(example-patient)
 * participant[0].actor = Reference(example-patient)
 * participant[0].status = #accepted
-* participant[1].type = $v3-ParticipationType#ATND "attender"
+* participant[1].type = $v3-ParticipationType#ATND
 * participant[1].actor = Reference(example-general-practitioner-role)
 * participant[1].status = #accepted
 
@@ -96,16 +99,16 @@ InstanceOf: UZCoreAppointment
 Title: "Example UZ Core Appointment - Cancelled"
 Description: "A routine general practitioner consultation that the patient cancelled through the reminder system the day before"
 Usage: #example
-* language = #en
+* language = #uz
 * identifier[appointment].system = $appointment-identifier
 * identifier[appointment].value = "dmed-6004650"
 * status = #cancelled
-* cancellationReason = appointment-cancellation-reason-cs#apcan-0001-00002 "Cancellation through the reminder system"
+* cancellationReason = appointment-cancellation-reason-cs#apcan-0001-00002 "Eslatma tizimi orqali bekor qilish"
 * class[0] = $v3-ActCode#AMB
-* serviceCategory = TXMKCS#A01
-* specialty = profession-specialization-cs#394814009 "General practice"
+* serviceCategory = TXMKCS#A01 "Shifokor qabullari va konsultatsiyalari"
+* specialty = profession-specialization-cs#394814009 "Umumiy amaliyot"
 * appointmentType = $v2-0276#ROUTINE
-* reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Disease"
+* reason[0].concept = encounter-reason-use-cs#mserv-0002-00001 "Kasallik"
 * reason[0].reference = Reference(example-headache)
 * priority = $v3ActPriority#R
 * start = "2026-11-02T09:00:00+05:00"
@@ -116,6 +119,6 @@ Usage: #example
 * subject = Reference(example-patient)
 * participant[0].actor = Reference(example-patient)
 * participant[0].status = #accepted
-* participant[1].type = $v3-ParticipationType#ATND "attender"
+* participant[1].type = $v3-ParticipationType#ATND
 * participant[1].actor = Reference(example-general-practitioner-role)
 * participant[1].status = #accepted
