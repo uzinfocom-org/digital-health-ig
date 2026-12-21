@@ -1,0 +1,12 @@
+Name,,,Flags,,Cardinality,Example,Document,Type,Description & Constraints
+DocumentReference,,,TU,,,,,DomainResource,"Документ, например текст согласия на участие в добровольной группе исследования, который пациент читает в Портале пациента перед вступлением"
+identifier,,,Σ,,0..*,,,Identifier,Идентификатор документа
+version,,,Σ S,D,0..1,1,,string,"Версия документа, например версия текста согласия, которую присваивает система"
+status,,,?! Σ S,D,1..1,current,,code,"Статус документа, например current — действующий документ
+Binding: DocumentReferenceStatusVS (Required)"
+content,,,Σ S,D,1..*,,,BackboneElement,Содержимое документа
+,attachment,,Σ S,D,1..1,,,Attachment,Сам документ
+,,contentType,S,D,0..1,text/plain,,code,"Формат документа, например text/plain для текста согласия"
+,,language,S,D,0..1,uz,,code,Язык документа
+,,data,S,D,0..1,TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLg==,,base64Binary,"Текст документа в base64, например текст согласия «Men tadqiqotda ishtirok etishga roziman.»"
+,,title,S,D,0..1,Ishtirok etishga rozilik matni,,string,Название документа

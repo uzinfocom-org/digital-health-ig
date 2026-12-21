@@ -70,7 +70,7 @@ May be:
 * statusReason ^short = "The reason for the current status."
 
 * source MS
-* source only Reference(CareTeam or UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson)
+* source only Reference(UZCoreCareTeam or UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson)
 * source ^short = "Who came up with/set this goal?"
 
 * addresses MS
