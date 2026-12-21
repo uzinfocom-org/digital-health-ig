@@ -2,7 +2,7 @@
 
 #### Qo'shildi
 
-[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
+[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida davolash munosabati, bemorlarni qidirish, maxfiy va yashirilgan klinik yozuvlar hamda foydalanish maqsadi bo'yicha rejalashtirilgan qoidalar bayon qilingan.
 
 [Guruh a'zosini chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) - `Group.member` uchun yangi kengaytma bo'lib, a'zoning guruhdan chiqarilish sababini saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Sabab yangi [guruh a'zosini chiqarish sababi](ValueSet-group-member-exclusion-reason-vs.html) qiymatlar to'plamidan kodlanadi (kengaytiriladigan bog'lanish): SNOMED CT `723510000` «xato bilan qo'shilgan» va `74964007` «boshqa», o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-group-member-exclusion-reason-snomed-cs.html), hamda guruh mezonlariga endi mos kelmaydigan a'zo uchun yangi [guruh a'zosini chiqarish sababi](CodeSystem-group-member-exclusion-reason-cs.html) kod tizimidagi mahalliy `group-0002-00001` kodi. Tafsilotlar `text` da.
 

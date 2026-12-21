@@ -2,20 +2,31 @@ DHP limits the patient data a client can see until the requester has a [treatmen
 
 The requester is the user the access token identifies, a practitioner acting in a [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) at an organization, while the client is the system that sends the request. A machine-to-machine client has no requester, so its access comes from its [purpose of use](#purpose-of-use).
 
-The behaviour described here is planned and is not live yet.
+The behaviour described here is planned and is not live yet. DHP will deploy it to the test environments only after the whole change has been verified, because the rules change for all systems at once.
 
 ### Treatment relationship {#treatment-relationship}
 
-A requester has a treatment relationship with a patient through an [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`, or an open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access. Access to sensitive records requires separate authorization. A referral alone does not create a treatment relationship. The `Encounter` status determines what the requester can do.
+A requester sees a patient's data only through a treatment relationship, even when the patient has restricted nothing. Any of the following establishes a treatment relationship.
+
+- An [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access.
+- An open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`.
+- An active [`CareTeam`](https://hl7.org/fhir/R5/careteam.html) for the patient that lists the requester in `CareTeam.participant`.
+- The patient's attachment to the requester's organization, where `Patient.managingOrganization` references the organization of the requester's `PractitionerRole`. Clients record the attachment with [`Patient/$attach`](OperationDefinition-patient-attach.html).
+
+A referral alone does not create a treatment relationship. Access to sensitive records also depends on the requester's role, see [Clinical records hidden by policy](#hidden-records). The `Encounter` status determines what the requester can do.
 
 | `Encounter.status` | Access |
 |---|---|
-| `planned` | Read |
+| `planned` | None |
 | `in-progress`, `on-hold` | Read and write |
 | `discharged`, `completed`, `discontinued` | Read within the access window after the encounter ends, write for 2 days after it ends |
 | `cancelled`, `entered-in-error`, `unknown` | None |
 
 The access window starts at the encounter's end date and depends on `Encounter.class`: one month for ambulatory, inpatient and home visits, one week for emergency and day hospital encounters, and 3 days for virtual encounters. For an `EpisodeOfCare` the window is one month. An encounter without an end date has no access window.
+
+A `planned` encounter gives no access, whatever its planned start date. Access starts when the encounter moves to `in-progress`. Clients can still create `planned` encounters, and book future visits with [`Appointment`](https://hl7.org/fhir/R5/appointment.html).
+
+DHP rejects a write of an `Observation`, `Condition` or `Procedure` that does not reference an `Encounter` in its `encounter` element. The platform can configure this list of resource types.
 
 ### Finding a patient before care starts {#patient-search}
 
@@ -61,7 +72,9 @@ Response excerpt showing the search outcome.
 
 ### Clinical records hidden by policy {#hidden-records}
 
-A record is sensitive when it belongs to a sensitive data category such as psychiatry, narcology or HIV. The platform marks these records automatically on receipt. The patient's consent denies access when the patient has recorded a [UZ Core Consent](StructureDefinition-uz-core-consent.html) with `decision` set to `deny`.
+A record is sensitive when it belongs to one of the six sensitive data categories: reproductive health, genetics, HIV, narcology, psychiatry and sexually transmitted infections. The platform marks these records automatically on receipt. A doctor with a [treatment relationship](#treatment-relationship) sees the patient's sensitive records, including records from another clinic. Nurses and tabibs do not see sensitive records, even with a treatment relationship. A separate patient consent for sensitive records is not part of the first phase and may be added later.
+
+The patient's consent denies access when the patient has recorded a [UZ Core Consent](StructureDefinition-uz-core-consent.html) with `decision` set to `deny`.
 
 The first-phase defaults below are subject to confirmation by the Ministry of Health.
 
@@ -74,7 +87,7 @@ Under the proposed rules, a sensitive record is excluded without a placeholder e
 
 ### Purpose of use {#purpose-of-use}
 
-Purpose of use describes why a client requests access. In the planned machine-to-machine flow, the platform configures the purpose on the OAuth client in SSO. The access token issued through `client_credentials` will carry it in the `purpose_of_use` claim. Under this policy, a machine-to-machine client without a configured purpose of use receives no patient data. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. See [API authentication](api-access.html#security).
+Purpose of use describes why a client requests access. In the planned machine-to-machine flow, the platform configures the purpose on the OAuth client in SSO. The access token issued through `client_credentials` will carry it in the `purpose_of_use` claim. In the first phase a purpose of use grants one of two access levels, read or read and write. It grants no administrative access and no access to sensitive records. Under this policy, a machine-to-machine client without a configured purpose of use receives no patient data. Until the platform assigns a purpose of use to each existing client, those clients keep their current access rights. DHP evaluates the purpose together with the applicable authorisation context. Request a purpose of use when setting up the client. See [API authentication](api-access.html#security).
 
 The [DHP purpose of use ValueSet](ValueSet-dhp-purpose-of-use-vs.html) lists the proposed purposes for the first phase.
 

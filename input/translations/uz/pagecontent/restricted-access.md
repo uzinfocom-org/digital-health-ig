@@ -4,20 +4,31 @@ DHP so'rov yuboruvchining bemor bilan [davolash munosabati](#treatment-relations
 
 So'rov yuboruvchi - kirish tokeni aniqlaydigan foydalanuvchi, ya'ni tashkilotda [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) doirasida ishlaydigan tibbiyot xodimi, mijoz esa so'rovni yuboradigan tizimdir. Tizimlararo (M2M) mijozda so'rov yuboruvchi bo'lmaydi, shuning uchun uning kirish huquqi [foydalanish maqsadi](#purpose-of-use) bilan belgilanadi.
 
-Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
+Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas. Qoidalar barcha tizimlar uchun bir vaqtda o'zgargani sababli, DHP ularni test muhitlariga butun o'zgarish to'liq tekshirilgandan keyingina joriy qiladi.
 
 ### Davolash munosabati {#treatment-relationship}
 
-Davolash munosabati kirish tokenida ko'rsatilgan tibbiyot xodimi [`Encounter`](StructureDefinition-uz-core-encounter.html) resursining `Encounter.participant` maydonida yoki ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) resursining `EpisodeOfCare.careManager` maydonida ko'rsatilganda yuzaga keladi. Ochiq `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi. Maxfiy yozuvlarga kirish uchun alohida ruxsat talab etiladi. Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Ruxsat etilgan amallar `Encounter` holatiga bog'liq.
+So'rov yuboruvchi bemor ma'lumotlarini faqat u bilan davolash munosabati bo'lgandagina ko'radi, hatto bemor hech narsani cheklamagan bo'lsa ham. Quyidagilardan istalgani davolash munosabatini yaratadi.
+
+- Kirish tokenida ko'rsatilgan tibbiyot xodimi `Encounter.participant` maydonida ko'rsatilgan [`Encounter`](StructureDefinition-uz-core-encounter.html). Ochiq `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi.
+- Shu xodim `EpisodeOfCare.careManager` sifatida ko'rsatilgan ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html).
+- So'rov yuboruvchi `CareTeam.participant` maydonida ko'rsatilgan, bemorning amaldagi davolovchi jamoasi [`CareTeam`](https://hl7.org/fhir/R5/careteam.html).
+- Bemorning so'rov yuboruvchi tashkilotiga biriktirilganligi, ya'ni `Patient.managingOrganization` so'rov yuboruvchining `PractitionerRole` resursidagi tashkilotga ishora qilganda. Mijozlar biriktirishni [`Patient/$attach`](OperationDefinition-patient-attach.html) orqali qayd etadi.
+
+Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Maxfiy yozuvlarga kirish so'rov yuboruvchining roliga ham bog'liq, [Kirish siyosati yashiradigan klinik yozuvlar](#hidden-records) bo'limiga qarang. Ruxsat etilgan amallar `Encounter` holatiga bog'liq.
 
 | `Encounter.status` | Kirish |
 |---|---|
-| `planned` | O'qish |
+| `planned` | Kirish yo'q |
 | `in-progress`, `on-hold` | O'qish va yozish |
 | `discharged`, `completed`, `discontinued` | Tashrif tugaganidan keyin kirish oynasi davomida o'qish, tugaganidan keyin 2 kun davomida yozish |
 | `cancelled`, `entered-in-error`, `unknown` | Kirish yo'q |
 
 Kirish oynasi tashrif tugagan sanadan boshlab hisoblanadi va `Encounter.class` ga bog'liq: ambulator, statsionar va uyga tashriflar uchun bir oy, shoshilinch tashriflar va kunduzgi statsionar uchun bir hafta, virtual tashriflar uchun 3 kun. `EpisodeOfCare` uchun oyna bir oy. Tugash sanasi bo'lmagan tashrifda kirish oynasi bo'lmaydi.
+
+`planned` holatidagi tashrif rejalashtirilgan boshlanish sanasidan qat'i nazar kirish huquqini bermaydi. Kirish tashrif `in-progress` holatiga o'tkazilganda paydo bo'ladi. Mijozlar avvalgidek `planned` tashriflarni yaratishi mumkin, kelgusidagi qabullarga yozish uchun esa [`Appointment`](https://hl7.org/fhir/R5/appointment.html) dan foydalanadi.
+
+DHP `encounter` maydonida `Encounter` ga havola bo'lmagan `Observation`, `Condition` yoki `Procedure` yozuvini rad etadi. Platforma bu resurs turlari ro'yxatini sozlashi mumkin.
 
 ### Davolash boshlanishidan oldin bemorni qidirish {#patient-search}
 
@@ -63,7 +74,9 @@ Qidiruv natijasini ko'rsatuvchi javob parchasi.
 
 ### Kirish siyosati yashiradigan klinik yozuvlar {#hidden-records}
 
-Yozuv maxfiy ma'lumotlar toifasiga, masalan psixiatriya, narkologiya yoki OIVga tegishli bo'lsa, maxfiy hisoblanadi. Platforma bunday yozuvlarni qabul qilinganda avtomatik belgilaydi. Bemor `decision` qiymati `deny` bo'lgan [UZ Core Consent](StructureDefinition-uz-core-consent.html) rasmiylashtirgan bo'lsa, bemor roziligi kirishni taqiqlaydi.
+Yozuv maxfiy ma'lumotlarning olti toifasidan biriga tegishli bo'lsa, maxfiy hisoblanadi: reproduktiv salomatlik, genetika, OIV, narkologiya, psixiatriya va jinsiy yo'l bilan yuqadigan infeksiyalar. Platforma bunday yozuvlarni qabul qilinganda avtomatik belgilaydi. [Davolash munosabati](#treatment-relationship) bo'lgan shifokor bemorning maxfiy yozuvlarini, jumladan boshqa klinikada qayd etilgan yozuvlarni ham ko'radi. Hamshira va tabib davolash munosabati bo'lsa ham maxfiy yozuvlarni ko'rmaydi. Maxfiy ma'lumotlar uchun bemorning alohida roziligi birinchi bosqichga kirmaydi va keyinroq qo'shilishi mumkin.
+
+Bemor `decision` qiymati `deny` bo'lgan [UZ Core Consent](StructureDefinition-uz-core-consent.html) rasmiylashtirgan bo'lsa, bemor roziligi kirishni taqiqlaydi.
 
 Birinchi bosqich uchun quyidagi standart sozlamalar Sog'liqni saqlash vazirligi bilan kelishilishi kerak.
 
@@ -76,7 +89,7 @@ Taklif etilgan qoidalarga ko'ra, maxfiy yozuvga kirishni bemor roziligi ham taqi
 
 ### Foydalanish maqsadi {#purpose-of-use}
 
-Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim mijozlari uchun platforma maqsadni SSO tizimidagi OAuth mijozi sozlamalarida belgilaydi. Rejalashtirilgan tartibga ko'ra, `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security) bo'limiga qarang.
+Foydalanish maqsadi mijoz nima sababdan ma'lumot so'rayotganini bildiradi. Tizim mijozlari uchun platforma maqsadni SSO tizimidagi OAuth mijozi sozlamalarida belgilaydi. Rejalashtirilgan tartibga ko'ra, `client_credentials` orqali berilgan token maqsadni `purpose_of_use` maydonida uzatadi. Birinchi bosqichda foydalanish maqsadi ikki kirish darajasidan birini beradi: o'qish yoki o'qish va yozish. U ma'muriy kirish huquqini ham, maxfiy yozuvlarga kirishni ham bermaydi. Foydalanish maqsadi sozlanmagan tizim mijozi bemor ma'lumotlarini ololmaydi. Platforma mavjud mijozlarning har biriga foydalanish maqsadini belgilamaguncha, ular joriy huquqlari bilan ishlashda davom etadi. DHP maqsadni tegishli avtorizatsiya konteksti bilan birga baholaydi. Mijozni sozlashda kerakli foydalanish maqsadini so'rang. [API autentifikatsiyasi](api-access.html#security) bo'limiga qarang.
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plami birinchi bosqich uchun taklif etilgan maqsadlarni o'z ichiga oladi.
 

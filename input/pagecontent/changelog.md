@@ -2,7 +2,7 @@
 
 #### Added
 
-[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned treatment relationship rules, patient search, handling of sensitive and hidden clinical records, and purpose of use.
 
 [Group member exclusion reason](StructureDefinition-group-member-exclusion-reason.html) is a new extension on `Group.member` that records why a member was taken out of a group, such as when a manager excludes a patient from a temporary risk group; the member stays in the group with `inactive` set to `true` and `period.end`. The reason is coded from the new [Group member exclusion reason](ValueSet-group-member-exclusion-reason-vs.html) value set (extensible binding): SNOMED CT `723510000` entered in error and `74964007` other, with Uzbek and Russian names in their [supplement](CodeSystem-group-member-exclusion-reason-snomed-cs.html), and the local code `group-0002-00001` for a member who no longer meets the group criteria, from the new [Group member exclusion reason](CodeSystem-group-member-exclusion-reason-cs.html) code system. Details go in `text`.
 
