@@ -4,6 +4,8 @@
 
 [DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
 
+[Guruh a'zosini chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) - `Group.member` uchun yangi kengaytma bo'lib, a'zoning guruhdan chiqarilish sababini saqlaydi, masalan menejer bemorni vaqtincha xavf guruhidan chiqarganda; a'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Sabab yangi [guruh a'zosini chiqarish sababi](ValueSet-group-member-exclusion-reason-vs.html) qiymatlar to'plamidan kodlanadi (kengaytiriladigan bog'lanish): SNOMED CT `723510000` «xato bilan qo'shilgan» va `74964007` «boshqa», o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-group-member-exclusion-reason-snomed-cs.html), hamda guruh mezonlariga endi mos kelmaydigan a'zo uchun yangi [guruh a'zosini chiqarish sababi](CodeSystem-group-member-exclusion-reason-cs.html) kod tizimidagi mahalliy `group-0002-00001` kodi. Tafsilotlar `text` da.
+
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
@@ -27,6 +29,8 @@
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
 ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+
+[UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
 #### Buzuvchi o'zgarishlar
 

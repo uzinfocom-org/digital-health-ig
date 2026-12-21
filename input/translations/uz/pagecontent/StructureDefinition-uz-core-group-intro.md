@@ -19,7 +19,7 @@ Profil o'zidan majburiy elementlar qo'shmaydi; majburiy elementlar bazaviy resur
 - nomi `name`, tavsifi `description` va a'zolar soni (`quantity`);
 - guruhni boshqaradigan tashkilot yoki shaxs (`managingEntity`);
 - a'zolarni kiritadigan yoki chiqarib tashlaydigan xususiyatlar (`characteristic`, uning `code` i, qiymati, `exclude` belgisi va `period` i bilan);
-- sanab o'tilgan a'zolar (`member`, `entity`, a'zolik davri `period` va `inactive` belgisi bilan).
+- sanab o'tilgan a'zolar (`member`, `entity`, a'zolik davri `period`, `inactive` belgisi va `exclusionReason` kengaytmasidagi chiqarish sababi bilan).
 
 ### Belgilanadigan va sanab o'tiladigan guruhlar
 
@@ -137,5 +137,47 @@ Majburiy elementlar bazaviy resursdan keladi. Har bir UZ Core resursi o'z profil
 Biror kishini tarixni yo'qotmasdan kogortadan chiqarish uchun yozuvni o'chirmang, balki `inactive` ni `true` ga o'rnating va uning `period` ini yoping. `quantity` ni faol a'zolar soniga teng saqlang. `managingEntity` - guruh uchun mas'ul Organization, Practitioner, PractitionerRole yoki RelatedPerson.
 
 Bulk Data Access dagi [Group eksporti](https://hl7.org/fhir/uv/bulkdata/en/export.html#endpoint---group-of-patients) orqali barcha a'zolarning ma'lumotlarini bitta so'rov bilan olish (`GET [base]/Group/[id]/$export`) rejalashtirilgan, lekin hozircha mavjud emas.
+
+#### Bemorni xavf guruhidan chiqarish
+
+Poliklinika yurak-qon tomir xavfi yuqori bo'lgan bemorlarni xavf guruhida kuzatadi. Menejer bemorni guruhdan chiqarganda, masalan bemor chet elda bo'lgan vaqtda, a'zolikni yuqorida tavsiflanganidek yoping va sababini a'zodagi [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasida ko'rsating:
+
+```json
+{
+  "resourceType": "Group",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-group"] },
+  "active": true,
+  "type": "person",
+  "membership": "enumerated",
+  "code": {
+    "coding": [
+      { "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/group-kind-cs", "code": "group-0001-00014" }
+    ],
+    "text": "Risk group"
+  },
+  "name": "High cardiovascular risk patients",
+  "quantity": 1,
+  "managingEntity": { "reference": "Organization/example-organization" },
+  "member": [
+    {
+      "entity": { "reference": "Patient/example-salim" },
+      "period": { "start": "2026-03-02" },
+      "inactive": false
+    },
+    {
+      "extension": [{
+        "url": "https://dhp.uz/fhir/core/StructureDefinition/group-member-exclusion-reason",
+        "valueCodeableConcept": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "74964007" }],
+          "text": "Temporarily left the country"
+        }
+      }],
+      "entity": { "reference": "Patient/example-emma" },
+      "period": { "start": "2026-03-02", "end": "2026-09-14" },
+      "inactive": true
+    }
+  ]
+}
+```
 
 API chaqiruvlari misollari ushbu sahifa pastidagi [Tez boshlash](#quick-start) bo'limida keltirilgan.
