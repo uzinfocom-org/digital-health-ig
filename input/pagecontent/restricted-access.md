@@ -1,4 +1,4 @@
-DHP limits the patient data a client can see until the requester has a [treatment relationship](#treatment-relationship) with the patient. The platform also hides [sensitive records and records the patient's consent denies access to](#hidden-records). This page describes how patient search, hidden records and purpose of use work in the first phase.
+DHP limits the patient data a client can see until the requester has a [treatment relationship](#treatment-relationship) with the patient. The platform also hides [sensitive records and records the patient's consent denies access to](#hidden-records). This page describes how treatment relationships, patient search, hidden records and purpose of use work in the first phase.
 
 The requester is the user the access token identifies, a practitioner acting in a [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) at an organization, while the client is the system that sends the request. A machine-to-machine client has no requester, so its access comes from its [purpose of use](#purpose-of-use).
 
@@ -6,7 +6,7 @@ The behaviour described here is planned and is not live yet. DHP will deploy it 
 
 ### Treatment relationship {#treatment-relationship}
 
-A requester sees a patient's data only through a treatment relationship, even when the patient has restricted nothing. Any of the following establishes a treatment relationship.
+Beyond the [patient search](#patient-search) results, a requester sees a patient's data only through a treatment relationship, even when the patient has restricted nothing. Any of the following establishes a treatment relationship.
 
 - An [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`. An open `Encounter` also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access.
 - An open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`.
@@ -72,7 +72,7 @@ Response excerpt showing the search outcome.
 
 ### Clinical records hidden by policy {#hidden-records}
 
-A record is sensitive when it belongs to one of the six sensitive data categories: reproductive health, genetics, HIV, narcology, psychiatry and sexually transmitted infections. The platform marks these records automatically on receipt. A doctor with a [treatment relationship](#treatment-relationship) sees the patient's sensitive records, including records from another clinic. Nurses and tabibs do not see sensitive records, even with a treatment relationship. A separate patient consent for sensitive records is not part of the first phase and may be added later.
+A record is sensitive when it belongs to one of the six sensitive data categories: reproductive health, genetics, HIV, narcology, psychiatry and sexually transmitted infections. The platform marks these records automatically on receipt. A doctor with a [treatment relationship](#treatment-relationship) sees the patient's sensitive records, including records from another clinic. Nurses and tabibs (folk healers) do not see sensitive records, even with a treatment relationship. A separate patient consent for sensitive records is not part of the first phase and may be added later.
 
 The patient's consent denies access when the patient has recorded a [UZ Core Consent](StructureDefinition-uz-core-consent.html) with `decision` set to `deny`.
 

@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-DHP so'rov yuboruvchining bemor bilan [davolash munosabati](#treatment-relationship) bo'lmaguncha mijoz ko'radigan bemor ma'lumotlarini cheklaydi. Shuningdek, platforma [maxfiy yozuvlarni va bemor roziligi kirishni taqiqlagan yozuvlarni](#hidden-records) yashiradi. Bu sahifada birinchi bosqichda bemorni qidirish, yashirilgan yozuvlar va foydalanish maqsadi qanday ishlashi bayon qilingan.
+DHP so'rov yuboruvchining bemor bilan [davolash munosabati](#treatment-relationship) bo'lmaguncha mijoz ko'radigan bemor ma'lumotlarini cheklaydi. Shuningdek, platforma [maxfiy yozuvlarni va bemor roziligi kirishni taqiqlagan yozuvlarni](#hidden-records) yashiradi. Bu sahifada birinchi bosqichda davolash munosabati, bemorni qidirish, yashirilgan yozuvlar va foydalanish maqsadi qanday ishlashi bayon qilingan.
 
 So'rov yuboruvchi - kirish tokeni aniqlaydigan foydalanuvchi, ya'ni tashkilotda [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) doirasida ishlaydigan tibbiyot xodimi, mijoz esa so'rovni yuboradigan tizimdir. Tizimlararo (M2M) mijozda so'rov yuboruvchi bo'lmaydi, shuning uchun uning kirish huquqi [foydalanish maqsadi](#purpose-of-use) bilan belgilanadi.
 
@@ -8,7 +8,7 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas. Qoidalar ba
 
 ### Davolash munosabati {#treatment-relationship}
 
-So'rov yuboruvchi bemor ma'lumotlarini faqat u bilan davolash munosabati bo'lgandagina ko'radi, hatto bemor hech narsani cheklamagan bo'lsa ham. Quyidagilardan istalgani davolash munosabatini yaratadi.
+[Bemorni qidirish](#patient-search) natijalaridan tashqari, so'rov yuboruvchi bemor ma'lumotlarini faqat u bilan davolash munosabati bo'lgandagina ko'radi, hatto bemor hech narsani cheklamagan bo'lsa ham. Quyidagilardan istalgani davolash munosabatini yaratadi.
 
 - Kirish tokenida ko'rsatilgan tibbiyot xodimi `Encounter.participant` maydonida ko'rsatilgan [`Encounter`](StructureDefinition-uz-core-encounter.html). Ochiq `Encounter` tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi.
 - Shu xodim `EpisodeOfCare.careManager` sifatida ko'rsatilgan ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html).
