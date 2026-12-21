@@ -16,7 +16,7 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
   * type and who MS
   * type from ProvenanceParticipationRoleTypeVS (required)
   * who only Reference(UZCorePractitionerRole or UZCoreOrganization or UZCoreDevice)
-  * onBehalfOf only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or CareTeam or UZCorePatient)
+  * onBehalfOf only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCoreCareTeam or UZCorePatient)
 * entity
   * role and what MS
   * role from ProvenanceEntityRoleVS (required)

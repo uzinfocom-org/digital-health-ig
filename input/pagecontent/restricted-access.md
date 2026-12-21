@@ -17,6 +17,8 @@ A requester has a treatment relationship with a patient through an [`Encounter`]
 
 The access window starts at the encounter's end date and depends on `Encounter.class`: one month for ambulatory, inpatient and home visits, one week for emergency and day hospital encounters, and 3 days for virtual encounters. For an `EpisodeOfCare` the window is one month. An encounter without an end date has no access window.
 
+Active membership in [CareTeam](StructureDefinition-uz-core-careteam.html#participation) also establishes a treatment relationship when the team, membership dates and requester meet the participation rule.
+
 ### Finding a patient before care starts {#patient-search}
 
 The searches available before a [treatment relationship](#treatment-relationship) exists are `identifier` with its system, or `family`, `given` and `birthdate` together, optionally with `gender`. All other [`Patient`](StructureDefinition-uz-core-patient.html) searches exclude patients with whom the requester has no treatment relationship. See [Patient identifier systems](identifiers.html).

@@ -8,6 +8,8 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation, with a required start date. Its [statuses](ValueSet-care-team-status-vs.html) use HL7 codes with Uzbek and Russian labels. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
+
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) references a document of any kind and carries or links its content, such as a patient's discharge summary in PDF or the versioned text of a consent that patients agree to, where a new version [replaces](DocumentReference-example-consent-text-document-v2.html) the previous one and a patient's [Consent](Consent-example-research-consent-text-agreed.html) points to the version the patient read, with the [document reference status](ValueSet-document-reference-status-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-document-reference-status-cs.html).
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html).
@@ -35,6 +37,12 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 [UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
 #### Breaking changes
+
+CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
+
+| Previous target | New target |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
