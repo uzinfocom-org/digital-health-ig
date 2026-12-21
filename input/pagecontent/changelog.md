@@ -22,6 +22,8 @@
 
 [Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names to five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse) and multiple organ failure from a new [supplement](CodeSystem-condition-code-snomed-cs.html), and cardiac arrhythmia and bleeding from the [ambulance call reason supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) are now marked as fragments (`content` = `fragment`) of the Pharmaceutical Committee device registry lists, and Device property type adds 13 physical properties, such as area, density and radius, and Device product type adds `10800` non-sterile cutting instruments.
+
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole and Substance now target their UZ Core profiles.

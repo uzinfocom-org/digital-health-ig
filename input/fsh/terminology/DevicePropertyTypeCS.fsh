@@ -4,6 +4,7 @@ Title: "Device property type"
 Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, risk class, manufacturer country and physical properties (physical_properties.property_id)"
 
 * insert OriginalCodeSystemDraft(device-property-type-cs)
+* ^content = #fragment
 
 * #sterile "Sterillik"
   * ^designation[0].language = #ru
@@ -65,6 +66,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[+].language = #en
   * ^designation[=].value = "Mass"
 
+* #44 "Elektr toki (elektr toki kuchi)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Электрический ток (сила электрического тока)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Electric current"
+
 * #45 "Termodinamik harorat"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Термодинамическая температура"
@@ -76,6 +83,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[=].value = "Количество вещества"
   * ^designation[+].language = #en
   * ^designation[=].value = "Amount of substance"
+
+* #48 "Yuza"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Площадь"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Area"
 
 * #49 "Hajm (sig'im)"
   * ^designation[0].language = #ru
@@ -95,6 +108,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[+].language = #en
   * ^designation[=].value = "Specific volume"
 
+* #54 "Zichlik"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Плотность"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Density"
+
 * #57 "Komponentning molyar konsentratsiyasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Молярная концентрация компонента"
@@ -106,6 +125,18 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[=].value = "Плоский угол"
   * ^designation[+].language = #en
   * ^designation[=].value = "Plane angle"
+
+* #60 "Fazoviy burchak"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Телесный угол"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Solid angle"
+
+* #61 "Kuch"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Сила"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Force"
 
 * #62 "Bosim"
   * ^designation[0].language = #ru
@@ -137,17 +168,35 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[+].language = #en
   * ^designation[=].value = "Electric voltage"
 
+* #72 "Elektr qarshiligi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Электрическое сопротивление"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Electrical resistance"
+
 * #73 "Elektr o'tkazuvchanlik"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Электрическая проводимость"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electrical conductance"
 
+* #75 "Magnit oqimi zichligi (magnit induksiyasi)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Плотность магнитного потока (магнитная индукция)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Magnetic flux density (magnetic induction)"
+
 * #79 "Elektr maydon kuchlanganligi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Напряжённость электрического поля"
   * ^designation[+].language = #en
   * ^designation[=].value = "Electric field strength"
+
+* #85 "Energiya oqimining sirt zichligi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Поверхностная плотность потока энергии"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Energy flux density"
 
 * #96 "Yoritilganlik"
   * ^designation[0].language = #ru
@@ -191,6 +240,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[+].language = #en
   * ^designation[=].value = "Distance"
 
+* #221 "Optik burchak"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Оптический угол"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Optical angle"
+
 * #241 "Distal diametr"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Диаметр дистальный"
@@ -215,11 +270,29 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[+].language = #en
   * ^designation[=].value = "Outer diameter"
 
+* #281 "Radius"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Радиус"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Radius"
+
 * #301 "Naysimon in'eksiya va biopsiya ignalarining tashqi diametri"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Наружный диаметр трубчатых инъекционных, биопсийных игл"
   * ^designation[+].language = #en
   * ^designation[=].value = "Outer diameter of tubular injection and biopsy needles"
+
+* #302 "Yuqori kenglik"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Верхняя ширина"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Upper width"
+
+* #303 "Pastki kenglik"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Нижняя ширина"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Lower width"
 
 * #321 "Santimetr"
   * ^designation[0].language = #ru
@@ -262,6 +335,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[=].value = "Концентрация"
   * ^designation[+].language = #en
   * ^designation[=].value = "Concentration"
+
+* #421 "Bazaviy egrilik"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Базовая кривизна"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Base curve"
 
 * #461 "French shkalasi bo'yicha o'lcham"
   * ^designation[0].language = #ru
