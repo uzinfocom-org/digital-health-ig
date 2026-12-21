@@ -85,7 +85,7 @@ Description: "Uzbekistan Core SupplyRequest profile, used to represent requests 
 
 
 * requester MS
-* requester only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or CareTeam)
+* requester only Reference(UZCorePractitioner or UZCorePractitionerRole or UZCoreOrganization or UZCorePatient or UZCoreRelatedPerson or UZCoreDevice or UZCoreCareTeam)
 
 
 * supplier MS
@@ -93,7 +93,7 @@ Description: "Uzbekistan Core SupplyRequest profile, used to represent requests 
 
 
 * reason MS
-* reason only CodeableReference(UZCoreCondition or UZCoreObservation or UZCoreDiagnosticReport or DocumentReference)
+* reason only CodeableReference(UZCoreCondition or UZCoreObservation or UZCoreDiagnosticReport or UZCoreDocumentReference)
 
 
 * deliverTo MS
