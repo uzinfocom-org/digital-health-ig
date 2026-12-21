@@ -131,6 +131,6 @@ When the manager changes the text, the system creates a new DocumentReference wi
 }
 ```
 
-The complete examples are the [discharge summary](DocumentReference-example-discharge-summary-document.html), the research consent text in [version 1.0.0](DocumentReference-example-consent-text-document.html) and [version 1.1.0](DocumentReference-example-consent-text-document-v2.html), and the [Consent](Consent-example-research-consent-text-agreed.html) that points to version 1.0.0 in `policyText`.
+The complete examples are the [discharge summary](DocumentReference-example-discharge-summary-document.html), the research consent text in [version 1.0.0](DocumentReference-example-consent-text-document.html) and [version 1.1.0](DocumentReference-example-consent-text-document-v2.html), and the [Consent](Consent-example-research-consent.html) that points to version 1.0.0 in `policyText`.
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.

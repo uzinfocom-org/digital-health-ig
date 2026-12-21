@@ -79,7 +79,7 @@ Description: "Consent a patient gives in the Patient Portal to participate in a 
 * period.start = "2026-12-09"
 * grantor = Reference(Patient/example-salim)
 * regulatoryBasis = ConsentPolicyCS#uz-LRU-547
-* policyText = Reference(DocumentReference/example-research-consent-text)
+* policyText = Reference(DocumentReference/example-consent-text-document)
 * decision = $consent-provision-type#permit
 * provision.purpose = $v3-ActReason#HRESCH
 
@@ -98,7 +98,7 @@ Description: "The research participation consent after the patient left the volu
   * end = "2026-12-15"
 * grantor = Reference(Patient/example-salim)
 * regulatoryBasis = ConsentPolicyCS#uz-LRU-547
-* policyText = Reference(DocumentReference/example-research-consent-text)
+* policyText = Reference(DocumentReference/example-consent-text-document)
 * decision = $consent-provision-type#permit
 * provision.purpose = $v3-ActReason#HRESCH
 
@@ -116,23 +116,6 @@ Description: "Consent a patient gives in the Patient Portal to participate in a 
   * start = "2026-12-10"
   * end = "2026-12-10"
 * grantor = Reference(Patient/example-nodira)
-* regulatoryBasis = ConsentPolicyCS#uz-LRU-547
-* policyText = Reference(DocumentReference/example-research-consent-text)
-* decision = $consent-provision-type#permit
-* provision.purpose = $v3-ActReason#HRESCH
-
-Instance: example-research-consent-text-agreed
-InstanceOf: UZCoreConsent
-Title: "Example UZ Core Consent - Agreement to a Research Consent Text"
-Description: "Salim's consent to participate in a voluntary research group, given by tapping agree in the Patient Portal after reading version 1.0.0 of the consent text, which policyText points to."
-Usage: #example
-* language = #uz
-* status = #active
-* category = $consentscope#research
-* subject = Reference(Patient/example-salim)
-* date = "2026-12-10"
-* period.start = "2026-12-10"
-* grantor = Reference(Patient/example-salim)
 * regulatoryBasis = ConsentPolicyCS#uz-LRU-547
 * policyText = Reference(DocumentReference/example-consent-text-document)
 * decision = $consent-provision-type#permit

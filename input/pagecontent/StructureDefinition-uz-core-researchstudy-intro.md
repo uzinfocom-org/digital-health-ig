@@ -1,4 +1,4 @@
-UZ Core ResearchStudy describes a research study that patients can take part in, such as a voluntary research group. A manager creates the group in the PHR administration panel: the name, a short description of who the study is for and what participation gives, the versioned text of the consent to participate and the study questionnaire. Active studies that are recruiting are shown to patients in the Patient Portal. A patient who gives consent and answers the questionnaire becomes a participant, recorded as a ResearchSubject; the questionnaire is a [UZ Core Questionnaire](StructureDefinition-uz-core-questionnaire.html) and the consent text is a DocumentReference.
+UZ Core ResearchStudy describes a research study that patients can take part in, such as a voluntary research group. A manager creates the group in the PHR administration panel: the name, a short description of who the study is for and what participation gives, the versioned text of the consent to participate and the study questionnaire. Active studies that are recruiting are shown to patients in the Patient Portal. A patient who gives consent and answers the questionnaire becomes a participant, recorded as a ResearchSubject; the questionnaire is a [UZ Core Questionnaire](StructureDefinition-uz-core-questionnaire.html) and the consent text is a [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html).
 
 ### Mandatory and Must Support data elements
 
@@ -22,7 +22,7 @@ The PHR administration panel sets two recruitment states. When a manager creates
 
 ### Consent text wording
 
-Each wording of the consent text is its own DocumentReference with `type` LOINC `59284-0` "Consent Document", and it is never edited. If the wording changes, the new wording goes in a new DocumentReference with `relatesTo.code` = `replaces` pointing to the old one; the old one gets `status` = `superseded`. The study's `relatedArtifact` points to the current wording; patients who agreed to an earlier wording keep a reference to it. When a patient joins, the Patient Portal records the agreement as a [UZ Core Consent](StructureDefinition-uz-core-consent.html) whose `policyText` points to the exact wording the patient read, and the patient's ResearchSubject points to that Consent in `consent`. When the patient leaves the study or an answer rules the patient out, the Consent becomes `inactive`. See the [first wording](DocumentReference-example-research-consent-text.html) and the [current wording](DocumentReference-example-research-consent-text-v2.html).
+Each wording of the consent text is its own DocumentReference with `type` LOINC `59284-0` "Consent Document", and it is never edited. If the wording changes, the new wording goes in a new DocumentReference with `relatesTo.code` = `replaces` pointing to the old one; the old one gets `status` = `superseded`. The study's `relatedArtifact` points to the current wording; patients who agreed to an earlier wording keep a reference to it. When a patient joins, the Patient Portal records the agreement as a [UZ Core Consent](StructureDefinition-uz-core-consent.html) whose `policyText` points to the exact wording the patient read, and the patient's ResearchSubject points to that Consent in `consent`. When the patient leaves the study or an answer rules the patient out, the Consent becomes `inactive`. See the [first wording](DocumentReference-example-consent-text-document.html) and the [current wording](DocumentReference-example-consent-text-document-v2.html).
 
 ### Building the JSON, step by step
 
@@ -85,11 +85,11 @@ A manager gives the group a `title` and a short `descriptionSummary`, sets the r
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
+    "resourceReference": { "reference": "DocumentReference/example-consent-text-document-v2" }
   }]
 }
 ```
 
-The complete examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html), the [current](DocumentReference-example-research-consent-text-v2.html) and [first](DocumentReference-example-research-consent-text.html) wording of its consent text, and a [study with recruitment closed](ResearchStudy-example-closed-research-study.html).
+The complete examples are the [voluntary research group](ResearchStudy-example-voluntary-research-study.html), its [questionnaire](Questionnaire-example-research-questionnaire.html), the [current](DocumentReference-example-consent-text-document-v2.html) and [first](DocumentReference-example-consent-text-document.html) wording of its consent text, and a [study with recruitment closed](ResearchStudy-example-closed-research-study.html).
 
 For example API calls, see the [Quick Start](#quick-start) at the bottom of this page.
