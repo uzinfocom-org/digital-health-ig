@@ -22,6 +22,8 @@ This profile adds no mandatory cardinality of its own. The only required element
 
 > The decision is binary by design: one `decision` of `permit` or `deny`. The platform reads it to allow or refuse each data request.
 
+Consent also records a patient's agreement to take part in a research study, such as a voluntary research group joined in the Patient Portal (see [UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html)). Only the data-sharing Consent drives access control: research consents carry `category` `research` from the HL7 [consent scope](http://terminology.hl7.org/CodeSystem/consentscope) code system and `provision.purpose` `HRESCH` (healthcare research), and the platform does not read them to allow or refuse data requests. The [research participation consent](Consent-example-research-consent.html) is an example.
+
 ### Building the JSON, step by step
 
 A Consent is mostly system-generated when the patient sets it in the portal, so there is little to build by hand. The example below is the full record - copy it and adapt it; every value shown validates against this profile. The complete instance is the [example Consent](Consent-example-consent.html).
