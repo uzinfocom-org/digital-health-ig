@@ -6,7 +6,7 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
-[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa holatlari](ValueSet-care-team-status-vs.html) o'zbek va rus tillaridagi nomlari bilan HL7 kodlaridan foydalanadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
 
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
 

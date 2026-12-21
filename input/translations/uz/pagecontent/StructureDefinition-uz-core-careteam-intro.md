@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-UZ Core CareTeam bemorga tibbiy yordam ko'rsatishda kim va qaysi davrda ishtirok etishini qayd etadi. [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) yoki [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html) jamoaga havola berishi mumkin. Bemor `subject` maydonida ko'rsatiladi.
+UZ Core CareTeam bemorga tibbiy yordam ko'rsatishda kim va qaysi davrda ishtirok etishini qayd etadi. Boshqa profillar, masalan [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) va [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html), jamoaga havola berishi mumkin. Bemor `subject` maydonida ko'rsatiladi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 

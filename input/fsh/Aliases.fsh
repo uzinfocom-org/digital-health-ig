@@ -24,6 +24,7 @@ Alias: $bdp-dispense-status = http://hl7.org/fhir/biologicallyderivedproductdisp
 Alias: $birthcertificate = https://dhp.uz/fhir/core/sid/pid/uz/bct
 Alias: $bodysite = http://hl7.org/fhir/ValueSet/body-site
 Alias: $bodySite-condition = http://hl7.org/fhir/ValueSet/body-site
+Alias: $care-team-status = http://hl7.org/fhir/care-team-status
 Alias: $clinical-findings = http://hl7.org/fhir/ValueSet/clinical-findings
 Alias: $communication-category = http://terminology.hl7.org/CodeSystem/communication-category
 Alias: $condition-clinical = http://terminology.hl7.org/CodeSystem/condition-clinical

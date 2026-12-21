@@ -4,7 +4,13 @@ Id: uz-core-careteam
 Title: "UZ Core CareTeam"
 Description: "Uzbekistan Core CareTeam profile, used to document the people and organizations involved in a patient's care and their periods of participation."
 
+* ^status = #active
+* ^experimental = true
+* ^date = "2026-12-21"
+* ^publisher = "Uzinfocom"
+
 * status 1..1 MS
+* status from CareTeamStatusVS (required)
 * subject 1..1 MS
 * subject only Reference(UZCorePatient)
 * period MS

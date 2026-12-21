@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core CareTeam описывает, кто участвует в оказании помощи пациенту и в какой период. На команду могут ссылаться [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) и [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html). Пациент указан в `subject`.
+UZ Core CareTeam описывает, кто участвует в оказании помощи пациенту и в какой период. На команду могут ссылаться, например, [CarePlan](StructureDefinition-uz-core-careplan.html), [Encounter](StructureDefinition-uz-core-encounter.html) и [EpisodeOfCare](StructureDefinition-uz-core-episodeofcare.html). Пациент указан в `subject`.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
