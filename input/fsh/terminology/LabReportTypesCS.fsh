@@ -908,5 +908,25 @@ Description: "Laboratory report types used in Uzbekistan, based on Order No. 399
   * ^designation[=].value = "Уведомление о выделенной культуре возбудителя ЧУМЫ до 200 г, направленное КУХЮКММ МЗ РУз"
   * ^designation[+].language = #en
   * ^designation[=].value = "Notification on Isolated PLAGUE Pathogen Culture up to 200g by the Republican Center, Ministry of Health of Uzbekistan"
+* #lab-rep-152 "Havo namunalarini tekshirish bo'yicha sonli bayonnoma"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Числовой протокол проверки образцов воздуха"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Numerical protocol for air sample testing"
+* #lab-rep-153 "Havo namuna olish dalolatnomasi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Акт отбора проб воздуха"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Air sampling act"
+* #lab-rep-154 "AKT mikroiqlim"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Акт микроклимата"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Microclimate act"
+* #lab-rep-155 "Tuproq namunasi olish dalolatnomasi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Акт отбора проб почвы"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Soil sampling act"
 
 

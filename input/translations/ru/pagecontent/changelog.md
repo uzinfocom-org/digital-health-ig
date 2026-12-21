@@ -30,6 +30,8 @@
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `CAREMGT`, `COC`, `HPAYMT` и `HRESCH`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
+[Виды лабораторных отчётов](CodeSystem-lab-report-types-cs.html) дополнены протоколом исследования проб воздуха `lab-rep-152` и актами отбора проб воздуха, микроклимата и почвы `lab-rep-153`, `lab-rep-154` и `lab-rep-155` лабораторий санитарно-эпидемиологической службы.
+
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
