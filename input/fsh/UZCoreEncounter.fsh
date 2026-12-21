@@ -219,7 +219,7 @@ Usage: #example
 * type[nationalType] = encounter-type-cs#mserv-0001-00004 "Davolash"
 * subject = Reference(Patient/example-salim)
 * serviceProvider = Reference(Organization/xonobod-medical-association)
-* participant.type = $v3-ParticipationType#ATND "attender"
+* participant.type = $v3-ParticipationType#ATND
 * participant.actor = Reference(PractitionerRole/example-hospital-internist-role)
 * actualPeriod.start = "2026-12-05T10:00:00+05:00"
 * actualPeriod.end = "2026-12-12T12:00:00+05:00"
