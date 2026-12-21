@@ -15,7 +15,7 @@ Har bir ResearchSubject da `status`, tadqiqot `study` va ishtirokchi `subject` b
 - ishtirok yozuvining holati `status` (yozuv ishlatilayotganda active);
 - `progress.subjectState` dagi ishtirok holati (on-study / ineligible / off-study);
 - ishtirok davri `period` - bemorning qo'shilgan va chiqqan sanasi;
-- bemor ishtirok etayotgan tadqiqot `study`;
+- bemor ishtirok etayotgan tadqiqot `study` - [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html);
 - ishtirokchi `subject` - odatda bemor;
 - bemorning ishtirok etishga roziligi `consent`.
 

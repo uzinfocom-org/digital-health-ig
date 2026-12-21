@@ -26,6 +26,7 @@ Description: "Uzbekistan Core ResearchSubject profile, used to record the partic
 * period.end ^short = "Date the patient left the study"
 
 * study MS
+* study only Reference(UZCoreResearchStudy)
 * study ^short = "Study the patient participates in, such as a voluntary research group"
 
 * subject MS

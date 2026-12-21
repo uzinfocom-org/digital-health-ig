@@ -13,7 +13,7 @@ Every ResearchSubject must carry a `status`, the `study` and the `subject` (all 
 - the `status` of the participation record (active while it is in use);
 - the state of the participation in `progress.subjectState` (on-study / ineligible / off-study);
 - the `period` of participation - the date the patient joined and the date the patient left;
-- the `study` the patient participates in;
+- the `study` the patient participates in, a [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html);
 - the `subject` - usually the patient;
 - the `consent` of the patient to participate.
 

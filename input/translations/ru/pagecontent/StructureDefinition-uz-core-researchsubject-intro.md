@@ -15,7 +15,7 @@ UZ Core ResearchSubject фиксирует участие пациента в и
 - статус записи об участии `status` (active, пока запись используется);
 - состояние участия в `progress.subjectState` (on-study / ineligible / off-study);
 - период участия `period` - дату вступления и дату выхода пациента;
-- исследование `study`, в котором участвует пациент;
+- исследование `study`, в котором участвует пациент, - [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html);
 - участника `subject` - обычно пациента;
 - согласие пациента на участие `consent`.
 
