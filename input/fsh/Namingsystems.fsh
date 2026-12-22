@@ -862,6 +862,24 @@ Usage: #definition
 * uniqueId[=].value = $medication-knowledge-number
 * uniqueId[=].preferred = true
 
+Instance: uzb-appointment-identifier
+InstanceOf: NamingSystem
+Description: "Appointment identifiers assigned when medical information systems send appointments to DHP"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-appointment-identifier"
+* name = "UzbekistanAppointmentIdentifier"
+* status = #active
+* kind = #identifier
+* date = "2026-12-17"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for the identifiers of the appointments that medical information systems send to DHP. The converter that sends a source system's appointments to DHP assigns the identifier: the source system's name and the ID of the appointment in that system, so dmed-6004649 is DMED appointment 6004649. Each appointment is booked on its own, so the identifier names one appointment, not a series. The source system's name at the start keeps the identifiers of different systems apart, so an identifier is unique nationwide."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Appointment.identifier."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $appointment-identifier
+* uniqueId[=].preferred = true
+
 Instance: uzb-charge-item-identifier
 InstanceOf: NamingSystem
 Description: "ChargeItem identifiers used in Uzbekistan"

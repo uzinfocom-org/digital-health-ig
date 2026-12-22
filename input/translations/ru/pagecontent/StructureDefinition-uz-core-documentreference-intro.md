@@ -133,6 +133,6 @@ UZ Core DocumentReference ссылается на документ любого 
 }
 ```
 
-Полные примеры: [выписной эпикриз](DocumentReference-example-discharge-summary-document.html), текст согласия на участие в исследовании в [версии 1.0.0](DocumentReference-example-consent-text-document.html) и [версии 1.1.0](DocumentReference-example-consent-text-document-v2.html), а также [Consent](Consent-example-research-consent-text-agreed.html), который указывает на версию 1.0.0 в `policyText`.
+Полные примеры: [выписной эпикриз](DocumentReference-example-discharge-summary-document.html), текст согласия на участие в исследовании в [версии 1.0.0](DocumentReference-example-consent-text-document.html) и [версии 1.1.0](DocumentReference-example-consent-text-document-v2.html), а также [Consent](Consent-example-research-consent.html), который указывает на версию 1.0.0 в `policyText`.
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core ResearchStudy описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования. Менеджер создаёт группу в административной панели PHR: название, краткое описание того, для кого исследование и что даёт участие, текст согласия на участие с версией и опросник исследования. Активные исследования, в которые идёт набор, показываются пациентам в Портале пациента. Пациент, который дал согласие и ответил на опросник, становится участником - это фиксируется в ResearchSubject; опросник - [опросник UZ Core](StructureDefinition-uz-core-questionnaire.html), текст согласия - ресурс DocumentReference.
+UZ Core ResearchStudy описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования. Менеджер создаёт группу в административной панели PHR: название, краткое описание того, для кого исследование и что даёт участие, текст согласия на участие с версией и опросник исследования. Активные исследования, в которые идёт набор, показываются пациентам в Портале пациента. Пациент, который дал согласие и ответил на опросник, становится участником - это фиксируется в ResearchSubject; опросник - [опросник UZ Core](StructureDefinition-uz-core-questionnaire.html), текст согласия - [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html).
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -24,7 +24,7 @@ UZ Core ResearchStudy описывает исследование, в котор
 
 ### Редакции текста согласия
 
-Каждая редакция текста согласия - отдельный DocumentReference с `type` LOINC `59284-0` «Consent Document», и он никогда не редактируется. Если текст меняется, новая редакция оформляется новым DocumentReference с `relatesTo.code` = `replaces`, который ссылается на прежний; прежний получает `status` = `superseded`. `relatedArtifact` исследования ссылается на текущую редакцию; пациенты, согласившиеся с прежней редакцией, сохраняют ссылку на неё. Когда пациент вступает в группу, Портал пациента записывает согласие как [UZ Core Consent](StructureDefinition-uz-core-consent.html), `policyText` которого ссылается на ту редакцию, которую прочитал пациент, а ResearchSubject пациента ссылается на это согласие в `consent`. Когда пациент выходит из исследования или по ответу не подходит для участия, согласие становится `inactive`. См. [первую редакцию](DocumentReference-example-research-consent-text.html) и [текущую редакцию](DocumentReference-example-research-consent-text-v2.html).
+Каждая редакция текста согласия - отдельный DocumentReference с `type` LOINC `59284-0` «Consent Document», и он никогда не редактируется. Если текст меняется, новая редакция оформляется новым DocumentReference с `relatesTo.code` = `replaces`, который ссылается на прежний; прежний получает `status` = `superseded`. `relatedArtifact` исследования ссылается на текущую редакцию; пациенты, согласившиеся с прежней редакцией, сохраняют ссылку на неё. Когда пациент вступает в группу, Портал пациента записывает согласие как [UZ Core Consent](StructureDefinition-uz-core-consent.html), `policyText` которого ссылается на ту редакцию, которую прочитал пациент, а ResearchSubject пациента ссылается на это согласие в `consent`. Когда пациент выходит из исследования или по ответу не подходит для участия, согласие становится `inactive`. См. [первую редакцию](DocumentReference-example-consent-text-document.html) и [текущую редакцию](DocumentReference-example-consent-text-document-v2.html).
 
 ### Построение JSON шаг за шагом
 
@@ -87,11 +87,11 @@ UZ Core ResearchStudy описывает исследование, в котор
       }]
     }],
     "display": "Ishtirok etishga rozilik matni",
-    "resourceReference": { "reference": "DocumentReference/example-research-consent-text-v2" }
+    "resourceReference": { "reference": "DocumentReference/example-consent-text-document-v2" }
   }]
 }
 ```
 
-Полные примеры: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html), [текущая](DocumentReference-example-research-consent-text-v2.html) и [первая](DocumentReference-example-research-consent-text.html) редакции текста согласия и [исследование с закрытым набором](ResearchStudy-example-closed-research-study.html).
+Полные примеры: [добровольная группа исследования](ResearchStudy-example-voluntary-research-study.html), её [опросник](Questionnaire-example-research-questionnaire.html), [текущая](DocumentReference-example-consent-text-document-v2.html) и [первая](DocumentReference-example-consent-text-document.html) редакции текста согласия и [исследование с закрытым набором](ResearchStudy-example-closed-research-study.html).
 
 Примеры вызовов API приведены в разделе [Быстрый старт](#quick-start) внизу страницы.

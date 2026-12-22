@@ -78,7 +78,7 @@ Description: "A voluntary research group created by a manager in the PHR adminis
 * relatedArtifact[consentText].type = #depends-on
 * relatedArtifact[consentText].classifier = $research-study-artifact#consent-text
 * relatedArtifact[consentText].display = "Ishtirok etishga rozilik matni"
-* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-research-consent-text-v2)
+* relatedArtifact[consentText].resourceReference = Reference(DocumentReference/example-consent-text-document-v2)
 
 Instance: example-closed-research-study
 InstanceOf: UZCoreResearchStudy
@@ -141,38 +141,6 @@ Description: "Questionnaire of a voluntary research group; an answer that exclud
   * type = #boolean
   * required = true
 
-Instance: example-research-consent-text
-InstanceOf: DocumentReference
-Usage: #example
-Title: "Example DocumentReference - Research Consent Text, First Wording"
-Description: "First wording of the consent to participate in a voluntary research group. It is never edited: the wording changed, so the new wording went in a new DocumentReference that replaced it and this one became superseded. Patients who agreed to this wording keep a reference to it."
-* language = #uz
-* status = #superseded
-* version = "1.0.0"
-* type = $loinc#59284-0 "Consent Document"
-* date = "2026-12-01T09:00:00+05:00"
-* content[0].attachment.contentType = #text/plain
-* content[0].attachment.language = #uz
-* content[0].attachment.title = "Ishtirok etishga rozilik matni"
-* content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLg=="
-
-Instance: example-research-consent-text-v2
-InstanceOf: DocumentReference
-Usage: #example
-Title: "Example DocumentReference - Research Consent Text, Current Wording"
-Description: "Current wording of the consent to participate in a voluntary research group, which a patient reads in the Patient Portal before joining. It replaces the first wording."
-* language = #uz
-* status = #current
-* version = "2.0.0"
-* type = $loinc#59284-0 "Consent Document"
-* date = "2026-12-10T11:30:00+05:00"
-* relatesTo[0].code = $document-relationship-type#replaces
-* relatesTo[0].target = Reference(DocumentReference/example-research-consent-text)
-* content[0].attachment.contentType = #text/plain
-* content[0].attachment.language = #uz
-* content[0].attachment.title = "Ishtirok etishga rozilik matni"
-* content[0].attachment.data = "TWVuIHRhZHFpcW90ZGEgaXNodGlyb2sgZXRpc2hnYSByb3ppbWFuLiBNYSdsdW1vdGxhcmltIGZhcWF0IHRhZHFpcW90IHVjaHVuIGlzaGxhdGlsYWRpLg=="
-
 Instance: example-diabetes-research-questionnaire
 InstanceOf: UZCoreQuestionnaire
 Usage: #example
@@ -204,9 +172,9 @@ Description: "Questionnaire of the diabetes risk research group whose recruitmen
   * required = true
 
 Instance: example-diabetes-research-consent-text
-InstanceOf: DocumentReference
+InstanceOf: UZCoreDocumentReference
 Usage: #example
-Title: "Example DocumentReference - Diabetes Research Consent Text"
+Title: "Example UZ Core DocumentReference - Diabetes Research Consent Text"
 Description: "Consent text of the diabetes risk research group, which patients agreed to before recruitment closed."
 * language = #uz
 * status = #current

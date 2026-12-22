@@ -119,3 +119,13 @@ Usage: #example
 * organization = Reference(Organization/xonobod-medical-association)
 * code = position-and-profession-cs#2212.113 "Vrach terapevt"
 * specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"
+
+Instance: example-ambulance-doctor-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Ambulance Doctor"
+Description: "The emergency physician role of a doctor in an ambulance crew"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-ambulance-doctor)
+* code = position-and-profession-cs#2212.105 "Tez tibbiy yordam vrachi"
