@@ -20,7 +20,7 @@ Description: "Uzbekistan Core DocumentReference profile, used to reference a doc
 * subject only Reference(UZCorePatient or UZCorePractitioner or UZCoreGroup or UZCoreDevice or UZCoreOrganization or UZCoreLocation)
 * subject ^short = "Who or what the document is about, such as the patient"
 
-* context only Reference(UZCoreEncounter or UZCoreEpisodeOfCare or Appointment)
+* context only Reference(UZCoreEncounter or UZCoreEpisodeOfCare or UZCoreAppointment)
 
 * relatesTo MS
 * relatesTo ^short = "Other document this one relates to, such as the previous version it replaces"
