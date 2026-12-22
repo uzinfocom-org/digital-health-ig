@@ -8,7 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core Medication quyidagilarga ega bo'lishi shart
 
-Har bir UZ Core Medication da kamida `system` va `value` ga ega identifikator yoki kod bo'ladi (`uzcore-med-1` invarianti); bazaviy Medication resursining o'z majburiy elementlari yo'q. Milliy reyestrdagi mahsulot reyestr identifikatorlarini oladi. Xalqaro patentlanmagan nomi (INN) bo'yicha tayinlangan dori, masalan DMED elektron retseptlarida, hali reyestr mahsulotiga bog'lanmagan va faqat INN yoki ATC kodini oladi; aniq mahsulotni dorixona dori berishda ko'rsatadi. Identifikator `system` bo'yicha slayslarga bo'lingan va har bir slays ichida `system` URI qat'iy belgilangan, shuning uchun qaysi milliy identifikatorni yuborayotganingizni aynan URI aytadi.
+Har bir UZ Core Medication da kamida `system` va `value` ga ega identifikator yoki `code.coding` da kod bo'ladi (`uzcore-med-1` invarianti), shuning uchun `code.text` dagi nomning o'zi yetarli emas; bazaviy Medication resursining o'z majburiy elementlari yo'q. Milliy reyestrdagi mahsulot reyestr identifikatorlarini oladi. Xalqaro patentlanmagan nomi (INN) bo'yicha tayinlangan dori, masalan DMED elektron retseptlarida, hali reyestr mahsulotiga bog'lanmagan va faqat INN yoki ATC kodini oladi; aniq mahsulotni dorixona dori berishda ko'rsatadi. Identifikator `system` bo'yicha slayslarga bo'lingan va har bir slays ichida `system` URI qat'iy belgilangan, shuning uchun qaysi milliy identifikatorni yuborayotganingizni aynan URI aytadi.
 
 #### Har bir UZ Core Medication quyidagilarni qo'llab-quvvatlashi shart
 
@@ -98,7 +98,7 @@ Ro'yxatdan o'tgan mahsulot bunga qo'shimcha ravishda kamida bitta `identifier` b
 }
 ```
 
-Ushbu identifikatorni ro'yxatga olish guvohnomasi raqamiga aylantiradigan narsa - uning `system` URI si, ya'ni `registrationNumber` bilan tugaydigani. `use` har bir slaysda `official` sifatida qat'iy belgilangan. `code` [dori vositalari tasnifi qiymatlar to'plamiga](ValueSet-medication-classification-vs.html) `required` sifatida bog'langan: INN kodi faol moddani nomlaydi, ATC kodi (`http://www.whocc.no/atc`) mahsulotni JSST tasnifiga joylashtiradi, va ikkalasini alohida coding sifatida yuborishingiz mumkin. `status` - `active` / `inactive` / `entered-in-error`.
+Ushbu identifikatorni ro'yxatga olish guvohnomasi raqamiga aylantiradigan narsa - uning `system` URI si, ya'ni `registrationNumber` bilan tugaydigani. `use` har bir slaysda `official` sifatida qat'iy belgilangan. `code` [dori vositalari tasnifi qiymatlar to'plamiga](ValueSet-medication-classification-vs.html) `extensible` sifatida bog'langan: INN kodi faol moddani nomlaydi, ATC kodi (`http://www.whocc.no/atc`) mahsulotni JSST tasnifiga joylashtiradi, va ikkalasini alohida coding sifatida yuborishingiz mumkin. INN kodi ham, ATC kodi ham, hatto kengroq ATC guruhi ham mos kelmasa, mahsulot nomini `code.text` da reyestr identifikatori bilan birga yuboring. `status` - `active` / `inactive` / `entered-in-error`.
 
 #### Ro'yxatdan o'tgan mahsulot
 

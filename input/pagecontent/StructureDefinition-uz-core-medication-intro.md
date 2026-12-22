@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Medication Must Have
 
-Each UZ Core Medication has at least an identifier with its `system` and `value`, or a code (invariant `uzcore-med-1`) - the base Medication resource has no mandatory elements of its own. A product from the national registry carries its registry identifiers. A medicine prescribed by its international non-proprietary name (INN), as DMED e-prescriptions are, has no registry product yet and carries only the INN or ATC code; the pharmacy names the product when it dispenses it. The identifier is sliced by `system`, and within each slice the `system` URI is fixed, so it is the URI that says which national identifier you are sending.
+Each UZ Core Medication has at least an identifier with its `system` and `value`, or a code in `code.coding` (invariant `uzcore-med-1`), so a name in `code.text` alone is not enough - the base Medication resource has no mandatory elements of its own. A product from the national registry carries its registry identifiers. A medicine prescribed by its international non-proprietary name (INN), as DMED e-prescriptions are, has no registry product yet and carries only the INN or ATC code; the pharmacy names the product when it dispenses it. The identifier is sliced by `system`, and within each slice the `system` URI is fixed, so it is the URI that says which national identifier you are sending.
 
 #### Each UZ Core Medication Must Support
 
@@ -96,7 +96,7 @@ A registered product also carries at least one `identifier`, with both its `syst
 }
 ```
 
-What makes that identifier the registration certificate number is its `system` URI - the one ending in `registrationNumber`. `use` is fixed to `official` in every slice. `code` is bound `required` to the [medication classification value set](ValueSet-medication-classification-vs.html): an INN code names the substance, an ATC code (`http://www.whocc.no/atc`) places the product in the WHO classification, and you may send both as separate codings. `status` is `active` / `inactive` / `entered-in-error`.
+What makes that identifier the registration certificate number is its `system` URI - the one ending in `registrationNumber`. `use` is fixed to `official` in every slice. `code` is bound `extensible` to the [medication classification value set](ValueSet-medication-classification-vs.html): an INN code names the substance, an ATC code (`http://www.whocc.no/atc`) places the product in the WHO classification, and you may send both as separate codings. When neither an INN nor an ATC code fits, not even a broader ATC group, send the product name in `code.text` together with its registry identifier. `status` is `active` / `inactive` / `entered-in-error`.
 
 #### A registered product
 
