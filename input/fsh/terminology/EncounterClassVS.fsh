@@ -12,3 +12,4 @@ Description: "Encounter classes"
 * include $v3-ActCode#EMER
 * include $v3-ActCode#VR
 * include $v3-ActCode#HH
+* include $v3-ActCode#SS

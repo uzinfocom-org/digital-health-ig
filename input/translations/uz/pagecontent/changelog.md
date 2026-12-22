@@ -34,6 +34,8 @@
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
+[Encounter sinflari](ValueSet-encounter-class-vs.html) kunduzgi statsionar uchun `SS` kodi bilan to'ldirildi, uning o'zbekcha va ruscha nomlari [act code qo'shimchasida](CodeSystem-actcode-cs.html) berilgan.
+
 [Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
 
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
@@ -58,11 +60,11 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida haqiqiy tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, elektron retseptlar, narkologiya, psixiatriya hamda 066 va 096 shakllariga oid misollarni yangilash kerak.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida haqiqiy tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, tez yordam, elektron retseptlar, narkologiya, psixiatriya hamda 066, 096 va 097 shakllariga oid misollarni yangilash kerak.
 
 | Element | Avvalgi qoida | Yangi qoida |
 |---|---|---|
-| `class[dhpClass]` | Ixtiyoriy | Kamida bitta milliy sinf |
+| `class[dhpClass]` | Ixtiyoriy | Aynan bitta milliy sinf |
 | `actualPeriod.end` | Barcha holatlar uchun ixtiyoriy | `discharged`, `completed` va `discontinued` uchun majburiy |
 
 #### Hujjatlashtirish

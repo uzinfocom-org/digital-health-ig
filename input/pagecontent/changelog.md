@@ -34,6 +34,8 @@
 
 [Device property type](CodeSystem-device-property-type-cs.html) adds `country-of-origin`, the country where a device was made, which can differ from the manufacturer's country, and [UZ Core Device](StructureDefinition-uz-core-device.html) gets a matching `countryOfOrigin` property slice with ISO 3166 country codes.
 
+[Encounter class](ValueSet-encounter-class-vs.html) adds `SS` short stay for day hospital visits, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html).
+
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Laboratory report type](CodeSystem-lab-report-types-cs.html) adds the air sample report `lab-rep-152` and the air, microclimate and soil sampling acts `lab-rep-153`, `lab-rep-154` and `lab-rep-155` of the sanitary and epidemiological service laboratories.
@@ -58,11 +60,11 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires a national visit class and a recorded end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, prescription, narcology, psychiatry, and forms 066 and 096 workflows.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and a recorded end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
 
 | Element | Previous rule | New rule |
 |---|---|---|
-| `class[dhpClass]` | Optional | At least one national class |
+| `class[dhpClass]` | Optional | Exactly one national class |
 | `actualPeriod.end` | Optional for all statuses | Required for `discharged`, `completed` and `discontinued` |
 
 #### Documentation

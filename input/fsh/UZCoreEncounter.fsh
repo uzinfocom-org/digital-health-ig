@@ -20,9 +20,9 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * class ^slicing.discriminator.type = #value
 * class ^slicing.discriminator.path = "$this"
 * class ^slicing.rules = #open
-* class ^slicing.description = "At least one class from the national value set is required; classes from other systems may be included alongside it"
+* class ^slicing.description = "Exactly one class from the national value set is required; classes from other systems may be included alongside it"
 * class ^slicing.ordered = false
-* class contains dhpClass 1..* MS
+* class contains dhpClass 1..1 MS
 * class[dhpClass] from EncounterClassVS (required)
 * class[dhpClass] ^short = "Encounter class from the national value set"
 * class ^short = "Классификация встречи с пациентом"

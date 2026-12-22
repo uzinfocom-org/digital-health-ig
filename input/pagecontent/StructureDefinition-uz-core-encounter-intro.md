@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Encounter Must Have
 
-Every encounter has a `status`, at least one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
+Every encounter has a `status`, exactly one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
 
 #### Each UZ Core Encounter Must Support
 

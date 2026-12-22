@@ -27,7 +27,7 @@ POST [base]/Encounter
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
   "status": "completed",
   "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB" }] }],
-  "actualPeriod": { "end": "2026-03-14T11:00:00+05:00" },
+  "actualPeriod": { "start": "2026-03-14T10:30:00+05:00", "end": "2026-03-14T11:00:00+05:00" },
   "type": [{ "coding": [{
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
     "code": "mserv-0001-00004"

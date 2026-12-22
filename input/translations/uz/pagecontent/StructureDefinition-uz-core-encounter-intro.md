@@ -6,7 +6,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (mandatory) yoki ma'lumot mavjud bo
 
 #### Har bir UZ Core Encounter Must Have
 
-Har bir tashrifda `status`, tashrif sinflarining milliy to'plamidan kamida bitta `class` va aynan bitta milliy tashrif turi (`type`) bo'lishi kerak. Milliy sinf bilan birga qo'shimcha sinflarni ham yuborish mumkin. `discharged`, `completed` va `discontinued` holatlarida `actualPeriod.end` maydonida tashrifning haqiqiy tugash vaqti ko'rsatilishi shart. DHP tashrifdan keyingi kirish muddatini shu vaqt va sinf bo'yicha hisoblaydi. Agar `location` elementi berilsa, unda `location.location` ko'rsatilishi shart. Boshlanish va tugash vaqtlari ko'rsatilgan bo'lsa, tugash vaqti boshlanish vaqtidan oldin bo'lmasligi kerak.
+Har bir tashrifda `status`, tashrif sinflarining milliy to'plamidan aynan bitta `class` va aynan bitta milliy tashrif turi (`type`) bo'lishi kerak. Milliy sinf bilan birga qo'shimcha sinflarni ham yuborish mumkin. `discharged`, `completed` va `discontinued` holatlarida `actualPeriod.end` maydonida tashrifning haqiqiy tugash vaqti ko'rsatilishi shart. DHP tashrifdan keyingi kirish muddatini shu vaqt va sinf bo'yicha hisoblaydi. Agar `location` elementi berilsa, unda `location.location` ko'rsatilishi shart. Boshlanish va tugash vaqtlari ko'rsatilgan bo'lsa, tugash vaqti boshlanish vaqtidan oldin bo'lmasligi kerak.
 
 #### Har bir UZ Core Encounter Must Support
 
