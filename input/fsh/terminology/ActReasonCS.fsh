@@ -83,6 +83,11 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "управление качеством и эффективностью медицинской помощи"
   * ^designation[+].language = #uz
   * ^designation[=].value = "tibbiy yordam sifati va samaradorligini boshqarish"
+* #HRESCH
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "исследования в сфере здравоохранения"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "sog'liqni saqlash sohasidagi tadqiqotlar"
 
 
 
