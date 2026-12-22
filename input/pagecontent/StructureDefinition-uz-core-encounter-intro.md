@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Encounter Must Have
 
-Every encounter has a `status`, exactly one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
+Every encounter has a `status`, exactly one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If the end time was never recorded, don't invent one, send a `data-absent-reason` extension instead: `"actualPeriod": { "start": "2026-03-14T10:30:00+05:00", "_end": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "unknown" }] } }`. Such a visit has no access window, so it gives its practitioners no access to the patient after it is closed. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
 
 #### Each UZ Core Encounter Must Support
 

@@ -60,12 +60,12 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida haqiqiy tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, tez yordam, elektron retseptlar, narkologiya, psixiatriya hamda 066, 096 va 097 shakllariga oid misollarni yangilash kerak.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Agar u yozib olinmagan bo'lsa, `actualPeriod.end` da `data-absent-reason` kengaytmasini yuboring; bunday tashrif yopilgandan keyin bemor ma'lumotlariga kirish huquqini bermaydi. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, tez yordam, elektron retseptlar, narkologiya, psixiatriya hamda 066, 096 va 097 shakllariga oid misollarni yangilash kerak.
 
 | Element | Avvalgi qoida | Yangi qoida |
 |---|---|---|
 | `class[dhpClass]` | Ixtiyoriy | Aynan bitta milliy sinf |
-| `actualPeriod.end` | Barcha holatlar uchun ixtiyoriy | `discharged`, `completed` va `discontinued` uchun majburiy |
+| `actualPeriod.end` | Barcha holatlar uchun ixtiyoriy | `discharged`, `completed` va `discontinued` uchun qiymat yoki `data-absent-reason` majburiy |
 
 #### Hujjatlashtirish
 

@@ -60,12 +60,12 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and a recorded end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and an end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. If it was never recorded, send a `data-absent-reason` extension on `actualPeriod.end`; such a visit gives no access to the patient after it is closed. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
 
 | Element | Previous rule | New rule |
 |---|---|---|
 | `class[dhpClass]` | Optional | Exactly one national class |
-| `actualPeriod.end` | Optional for all statuses | Required for `discharged`, `completed` and `discontinued` |
+| `actualPeriod.end` | Optional for all statuses | A value or `data-absent-reason` is required for `discharged`, `completed` and `discontinued` |
 
 #### Documentation
 

@@ -144,9 +144,9 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * location.location ^short = "Место, где происходит встреча"
 
 Invariant: uzcore-enc-1
-Description: "Encounter.actualPeriod.end must have a value when the status is discharged, completed or discontinued."
+Description: "Encounter.actualPeriod.end must have a value or a data-absent-reason when the status is discharged, completed or discontinued."
 Severity: #error
-Expression: "(status in ('discharged' | 'completed' | 'discontinued')) implies actualPeriod.end.where(hasValue()).exists()"
+Expression: "(status in ('discharged' | 'completed' | 'discontinued')) implies actualPeriod.end.where(hasValue() or extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason').exists()).exists()"
 
 // Instance for UzCoreEncounter
 
