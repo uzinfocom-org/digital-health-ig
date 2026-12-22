@@ -14,7 +14,8 @@ DHP ограничивает данные пациента, которые ви�
 - Подтверждённая запись на приём ([`Appointment`](StructureDefinition-uz-core-appointment.html) в статусе `booked`), в которой этот работник указан в `Appointment.participant`. Она даёт доступ на чтение за 1-2 дня до приёма, чтобы работник мог подготовиться к визиту. Точный срок будет уточнён.
 - Открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором этот работник указан как `EpisodeOfCare.careManager`.
 - Действующее участие в [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation) пациента, если команда, даты участия и запрашивающий соответствуют правилу участия.
-- Прикрепление пациента к организации запрашивающего, когда `Patient.managingOrganization` ссылается на организацию из `PractitionerRole` запрашивающего. Клиенты оформляют прикрепление через [`Patient/$attach`](OperationDefinition-patient-attach.html).
+- Прикрепление пациента к организации запрашивающего, когда `Patient.managingOrganization` ссылается на организацию из `PractitionerRole` запрашивающего.
+- Прикрепление пациента к этому работнику, когда на него ссылается `Patient.generalPractitioner`. Оно даёт доступ на чтение и запись, даже если `Patient.managingOrganization` не заполнен. Клиенты оформляют оба вида прикрепления через [`Patient/$attach`](OperationDefinition-patient-attach.html).
 
 Само по себе направление не создаёт лечебную связь. Доступ к чувствительным записям зависит также от роли запрашивающего. См. [Клинические записи, скрытые политикой доступа](#hidden-records). В таблице указано, какие действия разрешает сам визит в зависимости от его статуса.
 
