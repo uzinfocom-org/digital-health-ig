@@ -1,0 +1,4 @@
+CODE,UZ,RU,EN,,http://hl7.org/fhir/document-reference-status
+current,Amaldagi,Действующий,Current,,
+superseded,Almashtirilgan,Заменён,Superseded,https://hl7.org/fhir/R5/codesystem-document-reference-status.html,
+entered-in-error,Xato bilan kiritilgan,Введён по ошибке,Entered in Error,,

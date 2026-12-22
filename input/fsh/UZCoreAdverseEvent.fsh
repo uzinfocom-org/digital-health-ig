@@ -18,7 +18,7 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 * code ^binding.additional[=].valueSet = Canonical(BloodTransfusionComplicationVS)
 
 * subject MS
-* subject only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCoreRelatedPerson or ResearchSubject)
+* subject only Reference(UZCorePatient or UZCoreGroup or UZCorePractitioner or UZCoreRelatedPerson or UZCoreResearchSubject)
 
 * encounter MS
 * encounter only Reference(UZCoreEncounter)
@@ -42,7 +42,7 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 * outcome from AdverseEventOutcomeVS (example)
 
 * recorder MS
-* recorder only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or ResearchSubject)
+* recorder only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or UZCoreResearchSubject)
 
 * participant MS
 
@@ -50,12 +50,12 @@ Description: "Uzbekistan Core AdverseEvent profile, used to represent an adverse
 * participant.function from http://hl7.org/fhir/ValueSet/adverse-event-participant-function (example)
 
 * participant.actor MS
-* participant.actor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or ResearchSubject)
+* participant.actor only Reference(UZCorePatient or UZCorePractitioner or UZCorePractitionerRole or UZCoreRelatedPerson or UZCoreResearchSubject)
 
 
 * suspectEntity MS
 * suspectEntity.instance[x] MS
-* suspectEntity.instance[x] only Reference(UZCoreImmunization or UZCoreProcedure or UZCoreSubstance or UZCoreMedication or UZCoreMedicationAdministration or MedicationStatement or UZCoreDevice or UZCoreBiologicallyDerivedProduct or ResearchStudy)
+* suspectEntity.instance[x] only Reference(UZCoreImmunization or UZCoreProcedure or UZCoreSubstance or UZCoreMedication or UZCoreMedicationAdministration or MedicationStatement or UZCoreDevice or UZCoreBiologicallyDerivedProduct or UZCoreResearchStudy)
 
 * note MS
 

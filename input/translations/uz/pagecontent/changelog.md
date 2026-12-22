@@ -8,7 +8,15 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
+[UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa holatlari](ValueSet-care-team-status-vs.html) o'zbek va rus tillaridagi nomlari bilan HL7 kodlaridan foydalanadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
+
+[UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini, bunda yangi versiya oldingisini [almashtiradi](DocumentReference-example-consent-text-document-v2.html), bemorning [Consent](Consent-example-research-consent.html) resursi esa u o'qigan versiyaga havola beradi; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
+
 [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
+
+[UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan menejer PHR boshqaruv panelida yaratadigan ixtiyoriy tadqiqot guruhini; tadqiqot [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-consent-text-document-v2.html) havolalari `relatedArtifact` da, qabul holati esa `progressStatus.state` da beriladi; u yangi [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri bilan qidiriladi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi so'rovnomani rozilik matnidan ajratadi. Rozilik matnining har bir tahriri hech qachon tahrirlanmaydigan DocumentReference bo'lib, yangi tahrir `relatesTo.code` = `replaces` bilan oldingisining o'rnini egallaydi.
+
+[UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) bemorning tadqiqotdagi ishtirokini qayd etadi, masalan bemor Bemor portalida ishtirok etishga rozilik bergan va tadqiqot so'rovnomasiga javob bergandan keyin qo'shiladigan ixtiyoriy tadqiqot guruhida; ishtirok holati (on-study, ineligible, off-study) o'zbekcha va ruscha [tarjimalari](CodeSystem-research-subject-state-cs.html) bilan [tadqiqot ishtirokchisi holatlari](ValueSet-research-subject-state-vs.html) to'plamidan olinadi. UZ Core Consent ga [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html), [bemor chiqqandan keyingi o'sha rozilik](Consent-example-research-consent-inactive.html) va [mos kelmagan bemorning roziligi](Consent-example-research-consent-ineligible.html) misollari qo'shildi; ular `category` `research` va `provision.purpose` `HRESCH` bilan tadqiqot roziliklari sifatida belgilangan, UZ Core Consent sahifasida esa kirishni nazorat qilishni faqat ma'lumot almashish bo'yicha Consent boshqarishi qayd etilgan.
 
 [UZ Core Schedule](StructureDefinition-uz-core-schedule.html) rejalashtirish ufqida tibbiyot xodimlari, xonalar, uskunalar yoki xizmatlarning mavjudligini ifodalaydi, masalan onlayn yozilish uchun ochilgan umumiy amaliyot shifokori kabinetining jadvali; uning ichidagi yozilish oraliqlari - [UZ Core Slot](StructureDefinition-uz-core-slot.html). Uning `serviceCategory` si [TXMK xizmat kategoriyalari](ValueSet-txmk-service-categories-vs.html) dan, `specialty` si esa [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html) dan olinadi. U [jadval identifikatori](NamingSystem-uzb-schedule-identifier.html) bilan `https://dhp.uz/fhir/core/sid/doc/uz/schedule` tizimida aniqlanadi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [namunasi](Schedule-example-gp-schedule.html) - umumiy amaliyot shifokori va [uning kabineti](Location-example-gp-office-room.html) jadvali.
 
@@ -16,9 +24,11 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) moddani yoki mahsulotning muayyan birligi yoxud partiyasini qayd etadi, masalan sanitariya-epidemiologiya laboratoriyasi olgan oziq-ovqat namunasini, ishlab chiqaruvchisi va ishlab chiqarilgan sanasi bilan HL7 `manufacturingBatch` kengaytmasida. Uni `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` tizimidagi [sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) identifikatsiya qiladi, bu tizim [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html) da keltirilgan. Uning [holati](ValueSet-substance-status-vs.html) va [toifasi](ValueSet-substance-category-vs.html) HL7 kodlaridan foydalanadi, o'zbekcha va ruscha nomlari qo'shimchalarda.
 
+[UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tanlangan bemor holatlari yoki namunalar tahlili natijalari asosida yaratadigan dalil yig'ish so'rovini qayd etadi; [vazifa kodlari](CodeSystem-task-codes-cs.html) ga `evidence-request` qo'shildi, yangi [vazifa kirish ma'lumotlari turi](CodeSystem-task-input-type-cs.html) kodlar tizimi esa `input` dagi har bir holat yoki natijani belgilovchi `evidence-basis` ni o'z ichiga oladi.
+
 #### O'zgartirildi
 
-[Act reason supplement](CodeSystem-actreason-cs.html) ichida `COC`, `HPAYMT` va `CAREMGT` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
+[Act reason supplement](CodeSystem-actreason-cs.html) ichida `CAREMGT`, `COC`, `HPAYMT` va `HRESCH` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
 [Buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari endi Farmatsevtika qo'mitasi tibbiy buyumlar reyestri ma'lumotnomalarining fragmenti (`content` = `fragment`) deb belgilangan, xususiyat turiga 13 ta fizik xususiyat, masalan yuza, zichlik va radius, mahsulot turiga esa `10800` steril bo'lmagan kesuvchi asboblar qo'shildi.
 
@@ -28,13 +38,21 @@
 
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
+
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
-ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, InventoryItem, Practitioner, PractitionerRole va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
 #### Buzuvchi o'zgarishlar
+
+CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
+
+| Oldingi havola maqsadi | Yangi havola maqsadi |
+|---|---|
+| `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 

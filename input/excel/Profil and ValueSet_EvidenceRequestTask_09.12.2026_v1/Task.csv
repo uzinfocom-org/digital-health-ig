@@ -1,0 +1,15 @@
+Name,,,Flags,,Cardinality,Example,Document,Type,Description & Constraints
+Task,,,TU,,,,,DomainResource,"Запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR на основании случаев пациентов или результатов исследований проб"
+status,,,?! Σ S,D,1..1,requested,,code,"Статус запроса: requested — запрошен, completed — выполнен, cancelled — отменён (больше не нужен), entered-in-error — создан ошибочно
+Binding: TaskStatusVS (Required)"
+statusReason,,,Σ S,D,0..1,Dublikat,,CodeableReference,Причина отмены запроса
+intent,,,Σ S,D,1..1,order,,code,"Всегда order
+Binding: TaskIntentVS (Required)"
+code,,,Σ S,D,1..1,evidence-request,,CodeableConcept,"Тип задачи — всегда evidence-request (запрос на сбор доказательств)
+Binding: TaskCodesVS (Required)"
+description,,,Σ S,D,1..1,Ko'rsatilgan holatlar va tahlil natijalari bo'yicha qo'shimcha ma'lumot yig'ish kerak,,string,Тема и описание запроса: какие сведения нужно собрать
+authoredOn,,,S,D,0..1,2026-12-09,,dateTime,Дата создания запроса
+input,,,S,D,1..*,,,BackboneElement,Основание запроса — выбранные случаи пациентов или результаты исследований проб
+,type,,S,D,1..1,evidence-basis,,CodeableConcept,"Вид входных данных — всегда evidence-basis (основание запроса), код из TaskCodesCS"
+,value[x],,S,D,1..1,Condition/example-headache,,Reference(UZ Core Condition | UZ Core Observation),Случай пациента или результат исследования пробы
+note,,,S,D,0..*,Dalillar yig'ildi,,Annotation,Комментарий при отметке о выполнении
