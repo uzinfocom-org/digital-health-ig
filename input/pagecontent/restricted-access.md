@@ -12,8 +12,7 @@ Beyond the [patient search](#patient-search) results, a requester sees a patient
 - A booked [`Appointment`](StructureDefinition-uz-core-appointment.html) that lists that practitioner in `Appointment.participant`. It gives read access in the 1 to 2 days before the appointment, so the practitioner can prepare for the visit. The exact period will be confirmed.
 - An open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`.
 - Active participation in the patient's [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation), according to the participation rule for the team, the membership dates and the requester.
-- The patient's attachment to the requester's organization, where `Patient.managingOrganization` references the organization of the requester's `PractitionerRole`.
-- The patient's attachment to that practitioner, where `Patient.generalPractitioner` references them. It gives read and write access even when `Patient.managingOrganization` is empty. Clients record both kinds of attachment with [`Patient/$attach`](OperationDefinition-patient-attach.html).
+- The patient's attachment to a clinic or a family doctor, recorded with [`Patient/$attach`](OperationDefinition-patient-attach.html). It applies when `Patient.managingOrganization` references the organization of the requester's `PractitionerRole`, or when `Patient.generalPractitioner` references that practitioner. Either one is enough.
 
 A referral alone does not create a treatment relationship. Access to sensitive records also depends on the requester's role. See [Clinical records hidden by policy](#hidden-records). The table shows which actions the encounter itself allows at each status.
 
