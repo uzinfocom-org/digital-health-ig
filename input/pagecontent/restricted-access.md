@@ -9,6 +9,7 @@ The behaviour described here is planned and is not live yet.
 Beyond the [patient search](#patient-search) results, a requester sees a patient's data only through a treatment relationship, even when the patient has restricted nothing. Any of the following establishes a treatment relationship.
 
 - An eligible [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`. An open `Encounter` (`in-progress` or `on-hold`) also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access.
+- A booked [`Appointment`](StructureDefinition-uz-core-appointment.html) that lists that practitioner in `Appointment.participant`. It gives read access in the 1 to 2 days before the appointment, so the practitioner can prepare for the visit. The exact period will be confirmed.
 - An open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`.
 - Active participation in the patient's [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation), according to the participation rule for the team, the membership dates and the requester.
 - The patient's attachment to the requester's organization, where `Patient.managingOrganization` references the organization of the requester's `PractitionerRole`. Clients record the attachment with [`Patient/$attach`](OperationDefinition-patient-attach.html).

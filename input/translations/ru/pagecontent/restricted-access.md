@@ -11,6 +11,7 @@ DHP ограничивает данные пациента, которые ви�
 Помимо результатов [поиска пациента](#patient-search), запрашивающий видит данные пациента только при лечебной связи с ним, даже если пациент ничего не запрещал. Лечебная связь возникает в следующих случаях.
 
 - Визит ([`Encounter`](StructureDefinition-uz-core-encounter.html)) с подходящим статусом, в котором медицинский работник из токена доступа указан в `Encounter.participant`. Открытый визит (`in-progress` или `on-hold`) также даёт лечебную связь медицинским работникам, чья организация указана в `Encounter.serviceProvider` и чья роль позволяет получить доступ.
+- Подтверждённая запись на приём ([`Appointment`](StructureDefinition-uz-core-appointment.html) в статусе `booked`), в которой этот работник указан в `Appointment.participant`. Она даёт доступ на чтение за 1-2 дня до приёма, чтобы работник мог подготовиться к визиту. Точный срок будет уточнён.
 - Открытый [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html), в котором этот работник указан как `EpisodeOfCare.careManager`.
 - Действующее участие в [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation) пациента, если команда, даты участия и запрашивающий соответствуют правилу участия.
 - Прикрепление пациента к организации запрашивающего, когда `Patient.managingOrganization` ссылается на организацию из `PractitionerRole` запрашивающего. Клиенты оформляют прикрепление через [`Patient/$attach`](OperationDefinition-patient-attach.html).
