@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Medication Must Have
 
-Each UZ Core Medication has at least an identifier with its `system` and `value`, or a code (invariant `uzcore-med-1`) - the base Medication resource has no mandatory elements of its own. A product from the national registry carries its registry identifiers. A medicine prescribed by its international non-proprietary name (INN), as DMED e-prescriptions are, has no registry product yet and carries only the INN or ATC code; the pharmacy names the product when it dispenses it. The identifier is sliced by `system`, and within each slice the `system` URI is fixed, so it is the URI that says which national identifier you are sending.
+Each UZ Core Medication has at least an identifier with its `system` and `value`, or a code in `code.coding` (invariant `uzcore-med-1`), so a name in `code.text` alone is not enough - the base Medication resource has no mandatory elements of its own. A product from the national registry carries its registry identifiers. A medicine prescribed by its international non-proprietary name (INN), as DMED e-prescriptions are, has no registry product yet and carries only the INN or ATC code; the pharmacy names the product when it dispenses it. The identifier is sliced by `system`, and within each slice the `system` URI is fixed, so it is the URI that says which national identifier you are sending.
 
 #### Each UZ Core Medication Must Support
 

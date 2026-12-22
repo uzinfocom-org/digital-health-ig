@@ -209,6 +209,6 @@ Usage: #example
       * code = #piece
 
 Invariant: uzcore-med-1
-Description: "A Medication SHALL have an identifier with a system and a value, or a code. A product from the national registry carries its registry identifiers; a medicine prescribed by its international non-proprietary name (INN) carries only the INN or ATC code."
-Expression: "identifier.where(system.exists() and value.exists()).exists() or code.exists()"
+Description: "A Medication SHALL have an identifier with a system and a value, or a code from a code system; a name in code.text alone is not enough. A product from the national registry carries its registry identifiers; a medicine prescribed by its international non-proprietary name (INN) carries only the INN or ATC code."
+Expression: "identifier.where(system.exists() and value.exists()).exists() or code.coding.exists()"
 Severity: #error

@@ -52,7 +52,7 @@ ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration,
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
-[UZ Core Medication](StructureDefinition-uz-core-medication.html) `code` ni [dori vositalari tasnifi](ValueSet-medication-classification-vs.html) bilan required o'rniga extensible sifatida bog'laydi, shuning uchun INN kodi ham, mos ATC kodi ham bo'lmagan preparat, masalan, in'ektsiya uchun suv, `code.text` da nomi bilan yuboriladi.
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) `code` ni [dori vositalari tasnifi](ValueSet-medication-classification-vs.html) bilan required o'rniga extensible sifatida bog'laydi, shuning uchun INN kodi ham, mos ATC kodi ham bo'lmagan preparat, masalan, quritilgan kalendula gullari, `code.text` da nomi va reyestr identifikatori bilan yuboriladi.
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi. Uning `encounter` i endi [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ga havola qiladi.
 

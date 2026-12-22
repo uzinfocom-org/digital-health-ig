@@ -8,7 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir UZ Core Medication quyidagilarga ega bo'lishi shart
 
-Har bir UZ Core Medication da kamida `system` va `value` ga ega identifikator yoki kod bo'ladi (`uzcore-med-1` invarianti); bazaviy Medication resursining o'z majburiy elementlari yo'q. Milliy reyestrdagi mahsulot reyestr identifikatorlarini oladi. Xalqaro patentlanmagan nomi (INN) bo'yicha tayinlangan dori, masalan DMED elektron retseptlarida, hali reyestr mahsulotiga bog'lanmagan va faqat INN yoki ATC kodini oladi; aniq mahsulotni dorixona dori berishda ko'rsatadi. Identifikator `system` bo'yicha slayslarga bo'lingan va har bir slays ichida `system` URI qat'iy belgilangan, shuning uchun qaysi milliy identifikatorni yuborayotganingizni aynan URI aytadi.
+Har bir UZ Core Medication da kamida `system` va `value` ga ega identifikator yoki `code.coding` da kod bo'ladi (`uzcore-med-1` invarianti), shuning uchun `code.text` dagi nomning o'zi yetarli emas; bazaviy Medication resursining o'z majburiy elementlari yo'q. Milliy reyestrdagi mahsulot reyestr identifikatorlarini oladi. Xalqaro patentlanmagan nomi (INN) bo'yicha tayinlangan dori, masalan DMED elektron retseptlarida, hali reyestr mahsulotiga bog'lanmagan va faqat INN yoki ATC kodini oladi; aniq mahsulotni dorixona dori berishda ko'rsatadi. Identifikator `system` bo'yicha slayslarga bo'lingan va har bir slays ichida `system` URI qat'iy belgilangan, shuning uchun qaysi milliy identifikatorni yuborayotganingizni aynan URI aytadi.
 
 #### Har bir UZ Core Medication quyidagilarni qo'llab-quvvatlashi shart
 
