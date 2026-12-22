@@ -1,7 +1,7 @@
 CodeSystem: DevicePropertyTypeCS
 Id: device-property-type-cs
 Title: "Device property type"
-Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, risk class, manufacturer country and physical properties (physical_properties.property_id)"
+Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, risk class, manufacturer country, country of origin and physical properties (physical_properties.property_id)"
 
 * insert OriginalCodeSystemDraft(device-property-type-cs)
 * ^content = #fragment
@@ -41,6 +41,12 @@ Description: "Medical device property types from the Pharmaceutical Committee me
   * ^designation[=].value = "Страна производителя"
   * ^designation[+].language = #en
   * ^designation[=].value = "Manufacturer country"
+
+* #country-of-origin "Ishlab chiqarilgan mamlakat"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Страна производства"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Country of origin"
 
 * #risk-class "Xavf sinfi"
   * ^designation[0].language = #ru

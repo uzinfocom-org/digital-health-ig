@@ -220,3 +220,20 @@ Usage: #example
   * given = "Dilnoza"
   * suffix = "Akmalovna"
 * gender = #female
+
+Instance: example-ambulance-doctor
+InstanceOf: UZCorePractitioner
+Title: "Example UZ Core Practitioner - Ambulance Doctor"
+Description: "An emergency physician in an ambulance crew who records the call card in the ambulance dispatch system"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000011"
+* active = true
+* name
+  * use = #official
+  * text = "Tursunov Jasur Odilovich"
+  * family = "Tursunov"
+  * given = "Jasur"
+  * suffix = "Odilovich"
+* gender = #male
