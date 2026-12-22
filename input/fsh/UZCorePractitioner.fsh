@@ -203,3 +203,20 @@ Usage: #example
   * given = "Nodira"
   * suffix = "Alisherovna"
 * gender = #female
+
+Instance: example-hospital-internist
+InstanceOf: UZCorePractitioner
+Title: "Example UZ Core Practitioner - Hospital Internist"
+Description: "An internist in the inpatient department of a city medical association who treats patients during a hospital stay and writes their discharge summaries"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000010"
+* active = true
+* name
+  * use = #official
+  * text = "Rahimova Dilnoza Akmalovna"
+  * family = "Rahimova"
+  * given = "Dilnoza"
+  * suffix = "Akmalovna"
+* gender = #female

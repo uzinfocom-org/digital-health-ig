@@ -1,0 +1,13 @@
+@startuml evidence-request-task-states
+hide empty description
+
+state "entered-in-error" as eie
+
+[*] --> requested
+requested --> completed
+requested --> cancelled
+requested --> eie
+completed --> [*]
+cancelled --> [*]
+eie --> [*]
+@enduml

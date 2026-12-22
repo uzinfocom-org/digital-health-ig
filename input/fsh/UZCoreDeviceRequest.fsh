@@ -71,7 +71,7 @@ Description: "Uzbekistan Core DeviceRequest profile, used to request that a medi
 * insurance only Reference(Coverage or UZCoreClaimResponse)
 
 * supportingInfo MS
-* supportingInfo only Reference(UZCoreObservation or DocumentReference)
+* supportingInfo only Reference(UZCoreObservation or UZCoreDocumentReference)
 
 * note MS
 
