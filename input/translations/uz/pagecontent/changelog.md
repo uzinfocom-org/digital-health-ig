@@ -32,6 +32,8 @@
 
 [Act reason supplement](CodeSystem-actreason-cs.html) ichida `CAREMGT`, `COC`, `HPAYMT` va `HRESCH` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
+[Buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari endi Farmatsevtika qo'mitasi tibbiy buyumlar reyestri ma'lumotnomalarining fragmenti (`content` = `fragment`) deb belgilangan, xususiyat turiga 13 ta fizik xususiyat, masalan yuza, zichlik va radius, mahsulot turiga esa `10800` steril bo'lmagan kesuvchi asboblar qo'shildi.
+
 [Buyum xususiyati turi](CodeSystem-device-property-type-cs.html) ga `country-of-origin` - buyum ishlab chiqarilgan mamlakat qo'shildi, u ishlab chiqaruvchi mamlakatidan farq qilishi mumkin, [UZ Core Device](StructureDefinition-uz-core-device.html) da esa ISO 3166 mamlakat kodlari bilan mos `countryOfOrigin` xususiyat kesimi qo'shildi.
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.

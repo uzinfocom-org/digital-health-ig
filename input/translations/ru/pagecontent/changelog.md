@@ -48,6 +48,8 @@
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
+Системы кодов [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) теперь помечены как фрагменты (`content` = `fragment`) справочников реестра изделий Фармкомитета, в тип свойства добавлено 13 физических свойств, например площадь, плотность и радиус, а в тип продукции - `10800` нестерильные режущие инструменты.
+
 Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
 
 [Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.

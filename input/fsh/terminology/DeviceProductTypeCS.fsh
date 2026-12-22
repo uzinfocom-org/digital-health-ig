@@ -1,9 +1,10 @@
 CodeSystem: DeviceProductTypeCS
 Id: device-product-type-cs
 Title: "Device product type"
-Description: "Medical device product types from the Pharmaceutical Committee medical device registry (product_types.product_type_id)"
+Description: "Medical device product types from the Pharmaceutical Committee medical device registry (product_types.product_type_id). This guide carries part of the registry list; the full, current list is on the DHP platform."
 
 * insert OriginalCodeSystemDraft(device-product-type-cs)
+* ^content = #fragment
 
 * #7381 "Magnit-rezonans tomograflar"
   * ^designation[0].language = #ru
@@ -2164,6 +2165,12 @@ Description: "Medical device product types from the Pharmaceutical Committee med
   * ^designation[=].value = "Инструменты медицинские - Контейнеры МТ"
   * ^designation[+].language = #en
   * ^designation[=].value = "Medical instruments - Containers MT"
+
+* #10800 "Tibbiy asboblar: kesuvchi - steril bo'lmagan"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Инструменты медицинские: режущие - нестерильные"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Medical instruments: cutting - non-sterile"
 
 * #10940 "Kauchuk lateksdan tayyorlangan bir martalik kukunli jarrohlik qo'lqoplari"
   * ^designation[0].language = #ru
