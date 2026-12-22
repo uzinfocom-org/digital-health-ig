@@ -51,7 +51,7 @@ If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 }
 ```
 
-DeviceRequest is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#DeviceRequest1-20) for the full list of supported search parameters.
 
 ### Related
 
