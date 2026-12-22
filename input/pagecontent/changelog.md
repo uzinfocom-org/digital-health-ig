@@ -8,6 +8,8 @@
 
 [Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
 
+[UZ Core Appointment](StructureDefinition-uz-core-appointment.html) represents a planned visit of a patient, such as a follow-up consultation with a general practitioner booked into a [UZ Core Slot](StructureDefinition-uz-core-slot.html). Like the slot, its `serviceCategory` comes from the [TXMK service categories](ValueSet-txmk-service-categories-vs.html), its `specialty` from [Profession specializations](ValueSet-profession-specialization-vs.html) and its `appointmentType` from the HL7 [appointment type](ValueSet-appointment-type-vs.html). Its `reason` comes from the new [appointment reason](ValueSet-appointment-reason-vs.html) value set, which combines the encounter reason and encounter purpose codes with the HL7 [encounter reason](https://hl7.org/fhir/R5/valueset-encounter-reason.html) value set of SNOMED CT codes. Its [status](ValueSet-appointment-status-vs.html) and [cancellation reason](ValueSet-appointment-cancellation-reason-vs.html) use the HL7 codes with Uzbek and Russian names in supplements. Its [appointment identifier](NamingSystem-uzb-appointment-identifier.html) is the source system's name and the appointment's ID in it, such as `dmed-6004649`.
+
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) records a patient's team, its status, its overall period and each member's period of participation, with a required start date. Its [statuses](ValueSet-care-team-status-vs.html) use HL7 codes with Uzbek and Russian labels. The [care team example](CareTeam-example-careteam-membership.html) shows current and ended participation.
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) references a document of any kind and carries or links its content, such as a patient's discharge summary in PDF or the versioned text of a consent that patients agree to, where a new version [replaces](DocumentReference-example-consent-text-document-v2.html) the previous one and a patient's [Consent](Consent-example-research-consent.html) points to the version the patient read, with the [document reference status](ValueSet-document-reference-status-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-document-reference-status-cs.html).
@@ -36,11 +38,13 @@
 
 [Device property type](CodeSystem-device-property-type-cs.html) adds `country-of-origin`, the country where a device was made, which can differ from the manufacturer's country, and [UZ Core Device](StructureDefinition-uz-core-device.html) gets a matching `countryOfOrigin` property slice with ISO 3166 country codes.
 
+[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept it.
+
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Laboratory report type](CodeSystem-lab-report-types-cs.html) adds the air sample report `lab-rep-152` and the air, microclimate and soil sampling acts `lab-rep-153`, `lab-rep-154` and `lab-rep-155` of the sanitary and epidemiological service laboratories.
 
-References to ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
+References to ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
 
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) lists SNOMED CT `715537001` transportation by ambulance, for ordering ambulance transport, with Uzbek and Russian names from the [ambulance encounter type supplement](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
@@ -62,7 +66,7 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 
 #### Documentation
 
-The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search InventoryReport.
+The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search ChargeItem and InventoryReport.
 
 ### Version 0.15.0
 

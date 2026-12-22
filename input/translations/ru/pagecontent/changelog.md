@@ -2,6 +2,8 @@
 
 #### Добавлено
 
+[UZ Core Appointment](StructureDefinition-uz-core-appointment.html) представляет запланированный визит пациента, например повторную консультацию врача общей практики, записанную в [UZ Core Slot](StructureDefinition-uz-core-slot.html). Как и у слота, его `serviceCategory` берётся из [категорий услуг TXMK](ValueSet-txmk-service-categories-vs.html), `specialty` - из [специализаций профессий](ValueSet-profession-specialization-vs.html), а `appointmentType` - из HL7 [типа приёма](ValueSet-appointment-type-vs.html). Его `reason` берётся из нового набора значений [причин записи на приём](ValueSet-appointment-reason-vs.html), объединяющего коды причин и целей встречи с набором значений HL7 [encounter reason](https://hl7.org/fhir/R5/valueset-encounter-reason.html) из кодов SNOMED CT. Его [статус](ValueSet-appointment-status-vs.html) и [причина отмены](ValueSet-appointment-cancellation-reason-vs.html) используют коды HL7 с узбекскими и русскими названиями в дополнениях. Его [идентификатор записи](NamingSystem-uzb-appointment-identifier.html) - название системы-источника и ID записи в ней, например `dmed-6004649`.
+
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов с обязательной датой начала. Для [статусов команды](ValueSet-care-team-status-vs.html) используются коды HL7 с названиями на русском и узбекском языках. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия пациента с версией, где новая версия [заменяет](DocumentReference-example-consent-text-document-v2.html) предыдущую, а [Consent](Consent-example-research-consent.html) пациента указывает на прочитанную им версию; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
@@ -38,6 +40,8 @@
 
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодом `OBSENC` (наблюдение) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают его.
+
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
@@ -46,7 +50,7 @@
 
 Системы кодов [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) теперь помечены как фрагменты (`content` = `fragment`) справочников реестра изделий Фармкомитета, в тип свойства добавлено 13 физических свойств, например площадь, плотность и радиус, а в тип продукции - `10800` нестерильные режущие инструменты.
 
-Ссылки на ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
+Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
 
 [Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.
 
@@ -62,7 +66,7 @@
 
 #### Документация
 
-Страницы [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) и [Provenance](StructureDefinition-uz-core-provenance.html) и процесс [Поставки и запасы](workflow-supplies.html) ссылаются на их записи в CapabilityStatement вместо утверждения, что серверы их пока не поддерживают, и показывают поиск InventoryReport.
+Страницы [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) и [Provenance](StructureDefinition-uz-core-provenance.html) и процесс [Поставки и запасы](workflow-supplies.html) ссылаются на их записи в CapabilityStatement вместо утверждения, что серверы их пока не поддерживают, и показывают поиск ChargeItem и InventoryReport.
 
 ### Версия 0.15.0
 

@@ -54,7 +54,7 @@ POST [base]/Task
 
 **Обновление** (чтобы отметить выполнение или отменить запрос): отправьте полный ресурс через `PUT [base]/Task/[id]` - установите `status` в `completed`, запишите дату выполнения в `lastModified` и добавьте `note` либо установите `status` в `cancelled` или `entered-in-error`, добавьте `statusReason` и запишите дату отмены в `lastModified` - и добавьте заголовок `If-Match` с прочитанной версией, чтобы не перезаписать одновременное изменение.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-65).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-70).
 
 ### Связанные разделы
 

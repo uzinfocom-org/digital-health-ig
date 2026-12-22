@@ -8,6 +8,8 @@
 
 [Reyestrdagi holat](ValueSet-registry-status-vs.html) bemor reyestrda ro'yxatda turishini, ro'yxatdan chiqarilganini yoki hech qachon ro'yxatda turmaganini bildiradi va o'zbek, rus va ingliz tilidagi nomlari bilan yangi mahalliy [Registry status](CodeSystem-registry-status-cs.html) kod tizimi kodlaridan foydalanadi.
 
+[UZ Core Appointment](StructureDefinition-uz-core-appointment.html) bemorning rejalashtirilgan tashrifini ifodalaydi, masalan [UZ Core Slot](StructureDefinition-uz-core-slot.html)ga yozilgan umumiy amaliyot shifokorining takroriy konsultatsiyasi. Slotdagi kabi uning `serviceCategory` elementi [TXMK xizmat toifalari](ValueSet-txmk-service-categories-vs.html)dan, `specialty` [kasb mutaxassisliklari](ValueSet-profession-specialization-vs.html)dan, `appointmentType` esa HL7 [qabul turi](ValueSet-appointment-type-vs.html)dan olinadi. Uning `reason` elementi uchrashuv sabablari va maqsadlari kodlarini SNOMED CT kodlaridan iborat HL7 [encounter reason](https://hl7.org/fhir/R5/valueset-encounter-reason.html) qiymatlar to'plami bilan birlashtiruvchi yangi [qabul sababi](ValueSet-appointment-reason-vs.html) qiymatlar to'plamidan olinadi. Uning [holati](ValueSet-appointment-status-vs.html) va [bekor qilish sababi](ValueSet-appointment-cancellation-reason-vs.html) qo'shimchalarida o'zbekcha va ruscha nomlari bo'lgan HL7 kodlaridan foydalanadi. Uning [qabul identifikatori](NamingSystem-uzb-appointment-identifier.html) manba tizim nomi va undagi qabul ID sidan iborat, masalan `dmed-6004649`.
+
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) bemorning tibbiy yordam jamoasi, uning holati, umumiy faoliyat davri va har bir a'zoning boshlanish sanasi majburiy bo'lgan ishtirok davrini qayd etadi. [Jamoa holatlari](ValueSet-care-team-status-vs.html) o'zbek va rus tillaridagi nomlari bilan HL7 kodlaridan foydalanadi. [Jamoa misolida](CareTeam-example-careteam-membership.html) joriy va tugagan ishtirok ko'rsatilgan.
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini, bunda yangi versiya oldingisini [almashtiradi](DocumentReference-example-consent-text-document-v2.html), bemorning [Consent](Consent-example-research-consent.html) resursi esa u o'qigan versiyaga havola beradi; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
@@ -38,13 +40,15 @@
 
 [Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
 
+[Encounter sinflari](ValueSet-encounter-class-vs.html) `OBSENC` kuzatuv kodi bilan to'ldirildi, uning o'zbekcha va ruscha nomlari [act code qo'shimchasida](CodeSystem-actcode-cs.html) berilgan, shuning uchun UZ Core Encounter va UZ Core Appointment uni qabul qiladi.
+
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
 
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
-ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
@@ -62,7 +66,7 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 
 #### Hujjatlashtirish
 
-[BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va InventoryReport ni qidirishni ko'rsatadi.
+[BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va ChargeItem va InventoryReport ni qidirishni ko'rsatadi.
 
 ### Versiya 0.15.0
 
