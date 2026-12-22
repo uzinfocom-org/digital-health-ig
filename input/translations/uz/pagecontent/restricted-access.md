@@ -4,7 +4,7 @@ DHP so'rov yuboruvchining bemor bilan [davolash munosabati](#treatment-relations
 
 So'rov yuboruvchi - kirish tokeni aniqlaydigan foydalanuvchi, ya'ni tashkilotda [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) doirasida ishlaydigan tibbiyot xodimi, mijoz esa so'rovni yuboradigan tizimdir. Tizimlararo (M2M) mijozda so'rov yuboruvchi bo'lmaydi, shuning uchun uning kirish huquqi [foydalanish maqsadi](#purpose-of-use) bilan belgilanadi.
 
-Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas.
+Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas. Qoidalar barcha tizimlar uchun bir vaqtda o'zgargani sababli, DHP ularni test muhitlariga butun o'zgarish to'liq tekshirilgandan keyingina joriy qiladi.
 
 ### Davolash munosabati {#treatment-relationship}
 
@@ -26,6 +26,8 @@ Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Maxfiy yozuvlarga kirish so
 | `cancelled`, `entered-in-error`, `unknown` | Kirish yo'q |
 
 Kirish oynasi tashrif tugagan sanadan boshlab hisoblanadi va `Encounter.class` ga bog'liq: ambulator, statsionar va uyga tashriflar uchun bir oy, shoshilinch tashriflar va kunduzgi statsionar uchun bir hafta, virtual tashriflar uchun 3 kun. `EpisodeOfCare` uchun oyna bir oy. Tugash sanasi bo'lmagan tashrifda kirish oynasi bo'lmaydi.
+
+`planned` holatidagi tashrif rejalashtirilgan boshlanish sanasidan qat'i nazar kirish huquqini bermaydi. Tashrif `in-progress` holatiga o'tkazilgandan boshlab kirish huquqini beradi. Mijozlar avvalgidek `planned` tashriflarni yaratishi mumkin, kelgusidagi qabullarga yozish uchun esa [`Appointment`](StructureDefinition-uz-core-appointment.html) dan foydalanadi.
 
 DHP `encounter` maydonida `Encounter` ga havola bo'lmagan `Observation`, `Condition` yoki `Procedure` yozuvini rad etadi. Platforma bu resurs turlari ro'yxatini sozlashi mumkin.
 

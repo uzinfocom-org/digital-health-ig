@@ -2,7 +2,7 @@ DHP limits the patient data a client can see until the requester has a [treatmen
 
 The requester is the user the access token identifies, a practitioner acting in a [`PractitionerRole`](StructureDefinition-uz-core-practitioner-role.html) at an organization, while the client is the system that sends the request. A machine-to-machine client has no requester, so its access comes from its [purpose of use](#purpose-of-use).
 
-The behaviour described here is planned and is not live yet.
+The behaviour described here is planned and is not live yet. DHP will deploy it to the test environments only after the whole change has been verified, because the rules change for all systems at once.
 
 ### Treatment relationship {#treatment-relationship}
 
@@ -24,6 +24,8 @@ A referral alone does not create a treatment relationship. Access to sensitive r
 | `cancelled`, `entered-in-error`, `unknown` | None |
 
 The access window starts at the encounter's end date and depends on `Encounter.class`: one month for ambulatory, inpatient and home visits, one week for emergency and day hospital encounters, and 3 days for virtual encounters. For an `EpisodeOfCare` the window is one month. An encounter without an end date has no access window.
+
+A `planned` encounter gives no access, whatever its planned start date. An encounter starts to give access when it moves to `in-progress`. Clients can still create `planned` encounters, and book future visits with [`Appointment`](StructureDefinition-uz-core-appointment.html).
 
 DHP rejects a write of an `Observation`, `Condition` or `Procedure` that does not reference an `Encounter` in its `encounter` element. The platform can configure this list of resource types.
 
