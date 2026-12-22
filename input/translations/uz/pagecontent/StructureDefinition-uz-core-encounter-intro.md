@@ -6,7 +6,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (mandatory) yoki ma'lumot mavjud bo
 
 #### Har bir UZ Core Encounter Must Have
 
-Har bir tashrifda `status` va tashrif sinflarining milliy to'plamidan kamida bitta `class` bo'lishi kerak. Milliy sinf bilan birga qo'shimcha sinflarni ham yuborish mumkin. `discharged`, `completed` va `discontinued` holatlarida `actualPeriod.end` maydonida tashrifning haqiqiy tugash vaqti ko'rsatilishi shart. DHP tashrifdan keyingi kirish muddatini shu vaqt va sinf bo'yicha hisoblaydi. Agar `location` elementi berilsa, unda `location.location` ko'rsatilishi shart. Boshlanish va tugash vaqtlari ko'rsatilgan bo'lsa, tugash vaqti boshlanish vaqtidan oldin bo'lmasligi kerak.
+Har bir tashrifda `status`, tashrif sinflarining milliy to'plamidan kamida bitta `class` va aynan bitta milliy tashrif turi (`type`) bo'lishi kerak. Milliy sinf bilan birga qo'shimcha sinflarni ham yuborish mumkin. `discharged`, `completed` va `discontinued` holatlarida `actualPeriod.end` maydonida tashrifning haqiqiy tugash vaqti ko'rsatilishi shart. DHP tashrifdan keyingi kirish muddatini shu vaqt va sinf bo'yicha hisoblaydi. Agar `location` elementi berilsa, unda `location.location` ko'rsatilishi shart. Boshlanish va tugash vaqtlari ko'rsatilgan bo'lsa, tugash vaqti boshlanish vaqtidan oldin bo'lmasligi kerak.
 
 #### Har bir UZ Core Encounter Must Support
 
@@ -36,7 +36,7 @@ Quyidagi misollarda bitta tashrif - shoshilinch statsionar Encounter - minimal t
 
 #### Yuborilishi kerak bo'lgan eng kichik Encounter
 
-Davom etayotgan tashrifning minimal Encounter resursida holat, milliy sinf va milliy tashrif turi bo'ladi. `class` — `CodeableConcept` qiymatlari ro'yxati. Misolda bemor ham ko'rsatilgan.
+Davom etayotgan tashrifning minimal Encounter resursida holat, milliy sinf va milliy tashrif turi bo'ladi. `class` - `CodeableConcept` qiymatlari ro'yxati. Misolda bemor ham ko'rsatilgan.
 
 ```json
 {
@@ -50,7 +50,7 @@ Davom etayotgan tashrifning minimal Encounter resursida holat, milliy sinf va mi
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
     "code": "mserv-0001-00004"
   }] }],
-  "subject": { "reference": "Patient/example-nodira" }
+  "subject": { "reference": "Patient/example-patient" }
 }
 ```
 
@@ -93,7 +93,7 @@ Tashrif qachon bo'lganini (`actualPeriod`), qanday xizmat ko'rsatilganini (`type
       ]
     }
   ],
-  "subject": { "reference": "Patient/example-nodira" },
+  "subject": { "reference": "Patient/example-patient" },
   "subjectStatus": {
     "coding": [
       {

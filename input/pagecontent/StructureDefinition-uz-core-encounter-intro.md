@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Encounter Must Have
 
-Every encounter has a `status` and at least one `class` from the national encounter class value set. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
+Every encounter has a `status`, at least one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
 
 #### Each UZ Core Encounter Must Support
 
@@ -50,7 +50,7 @@ The minimum in-progress encounter has a status, a national class and a national 
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
     "code": "mserv-0001-00004"
   }] }],
-  "subject": { "reference": "Patient/example-nodira" }
+  "subject": { "reference": "Patient/example-patient" }
 }
 ```
 
@@ -93,7 +93,7 @@ Fill in when it happened (`actualPeriod`), what kind of service it was (`type`),
       ]
     }
   ],
-  "subject": { "reference": "Patient/example-nodira" },
+  "subject": { "reference": "Patient/example-patient" },
   "subjectStatus": {
     "coding": [
       {
