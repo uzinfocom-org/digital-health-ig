@@ -2,9 +2,6 @@ CodeSystem: DMEDVaccine2CS
 Id: dmed-vaccine2-cs
 Title: "DMED vaccine 2"
 Description: "Vaccine collection (based on UzpharmID)"
-* ^experimental = true
-* ^language = #uz
-* ^caseSensitive = true
 * insert OriginalCodeSystemDraft(dmed-vaccine2-cs)
 
 * #28018 "RIGVIR® mushak ichiga yuborish uchun eritma 2 ml, flakonda"
@@ -101,7 +98,7 @@ Description: "Vaccine collection (based on UzpharmID)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "КОКАВ — вакцина антирабическая культуральная концентрированная очищенная инактивированная (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "KOKAV — rabies vaccine cell-culture concentrated purified inactivated (Ampoules)"
+  * ^designation[=].value = "COCAV — rabies vaccine cell-culture concentrated purified inactivated (Ampoules)"
 
 * #10610 "1 va 3-tipli ikki valentli ogʻiz orqali qabul qilinadigan poliomiyelitga qarshi vaksina, 20 doza 2 ml, flakonda"
   * ^designation[0].language = #ru
@@ -161,25 +158,25 @@ Description: "Vaccine collection (based on UzpharmID)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Регевак В, 0,5 мл, упаковка №10 (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Regevak B, 0.5 ml, pack of 10 (Ampoules)"
+  * ^designation[=].value = "Regevac B, 0.5 ml, pack of 10 (Ampoules)"
 
 * #78998 "Regevak V, 0,5 ml, 5-oʻram, ampulada"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Регевак В, 0,5 мл, упаковка №5 (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Regevak B, 0.5 ml, pack of 5 (Ampoules)"
+  * ^designation[=].value = "Regevac B, 0.5 ml, pack of 5 (Ampoules)"
 
 * #78996 "Regevak V, 20 mkg/ml, 1 ml, 5-oʻram, ampulada"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Регевак В, 20 мкг/мл, 1 мл, упаковка №5 (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Regevak B, 20 mcg/ml, 1 ml, pack of 5 (Ampoules)"
+  * ^designation[=].value = "Regevac B, 20 mcg/ml, 1 ml, pack of 5 (Ampoules)"
 
 * #78997 "Regevak V, 20 mkg/ml, 1 ml, 10-oʻram, ampulada"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Регевак В, 20 мкг/мл, 1 мл, упаковка №10 (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "Regevak B, 20 mcg/ml, 1 ml, pack of 10 (Ampoules)"
+  * ^designation[=].value = "Regevac B, 20 mcg/ml, 1 ml, pack of 10 (Ampoules)"
 
 * #29005 "1 va 3-tipli bivalent ogʻiz orqali qabul qilinadigan poliomiyelitga qarshi vaksina, 50-oʻram, flakonda"
   * ^designation[0].language = #ru
@@ -329,13 +326,13 @@ Description: "Vaccine collection (based on UzpharmID)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "НАЗОВАК-С, 1 доза, с растворителем и комплектующими (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "NAZOVAK-S, 1 dose, with diluent and accessories (Ampoules)"
+  * ^designation[=].value = "NASOVAC-S, 1 dose, with diluent and accessories (Ampoules)"
 
 * #405 "NAZOVAK-S, 1 doza, 15-oʻram, ampulada"
   * ^designation[0].language = #ru
   * ^designation[=].value = "НАЗОВАК-С, 1 доза, упаковка №15 (Ампулы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "NAZOVAK-S, 1 dose, pack of 15 (Ampoules)"
+  * ^designation[=].value = "NASOVAC-S, 1 dose, pack of 15 (Ampoules)"
 
 * #78095 "Rotavirusga qarshi tirik susaytirilgan vaksina, 1 doza 2 ml, ampulada"
   * ^designation[0].language = #ru
@@ -377,7 +374,7 @@ Description: "Vaccine collection (based on UzpharmID)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "ПРЕВЕНАР® 13, 1 доза, предварительно заполненный шприц (Шприцы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "PREVNAR® 13, 1 dose, pre-filled syringe (Syringes)"
+  * ^designation[=].value = "PREVENAR® 13, 1 dose, pre-filled syringe (Syringes)"
 
 * #13978 "Qizamiqqa qarshi tirik susaytirilgan vaksina, 5 doza, erituvchi bilan, ampulada"
   * ^designation[0].language = #ru
@@ -449,7 +446,7 @@ Description: "Vaccine collection (based on UzpharmID)"
   * ^designation[0].language = #ru
   * ^designation[=].value = "ПРЕВЕНАР® 13, 1 доза, упаковка №10 (Шприцы)"
   * ^designation[+].language = #en
-  * ^designation[=].value = "PREVNAR® 13, 1 dose, pack of 10 (Syringes)"
+  * ^designation[=].value = "PREVENAR® 13, 1 dose, pack of 10 (Syringes)"
 
 * #5652 "10 valentli pnevmokokk polisaxarid konyugatsiyalangan vaksina, 5 doza 2,5 ml, flakonda"
   * ^designation[0].language = #ru
