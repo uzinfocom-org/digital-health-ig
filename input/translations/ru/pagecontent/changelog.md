@@ -30,7 +30,7 @@
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может ссылаться в `target` на профили UZ Core клинических записей, например Observation, Condition, Encounter, ServiceRequest, Procedure и AllergyIntolerance, чтобы система могла зафиксировать, какой медицинский работник изменил запись, как в [примере исправленной частоты сердечных сокращений в вызове скорой помощи](Provenance-example-ambulance-observation-correction-provenance.html).
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может ссылаться в `target` на профили UZ Core клинических записей, например Observation, Condition, Encounter, ServiceRequest, Procedure и AllergyIntolerance, чтобы система могла зафиксировать, какой медицинский работник изменил запись, как в [примере исправленной частоты сердечных сокращений в вызове скорой помощи](Provenance-example-ambulance-observation-correction-provenance.html). Его `encounter` теперь ссылается на [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `CAREMGT`, `COC`, `HPAYMT` и `HRESCH`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
@@ -49,12 +49,6 @@
 #### Несовместимые изменения
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
-
-Ссылка `encounter` в [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) теперь требует соответствия национальному профилю. Обновите Encounter, на которые она указывает.
-
-| Прежняя цель ссылки | Новая цель ссылки |
-|---|---|
-| `Encounter` | [`UZCoreEncounter`](StructureDefinition-uz-core-encounter.html) |
 
 Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
 

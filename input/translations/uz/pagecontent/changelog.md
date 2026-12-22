@@ -44,7 +44,7 @@ ServiceRequest, Group, MedicationRequest, MedicationAdministration, MedicationDi
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi.
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi. Uning `encounter` i endi [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ga havola qiladi.
 
 #### Buzuvchi o'zgarishlar
 
@@ -55,12 +55,6 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
-
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) dagi `encounter` havolasi endi milliy profilga mos bo'lishi kerak. Havola qilingan Encounter larni profil talablariga moslab yangilang.
-
-| Oldingi havola maqsadi | Yangi havola maqsadi |
-|---|---|
-| `Encounter` | [`UZCoreEncounter`](StructureDefinition-uz-core-encounter.html) |
 
 #### Hujjatlashtirish
 

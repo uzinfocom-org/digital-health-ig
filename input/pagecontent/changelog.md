@@ -44,7 +44,7 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target the UZ Core profiles of clinical records, such as Observation, Condition, Encounter, ServiceRequest, Procedure and AllergyIntolerance, so a system can record which practitioner changed a record, as in the [corrected ambulance heart rate example](Provenance-example-ambulance-observation-correction-provenance.html).
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target the UZ Core profiles of clinical records, such as Observation, Condition, Encounter, ServiceRequest, Procedure and AllergyIntolerance, so a system can record which practitioner changed a record, as in the [corrected ambulance heart rate example](Provenance-example-ambulance-observation-correction-provenance.html). Its `encounter` now targets [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 #### Breaking changes
 
@@ -55,12 +55,6 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
-
-The `encounter` of a [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) now requires the national profile. Update the referenced Encounters to meet its requirements.
-
-| Previous target | New target |
-|---|---|
-| `Encounter` | [`UZCoreEncounter`](StructureDefinition-uz-core-encounter.html) |
 
 #### Documentation
 
