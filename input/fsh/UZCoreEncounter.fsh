@@ -82,6 +82,7 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
   * ^short = "Роль участника встречи"
 
 * appointment MS
+* appointment only Reference(UZCoreAppointment)
 * appointment ^short = "Appointment, на котором была запланирована эта встреча"
 
 * reason MS
