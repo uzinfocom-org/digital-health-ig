@@ -1,7 +1,7 @@
 CodeSystem: DevicePropertyTypeCS
 Id: device-property-type-cs
 Title: "Device property type"
-Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, risk class, manufacturer country, country of origin and physical properties (physical_properties.property_id)"
+Description: "Medical device property types from the Pharmaceutical Committee medical device registry: registry flags, shelf life, risk class, manufacturer country, country of origin and physical properties (physical_properties.property_id). This guide carries part of the registry list; the full, current list is on the DHP platform."
 
 * insert OriginalCodeSystemDraft(device-property-type-cs)
 * ^content = #fragment

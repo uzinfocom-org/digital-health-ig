@@ -1,7 +1,7 @@
 CodeSystem: DeviceProductTypeCS
 Id: device-product-type-cs
 Title: "Device product type"
-Description: "Medical device product types from the Pharmaceutical Committee medical device registry (product_types.product_type_id)"
+Description: "Medical device product types from the Pharmaceutical Committee medical device registry (product_types.product_type_id). This guide carries part of the registry list; the full, current list is on the DHP platform."
 
 * insert OriginalCodeSystemDraft(device-product-type-cs)
 * ^content = #fragment
