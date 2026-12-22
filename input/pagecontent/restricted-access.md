@@ -8,7 +8,7 @@ The behaviour described here is planned and is not live yet. DHP will deploy it 
 
 Beyond the [patient search](#patient-search) results, a requester sees a patient's data only through a treatment relationship, even when the patient has restricted nothing. Any of the following establishes a treatment relationship.
 
-- An eligible [`Encounter`](StructureDefinition-uz-core-encounter.html) that lists the practitioner from the access token in `Encounter.participant`. An open `Encounter` (`in-progress` or `on-hold`) also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access.
+- An [`Encounter`](StructureDefinition-uz-core-encounter.html) whose status allows access (see the table below) and that lists the practitioner from the access token in `Encounter.participant`. An open `Encounter` (`in-progress` or `on-hold`) also establishes a relationship for practitioners whose organization matches `Encounter.serviceProvider` and whose role allows access.
 - A booked [`Appointment`](StructureDefinition-uz-core-appointment.html) that lists that practitioner in `Appointment.participant`. It gives read access in the 1 to 2 days before the appointment, so the practitioner can prepare for the visit. The exact period will be confirmed.
 - An open [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html) that lists that practitioner as `EpisodeOfCare.careManager`.
 - Active participation in the patient's [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation), according to the participation rule for the team, the membership dates and the requester.
@@ -73,7 +73,7 @@ Response excerpt showing the search outcome.
 
 ### Clinical records hidden by policy {#hidden-records}
 
-A record is sensitive when it belongs to one of the six sensitive data categories: reproductive health, genetics, HIV, narcology, psychiatry and sexually transmitted infections. The platform marks these records automatically on receipt. Under Table 3 of the access matrix, a doctor with a [treatment relationship](#treatment-relationship) can read the patient's sensitive records, including records from another clinic, subject to the patient's access restrictions. Nurses and tabibs (folk healers) do not see sensitive records, even with a treatment relationship. A separate patient consent for sensitive records is not part of the first phase and may be added later.
+A record is sensitive when it belongs to one of the six sensitive data categories: reproductive health, genetics, HIV, narcology, psychiatry and sexually transmitted infections. The platform marks these records automatically on receipt. A doctor with a [treatment relationship](#treatment-relationship) can read the patient's sensitive records, including records from another clinic, subject to the patient's access restrictions. Nurses and tabibs (folk healers) do not see sensitive records, even with a treatment relationship. A separate patient consent for sensitive records is not part of the first phase and may be added later.
 
 The patient's consent denies access when the patient has recorded a [UZ Core Consent](StructureDefinition-uz-core-consent.html) with `decision` set to `deny`.
 

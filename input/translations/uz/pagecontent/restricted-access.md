@@ -10,7 +10,7 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas. Qoidalar ba
 
 [Bemorni qidirish](#patient-search) natijalaridan tashqari, so'rov yuboruvchi bemor ma'lumotlarini faqat u bilan davolash munosabati bo'lgandagina ko'radi, hatto bemor hech narsani cheklamagan bo'lsa ham. Quyidagilardan istalgani davolash munosabatini yaratadi.
 
-- Kirish tokenida ko'rsatilgan tibbiyot xodimi `Encounter.participant` maydonida ko'rsatilgan kirishga ruxsat beruvchi holatdagi [`Encounter`](StructureDefinition-uz-core-encounter.html). Ochiq `Encounter` (`in-progress` yoki `on-hold`) tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi.
+- Kirish tokenida ko'rsatilgan tibbiyot xodimi `Encounter.participant` maydonida ko'rsatilgan kirishga ruxsat beruvchi holatdagi (quyidagi jadvalga qarang) [`Encounter`](StructureDefinition-uz-core-encounter.html). Ochiq `Encounter` (`in-progress` yoki `on-hold`) tashkiloti `Encounter.serviceProvider` maydonida ko'rsatilgan va roli kirishga ruxsat beradigan tibbiyot xodimlari uchun ham davolash munosabatini yaratadi.
 - Shu xodim `Appointment.participant` maydonida ko'rsatilgan, `booked` holatidagi [`Appointment`](StructureDefinition-uz-core-appointment.html). U xodim tashrifga tayyorlana olishi uchun qabuldan 1-2 kun oldin o'qish huquqini beradi. Aniq muddat keyinroq tasdiqlanadi.
 - Shu xodim `EpisodeOfCare.careManager` sifatida ko'rsatilgan ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html).
 - Jamoa, ishtirok sanalari va so'rov yuboruvchi ishtirok qoidasiga mos kelsa, bemorning [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation) jamoasidagi faol ishtirok.
@@ -75,7 +75,7 @@ Qidiruv natijasini ko'rsatuvchi javob parchasi.
 
 ### Kirish siyosati yashiradigan klinik yozuvlar {#hidden-records}
 
-Yozuv maxfiy ma'lumotlarning olti toifasidan biriga tegishli bo'lsa, maxfiy hisoblanadi: reproduktiv salomatlik, genetika, OIV, narkologiya, psixiatriya va jinsiy yo'l bilan yuqadigan infeksiyalar. Platforma bunday yozuvlarni qabul qilinganda avtomatik belgilaydi. Kirish matritsasining 3-jadvaliga ko'ra, [davolash munosabati](#treatment-relationship) bo'lgan shifokor bemorning maxfiy yozuvlarini, jumladan boshqa klinikada qayd etilgan yozuvlarni ham o'qishi mumkin. Bunda bemor belgilagan cheklovlar hisobga olinadi. Hamshira va tabib davolash munosabati bo'lsa ham maxfiy yozuvlarni ko'rmaydi. Maxfiy ma'lumotlar uchun bemorning alohida roziligi birinchi bosqichga kirmaydi va keyinroq qo'shilishi mumkin.
+Yozuv maxfiy ma'lumotlarning olti toifasidan biriga tegishli bo'lsa, maxfiy hisoblanadi: reproduktiv salomatlik, genetika, OIV, narkologiya, psixiatriya va jinsiy yo'l bilan yuqadigan infeksiyalar. Platforma bunday yozuvlarni qabul qilinganda avtomatik belgilaydi. [Davolash munosabati](#treatment-relationship) bo'lgan shifokor bemorning maxfiy yozuvlarini, jumladan boshqa klinikada qayd etilgan yozuvlarni ham o'qishi mumkin. Bunda bemor belgilagan cheklovlar hisobga olinadi. Hamshira va tabib davolash munosabati bo'lsa ham maxfiy yozuvlarni ko'rmaydi. Maxfiy ma'lumotlar uchun bemorning alohida roziligi birinchi bosqichga kirmaydi va keyinroq qo'shilishi mumkin.
 
 Bemor `decision` qiymati `deny` bo'lgan [UZ Core Consent](StructureDefinition-uz-core-consent.html) rasmiylashtirgan bo'lsa, bemor roziligi kirishni taqiqlaydi.
 
