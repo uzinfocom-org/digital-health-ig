@@ -2,7 +2,7 @@ Profile: UZCoreProvenance
 Parent: Provenance
 Id: uz-core-provenance
 Title: "UZ Core Provenance"
-Description: "Uzbekistan Core Provenance profile, used to record the origin and history of resources, such as document signatures, imaging study metadata and the lifting of a blood donor deferral"
+Description: "Uzbekistan Core Provenance profile, used to record the origin and history of resources, such as document signatures, imaging study metadata, the lifting of a blood donor deferral and an ambulance doctor's correction of a call card record"
 * ^experimental = true
 * ^status = #active
 * ^date = "2025-03-13"
@@ -10,7 +10,8 @@ Description: "Uzbekistan Core Provenance profile, used to record the origin and 
 
 * target and occurredDateTime and activity and patient and agent and entity and signature MS
 
-* target only Reference(UZCoreMedication or UZCoreMedicationRequest or UZCoreMedicationDispense or UZCoreMedicationAdministration or UZCoreDeviceRequest or UZCoreFlag or UZCoreDocumentReference or Bundle or ImagingStudy)
+* target only Reference(UZCoreAdverseEvent or UZCoreAllergyIntolerance or UZCoreCarePlan or UZCoreCareTeam or UZCoreComposition or UZCoreCondition or UZCoreDeviceRequest or UZCoreDeviceUsage or UZCoreDiagnosticReport or UZCoreDocumentReference or UZCoreEncounter or UZCoreEpisodeOfCare or UZCoreFlag or UZCoreGoal or UZCoreImmunization or UZCoreMedication or UZCoreMedicationAdministration or UZCoreMedicationDispense or UZCoreMedicationRequest or UZCoreObservation or UZCoreProcedure or UZCoreQuestionnaireResponse or UZCoreServiceRequest or UZCoreSocioeconomicObservation or UZCoreSpecimen or Bundle or ImagingStudy)
+* encounter only Reference(UZCoreEncounter)
 * activity from ProvenanceActivityTypesVS (required)
 * agent
   * type and who MS
@@ -122,3 +123,37 @@ Usage: #example
 * agent
   * type = $provenance-participant-type#author
   * who = Reference(PractitionerRole/example-internist-role)
+
+Instance: example-ambulance-heart-rate
+InstanceOf: Observation
+Title: "Example UZ Core Observation - Corrected Heart Rate in an Ambulance Call"
+Description: "A heart rate the ambulance crew doctor measured during an ambulance call and corrected after the ambulance dispatch system had sent it to the DHP"
+Usage: #example
+* meta.profile[0] = "https://dhp.uz/fhir/core/StructureDefinition/uz-core-observation"
+* meta.profile[+] = "http://hl7.org/fhir/StructureDefinition/vitalsigns"
+* meta.profile[+] = "http://hl7.org/fhir/StructureDefinition/heartrate"
+* language = #uz
+* status = #corrected
+* category = $observation-category#vital-signs "Vital Signs"
+* code = $loinc#8867-4 "Heart rate"
+* subject = Reference(Patient/example-patient)
+* encounter = Reference(Encounter/example-ambulance-encounter)
+* effectiveDateTime = "2026-03-14T21:15:00+05:00"
+* performer = Reference(PractitionerRole/example-ambulance-doctor-role)
+* valueQuantity = 112 '/min' "beats/minute"
+
+Instance: example-ambulance-observation-correction-provenance
+InstanceOf: UZCoreProvenance
+Title: "Example UZ Core Provenance - Corrected Ambulance Call Observation"
+Description: "Records which ambulance crew doctor corrected a heart rate after the ambulance dispatch system had sent it to the DHP, and when."
+Usage: #example
+* language = #uz
+* target = Reference(Observation/example-ambulance-heart-rate)
+* encounter = Reference(Encounter/example-ambulance-encounter)
+* patient = Reference(Patient/example-patient)
+* occurredDateTime = "2026-03-14T22:10:00+05:00"
+* recorded = "2026-03-14T22:10:03+05:00"
+* activity = $iso-21089-lifecycle#amend
+* agent
+  * type = $provenance-participant-type#author
+  * who = Reference(PractitionerRole/example-ambulance-doctor-role)
