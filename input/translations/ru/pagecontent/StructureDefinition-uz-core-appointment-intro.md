@@ -106,7 +106,7 @@ UZ Core Appointment представляет запланированное вз
 
 #### Отменённая запись
 
-Когда запись отменяют, её `status` становится `cancelled`, `cancellationDate` указывает, когда это произошло, а `cancellationReason` - почему, с использованием национальных причин отмены записи:
+Когда запись отменяют, её `status` становится `cancelled`, `cancellationDate` указывает, когда это произошло, а `cancellationReason` - почему, с использованием причин отмены записи HL7:
 
 ```json
 {
@@ -117,8 +117,8 @@ UZ Core Appointment представляет запланированное вз
   "status": "cancelled",
   "cancellationReason": {
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-cancellation-reason-cs",
-      "code": "apcan-0001-00002"
+      "system": "http://terminology.hl7.org/CodeSystem/appointment-cancellation-reason",
+      "code": "pat-crs"
     }]
   },
   "start": "2026-11-02T09:00:00+05:00",

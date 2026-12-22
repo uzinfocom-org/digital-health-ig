@@ -12,3 +12,4 @@ Description: "Appointment reasons"
 * include encounter-purpose-cs#enc-pur-002
 * include encounter-purpose-cs#enc-pur-003
 * include encounter-purpose-cs#enc-pur-004
+* include codes from valueset $encounter-reason-vs

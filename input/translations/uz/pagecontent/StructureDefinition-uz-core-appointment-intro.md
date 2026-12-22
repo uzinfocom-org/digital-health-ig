@@ -106,7 +106,7 @@ Tasdiqlangan qabul [qabul identifikatorini](NamingSystem-uzb-appointment-identif
 
 #### Bekor qilingan qabul
 
-Qabul bekor qilinganda uning `status` i `cancelled` ga aylanadi, `cancellationDate` qachon, `cancellationReason` esa nima sababdan bekor qilinganini milliy qabulni bekor qilish sabablari yordamida ko'rsatadi:
+Qabul bekor qilinganda uning `status` i `cancelled` ga aylanadi, `cancellationDate` qachon, `cancellationReason` esa nima sababdan bekor qilinganini HL7 ning qabulni bekor qilish sabablari yordamida ko'rsatadi:
 
 ```json
 {
@@ -117,8 +117,8 @@ Qabul bekor qilinganda uning `status` i `cancelled` ga aylanadi, `cancellationDa
   "status": "cancelled",
   "cancellationReason": {
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-cancellation-reason-cs",
-      "code": "apcan-0001-00002"
+      "system": "http://terminology.hl7.org/CodeSystem/appointment-cancellation-reason",
+      "code": "pat-crs"
     }]
   },
   "start": "2026-11-02T09:00:00+05:00",

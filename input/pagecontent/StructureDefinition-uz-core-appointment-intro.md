@@ -104,7 +104,7 @@ A booked appointment carries its [appointment identifier](NamingSystem-uzb-appoi
 
 #### A cancelled appointment
 
-When an appointment is cancelled, its `status` becomes `cancelled`, `cancellationDate` says when, and `cancellationReason` says why, using the national appointment cancellation reasons:
+When an appointment is cancelled, its `status` becomes `cancelled`, `cancellationDate` says when, and `cancellationReason` says why, using the HL7 appointment cancellation reasons:
 
 ```json
 {
@@ -115,8 +115,8 @@ When an appointment is cancelled, its `status` becomes `cancelled`, `cancellatio
   "status": "cancelled",
   "cancellationReason": {
     "coding": [{
-      "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/appointment-cancellation-reason-cs",
-      "code": "apcan-0001-00002"
+      "system": "http://terminology.hl7.org/CodeSystem/appointment-cancellation-reason",
+      "code": "pat-crs"
     }]
   },
   "start": "2026-11-02T09:00:00+05:00",

@@ -1,197 +1,197 @@
 CodeSystem: AppointmentCancellationReasonCS
 Id: appointment-cancellation-reason-cs
-Title: "Appointment cancellation reason"
-Description: "Appointment cancellation reasons"
-* insert OriginalCodeSystemDraft(appointment-cancellation-reason-cs)
+Title: "Appointment cancellation reason translations"
+Description: "Appointment cancellation reason supplement with translations in Uzbek and Russian"
+* insert SupplementCodeSystemDraft(appointment-cancellation-reason-cs, $appointment-cancellation-reason, 2.1.1)
 
-* #apcan-0001-00001 "Bemor bilan bog'liq sabab"
+* #pat
   * ^designation[0].language = #ru
   * ^designation[=].value = "По обстоятельствам пациента"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Patient-related reason"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Bemor bilan bog'liq sabab"
 
-* #apcan-0001-00002 "Eslatma tizimi orqali bekor qilish"
+* #pat-crs
   * ^designation[0].language = #ru
   * ^designation[=].value = "Отмена через систему напоминаний"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Cancellation through the reminder system"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Eslatma tizimi orqali bekor qilish"
 
-* #apcan-0001-00003 "Bemor portali orqali bekor qilish"
+* #pat-cpp
   * ^designation[0].language = #ru
   * ^designation[=].value = "Отмена через портал пациента"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Cancellation through the patient portal"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Bemor portali orqali bekor qilish"
 
-* #apcan-0001-00004 "Bemor vafot etgan"
+* #pat-dec
   * ^designation[0].language = #ru
   * ^designation[=].value = "Пациент умер"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Patient deceased"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Bemor vafot etgan"
 
-* #apcan-0001-00005 "Ahvoli yaxshilangan"
+* #pat-fb
   * ^designation[0].language = #ru
   * ^designation[=].value = "Самочувствие улучшилось"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Patient feeling better"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Ahvoli yaxshilangan"
 
-* #apcan-0001-00006 "Transport yo'q"
+* #pat-lt
   * ^designation[0].language = #ru
   * ^designation[=].value = "Нет транспорта"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "No transportation"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Transport yo'q"
 
-* #apcan-0001-00007 "Sug'urta yoki boshqa to'lov qoplamasi tugagan"
+* #pat-mt
   * ^designation[0].language = #ru
   * ^designation[=].value = "Прекращено страховое или иное покрытие"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Insurance or other payer coverage ended"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Sug'urta yoki boshqa to'lov qoplamasi tugagan"
 
-* #apcan-0001-00008 "Yashash joyi o'zgargan"
+* #pat-mv
   * ^designation[0].language = #ru
   * ^designation[=].value = "Смена места жительства"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Change of residence"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Yashash joyi o'zgargan"
 
-* #apcan-0001-00009 "Homiladorlik"
+* #pat-preg
   * ^designation[0].language = #ru
   * ^designation[=].value = "Беременность"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Pregnancy"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Homiladorlik"
 
-* #apcan-0001-00010 "Kutish ro'yxatidan yozilgan"
+* #pat-swl
   * ^designation[0].language = #ru
   * ^designation[=].value = "Запись из листа ожидания"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Scheduled from the waiting list"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Kutish ro'yxatidan yozilgan"
 
-* #apcan-0001-00011 "Norozilik yoki mutaxassisni almashtirish"
+* #pat-ucp
   * ^designation[0].language = #ru
   * ^designation[=].value = "Недовольство или смена специалиста"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Dissatisfaction or change of provider"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Norozilik yoki mutaxassisni almashtirish"
 
-* #apcan-0002-00001 "Xizmat ko'rsatuvchi bilan bog'liq sabab"
+* #prov
   * ^designation[0].language = #ru
   * ^designation[=].value = "По обстоятельствам исполнителя"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Provider-related reason"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xizmat ko'rsatuvchi bilan bog'liq sabab"
 
-* #apcan-0002-00002 "Xizmat ko'rsatuvchining shaxsiy sabablari"
+* #prov-pers
   * ^designation[0].language = #ru
   * ^designation[=].value = "Личные обстоятельства исполнителя"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Provider personal reasons"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xizmat ko'rsatuvchining shaxsiy sabablari"
 
-* #apcan-0002-00003 "Xizmat ko'rsatuvchi qaroriga ko'ra chiqarish"
+* #prov-dch
   * ^designation[0].language = #ru
   * ^designation[=].value = "Выписка по решению исполнителя"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Discharge at the provider's decision"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xizmat ko'rsatuvchi qaroriga ko'ra chiqarish"
 
-* #apcan-0002-00004 "O'qish yoki yig'ilish"
+* #prov-edu
   * ^designation[0].language = #ru
   * ^designation[=].value = "Обучение или совещание"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Education or meeting"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "O'qish yoki yig'ilish"
 
-* #apcan-0002-00005 "Xizmat ko'rsatuvchi kasalxonaga yotqizilgan"
+* #prov-hosp
   * ^designation[0].language = #ru
   * ^designation[=].value = "Госпитализация исполнителя"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Provider hospitalized"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xizmat ko'rsatuvchi kasalxonaga yotqizilgan"
 
-* #apcan-0002-00006 "Laboratoriya ko'rsatkichlari ruxsat etilgan oraliqdan tashqarida"
+* #prov-labs
   * ^designation[0].language = #ru
   * ^designation[=].value = "Лабораторные показатели вне допустимых значений"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Laboratory results outside the permitted range"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Laboratoriya ko'rsatkichlari ruxsat etilgan oraliqdan tashqarida"
 
-* #apcan-0002-00007 "MRT tekshiruvi shakliga ko'ra davom ettirish mumkin emas"
+* #prov-mri
   * ^designation[0].language = #ru
   * ^designation[=].value = "По результатам скрининга МРТ проводить нельзя"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "MRI screening results indicate that the procedure cannot be performed"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "MRT tekshiruvi shakliga ko'ra davom ettirish mumkin emas"
 
-* #apcan-0002-00008 "Onkologik davolash rejasi o'zgargan"
+* #prov-onc
   * ^designation[0].language = #ru
   * ^designation[=].value = "Изменён план онкологического лечения"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Oncology treatment plan changed"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Onkologik davolash rejasi o'zgargan"
 
-* #apcan-0003-00001 "Uskunaga xizmat ko'rsatish yoki ta'mirlash"
+* #maint
   * ^designation[0].language = #ru
   * ^designation[=].value = "Обслуживание или ремонт оборудования"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Equipment maintenance or repair"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Uskunaga xizmat ko'rsatish yoki ta'mirlash"
 
-* #apcan-0004-00001 "Tayyorgarlik yoki dori bilan tayyorlash tugallanmagan"
+* #meds-inc
   * ^designation[0].language = #ru
   * ^designation[=].value = "Подготовка или медикация не завершены"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Preparation or medication not completed"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Tayyorgarlik yoki dori bilan tayyorlash tugallanmagan"
 
-* #apcan-0005-00001 "Boshqa sabab"
+* #other
   * ^designation[0].language = #ru
   * ^designation[=].value = "Другая причина"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Other reason"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Boshqa sabab"
 
-* #apcan-0005-00002 "CMS terapiya limiti tufayli xizmat tasdiqlanmagan"
+* #oth-cms
   * ^designation[0].language = #ru
   * ^designation[=].value = "Услуга не одобрена из-за лимита терапии CMS"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Service not authorized due to the CMS therapy limit"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "CMS terapiya limiti tufayli xizmat tasdiqlanmagan"
 
-* #apcan-0005-00003 "Xato"
+* #oth-err
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ошибка"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Error"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xato"
 
-* #apcan-0005-00004 "Moliyaviy sabab"
+* #oth-fin
   * ^designation[0].language = #ru
   * ^designation[=].value = "Финансовая причина"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Financial reason"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Moliyaviy sabab"
 
-* #apcan-0005-00005 "Vena ichiga kirish muammosi yoki infiltratsiya"
+* #oth-iv
   * ^designation[0].language = #ru
   * ^designation[=].value = "Проблема внутривенного доступа или инфильтрация"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Problem with IV access or infiltration"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Vena ichiga kirish muammosi yoki infiltratsiya"
 
-* #apcan-0005-00006 "Tarjimon mavjud emas"
+* #oth-int
   * ^designation[0].language = #ru
   * ^designation[=].value = "Нет переводчика"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Interpreter unavailable"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Tarjimon mavjud emas"
 
-* #apcan-0005-00007 "Tayyorgarlik, dori yoki natijalar mavjud emas"
+* #oth-mu
   * ^designation[0].language = #ru
   * ^designation[=].value = "Нет подготовки, препаратов или результатов"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Preparation, medication, or results unavailable"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Tayyorgarlik, dori yoki natijalar mavjud emas"
 
-* #apcan-0005-00008 "Xona yoki resursga texnik xizmat"
+* #oth-room
   * ^designation[0].language = #ru
   * ^designation[=].value = "Обслуживание помещения или ресурса"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Technical maintenance of the room or resource"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Xona yoki resursga texnik xizmat"
 
-* #apcan-0005-00009 "Jadvaldagi buyurtma xatosi"
+* #oth-oerr
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ошибка назначения в расписании"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Scheduling order error"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Jadvaldagi buyurtma xatosi"
 
-* #apcan-0005-00010 "Qayd etilmagan yozilishsiz tashrif xatosi"
+* #oth-swie
   * ^designation[0].language = #ru
   * ^designation[=].value = "Ошибка незарегистрированного визита без записи"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Error involving a walk-in visit without registration"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Qayd etilmagan yozilishsiz tashrif xatosi"
 
-* #apcan-0005-00011 "Ob-havo sharoiti"
+* #oth-weath
   * ^designation[0].language = #ru
   * ^designation[=].value = "Погодные условия"
-  * ^designation[+].language = #en
-  * ^designation[=].value = "Weather conditions"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Ob-havo sharoiti"
