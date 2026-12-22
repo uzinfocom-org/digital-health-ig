@@ -98,7 +98,7 @@ Ro'yxatdan o'tgan mahsulot bunga qo'shimcha ravishda kamida bitta `identifier` b
 }
 ```
 
-Ushbu identifikatorni ro'yxatga olish guvohnomasi raqamiga aylantiradigan narsa - uning `system` URI si, ya'ni `registrationNumber` bilan tugaydigani. `use` har bir slaysda `official` sifatida qat'iy belgilangan. `code` [dori vositalari tasnifi qiymatlar to'plamiga](ValueSet-medication-classification-vs.html) `extensible` sifatida bog'langan: INN kodi faol moddani nomlaydi, ATC kodi (`http://www.whocc.no/atc`) mahsulotni JSST tasnifiga joylashtiradi, va ikkalasini alohida coding sifatida yuborishingiz mumkin. `status` - `active` / `inactive` / `entered-in-error`.
+Ushbu identifikatorni ro'yxatga olish guvohnomasi raqamiga aylantiradigan narsa - uning `system` URI si, ya'ni `registrationNumber` bilan tugaydigani. `use` har bir slaysda `official` sifatida qat'iy belgilangan. `code` [dori vositalari tasnifi qiymatlar to'plamiga](ValueSet-medication-classification-vs.html) `extensible` sifatida bog'langan: INN kodi faol moddani nomlaydi, ATC kodi (`http://www.whocc.no/atc`) mahsulotni JSST tasnifiga joylashtiradi, va ikkalasini alohida coding sifatida yuborishingiz mumkin. INN kodi ham, ATC kodi ham, hatto kengroq ATC guruhi ham mos kelmasa, mahsulot nomini `code.text` da reyestr identifikatori bilan birga yuboring. `status` - `active` / `inactive` / `entered-in-error`.
 
 #### Ro'yxatdan o'tgan mahsulot
 
