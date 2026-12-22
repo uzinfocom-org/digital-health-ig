@@ -22,6 +22,8 @@ Ushbu profil o'ziga xos majburiy karralilik qo'shmaydi. Yagona majburiy element 
 
 > Qaror ataylab ikkilik shaklda tuzilgan: bitta `decision` qiymati - `permit` yoki `deny`. Platforma har bir ma'lumot so'roviga ruxsat berish yoki uni rad etish uchun shu qiymatdan foydalanadi.
 
+Consent bemorning tadqiqotda ishtirok etishga roziligini ham qayd etadi, masalan bemor Bemor portalida qo'shiladigan ixtiyoriy tadqiqot guruhida ([UZ Core ResearchSubject](StructureDefinition-uz-core-researchsubject.html) ga qarang). Kirishni nazorat qilishni faqat ma'lumot almashish bo'yicha Consent boshqaradi: tadqiqot roziliklari HL7 [consent scope](http://terminology.hl7.org/CodeSystem/consentscope) kod tizimidan `category` `research` va `provision.purpose` `HRESCH` (sog'liqni saqlash sohasidagi tadqiqotlar) qiymatlariga ega, platforma esa ma'lumot so'rovlariga ruxsat berish yoki ularni rad etish uchun ulardan foydalanmaydi. Misol - [tadqiqotda ishtirok etishga rozilik](Consent-example-research-consent.html).
+
 ### JSON-ni bosqichma-bosqich shakllantirish
 
 Bemor portalda qarorni belgilaganda Consent asosan tizim tomonidan shakllantiriladi, shuning uchun uni qo'lda yaratish uchun ko'p ish talab etilmaydi. Quyidagi misol to'liq yozuvni ko'rsatadi: uni nusxalang va moslashtiring; ko'rsatilgan har bir qiymat ushbu profilga mos keladi. To'liq instansiya - [Consent misoli](Consent-example-consent.html).

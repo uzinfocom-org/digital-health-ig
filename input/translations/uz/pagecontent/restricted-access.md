@@ -19,6 +19,8 @@ Davolash munosabati kirish tokenida ko'rsatilgan tibbiyot xodimi [`Encounter`](S
 
 Kirish oynasi tashrif tugagan sanadan boshlab hisoblanadi va `Encounter.class` ga bog'liq: ambulator, statsionar va uyga tashriflar uchun bir oy, shoshilinch tashriflar va kunduzgi statsionar uchun bir hafta, virtual tashriflar uchun 3 kun. `EpisodeOfCare` uchun oyna bir oy. Tugash sanasi bo'lmagan tashrifda kirish oynasi bo'lmaydi.
 
+Jamoa, ishtirok sanalari va so'rov yuboruvchi ishtirok qoidasiga mos kelsa, [CareTeam](StructureDefinition-uz-core-careteam.html#participation) dagi faol ishtirok ham davolash munosabatini belgilaydi.
+
 ### Davolash boshlanishidan oldin bemorni qidirish {#patient-search}
 
 [Davolash munosabati](#treatment-relationship) o'rnatilishidan oldin bemorni tizimi ko'rsatilgan `identifier` bo'yicha yoki `family`, `given` va `birthdate` parametrlarini birga berib qidirish mumkin. Ikkinchi holatda `gender` ixtiyoriy. [`Patient`](StructureDefinition-uz-core-patient.html) bo'yicha qolgan barcha qidiruvlarda so'rov yuboruvchi bilan davolash munosabati mavjud bo'lmagan bemorlar natijalardan chiqarib tashlanadi. [Bemor identifikatorlari tizimlari](identifiers.html) sahifasiga qarang.

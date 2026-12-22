@@ -61,7 +61,8 @@ Description: "Uzbekistan Core Encounter profile, used to represent clinical enco
 * basedOn ^short = "Запрос, который инициировал эту встречу"
 
 * careTeam MS
-* careTeam ^short = "Группа(ы), выделенная для участия в этой встрече"
+* careTeam only Reference(UZCoreCareTeam)
+* careTeam ^short = "Care team(s) allocated to participate in this encounter"
 
 * partOf MS
 * partOf ^short = "Другая встреча, частью которой является данная встреча"
@@ -199,7 +200,7 @@ Usage: #example
 * priority = $v3ActPriority#EM
 * type[nationalType] = encounter-type-ambulance-cs#emer5-0006-6 "Shoshilinch holatlar"
 * subject = Reference(example-patient)
-* participant.actor = Reference(example-practitionerrole)
+* participant.actor = Reference(example-ambulance-doctor-role)
 * actualPeriod.start = "2026-03-14T21:05:00+05:00"
 * actualPeriod.end = "2026-03-14T21:50:00+05:00"
 
@@ -215,3 +216,23 @@ Description: "An outpatient visit for bilateral mammography."
 * subject = Reference(example-nodira)
 * actualPeriod.start = "2026-11-27T08:30:00+05:00"
 * actualPeriod.end = "2026-11-27T10:00:00+05:00"
+
+Instance: example-salim-inpatient-encounter
+InstanceOf: UZCoreEncounter
+Title: "Example UZ Core Encounter - Inpatient Stay"
+Description: "Salim's week-long stay in the inpatient department of the Xonobod city medical association for treatment of his hypertension, after which he was discharged home with a discharge summary."
+Usage: #example
+* language = #uz
+* status = #completed
+* class[dhpClass] = $v3-ActCode#IMP
+* type[nationalType] = encounter-type-cs#mserv-0001-00004 "Davolash"
+* subject = Reference(Patient/example-salim)
+* serviceProvider = Reference(Organization/xonobod-medical-association)
+* participant.type = $v3-ParticipationType#ATND
+* participant.actor = Reference(PractitionerRole/example-hospital-internist-role)
+* actualPeriod.start = "2026-12-05T10:00:00+05:00"
+* actualPeriod.end = "2026-12-12T12:00:00+05:00"
+* reason[0].use = encounter-reason-use-cs#mserv-0002-00001 "Kasallik"
+* reason[0].value = Reference(Condition/example-dispensary-observation-condition)
+* diagnosis[0].condition = Reference(Condition/example-dispensary-observation-condition)
+* admission.dischargeDisposition = $encounter-discharge-disposition#home "Home"

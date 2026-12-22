@@ -17,6 +17,11 @@ Description: "Uzbekistan Core Consent profile, used to manage patient consent fo
 * sourceAttachment
   * url and creation MS
 
+* sourceReference only Reference(UZCoreConsent or UZCoreDocumentReference or Contract or UZCoreQuestionnaireResponse)
+
+* policyText only Reference(UZCoreDocumentReference)
+* policyText ^short = "Text of the consent the patient read, such as a version of a research consent text"
+
 * regulatoryBasis from ConsentPolicyVS (preferred)
 * regulatoryBasis ^slicing.discriminator.type = #value
 * regulatoryBasis ^slicing.discriminator.path = "$this"
@@ -60,3 +65,58 @@ Usage: #example
   * period 
     * start = "2025-02-15T14:02:52+05:00"
     * end = "2026-02-15T14:02:52+05:00"
+
+Instance: example-research-consent
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation"
+Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group, before answering the study questionnaire."
+* language = #uz
+* status = #active
+* category = $consentscope#research
+* subject = Reference(Patient/example-salim)
+* date = "2026-12-09"
+* period.start = "2026-12-09"
+* grantor = Reference(Patient/example-salim)
+* regulatoryBasis = ConsentPolicyCS#uz-LRU-547
+* policyText = Reference(DocumentReference/example-consent-text-document)
+* decision = $consent-provision-type#permit
+* provision.purpose = $v3-ActReason#HRESCH
+
+Instance: example-research-consent-inactive
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation Ended"
+Description: "The research participation consent after the patient left the voluntary research group: the same consent, now inactive."
+* language = #uz
+* status = #inactive
+* category = $consentscope#research
+* subject = Reference(Patient/example-salim)
+* date = "2026-12-09"
+* period
+  * start = "2026-12-09"
+  * end = "2026-12-15"
+* grantor = Reference(Patient/example-salim)
+* regulatoryBasis = ConsentPolicyCS#uz-LRU-547
+* policyText = Reference(DocumentReference/example-consent-text-document)
+* decision = $consent-provision-type#permit
+* provision.purpose = $v3-ActReason#HRESCH
+
+Instance: example-research-consent-ineligible
+InstanceOf: UZCoreConsent
+Usage: #example
+Title: "Example UZ Core Consent - Research Participation, Ineligible Patient"
+Description: "Consent a patient gives in the Patient Portal to participate in a voluntary research group before answering the study questionnaire, whose answers then exclude participation: the answers are kept and the consent is now inactive."
+* language = #uz
+* status = #inactive
+* category = $consentscope#research
+* subject = Reference(Patient/example-nodira)
+* date = "2026-12-10"
+* period
+  * start = "2026-12-10"
+  * end = "2026-12-10"
+* grantor = Reference(Patient/example-nodira)
+* regulatoryBasis = ConsentPolicyCS#uz-LRU-547
+* policyText = Reference(DocumentReference/example-consent-text-document)
+* decision = $consent-provision-type#permit
+* provision.purpose = $v3-ActReason#HRESCH
