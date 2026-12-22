@@ -13,6 +13,9 @@ GET [base]/ChargeItem/[id]
 **Поиск начислений**
 
 ```
+GET [base]/ChargeItem?patient=Patient/[id]&status=billable
+GET [base]/ChargeItem?encounter=Encounter/[id]
+GET [base]/ChargeItem?identifier=https://dhp.uz/fhir/core/sid/doc/uz/charge-item%7C[charge-item-id]
 GET [base]/ChargeItem?_lastUpdated=ge2026-01-01
 GET [base]/ChargeItem?_profile=https://dhp.uz/fhir/core/StructureDefinition/uz-core-chargeitem
 GET [base]/ChargeItem?_id=[id1],[id2]
@@ -44,7 +47,7 @@ PUT [base]/ChargeItem/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-ChargeItem пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); запросы выше используют стандартные параметры поиска FHIR R5.
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#ChargeItem1-10).
 
 ### Связанные материалы
 

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T01:02:47+00:00",
+  "date": "2026-12-21T14:42:54+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -1260,6 +1260,321 @@
             "https://dhp.uz/fhir/core/StructureDefinition/uz-core-careplan"
           ],
           "type": "CarePlan"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalDelete": "not-supported",
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: CareTeam.category\nsubtype: CodeableConcept",
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: CareTeam.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: CareTeam.name",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: CareTeam.participant.member",
+              "name": "participant",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: CareTeam.period\nsubtype: period",
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: CareTeam.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: CareTeam.subject",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: CareTeam.subject.where(reference.contains('Patient/'))",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "type": "CareTeam"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: ChargeItem.account",
+              "name": "account",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.code\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: ChargeItem.encounter",
+              "name": "encounter",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.enteredDate\nsubtype: dateTime",
+              "name": "entered-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: ChargeItem.enterer",
+              "name": "enterer",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: ChargeItem.occurrence.ofType(dateTime) | ChargeItem.occurrence.ofType(Period) | ChargeItem.occurrence.ofType(Timing)\nsubtype: dateTime",
+              "name": "occurrence",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: ChargeItem.performer.actor",
+              "name": "performer-actor",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.performer.function\nsubtype: CodeableConcept",
+              "name": "performer-function",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: ChargeItem.performingOrganization",
+              "name": "performing-organization",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.requestingOrganization",
+              "name": "requesting-organization",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.service.reference",
+              "name": "service",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: ChargeItem.subject",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.subject.where(reference.contains('Patient/'))",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: ChargeItem.totalPriceComponent.factor",
+              "name": "factor-override",
+              "type": "number"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-chargeitem"
+          ],
+          "type": "ChargeItem"
         },
         {
           "conditionalCreate": true,
@@ -2830,10 +3145,14 @@
           "type": "Coverage"
         },
         {
+          "conditionalCreate": true,
           "conditionalPatch": false,
           "conditionalRead": "not-supported",
           "conditionalUpdate": false,
           "interaction": [
+            {
+              "code": "create"
+            },
             {
               "code": "history-instance"
             },
@@ -2851,6 +3170,11 @@
             }
           ],
           "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
             {
               "documentation": "expression: Device.biologicalSourceEvent\nsubtype: Identifier",
               "name": "biological-source-event",
@@ -2982,6 +3306,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -3006,6 +3345,315 @@
             "https://dhp.uz/fhir/core/StructureDefinition/uz-core-device"
           ],
           "type": "Device"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: (DeviceRequest.occurrence.ofType(dateTime)) | (DeviceRequest.occurrence.ofType(Period))\nsubtype: dateTime",
+              "name": "event-date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: DeviceRequest.authoredOn\nsubtype: dateTime",
+              "name": "authored-on",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: DeviceRequest.basedOn",
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.code.concept\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.code.reference",
+              "name": "device",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.encounter",
+              "name": "encounter",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.groupIdentifier\nsubtype: Identifier",
+              "name": "group-identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.instantiatesCanonical\nsubtype: canonical",
+              "name": "instantiates-canonical",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.instantiatesUri",
+              "name": "instantiates-uri",
+              "type": "uri"
+            },
+            {
+              "documentation": "expression: DeviceRequest.insurance",
+              "name": "insurance",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.intent\nsubtype: code",
+              "name": "intent",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.performer.concept\nsubtype: CodeableConcept",
+              "name": "performer-code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.performer.reference",
+              "name": "performer",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.replaces",
+              "name": "prior-request",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.requester",
+              "name": "requester",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceRequest.subject",
+              "name": "subject",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceRequest.subject.where(reference.contains('Patient/'))",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-devicerequest"
+          ],
+          "type": "DeviceRequest"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: DeviceUsage.device.concept\nsubtype: CodeableConcept",
+              "name": "device",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceUsage.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: DeviceUsage.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: DeviceUsage.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "supportedProfile": [
+            "https://dhp.uz/fhir/core/StructureDefinition/uz-core-deviceusage"
+          ],
+          "type": "DeviceUsage"
         },
         {
           "conditionalCreate": true,
@@ -3569,6 +4217,149 @@
             "https://dhp.uz/fhir/core/StructureDefinition/uz-core-episodeofcare"
           ],
           "type": "EpisodeOfCare"
+        },
+        {
+          "conditionalCreate": true,
+          "conditionalDelete": "not-supported",
+          "conditionalPatch": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "interaction": [
+            {
+              "code": "create"
+            },
+            {
+              "code": "delete"
+            },
+            {
+              "code": "history-instance"
+            },
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "update"
+            },
+            {
+              "code": "vread"
+            }
+          ],
+          "searchParam": [
+            {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.condition.code\nsubtype: CodeableConcept",
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.date\nsubtype: dateTime",
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.identifier\nsubtype: Identifier",
+              "name": "identifier",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.instantiatesCanonical\nsubtype: canonical",
+              "name": "instantiates-canonical",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.instantiatesUri",
+              "name": "instantiates-uri",
+              "type": "uri"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.patient",
+              "name": "patient",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.relationship\nsubtype: CodeableConcept",
+              "name": "relationship",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.sex\nsubtype: CodeableConcept",
+              "name": "sex",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: FamilyMemberHistory.status\nsubtype: code",
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.id\nsubtype: id",
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.lastUpdated\nsubtype: dateTime",
+              "name": "_lastUpdated",
+              "type": "date"
+            },
+            {
+              "documentation": "expression: Resource.meta.profile",
+              "name": "_profile",
+              "type": "reference"
+            },
+            {
+              "documentation": "expression: Resource.meta.security\nsubtype: Coding",
+              "name": "_security",
+              "type": "token"
+            },
+            {
+              "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
+              "name": "_tag",
+              "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
+              "name": "_has",
+              "type": "special"
+            },
+            {
+              "name": "_include",
+              "type": "special"
+            },
+            {
+              "name": "_include:iterate",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude",
+              "type": "special"
+            },
+            {
+              "name": "_revinclude:iterate",
+              "type": "special"
+            }
+          ],
+          "type": "FamilyMemberHistory"
         },
         {
           "conditionalCreate": true,
@@ -5838,6 +6629,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: MedicationAdministration.device.reference",
               "name": "device",
               "type": "reference"
@@ -5936,6 +6732,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",

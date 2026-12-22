@@ -52,7 +52,7 @@ POST [base]/Task
 
 **Update** (to mark the request as completed or to cancel it): send the complete resource with `PUT [base]/Task/[id]` - set `status` to `completed`, set `lastModified` to the completion date and add a `note`, or set `status` to `cancelled` or `entered-in-error`, add a `statusReason` and set `lastModified` to the cancellation date - and add an `If-Match` header carrying the version you read, so a concurrent change is not overwritten.
 
-See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-65) for the full list of supported search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Task1-70) for the full list of supported search parameters.
 
 ### Related
 

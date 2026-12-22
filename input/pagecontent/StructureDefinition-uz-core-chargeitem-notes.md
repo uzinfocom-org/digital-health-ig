@@ -11,6 +11,9 @@ GET [base]/ChargeItem/[id]
 **Find charge items**
 
 ```
+GET [base]/ChargeItem?patient=Patient/[id]&status=billable
+GET [base]/ChargeItem?encounter=Encounter/[id]
+GET [base]/ChargeItem?identifier=https://dhp.uz/fhir/core/sid/doc/uz/charge-item%7C[charge-item-id]
 GET [base]/ChargeItem?_lastUpdated=ge2026-01-01
 GET [base]/ChargeItem?_profile=https://dhp.uz/fhir/core/StructureDefinition/uz-core-chargeitem
 GET [base]/ChargeItem?_id=[id1],[id2]
@@ -42,7 +45,7 @@ PUT [base]/ChargeItem/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-ChargeItem is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above use standard FHIR R5 search parameters.
+See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#ChargeItem1-10) for the full list of supported search parameters.
 
 ### Related
 

@@ -138,7 +138,7 @@ Muddati o'tgan birlik `status = active` holatida qoladi, `inventoryStatus` esa `
 
 Saqlash joyidagi zaxiralar hisobi - bu `InventoryReport`. `countType = snapshot` mavjud miqdorni ko'rsatadi; `countType = difference` qancha kelgani yoki chiqqanini ko'rsatadi: `operationType` da, masalan, `invop-0001-00001` (Kirim), `operationTypeReason` da esa sabab, masalan, `invrs-0001-00004` (Yangi kirim) yoki `invrs-0001-00010` (Hisobdan chiqarish: muddati o'tgan). Har bir `inventoryListing` sanalgan saqlash joyini `location` elementida ko'rsatadi.
 
-Serverlar qo'llab-quvvatlaydigan InventoryReport o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-30) da keltirilgan.
+Serverlar qo'llab-quvvatlaydigan InventoryReport o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#InventoryReport1-35) da keltirilgan.
 
 ### 7. Ma'lumotlarni olish
 
@@ -156,7 +156,7 @@ Serverlarda yetkazib berishning `basedOn` elementi, pozitsiyaning `inventoryStat
 
 ### Uskunalar
 
-Tibbiy uskuna - bu [Device](StructureDefinition-uz-core-device.html): `owner` - unga egalik qiluvchi tashkilot, `location` - u turgan joy, `availabilityStatus` esa undan hozir foydalanish mumkinligini ko'rsatadi: `available` (Mavjud), `damaged` (Shikastlangan), `lost` (Yo'qolgan) yoki `destroyed` (Yo'q qilingan). Nosoz uskuna - bu `availabilityStatus = damaged` bo'lgan Device. Serverlar qo'llab-quvvatlaydigan Device o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-17) da keltirilgan.
+Tibbiy uskuna - bu [Device](StructureDefinition-uz-core-device.html): `owner` - unga egalik qiluvchi tashkilot, `location` - u turgan joy, `availabilityStatus` esa undan hozir foydalanish mumkinligini ko'rsatadi: `available` (Mavjud), `damaged` (Shikastlangan), `lost` (Yo'qolgan) yoki `destroyed` (Yo'q qilingan). Nosoz uskuna - bu `availabilityStatus = damaged` bo'lgan Device. Serverlar qo'llab-quvvatlaydigan Device o'zaro ta'sirlari va qidiruv parametrlari [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Device1-19) da keltirilgan.
 
 Boshqa kritik zaxiralarni (reanimatsiya koykalari, mutaxassisliklar bo'yicha mavjud shifokorlar) konsolidatsiya qilish hamda davlat tomonidan bepul yoki imtiyozli shartlarda beriladigan dori vositalari va tibbiy buyumlar ro'yxati [Ta'minot](components.html#supplies) komponentiga kiradi, biroq ular uchun bu qo'llanmada hali jarayon yo'q.
 
