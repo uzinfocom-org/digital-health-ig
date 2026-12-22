@@ -52,6 +52,8 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) binds `code` to [Medication classification](ValueSet-medication-classification-vs.html) as extensible instead of required, so a product that has neither an INN code nor a matching ATC code, such as water for injections, is sent with its name in `code.text`.
+
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target the UZ Core profiles of clinical records, such as Observation, Condition, Encounter, ServiceRequest, Procedure and AllergyIntolerance, so a system can record which practitioner changed a record, as in the [corrected ambulance heart rate example](Provenance-example-ambulance-observation-correction-provenance.html). Its `encounter` now targets [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 #### Breaking changes

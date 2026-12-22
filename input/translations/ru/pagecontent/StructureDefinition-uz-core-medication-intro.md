@@ -98,7 +98,7 @@ GET [base]/Medication?marketingauthorizationholder=Organization/[id]
 }
 ```
 
-Номером регистрационного удостоверения этот идентификатор делает его URI `system` - тот, что заканчивается на `registrationNumber`. `use` зафиксирован как `official` в каждом срезе. `code` связан как `required` с [набором значений классификации лекарственных средств](ValueSet-medication-classification-vs.html): код INN называет действующее вещество, код ATC (`http://www.whocc.no/atc`) помещает препарат в классификацию ВОЗ, и оба можно отправить как отдельные coding. `status` - это `active` / `inactive` / `entered-in-error`.
+Номером регистрационного удостоверения этот идентификатор делает его URI `system` - тот, что заканчивается на `registrationNumber`. `use` зафиксирован как `official` в каждом срезе. `code` связан как `extensible` с [набором значений классификации лекарственных средств](ValueSet-medication-classification-vs.html): код INN называет действующее вещество, код ATC (`http://www.whocc.no/atc`) помещает препарат в классификацию ВОЗ, и оба можно отправить как отдельные coding. `status` - это `active` / `inactive` / `entered-in-error`.
 
 #### Зарегистрированный препарат
 

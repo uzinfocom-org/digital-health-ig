@@ -96,7 +96,7 @@ A registered product also carries at least one `identifier`, with both its `syst
 }
 ```
 
-What makes that identifier the registration certificate number is its `system` URI - the one ending in `registrationNumber`. `use` is fixed to `official` in every slice. `code` is bound `required` to the [medication classification value set](ValueSet-medication-classification-vs.html): an INN code names the substance, an ATC code (`http://www.whocc.no/atc`) places the product in the WHO classification, and you may send both as separate codings. `status` is `active` / `inactive` / `entered-in-error`.
+What makes that identifier the registration certificate number is its `system` URI - the one ending in `registrationNumber`. `use` is fixed to `official` in every slice. `code` is bound `extensible` to the [medication classification value set](ValueSet-medication-classification-vs.html): an INN code names the substance, an ATC code (`http://www.whocc.no/atc`) places the product in the WHO classification, and you may send both as separate codings. `status` is `active` / `inactive` / `entered-in-error`.
 
 #### A registered product
 

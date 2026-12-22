@@ -64,7 +64,7 @@ Description: "Uzbekistan Core Medication profile, used for representing medicati
   * value 1..1 MS
   */
 * code MS
-* code from MedicationClassificationVS (required)
+* code from MedicationClassificationVS (extensible)
 * status MS
 * status from MedicationStatusVS (required)
 * marketingAuthorizationHolder MS
