@@ -14,7 +14,7 @@ Bu yerda tavsiflangan qoidalar rejalashtirilgan va hali amalda emas. Qoidalar ba
 - Shu xodim `Appointment.participant` maydonida ko'rsatilgan, `booked` holatidagi [`Appointment`](StructureDefinition-uz-core-appointment.html). U xodim tashrifga tayyorlana olishi uchun qabuldan 1-2 kun oldin o'qish huquqini beradi. Aniq muddat keyinroq tasdiqlanadi.
 - Shu xodim `EpisodeOfCare.careManager` sifatida ko'rsatilgan ochiq [`EpisodeOfCare`](StructureDefinition-uz-core-episodeofcare.html).
 - Jamoa, ishtirok sanalari va so'rov yuboruvchi ishtirok qoidasiga mos kelsa, bemorning [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html#participation) jamoasidagi faol ishtirok.
-- Bemorning [`Patient/$attach`](OperationDefinition-patient-attach.html) orqali qayd etilgan klinikaga yoki oilaviy shifokorga biriktirilganligi. U `Patient.managingOrganization` so'rov yuboruvchining `PractitionerRole` resursidagi tashkilotga yoki `Patient.generalPractitioner` shu xodimga ishora qilganda amal qiladi. Ulardan bittasi yetarli.
+- Bemorning klinikaga yoki oilaviy shifokorga biriktirilganligi ([`Patient/$attach`](OperationDefinition-patient-attach.html) orqali qayd etiladi). Bu `Patient.managingOrganization` so'rov yuboruvchining `PractitionerRole` resursidagi tashkilotga yoki `Patient.generalPractitioner` shu xodimga ishora qilganda amal qiladi. Ulardan bittasi yetarli.
 
 Yo'llanmaning o'zi davolash munosabatini yaratmaydi. Maxfiy yozuvlarga kirish so'rov yuboruvchining roliga ham bog'liq. [Kirish siyosati yashiradigan klinik yozuvlar](#hidden-records) bo'limiga qarang. Jadvalda tashrifning o'zi holatiga qarab qaysi amallarga ruxsat berishi ko'rsatilgan.
 
