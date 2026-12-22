@@ -16,7 +16,7 @@ GET [base]/DeviceUsage?patient=Patient/[id]&status=active
 GET [base]/DeviceUsage?patient=Patient/[id]&device=http://snomed.info/sct%7C69805005
 ```
 
-`device` matches the coded concept in `device.concept`. DeviceUsage is not yet listed in the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); the searches above are the standard FHIR R5 DeviceUsage search parameters (`patient`, `status`, `device`, `identifier`).
+`device` matches the coded concept in `device.concept`. See the [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#DeviceUsage1-21) for the full list of supported search parameters.
 
 **Create**
 

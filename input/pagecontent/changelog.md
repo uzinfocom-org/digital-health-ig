@@ -60,7 +60,7 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 
 #### Documentation
 
-The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search InventoryReport.
+The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search ChargeItem and InventoryReport.
 
 ### Version 0.15.0
 

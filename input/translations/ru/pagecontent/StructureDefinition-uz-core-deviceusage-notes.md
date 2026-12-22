@@ -18,7 +18,7 @@ GET [base]/DeviceUsage?patient=Patient/[id]&status=active
 GET [base]/DeviceUsage?patient=Patient/[id]&device=http://snomed.info/sct%7C69805005
 ```
 
-`device` ищет по закодированному концепту в `device.concept`. DeviceUsage пока не указан в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html); приведённые выше запросы используют стандартные параметры поиска DeviceUsage из FHIR R5 (`patient`, `status`, `device`, `identifier`).
+`device` ищет по закодированному концепту в `device.concept`. Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#DeviceUsage1-21).
 
 **Создание**
 

@@ -18,7 +18,7 @@ GET [base]/DeviceUsage?patient=Patient/[id]&status=active
 GET [base]/DeviceUsage?patient=Patient/[id]&device=http://snomed.info/sct%7C69805005
 ```
 
-`device` `device.concept` dagi kodlangan konsept bo'yicha qidiradi. DeviceUsage hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi qidiruvlar FHIR R5 dagi standart DeviceUsage qidiruv parametrlaridir (`patient`, `status`, `device`, `identifier`).
+`device` `device.concept` dagi kodlangan konsept bo'yicha qidiradi. Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#DeviceUsage1-21) da keltirilgan.
 
 **Yaratish**
 
