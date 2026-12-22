@@ -14,7 +14,7 @@
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini, bunda yangi versiya oldingisini [almashtiradi](DocumentReference-example-consent-text-document-v2.html), bemorning [Consent](Consent-example-research-consent.html) resursi esa u o'qigan versiyaga havola beradi; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
 
-[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html) misollari qo'shildi.
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html), shuningdek [tez tibbiy yordam vrachi](Practitioner-example-ambulance-doctor.html) va [uning roli](PractitionerRole-example-ambulance-doctor-role.html) misollari qo'shildi.
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan menejer PHR boshqaruv panelida yaratadigan ixtiyoriy tadqiqot guruhini; tadqiqot [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-consent-text-document-v2.html) havolalari `relatedArtifact` da, qabul holati esa `progressStatus.state` da beriladi; u yangi [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri bilan qidiriladi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi so'rovnomani rozilik matnidan ajratadi. Rozilik matnining har bir tahriri hech qachon tahrirlanmaydigan DocumentReference bo'lib, yangi tahrir `relatesTo.code` = `replaces` bilan oldingisining o'rnini egallaydi.
 
@@ -32,6 +32,8 @@
 
 [Act reason supplement](CodeSystem-actreason-cs.html) ichida `CAREMGT`, `COC`, `HPAYMT` va `HRESCH` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
+[Buyum xususiyati turi](CodeSystem-device-property-type-cs.html) ga `country-of-origin` - buyum ishlab chiqarilgan mamlakat qo'shildi, u ishlab chiqaruvchi mamlakatidan farq qilishi mumkin, [UZ Core Device](StructureDefinition-uz-core-device.html) da esa ISO 3166 mamlakat kodlari bilan mos `countryOfOrigin` xususiyat kesimi qo'shildi.
+
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
 [Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
@@ -47,6 +49,8 @@
 ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi. Uning `encounter` i endi [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ga havola qiladi.
 
 #### Buzuvchi o'zgarishlar
 

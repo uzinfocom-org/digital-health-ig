@@ -20,7 +20,7 @@
 
 [UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) фиксирует запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR на основании выбранных случаев пациентов или результатов исследований проб; в [коды задач](CodeSystem-task-codes-cs.html) добавлен `evidence-request`, а новая система кодов [типов входных данных задачи](CodeSystem-task-input-type-cs.html) содержит `evidence-basis`, которым отмечен каждый случай или результат в `input`.
 
-Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html).
+Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html), а также [врача скорой помощи](Practitioner-example-ambulance-doctor.html) и [его роли](PractitionerRole-example-ambulance-doctor-role.html).
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
 
@@ -31,6 +31,8 @@
 #### Изменено
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может ссылаться в `target` на профили UZ Core клинических записей, например Observation, Condition, Encounter, ServiceRequest, Procedure и AllergyIntolerance, чтобы система могла зафиксировать, какой медицинский работник изменил запись, как в [примере исправленной частоты сердечных сокращений в вызове скорой помощи](Provenance-example-ambulance-observation-correction-provenance.html). Его `encounter` теперь ссылается на [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `CAREMGT`, `COC`, `HPAYMT` и `HRESCH`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
 
@@ -47,6 +49,8 @@
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
 Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
+
+[Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.
 
 #### Несовместимые изменения
 

@@ -193,7 +193,7 @@ Usage: #example
 * priority = $v3ActPriority#EM
 * type[nationalType] = encounter-type-ambulance-cs#emer5-0006-6 "Shoshilinch holatlar"
 * subject = Reference(example-patient)
-* participant.actor = Reference(example-practitionerrole)
+* participant.actor = Reference(example-ambulance-doctor-role)
 * actualPeriod.start = "2026-03-14T21:05:00+05:00"
 * actualPeriod.end = "2026-03-14T21:50:00+05:00"
 

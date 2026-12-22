@@ -180,6 +180,23 @@ Description: "Example of a heart rate vital sign observation"
 * performer = Reference(Practitioner/example-practitioner)
 * valueQuantity = 44 '/min' "beats/minute"
 
+Instance: example-ambulance-heart-rate
+InstanceOf: UZCoreObservation
+Title: "Example UZ Core Observation - Corrected Heart Rate in an Ambulance Call"
+Description: "A heart rate the ambulance crew doctor measured during an ambulance call and corrected after the ambulance dispatch system had sent it to the DHP"
+Usage: #example
+* meta.profile[+] = "http://hl7.org/fhir/StructureDefinition/vitalsigns"
+* meta.profile[+] = "http://hl7.org/fhir/StructureDefinition/heartrate"
+* language = #uz
+* status = #corrected
+* category = $observation-category#vital-signs "Vital Signs"
+* code = $loinc#8867-4 "Heart rate"
+* subject = Reference(Patient/example-patient)
+* encounter = Reference(Encounter/example-ambulance-encounter)
+* effectiveDateTime = "2026-03-14T21:15:00+05:00"
+* performer = Reference(PractitionerRole/example-ambulance-doctor-role)
+* valueQuantity = 112 '/min' "beats/minute"
+
 Instance: oxygen-saturation-example
 InstanceOf: Observation
 Usage: #example

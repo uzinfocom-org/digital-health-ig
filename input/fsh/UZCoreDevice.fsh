@@ -84,14 +84,19 @@ Description: "Uzbekistan Core Device profile, used to record the identity, statu
 * property ^slicing.discriminator.type = #value
 * property ^slicing.discriminator.path = "type"
 * property ^slicing.rules = #open
-* property ^slicing.description = "Device properties; the manufacturer country is fixed to ISO 3166 country codes and the risk class to the Pharmaceutical Committee registry risk classes"
+* property ^slicing.description = "Device properties; the manufacturer country and country of origin are fixed to ISO 3166 country codes and the risk class to the Pharmaceutical Committee registry risk classes"
 * property ^slicing.ordered = false
 * property contains manufacturerCountry 0..1 MS and
+    countryOfOrigin 0..1 and
     riskClass 0..1 MS
 * property[manufacturerCountry] ^short = "Country of the device manufacturer"
 * property[manufacturerCountry].type = DevicePropertyTypeCS#manufacturer-country
 * property[manufacturerCountry].value[x] only CodeableConcept
 * property[manufacturerCountry].valueCodeableConcept from ISO3166_2 (required)
+* property[countryOfOrigin] ^short = "Country where the device was made, when it differs from the manufacturer country"
+* property[countryOfOrigin].type = DevicePropertyTypeCS#country-of-origin
+* property[countryOfOrigin].value[x] only CodeableConcept
+* property[countryOfOrigin].valueCodeableConcept from ISO3166_2 (required)
 * property[riskClass] ^short = "Risk class of the device in the Pharmaceutical Committee registry"
 * property[riskClass].type = DevicePropertyTypeCS#risk-class
 * property[riskClass].value[x] only CodeableConcept
