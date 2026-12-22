@@ -71,7 +71,7 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 
 #### Hujjatlashtirish
 
-[BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [Device](StructureDefinition-uz-core-device.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va InventoryReport ni qidirishni ko'rsatadi.
+[BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va ChargeItem va InventoryReport ni qidirishni ko'rsatadi.
 
 ### Versiya 0.15.0
 

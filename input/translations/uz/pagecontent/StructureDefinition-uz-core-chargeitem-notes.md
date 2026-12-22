@@ -13,6 +13,9 @@ GET [base]/ChargeItem/[id]
 **Hisob yozuvlarini qidirish**
 
 ```
+GET [base]/ChargeItem?patient=Patient/[id]&status=billable
+GET [base]/ChargeItem?encounter=Encounter/[id]
+GET [base]/ChargeItem?identifier=https://dhp.uz/fhir/core/sid/doc/uz/charge-item%7C[charge-item-id]
 GET [base]/ChargeItem?_lastUpdated=ge2026-01-01
 GET [base]/ChargeItem?_profile=https://dhp.uz/fhir/core/StructureDefinition/uz-core-chargeitem
 GET [base]/ChargeItem?_id=[id1],[id2]
@@ -44,7 +47,7 @@ PUT [base]/ChargeItem/[id]
 If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 ```
 
-ChargeItem hali [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) da ko'rsatilmagan; yuqoridagi so'rovlar FHIR R5 ning standart qidiruv parametrlaridan foydalanadi.
+Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#ChargeItem1-10) da keltirilgan.
 
 ### Aloqador
 

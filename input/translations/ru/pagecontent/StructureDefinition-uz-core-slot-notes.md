@@ -39,7 +39,7 @@ POST [base]/Slot
 
 **Обновление** (например, чтобы отметить слот как занятый): отправьте полный ресурс через `PUT [base]/Slot/[id]`, установите `status` в `busy` и добавьте заголовок `If-Match` с прочитанной версией, чтобы два пациента не могли одновременно занять один и тот же слот.
 
-Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-60).
+Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html#Slot1-65).
 
 ### Связанные разделы
 
