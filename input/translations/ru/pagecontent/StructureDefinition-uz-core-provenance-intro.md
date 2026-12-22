@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-UZ Core Provenance фиксирует происхождение, авторство и подпись клинической записи на Цифровой платформе здравоохранения. Каждая клинически значимая запись должна иметь Provenance, указывающий, кто её создал и когда; для подписанных документов он несёт цифровую подпись - полученную, когда медицинский работник проходит аутентификацию через oneID во встроенном iframe, размещённом на DHP, - и ссылается на подписанный ресурс. Ваша система записывает Provenance вместе с данными, которые она отправляет, - как для фиксации авторства записи, так и для переноса подписи в случае подписанных документов. Он также фиксирует, кто и когда изменил запись, например снятие терапевтом отвода донора крови, записанного как [Flag](StructureDefinition-uz-core-flag.html).
+UZ Core Provenance фиксирует происхождение, авторство и подпись клинической записи на Цифровой платформе здравоохранения. Каждая клинически значимая запись должна иметь Provenance, указывающий, кто её создал и когда; для подписанных документов он несёт цифровую подпись - полученную, когда медицинский работник проходит аутентификацию через oneID во встроенном iframe, размещённом на DHP, - и ссылается на подписанный ресурс. Ваша система записывает Provenance вместе с данными, которые она отправляет, - как для фиксации авторства записи, так и для переноса подписи в случае подписанных документов. Он также фиксирует, кто и когда изменил запись, например снятие терапевтом отвода донора крови, записанного как [Flag](StructureDefinition-uz-core-flag.html), или исправление врачом бригады скорой помощи [Observation](StructureDefinition-uz-core-observation.html) после того, как система диспетчеризации скорой помощи его уже отправила.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -8,7 +8,7 @@ UZ Core Provenance фиксирует происхождение, авторст
 
 #### Каждый UZ Core Provenance должен иметь (Must Have)
 
-Этот профиль не добавляет собственных обязательных кардинальностей. Обязательные элементы - это те, что унаследованы от базового ресурса: хотя бы один target (ресурс, который описывает данный Provenance) и хотя бы один agent с who (ответственный участник). Здесь target ограничен профилями UZ Core [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [Flag](StructureDefinition-uz-core-flag.html) или [Medication](StructureDefinition-uz-core-medication.html) либо ресурсами [DocumentReference](https://hl7.org/fhir/R5/documentreference.html), [Bundle](https://hl7.org/fhir/R5/bundle.html) или [ImagingStudy](https://hl7.org/fhir/R5/imagingstudy.html), а agent.who - профилями UZ Core [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html) или [Device](StructureDefinition-uz-core-device.html).
+Этот профиль не добавляет собственных обязательных кардинальностей. Обязательные элементы - это те, что унаследованы от базового ресурса: хотя бы один target (ресурс, который описывает данный Provenance) и хотя бы один agent с who (ответственный участник). Здесь target ограничен профилем UZ Core клинической записи, например [Observation](StructureDefinition-uz-core-observation.html), [Condition](StructureDefinition-uz-core-condition.html), [Encounter](StructureDefinition-uz-core-encounter.html), [ServiceRequest](StructureDefinition-uz-core-servicerequest.html), [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html) или [DocumentReference](StructureDefinition-uz-core-documentreference.html) (полный список приведён в [формальных представлениях](#profile)), либо ресурсами [Bundle](https://hl7.org/fhir/R5/bundle.html) или [ImagingStudy](https://hl7.org/fhir/R5/imagingstudy.html), а agent.who - профилями UZ Core [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html), [Organization](StructureDefinition-uz-core-organization.html) или [Device](StructureDefinition-uz-core-device.html). На врача или медсестру ссылаются через их PractitionerRole, который указывает, в какой должности они действовали.
 
 #### Каждый UZ Core Provenance должен поддерживать (Must Support)
 
@@ -127,5 +127,35 @@ Provenance требует хотя бы один `target` (запись, к ко
 ```
 
 Полный пример - [Provenance о снятии отвода](Provenance-example-flag-amendment-provenance.html).
+
+Так же поступает система, которая изменяет записи от имени своих пользователей, поскольку её токен доступа идентифицирует только систему: именно Provenance сообщает DHP, какой медицинский работник внёс изменение. Когда врач бригады скорой помощи исправляет частоту сердечных сокращений в системе диспетчеризации скорой помощи после того, как система её уже отправила, система обновляет Observation и отправляет Provenance с PractitionerRole врача в `agent.who` и вызовом скорой помощи в `encounter`. `occurredDateTime` - время, когда врач внёс исправление. `activity` - `amend` для любого изменения содержимого записи, включая исправления:
+
+```json
+{
+  "resourceType": "Provenance",
+  "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-provenance"] },
+  "language": "uz",
+  "target": [
+    { "reference": "Observation/example-ambulance-heart-rate" }
+  ],
+  "encounter": { "reference": "Encounter/example-ambulance-encounter" },
+  "occurredDateTime": "2026-03-14T22:10:00+05:00",
+  "recorded": "2026-03-14T22:10:03+05:00",
+  "activity": {
+    "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle", "code": "amend" }]
+  },
+  "patient": { "reference": "Patient/example-patient" },
+  "agent": [
+    {
+      "type": {
+        "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type", "code": "author" }]
+      },
+      "who": { "reference": "PractitionerRole/example-ambulance-doctor-role" }
+    }
+  ]
+}
+```
+
+Полный пример - [Provenance об исправлении частоты сердечных сокращений](Provenance-example-ambulance-observation-correction-provenance.html).
 
 Примеры вызовов API и образец полезной нагрузки см. в разделе [Quick Start](#quick-start) внизу этой страницы.
