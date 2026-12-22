@@ -38,7 +38,7 @@
 
 [Device property type](CodeSystem-device-property-type-cs.html) adds `country-of-origin`, the country where a device was made, which can differ from the manufacturer's country, and [UZ Core Device](StructureDefinition-uz-core-device.html) gets a matching `countryOfOrigin` property slice with ISO 3166 country codes.
 
-[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept it.
+[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter and `SS` short stay for day hospital visits, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept them.
 
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
@@ -63,6 +63,13 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and an end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. If it was never recorded, send a `data-absent-reason` extension on `actualPeriod.end`; such a visit gives no access to the patient after it is closed. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
+
+| Element | Previous rule | New rule |
+|---|---|---|
+| `class[dhpClass]` | Optional | Exactly one national class |
+| `actualPeriod.end` | Optional for all statuses | A value or `data-absent-reason` is required for `discharged`, `completed` and `discontinued` |
 
 #### Documentation
 

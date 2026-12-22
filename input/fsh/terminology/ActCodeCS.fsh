@@ -58,3 +58,8 @@ Description: "Act code supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "Uyga tashrif (patronaj)"
   * ^designation[+].language = #ru
   * ^designation[=].value = "Bизит на дом (патронаж)"
+* #SS
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "Kunduzgi statsionar"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Дневной стационар"

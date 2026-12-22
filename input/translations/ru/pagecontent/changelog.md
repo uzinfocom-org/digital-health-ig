@@ -40,7 +40,7 @@
 
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
-[Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодом `OBSENC` (наблюдение) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают его.
+[Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодами `OBSENC` (наблюдение) и `SS` (дневной стационар) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают их.
 
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
@@ -57,6 +57,13 @@
 #### Несовместимые изменения
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) теперь требует ровно один национальный класс визита и время окончания при статусах `discharged`, `completed` и `discontinued`. Перед валидацией существующих визитов по этой версии сопоставьте имеющийся класс с национальным и заполните время окончания по исходной записи. Если оно не было записано, передайте в `actualPeriod.end` расширение `data-absent-reason`; после закрытия такой визит не даёт доступа к данным пациента. Перед переходом зависимого руководства на эту версию проверьте его примеры Encounter по обоим правилам. В руководстве по интеграциям DHP нужно обновить примеры службы крови, скорой помощи, электронных рецептов, наркологии, психиатрии и форм 066, 096 и 097.
+
+| Элемент | Прежнее правило | Новое правило |
+|---|---|---|
+| `class[dhpClass]` | Необязателен | Ровно один национальный класс |
+| `actualPeriod.end` | Необязателен при любом статусе | Значение или `data-absent-reason` обязательны при `discharged`, `completed` и `discontinued` |
 
 Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
 
