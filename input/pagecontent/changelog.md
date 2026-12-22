@@ -32,6 +32,8 @@
 
 [Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names to five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse) and multiple organ failure from a new [supplement](CodeSystem-condition-code-snomed-cs.html), and cardiac arrhythmia and bleeding from the [ambulance call reason supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Device property type](CodeSystem-device-property-type-cs.html) adds `country-of-origin`, the country where a device was made, which can differ from the manufacturer's country, and [UZ Core Device](StructureDefinition-uz-core-device.html) gets a matching `countryOfOrigin` property slice with ISO 3166 country codes.
+
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Laboratory report type](CodeSystem-lab-report-types-cs.html) adds the air sample report `lab-rep-152` and the air, microclimate and soil sampling acts `lab-rep-153`, `lab-rep-154` and `lab-rep-155` of the sanitary and epidemiological service laboratories.
