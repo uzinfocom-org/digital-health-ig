@@ -45,9 +45,9 @@ Description: "Act code supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "Неотложная помощь (03)"
 * #OBSENC
   * ^designation[0].language = #uz
-  * ^designation[=].value = "Kuzatuv uchrashuvi"
+  * ^designation[=].value = "Qisqa muddatli kuzatuv"
   * ^designation[+].language = #ru
-  * ^designation[=].value = "Наблюдательное посещение"
+  * ^designation[=].value = "Краткосрочное наблюдение"
 * #VR
   * ^designation[0].language = #uz
   * ^designation[=].value = "Virtual (telemeditsina)"
