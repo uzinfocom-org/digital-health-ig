@@ -50,6 +50,8 @@
 
 [Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
 
+[Qon quyish asorati](ValueSet-blood-transfusion-complication-vs.html) to'plamida DHP noma'lum deb rad etadigan AQSh nashri kodi `435001000124103` (gemolizsiz febril transfuzion reaksiya) SNOMED CT xalqaro nashrining `73301000` (febril transfuzion reaksiya) kodi bilan almashtirildi. `73301000` ni `version` siz yuboring. AQSh kodi uchun alohida to'ldirma olib tashlandi.
+
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
 
 ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
