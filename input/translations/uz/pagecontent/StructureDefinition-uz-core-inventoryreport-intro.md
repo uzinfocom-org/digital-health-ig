@@ -12,8 +12,9 @@ Bazaviy FHIR talablaridan tashqari - `status`, `countType` va `reportedDateTime`
 
 #### Har bir UZ Core InventoryReport Must Support
 
+- ombor axborot tizimi bergan qoldiq hisoboti raqami, doimo o'z `system` i bilan birga yuboriladi ([identifikator slayslariga](#identifier-slices) qarang);
 - status (draft / requested / active / entered-in-error) va hisoblash turi (snapshot yoki difference);
-- o'zgarishlar hisoboti uchun operatsiya turi (kirim, chiqim yoki o'zgarishsiz) va uning sababi, masalan yangi kirim, ko'chirish yoki hisobdan chiqarish;
+- operatsiya turi (kirim, chiqim yoki o'zgarishsiz) va uning sababi, masalan yangi kirim, ko'chirish yoki hisobdan chiqarish: o'zgarishlar hisoboti uchun yoki holat hisobotiga olib kelgan operatsiya uchun;
 - hisobot qachon tuzilgani, kim tuzgani (tibbiyot xodimi, bemor, uning vakili yoki qurilma, masalan dorilarni avtomatik beruvchi shkaf) va qaysi davrni qamrab olishi;
 - har bir ro'yxat: hisoblangan joy, undagi zaxira holati (mavjud, karantinda, muddati o'tgan va hokazo) va hisoblash vaqti;
 - har bir hisoblangan pozitsiya: uning inventarizatsiya toifasi (masalan, qayta sanash kutilmoqda yoki shikastlangan), birligi bilan miqdori - SNOMED CT birligi, masalan quti yoki flakon, yoki milliy birlik, masalan o'ram, - va nima hisoblangani;
@@ -84,7 +85,7 @@ To'liqroq holat hisoboti hisobotni kim tuzganini, saqlash joyidagi zaxira holati
 
 #### Zaxira o'zgarishi haqida hisobot
 
-O'zgarishlar hisoboti zaxira qo'shilgan yoki chiqarilganini `operationType` da, sababini esa `operationTypeReason` da ko'rsatadi. Bu yerda oktyabr davomida yangi kirim sifatida 20 quti kelgan. `operationType` o'zgarishni tavsiflaydi, shuning uchun holat hisobotlarida u ko'rsatilmaydi.
+O'zgarishlar hisoboti zaxira qo'shilgan yoki chiqarilganini `operationType` da, sababini esa `operationTypeReason` da ko'rsatadi. Bu yerda oktyabr davomida yangi kirim sifatida 20 quti kelgan. Holat hisobotida `operationType` ixtiyoriy bo'lib, shu qoldiqqa olib kelgan operatsiyani bildiradi.
 
 ```json
 {
@@ -128,5 +129,15 @@ O'zgarishlar hisoboti zaxira qo'shilgan yoki chiqarilganini `operationType` da, 
 ```
 
 To'liq namuna: [dori vositasi kirimi hisoboti](InventoryReport-example-inventory-report-medication-receipt.html).
+
+#### Qoldiq hisoboti raqami {#identifier-slices}
+
+`identifier` o'z `system` URI si bo'yicha slayslarga bo'lingan, shuning uchun tizim aniq mos kelishi shart:
+
+| Identifikator | `system` | Kim beradi |
+|---|---|---|
+| [Qoldiq hisoboti raqami](NamingSystem-uzb-inventory-report-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/inventory-report` | Hisobotni tuzuvchi ombor axborot tizimi |
+
+Raqam hisobotni, masalan uni yuzaga keltirgan ombor tranzaksiyasi bo'yicha, identifikatsiya qiladi, shunda qayta yuborilgan hisobotni tanib olish mumkin.
 
 API so'rovlari uchun [Tezkor boshlash](#quick-start) bo'limiga qarang.

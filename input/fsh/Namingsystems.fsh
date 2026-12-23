@@ -844,6 +844,24 @@ Usage: #definition
 * uniqueId[=].value = $inventory-item-number
 * uniqueId[=].preferred = true
 
+Instance: uzb-inventory-report-number
+InstanceOf: NamingSystem
+Description: "Inventory report identifiers assigned by warehouse information systems in Uzbekistan"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-inventory-report-number"
+* name = "UzbekistanInventoryReportIdentifier"
+* status = #active
+* kind = #identifier
+* date = "2026-12-23"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* description = "Naming system for inventory report identifiers assigned by the warehouse information system, such as the identifier of the warehouse transaction that produced the report."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in InventoryReport.identifier.system to identify a report of stock or of a change in stock. Values must be unique across participating systems within this namespace; UUIDs are recommended. Record the organization that assigned the identifier in identifier.assigner."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $inventory-report-number
+* uniqueId[=].preferred = true
+
 Instance: uzb-medication-knowledge-number
 InstanceOf: NamingSystem
 Description: "Medication reference entry identifiers assigned by the Digital Health Platform (DHP) of Uzbekistan"

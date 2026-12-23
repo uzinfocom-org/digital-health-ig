@@ -10,8 +10,9 @@ On top of the base FHIR requirements - a `status`, a `countType` and the `report
 
 #### Each UZ Core InventoryReport Must Support
 
+- the inventory report number assigned by the warehouse information system, always sent with its `system` (see [identifier slices](#identifier-slices));
 - the status (draft / requested / active / entered-in-error) and the count type (snapshot or difference);
-- for a difference report, the operation type (addition, subtraction or no change) and its reason, such as a new receipt, a transfer or a write-off;
+- the operation type (addition, subtraction or no change) and its reason, such as a new receipt, a transfer or a write-off, for a difference report or for the operation that led to a snapshot;
 - when the report was made, who made it (a practitioner, patient, related person or a device such as an automated dispensing cabinet), and the period it covers;
 - each listing: the location counted, the status of the stock there (available, quarantined, expired and so on), and when it was counted;
 - each counted item: its inventory category (such as pending recount or damaged), the quantity with its unit - a SNOMED CT unit such as a box or a vial, or a national one such as a pack - and what was counted;
@@ -82,7 +83,7 @@ A fuller snapshot also says who made the report, the status of the stock at the 
 
 #### Reporting a change in stock
 
-A difference report says whether stock was added or removed in `operationType`, and why in `operationTypeReason`. Here 20 boxes arrived as a new receipt during October. `operationType` describes a change, so leave it out of snapshot reports.
+A difference report says whether stock was added or removed in `operationType`, and why in `operationTypeReason`. Here 20 boxes arrived as a new receipt during October. In a snapshot, `operationType` is optional and names the operation that led to this balance.
 
 ```json
 {
@@ -126,5 +127,15 @@ A difference report says whether stock was added or removed in `operationType`, 
 ```
 
 The full example is the [medication receipt report](InventoryReport-example-inventory-report-medication-receipt.html).
+
+#### The inventory report number {#identifier-slices}
+
+`identifier` is sliced by its `system` URI, so the system must match exactly:
+
+| Identifier | `system` | Issued by |
+|---|---|---|
+| [Inventory report number](NamingSystem-uzb-inventory-report-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/inventory-report` | The warehouse information system that makes the report |
+
+The number identifies the report, for example by the warehouse transaction that produced it, so that a report sent again can be recognised.
 
 See the [Quick Start](#quick-start) for API calls.

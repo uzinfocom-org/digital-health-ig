@@ -6,8 +6,19 @@ Description: "Uzbekistan Core InventoryReport profile, used to report inventory 
 
 * ^status = #active
 * ^experimental = true
-* ^date = "2026-10-30"
+* ^date = "2026-12-23"
 * ^publisher = "Uzinfocom"
+
+* identifier MS
+* identifier ^slicing.discriminator.type = #value
+* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.rules = #open
+* identifier ^slicing.description = "Identifiers of the inventory report"
+* identifier contains inventoryReport 0..1 MS
+* identifier[inventoryReport] ^short = "Inventory report identifier assigned by the warehouse information system"
+* identifier[inventoryReport].system 1..1 MS
+* identifier[inventoryReport].system = $inventory-report-number
+* identifier[inventoryReport].value 1..1 MS
 
 * status MS
 * status from InventoryReportStatusVS (required)
@@ -49,6 +60,7 @@ Title: "Example UZ Core InventoryReport - Medication Receipt"
 Description: "Example inventory report for a medication stock addition"
 Usage: #example
 * language = #uz
+* identifier[inventoryReport].value = "019a3b2e-7c40-7a15-8d62-3f5e9b1c4a70"
 * status = #active
 * countType = #difference
 * operationType = $inventory-operation-type-cs#invop-0001-00001 "Kirim"

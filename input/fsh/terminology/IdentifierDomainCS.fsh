@@ -170,6 +170,13 @@ Description: """
       * ^property[=].valueString = Canonical(uzb-inventory-item-number)
       * ^property[+].code = #notSelectable
       * ^property[=].valueBoolean = false
+    * #https://dhp.uz/fhir/core/sid/doc/uz/inventory-report "Inventory report identifiers assigned by warehouse information systems in Uzbekistan"
+      * ^property[0].code = #country
+      * ^property[=].valueCoding = $iso-3166#UZ
+      * ^property[+].code = #naming-system
+      * ^property[=].valueString = Canonical(uzb-inventory-report-number)
+      * ^property[+].code = #notSelectable
+      * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/medication-knowledge "Medication reference entry identifiers assigned by DHP in Uzbekistan"
       * ^property[0].code = #country
       * ^property[=].valueCoding = $iso-3166#UZ
