@@ -2,7 +2,7 @@
 
 #### Qo'shildi
 
-[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodini o'z ichiga oladi. Yangi [Cheklangan kirish](restricted-access.html) sahifasida davolash munosabati, bemorni qidirish hamda maxfiy va yashirilgan yozuvlar tavsiflangan.
+[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodini o'z ichiga oladi.
 
 [Guruh a'zosini chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) - `Group.member` uchun a'zoning guruhdan chiqarilish sababini saqlaydigan yangi kengaytma. A'zo guruhda `inactive` = `true` va `period.end` bilan qoladi. Uning [qiymatlar to'plami](ValueSet-group-member-exclusion-reason-vs.html) ikkita SNOMED CT kodini va guruh mezonlariga endi mos kelmaydigan a'zolar uchun [mahalliy kodni](CodeSystem-group-member-exclusion-reason-cs.html) birlashtiradi.
 
@@ -34,7 +34,7 @@
 
 [Act reason tarjimalari](CodeSystem-actreason-cs.html) da 4 ta kod uchun ruscha va o'zbekcha nomlar qo'shildi, yana 12 ta kodga inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
-Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
+Appointment, CareTeam, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [Buyum mahsulot turi](CodeSystem-device-product-type-cs.html) ga `10800` (Tibbiy asboblar: kesuvchi - steril bo'lmagan), [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) ga esa `country-of-origin` (Ishlab chiqarilgan mamlakat) va yuza, zichlik kabi 13 ta fizik xususiyat qo'shildi. Ikkala kod tizimi endi Farmatsevtika qo'mitasi reyestri ma'lumotnomalarining fragmenti deb belgilangan.
 
@@ -68,8 +68,6 @@ Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, Me
 
 #### Buzuvchi o'zgarishlar
 
-CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest dagi CareTeam havolalari endi [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) ni talab qiladi. Havola qilingan resurslarni profil talablariga moslab yangilang.
-
 [Dispanser hisobi raqamlari](NamingSystem-uzb-dispensary-registration-number.html) endi har bir tibbiy axborot tizimi uchun alohida tizimda yuboriladi, ildiz tizimidan esa endi foydalanib bo'lmaydi. Yozuvning har bir resursi yozuv raqamini resursni nomlovchi qo'shimcha bilan olib yuradi, [dispanser kuzatuvi misolidagi](EpisodeOfCare-example-dispensary-observation-episode.html) kabi.
 
 | | Avval | Endi |
@@ -88,6 +86,8 @@ Mavjud resurslarni joyida yangilang: ularni yangi tizimda qayta yuborish takrori
 [Bosh sahifa](index.html) endi platformaga kimlar ulanishi va nimalarni almashishini ko'rsatadi hamda 19 ta komponentni guruhlab, [Komponentlar](components.html) sahifasiga bog'laydi.
 
 [ChargeItem](StructureDefinition-uz-core-chargeitem.html) va [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) sahifalari ularni qanday qidirishni ko'rsatadi. Bu sahifalar, yana beshta resurs sahifasi va [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni endi CapabilityStatement dagi yozuvlariga havola qiladi.
+
+[Cheklangan kirish](restricted-access.html) - davolash munosabati, bemorni qidirish hamda maxfiy va yashirilgan yozuvlar haqidagi yangi sahifa.
 
 ### Versiya 0.15.0
 

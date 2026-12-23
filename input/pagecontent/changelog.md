@@ -2,7 +2,7 @@
 
 #### Added
 
-[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists nine HL7 codes proposed for first-phase access control. The new [Restricted access](restricted-access.html) page describes treatment relationships, patient search, and sensitive and hidden records.
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists nine HL7 codes proposed for first-phase access control.
 
 [Group member exclusion reason](StructureDefinition-group-member-exclusion-reason.html) is a new extension on `Group.member` that records why a member was taken out of a group. The member stays in the group with `inactive` set to `true` and a `period.end`. Its [value set](ValueSet-group-member-exclusion-reason-vs.html) combines two SNOMED CT codes with a [local code](CodeSystem-group-member-exclusion-reason-cs.html) for members who no longer meet the group criteria.
 
@@ -82,6 +82,8 @@ Update existing resources in place: sending them again under the new system crea
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national class, and an end time when the status is `discharged`, `completed` or `discontinued`. Map existing classes to a national one and fill in end times from the source record. If an end time was never recorded, send `data-absent-reason` on `actualPeriod.end`; such a visit gives no access to the patient after it is closed.
 
 #### Documentation
+
+[Restricted access](restricted-access.html) is a new page about treatment relationships, patient search, and sensitive and hidden records.
 
 The [ChargeItem](StructureDefinition-uz-core-chargeitem.html) and [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) pages show how to search them. They, five other resource pages and the [Supplies and stock](workflow-supplies.html) workflow now link to their CapabilityStatement entries.
 
