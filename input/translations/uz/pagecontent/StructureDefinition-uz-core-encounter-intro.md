@@ -6,14 +6,14 @@ Quyidagi elementlar har doim mavjud bo'lishi (mandatory) yoki ma'lumot mavjud bo
 
 #### Har bir UZ Core Encounter Must Have
 
-Ushbu profilning yagona shartsiz majburiy elementi - bazaviy resursdan required bog'lanish bilan meros olingan `status` (planned \| in-progress \| completed \| cancelled ...). Agar `location` qayd etilsa, undagi location reference - `location.location` (1..1) ham majburiy, chunki joyning o'zi ko'rsatilmasdan location yozuvini kiritib bo'lmaydi.
+Har bir tashrifda `status`, tashrif sinflarining milliy to'plamidan aynan bitta `class` va aynan bitta milliy tashrif turi (`type`) bo'lishi kerak. Milliy sinf bilan birga qo'shimcha sinflarni ham yuborish mumkin. `discharged`, `completed` va `discontinued` holatlarida `actualPeriod.end` maydonida tashrifning haqiqiy tugash vaqti ko'rsatilishi shart. DHP tashrifdan keyingi kirish muddatini shu vaqt va sinf bo'yicha hisoblaydi. Agar tugash vaqti yozib olinmagan bo'lsa, uni o'ylab topmang, o'rniga `data-absent-reason` kengaytmasini yuboring: `"actualPeriod": { "start": "2026-03-14T10:30:00+05:00", "_end": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "unknown" }] } }`. Bunday tashrifda kirish muddati bo'lmaydi, shuning uchun u yopilgandan keyin ishtirokchilariga bemor ma'lumotlariga kirish huquqini bermaydi. Agar `location` elementi berilsa, unda `location.location` ko'rsatilishi shart. Boshlanish va tugash vaqtlari ko'rsatilgan bo'lsa, tugash vaqti boshlanish vaqtidan oldin bo'lmasligi kerak.
 
 #### Har bir UZ Core Encounter Must Support
 
 
 
 - `identifier`;
-- `status`, `class`, `priority` va `type` (har biri required bog'lanishga ega);
+- `status`, `class`, `priority` va `type`;
 - HealthcareService ga reference beruvchi `serviceType`;
 - `subject` (bemor) va `subjectStatus` (required bog'lanish);
 - `episodeOfCare`, `basedOn`, `careTeam` va `partOf` orqali bog'lanishlar;
@@ -28,7 +28,7 @@ Ushbu profilning yagona shartsiz majburiy elementi - bazaviy resursdan required 
 - `admission` tafsilotlari - `origin`, `admitSource`, `reAdmission`, `destination`, `dischargeDisposition` (har bir kodlangan qiymat required bog'lanishga ega);
 - Encounter o'tkaziladigan location.
 
-> Agar period tugash vaqti boshlanish vaqtidan oldin bo'lsa, Encounter ni `completed` holatiga o'tkazib bo'lmaydi - tashrifni yakunlashdan oldin `actualPeriod` ni tekshiring.
+Tashrif orqali davolash munosabatini aniqlash uchun `participant.actor` ishtirok etgan [Practitioner](StructureDefinition-uz-core-practitioner.html) yoki [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) ga havola beradi. `PractitionerRole` uchun DHP tashkilotning mosligini ham tekshiradi. Boshqa turdagi havolalar tashrifning boshqa ishtirokchilarini ko'rsatadi.
 
 ### JSON ni bosqichma-bosqich shakllantirish
 
@@ -36,21 +36,23 @@ Quyidagi misollarda bitta tashrif - shoshilinch statsionar Encounter - minimal t
 
 #### Yuborilishi kerak bo'lgan eng kichik Encounter
 
-`status` yagona qat'iy majburiy element hisoblanadi, biroq Encounter amaliy jihatdan `class` (o'zaro aloqa shakli - statsionar, ambulator yoki shoshilinch) va tegishli `subject` ko'rsatilgandagina mazmunli bo'ladi. E'tibor bering, `class` ro'yxat ko'rinishidagi `CodeableConcept` hisoblanadi:
+Davom etayotgan tashrifning minimal Encounter resursida holat, milliy sinf va milliy tashrif turi bo'ladi. `class` - `CodeableConcept` qiymatlari ro'yxati. Misolda bemor ham ko'rsatilgan.
 
 ```json
 {
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
-  "status": "completed",
+  "status": "in-progress",
   "class": [
-    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP", "display": "Inpatient encounter" }] }
+    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP" }] }
   ],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00004"
+  }] }],
   "subject": { "reference": "Patient/example-patient" }
 }
 ```
-
-`status`, `class`, `priority`, `type` va `subjectStatus` ning har biri required bog'lanishdan foydalanadi - qiymat bog'langan ValueSet dan olinishi kerak (quyidagi Snapshot ko'rinishida har biri keltirilgan).
 
 #### Amaliy tashrif namunasi
 
@@ -66,8 +68,7 @@ Tashrif qachon bo'lganini (`actualPeriod`), qanday xizmat ko'rsatilganini (`type
       "coding": [
         {
           "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-          "code": "IMP",
-          "display": "Inpatient encounter"
+          "code": "IMP"
         }
       ]
     }

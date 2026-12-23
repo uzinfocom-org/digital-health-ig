@@ -36,7 +36,7 @@ Tibbiy yordam [Encounter](StructureDefinition-uz-core-encounter.html) doirasida 
 
 - Tibbiy registrator bemorni qabulga yozadi va `status = planned` bilan Encounter yaratadi. `subject` - bemorni, `serviceProvider` - klinikani, `participant` esa registrator va biriktirilgan hamshirani ko'rsatadi. Shundan so'ng bemor ushbu hamshiraning ish ro'yxatida paydo bo'ladi.
 - Hamshira birlamchi qabul uchun tashrifni boshlaydi va o'sha Encounter'ni `status = in-progress` holatiga yangilaydi, tashrifning `reason` elementini va `actualPeriod` elementini qayd etadi.
-- Oilaviy shifokor bemorni o'sha Encounter doirasida ko'rikdan o'tkazadi, [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html)'ni ko'rib chiqadi yoki yaratadi hamda `Encounter.reason` elementida ushbu tavsiyaga reference ko'rsatadi. Konsultatsiya tugagach, Encounter `status = completed` holatiga o'tadi.
+- Oilaviy shifokor bemorni o'sha Encounter doirasida ko'rikdan o'tkazadi, [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html)'ni ko'rib chiqadi yoki yaratadi hamda `Encounter.reason` elementida ushbu tavsiyaga reference ko'rsatadi. Konsultatsiya tugagach, `status = completed` ni belgilang va haqiqiy tugash vaqtini `actualPeriod.end` maydoniga yozing.
 
 ```
 # registrator bemorni qabulga yozadi (konsultatsiya uchun Encounter)
@@ -45,6 +45,11 @@ POST [base]/Encounter
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
   "status": "planned",
+  "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB" }] }],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00001"
+  }] }],
   "subject": { "reference": "Patient/[id]" },
   "serviceProvider": { "reference": "Organization/[clinic]" },
   "participant": [{ "actor": { "reference": "Practitioner/[nurse]" } }]
@@ -54,7 +59,7 @@ POST [base]/Encounter
 PUT [base]/Encounter/[id]    # status -> in-progress, reason va actualPeriod'ni belgilash
 
 # shifokor tavsiyani bog'laydi va konsultatsiyani yakunlaydi
-PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed
+PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed, actualPeriod.end ni to'ldirish
 ```
 
 ### 4. Vaksina dozasini yuborish

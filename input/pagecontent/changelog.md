@@ -2,7 +2,7 @@
 
 #### Added
 
-[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes the planned patient search and handling of hidden clinical records.
+[DHP purpose of use](ValueSet-dhp-purpose-of-use-vs.html) lists the nine HL7 codes proposed for first-phase access control. [Restricted access](restricted-access.html) describes treatment relationships, including that a planned visit grants no access and a booked appointment grants read access shortly before the visit, the rules for recording data against a visit, patient search, handling of sensitive and hidden records, and purpose of use.
 
 [DMED vaccine 2](CodeSystem-dmed-vaccine2-cs.html) lists 99 vaccines and related products from DMED by their UzpharmID codes, with Uzbek, Russian and English names, and comes with a [value set](ValueSet-dmed-vaccine2-vs.html). A [ConceptMap](ConceptMap-dmed-vaccine2-to-cvx-cm.html) maps 96 of them to CVX and 30 also to brand codes of the Australian Immunisation Register (AIR); the other three have no CVX or AIR code.
 
@@ -36,9 +36,11 @@
 
 [Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names to five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse) and multiple organ failure from a new [supplement](CodeSystem-condition-code-snomed-cs.html), and cardiac arrhythmia and bleeding from the [ambulance call reason supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) are now marked as fragments (`content` = `fragment`) of the Pharmaceutical Committee device registry lists. Device property type adds 13 physical properties, such as area, density and radius, and Device product type adds `10800` non-sterile cutting instruments.
+
 [Device property type](CodeSystem-device-property-type-cs.html) adds `country-of-origin`, the country where a device was made, which can differ from the manufacturer's country, and [UZ Core Device](StructureDefinition-uz-core-device.html) gets a matching `countryOfOrigin` property slice with ISO 3166 country codes.
 
-[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept it.
+[Encounter class](ValueSet-encounter-class-vs.html) adds `OBSENC` observation encounter and `SS` short stay for day hospital visits, with Uzbek and Russian names in the [act code translations](CodeSystem-actcode-cs.html), so UZ Core Encounter and UZ Core Appointment accept them.
 
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
@@ -52,6 +54,8 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) binds `code` to [Medication classification](ValueSet-medication-classification-vs.html) as extensible instead of required, so a product that has neither an INN code nor a matching ATC code, such as dried calendula flowers, is sent with its name in `code.text` and its registry identifier.
+
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target the UZ Core profiles of clinical records, such as Observation, Condition, Encounter, ServiceRequest, Procedure and AllergyIntolerance, so a system can record which practitioner changed a record, as in the [corrected ambulance heart rate example](Provenance-example-ambulance-observation-correction-provenance.html). Its `encounter` now targets [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 #### Breaking changes
@@ -63,6 +67,13 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and an end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. If it was never recorded, send a `data-absent-reason` extension on `actualPeriod.end`; such a visit gives no access to the patient after it is closed. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
+
+| Element | Previous rule | New rule |
+|---|---|---|
+| `class[dhpClass]` | Optional | Exactly one national class |
+| `actualPeriod.end` | Optional for all statuses | A value or `data-absent-reason` is required for `discharged`, `completed` and `discontinued` |
 
 #### Documentation
 

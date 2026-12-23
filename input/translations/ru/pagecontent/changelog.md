@@ -24,7 +24,7 @@
 
 Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html), а также [врача скорой помощи](Practitioner-example-ambulance-doctor.html) и [его роли](PractitionerRole-example-ambulance-doctor-role.html).
 
-[Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает планируемые правила поиска пациента и выдачи при наличии скрытых клинических записей.
+[Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает лечебную связь, включая отсутствие доступа по запланированному визиту и доступ на чтение незадолго до приёма по подтверждённой записи, правила записи данных по визиту, поиск пациента, выдачу чувствительных и скрытых записей и цели доступа.
 
 [Причина исключения члена группы](StructureDefinition-group-member-exclusion-reason.html) - новое расширение `Group.member`, которое хранит причину, по которой член группы выведен из неё, например когда менеджер исключает пациента из временной группы риска; член группы остаётся в ней с `inactive` = `true` и `period.end`. Причина кодируется из нового набора значений [причин исключения члена группы](ValueSet-group-member-exclusion-reason-vs.html) (расширяемая привязка): SNOMED CT `723510000` «добавлен ошибочно» и `74964007` «другое» с узбекскими и русскими названиями в их [дополнении](CodeSystem-group-member-exclusion-reason-snomed-cs.html), а также локальный код `group-0002-00001` для члена группы, который больше не соответствует её критериям, из новой кодовой системы [причин исключения члена группы](CodeSystem-group-member-exclusion-reason-cs.html). Подробности - в `text`.
 
@@ -34,6 +34,8 @@
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) связывает `code` с [классификацией лекарственных средств](ValueSet-medication-classification-vs.html) как extensible вместо required, поэтому препарат без кода INN и без подходящего кода ATC, например высушенные цветки календулы, передаётся с названием в `code.text` и идентификатором реестра.
+
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может ссылаться в `target` на профили UZ Core клинических записей, например Observation, Condition, Encounter, ServiceRequest, Procedure и AllergyIntolerance, чтобы система могла зафиксировать, какой медицинский работник изменил запись, как в [примере исправленной частоты сердечных сокращений в вызове скорой помощи](Provenance-example-ambulance-observation-correction-provenance.html). Его `encounter` теперь ссылается на [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `CAREMGT`, `COC`, `HPAYMT` и `HRESCH`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
@@ -42,13 +44,15 @@
 
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
-[Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодом `OBSENC` (наблюдение) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают его.
+[Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодами `OBSENC` (наблюдение) и `SS` (дневной стационар) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают их.
 
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).
+
+Системы кодов [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) теперь помечены как фрагменты (`content` = `fragment`) справочников реестра изделий Фармкомитета, в тип свойства добавлено 13 физических свойств, например площадь, плотность и радиус, а в тип продукции - `10800` нестерильные режущие инструменты.
 
 Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
 
@@ -57,6 +61,13 @@
 #### Несовместимые изменения
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) теперь требует ровно один национальный класс визита и время окончания при статусах `discharged`, `completed` и `discontinued`. Перед валидацией существующих визитов по этой версии сопоставьте имеющийся класс с национальным и заполните время окончания по исходной записи. Если оно не было записано, передайте в `actualPeriod.end` расширение `data-absent-reason`; после закрытия такой визит не даёт доступа к данным пациента. Перед переходом зависимого руководства на эту версию проверьте его примеры Encounter по обоим правилам. В руководстве по интеграциям DHP нужно обновить примеры службы крови, скорой помощи, электронных рецептов, наркологии, психиатрии и форм 066, 096 и 097.
+
+| Элемент | Прежнее правило | Новое правило |
+|---|---|---|
+| `class[dhpClass]` | Необязателен | Ровно один национальный класс |
+| `actualPeriod.end` | Необязателен при любом статусе | Значение или `data-absent-reason` обязательны при `discharged`, `completed` и `discontinued` |
 
 Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
 

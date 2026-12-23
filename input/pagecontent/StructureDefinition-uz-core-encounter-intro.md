@@ -6,14 +6,14 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each UZ Core Encounter Must Have
 
-This profile's only mandatory elements are a status (planned \| in-progress \| completed \| cancelled ...), inherited as mandatory from the base resource under a required binding, and - when a location is recorded - its location reference (location.location 1..1), since you cannot list a location entry without saying which place it is.
+Every encounter has a `status`, exactly one `class` from the national encounter class value set and exactly one national visit `type`. Additional class concepts may coexist with the national class. For `discharged`, `completed` and `discontinued`, `actualPeriod.end` must contain the actual end time. DHP uses that time and the class to calculate the post-visit access window. If the end time was never recorded, don't invent one, send a `data-absent-reason` extension instead: `"actualPeriod": { "start": "2026-03-14T10:30:00+05:00", "_end": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "unknown" }] } }`. Such a visit has no access window, so it gives its practitioners no access to the patient after it is closed. If an encounter has a `location` entry, it must include `location.location`. The end must be on or after the start when both are recorded.
 
 #### Each UZ Core Encounter Must Support
 
 
 
 - identifiers;
-- the status, class, priority, and type (each a required binding);
+- status, class, priority, and type;
 - a serviceType (referencing a HealthcareService);
 - the subject (the patient) and the subjectStatus (required binding);
 - episodeOfCare, basedOn, careTeam, and partOf links;
@@ -28,7 +28,7 @@ This profile's only mandatory elements are a status (planned \| in-progress \| c
 - admission detail - origin, admitSource, reAdmission, destination, dischargeDisposition (each coded value is a required binding);
 - the location where the encounter takes place.
 
-> An Encounter cannot be set to `completed` while its period end is earlier than its start - check `actualPeriod` before closing the visit.
+For the Encounter-based treatment relationship, use `participant.actor` to reference the participating [Practitioner](StructureDefinition-uz-core-practitioner.html) or [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html). With `PractitionerRole`, DHP also matches the organization. Other actor types can record other participants.
 
 ### Building the JSON, step by step
 
@@ -36,21 +36,23 @@ The examples below build up a single visit - an emergency inpatient encounter - 
 
 #### The smallest Encounter you should send
 
-`status` is the only strictly mandatory element, but an Encounter is only useful with a `class` (how the contact happened - inpatient, ambulatory, emergency) and the `subject` it concerns. Note that `class` is a **list** of `CodeableConcept`:
+The minimum in-progress encounter has a status, a national class and a national visit type. `class` is a list of `CodeableConcept` values. This example also identifies the patient.
 
 ```json
 {
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
-  "status": "completed",
+  "status": "in-progress",
   "class": [
-    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP", "display": "Inpatient encounter" }] }
+    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP" }] }
   ],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00004"
+  }] }],
   "subject": { "reference": "Patient/example-patient" }
 }
 ```
-
-`status`, `class`, `priority`, `type` and `subjectStatus` each use a required binding - the value must come from the bound value set (the Snapshot view below lists each one).
 
 #### A realistic visit
 
@@ -66,8 +68,7 @@ Fill in when it happened (`actualPeriod`), what kind of service it was (`type`),
       "coding": [
         {
           "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-          "code": "IMP",
-          "display": "Inpatient encounter"
+          "code": "IMP"
         }
       ]
     }

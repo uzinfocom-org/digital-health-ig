@@ -6,14 +6,14 @@ UZ Core Encounter представляет отдельное взаимодей
 
 #### Что обязательно должно присутствовать в каждом UZ Core Encounter
 
-Единственным безусловно обязательным элементом этого профиля является `status` (planned \| in-progress \| completed \| cancelled ...), унаследованный как обязательный от базового ресурса и имеющий обязательную терминологическую привязку. Кроме того, если добавлена запись `location`, в ней обязательно должен быть указан reference на место (`location.location` с кардинальностью 1..1), поскольку запись местоположения не может существовать без указания конкретного места.
+У каждого визита должны быть `status`, ровно один `class` из национального набора классов визита и ровно один национальный тип визита `type`. Дополнительные классы можно передавать вместе с национальным. При `discharged`, `completed` и `discontinued` в `actualPeriod.end` указывают фактическое время окончания. DHP рассчитывает окно доступа после визита по этому времени и классу. Если время окончания не было записано, не придумывайте его, а передайте расширение `data-absent-reason`: `"actualPeriod": { "start": "2026-03-14T10:30:00+05:00", "_end": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "unknown" }] } }`. У такого визита нет окна доступа, поэтому после закрытия он не даёт его участникам доступа к данным пациента. Если передан элемент `location`, в нём обязательно указывают `location.location`. Если указаны и начало, и окончание, окончание должно быть не раньше начала.
 
 #### Что должен поддерживать каждый UZ Core Encounter
 
 
 
 - элемент `identifier`;
-- элементы `status`, `class`, `priority` и `type` (каждый с обязательной терминологической привязкой);
+- элементы `status`, `class`, `priority` и `type`;
 - элемент `serviceType`, содержащий reference на HealthcareService;
 - элементы `subject` (Patient) и `subjectStatus` (обязательная терминологическая привязка);
 - references в элементах `episodeOfCare`, `basedOn`, `careTeam` и `partOf`;
@@ -28,7 +28,7 @@ UZ Core Encounter представляет отдельное взаимодей
 - сведения `admission`: `origin`, `admitSource`, `reAdmission`, `destination` и `dischargeDisposition` (каждое кодированное значение имеет обязательную привязку);
 - место, где проводится Encounter.
 
-> Encounter нельзя перевести в статус `completed`, если окончание периода раньше его начала. Перед закрытием визита проверьте `actualPeriod`.
+Для лечебной связи через визит `participant.actor` ссылается на участвующего [Practitioner](StructureDefinition-uz-core-practitioner.html) или [PractitionerRole](StructureDefinition-uz-core-practitioner-role.html). Для `PractitionerRole` DHP также сверяет организацию. Ссылки других типов позволяют указать остальных участников визита.
 
 ### Пошаговое формирование JSON
 
@@ -36,21 +36,23 @@ UZ Core Encounter представляет отдельное взаимодей
 
 #### Минимальный Encounter для отправки
 
-`status` - единственный строго обязательный элемент, однако Encounter практически полезен только при наличии `class` (как проходил контакт: стационарно, амбулаторно или экстренно) и `subject`, к которому он относится. Обратите внимание: `class` представляет собой список `CodeableConcept`:
+Минимальный Encounter для идущего визита содержит статус, национальный класс и национальный тип визита. `class` - список значений `CodeableConcept`. В этом примере также указан пациент.
 
 ```json
 {
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
-  "status": "completed",
+  "status": "in-progress",
   "class": [
-    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP", "display": "Inpatient encounter" }] }
+    { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IMP" }] }
   ],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00004"
+  }] }],
   "subject": { "reference": "Patient/example-patient" }
 }
 ```
-
-`status`, `class`, `priority`, `type` и `subjectStatus` имеют обязательную терминологическую привязку: значение должно быть выбрано из связанного ValueSet (каждая привязка приведена ниже в представлении Snapshot).
 
 #### Реалистичный пример визита
 
@@ -66,8 +68,7 @@ UZ Core Encounter представляет отдельное взаимодей
       "coding": [
         {
           "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-          "code": "IMP",
-          "display": "Inpatient encounter"
+          "code": "IMP"
         }
       ]
     }

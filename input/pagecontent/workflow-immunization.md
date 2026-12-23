@@ -36,7 +36,7 @@ Care is delivered within an [Encounter](StructureDefinition-uz-core-encounter.ht
 
 - A medical registrar books the patient and creates the encounter with `status = planned`. `subject` is the patient, `serviceProvider` is the clinic, and `participant` lists the registrar and the assigned nurse. The patient now appears in that nurse's worklist.
 - The nurse opens the visit for the primary intake and updates the same encounter to `status = in-progress`, recording the `reason` for the visit and the `actualPeriod`.
-- The family doctor examines the patient on the same encounter, reviews or authors the [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html), and links it by setting `Encounter.reason` to reference that recommendation. When the consultation ends the encounter moves to `status = completed`.
+- The family doctor examines the patient on the same encounter, reviews or authors the [ImmunizationRecommendation](StructureDefinition-uz-core-immunization-recommendation.html), and links it by setting `Encounter.reason` to reference that recommendation. When the consultation ends, set `status = completed` and record the actual end time in `actualPeriod.end`.
 
 ```
 # registrar books the patient (consultation encounter)
@@ -45,6 +45,11 @@ POST [base]/Encounter
   "resourceType": "Encounter",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-encounter"] },
   "status": "planned",
+  "class": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB" }] }],
+  "type": [{ "coding": [{
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-cs",
+    "code": "mserv-0001-00001"
+  }] }],
   "subject": { "reference": "Patient/[id]" },
   "serviceProvider": { "reference": "Organization/[clinic]" },
   "participant": [{ "actor": { "reference": "Practitioner/[nurse]" } }]
@@ -54,7 +59,7 @@ POST [base]/Encounter
 PUT [base]/Encounter/[id]    # status -> in-progress, set reason, actualPeriod
 
 # doctor links the recommendation and closes the consult
-PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed
+PUT [base]/Encounter/[id]    # reason -> ImmunizationRecommendation, status -> completed, set actualPeriod.end
 ```
 
 ### 4. Administer the dose

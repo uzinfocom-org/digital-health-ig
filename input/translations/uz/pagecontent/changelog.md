@@ -2,7 +2,7 @@
 
 #### Qo'shildi
 
-[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida bemorlarni qidirish va yashirilgan klinik yozuvlar bo'yicha rejalashtirilgan qoidalar bayon qilingan.
+[DHP foydalanish maqsadlari](ValueSet-dhp-purpose-of-use-vs.html) to'plamida kirishni boshqarishning birinchi bosqichi uchun taklif etilgan to'qqizta HL7 kodi keltirilgan. [Cheklangan kirish](restricted-access.html) sahifasida davolash munosabati, jumladan rejalashtirilgan tashrif orqali kirish huquqi berilmasligi va tasdiqlangan yozilish orqali qabuldan biroz oldin o'qish huquqi berilishi, tashrifga bog'liq ma'lumot yozish, bemorni qidirish, maxfiy va yashirilgan yozuvlarni taqdim etish hamda foydalanish maqsadi qoidalari bayon qilingan.
 
 [DMED vaksinalari 2](CodeSystem-dmed-vaccine2-cs.html) DMEDdagi 99 ta vaksina va ularga yaqin preparatlarni UzpharmID kodlari bo'yicha, o'zbekcha, ruscha va inglizcha nomlari bilan keltiradi; unga [qiymatlar to'plami](ValueSet-dmed-vaccine2-vs.html) qo'shilgan. [ConceptMap](ConceptMap-dmed-vaccine2-to-cvx-cm.html) ulardan 96 tasini CVX kodlariga, 30 tasini esa Avstraliya immunizatsiya reyestri (AIR) brend kodlariga ham moslashtiradi; qolgan uchtasi uchun CVX yoki AIR kodi yo'q.
 
@@ -34,13 +34,15 @@
 
 [Act reason supplement](CodeSystem-actreason-cs.html) ichida `CAREMGT`, `COC`, `HPAYMT` va `HRESCH` uchun o'zbekcha va ruscha nomlar qo'shildi, `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` va `TREAT` uchun esa inglizcha nomlar o'rniga o'zbekcha nomlar berildi.
 
+[Buyum mahsulot turi](CodeSystem-device-product-type-cs.html) va [buyum xususiyati turi](CodeSystem-device-property-type-cs.html) kod tizimlari endi Farmatsevtika qo'mitasi tibbiy buyumlar reyestri ma'lumotnomalarining fragmenti (`content` = `fragment`) deb belgilangan, xususiyat turiga 13 ta fizik xususiyat, masalan yuza, zichlik va radius, mahsulot turiga esa `10800` steril bo'lmagan kesuvchi asboblar qo'shildi.
+
 [Buyum xususiyati turi](CodeSystem-device-property-type-cs.html) ga `country-of-origin` - buyum ishlab chiqarilgan mamlakat qo'shildi, u ishlab chiqaruvchi mamlakatidan farq qilishi mumkin, [UZ Core Device](StructureDefinition-uz-core-device.html) da esa ISO 3166 mamlakat kodlari bilan mos `countryOfOrigin` xususiyat kesimi qo'shildi.
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
-[Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
+[Encounter sinflari](ValueSet-encounter-class-vs.html) `OBSENC` kuzatuv va kunduzgi statsionar uchun `SS` kodlari bilan to'ldirildi, ularning o'zbekcha va ruscha nomlari [act code qo'shimchasida](CodeSystem-actcode-cs.html) berilgan, shuning uchun UZ Core Encounter va UZ Core Appointment ularni qabul qiladi.
 
-[Encounter sinflari](ValueSet-encounter-class-vs.html) `OBSENC` kuzatuv kodi bilan to'ldirildi, uning o'zbekcha va ruscha nomlari [act code qo'shimchasida](CodeSystem-actcode-cs.html) berilgan, shuning uchun UZ Core Encounter va UZ Core Appointment uni qabul qiladi.
+[Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
 
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
@@ -51,6 +53,8 @@
 ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) `code` ni [dori vositalari tasnifi](ValueSet-medication-classification-vs.html) bilan required o'rniga extensible sifatida bog'laydi, shuning uchun INN kodi ham, mos ATC kodi ham bo'lmagan preparat, masalan, quritilgan kalendula gullari, `code.text` da nomi va reyestr identifikatori bilan yuboriladi.
 
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi. Uning `encounter` i endi [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ga havola qiladi.
 
@@ -63,6 +67,13 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
+
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Agar u yozib olinmagan bo'lsa, `actualPeriod.end` da `data-absent-reason` kengaytmasini yuboring; bunday tashrif yopilgandan keyin bemor ma'lumotlariga kirish huquqini bermaydi. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, tez yordam, elektron retseptlar, narkologiya, psixiatriya hamda 066, 096 va 097 shakllariga oid misollarni yangilash kerak.
+
+| Element | Avvalgi qoida | Yangi qoida |
+|---|---|---|
+| `class[dhpClass]` | Ixtiyoriy | Aynan bitta milliy sinf |
+| `actualPeriod.end` | Barcha holatlar uchun ixtiyoriy | `discharged`, `completed` va `discontinued` uchun qiymat yoki `data-absent-reason` majburiy |
 
 #### Hujjatlashtirish
 
