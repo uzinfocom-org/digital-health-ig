@@ -1103,6 +1103,11 @@ msgstr "DMED vaksina kodlari"
 msgid "DMED vaccines"
 msgstr "DMED vaksinalari"
 
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Vaccine products used in the second version of the DMED vaccine module, identified by their UzpharmID (`pharm_id`, the product's ID in the Pharmaceutical Committee registry). The first version used the codes in DMED vaccine."
+msgstr "DMED vaksina modulining ikkinchi versiyasida ishlatiladigan vaksina preparatlari, UzpharmID bo'yicha kodlangan (`pharm_id`, preparatning Farmatsevtika qo'mitasi reyestridagi identifikatori). Birinchi versiyada DMED vaccine kodlari ishlatilgan."
+
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
 msgid "DMED vaccine"
