@@ -1,4 +1,4 @@
-### Ishlab chiqilmoqda
+### Versiya 0.16.0
 
 #### Qo'shildi
 
@@ -14,7 +14,9 @@
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) istalgan turdagi hujjatga havola beradi va uning mazmunini yoki unga havolani uzatadi, masalan bemorning PDF ko'rinishidagi chiqarish epikrizini yoki bemorlar rozilik beradigan versiyali rozilik matnini, bunda yangi versiya oldingisini [almashtiradi](DocumentReference-example-consent-text-document-v2.html), bemorning [Consent](Consent-example-research-consent.html) resursi esa u o'qigan versiyaga havola beradi; holat o'zbekcha va ruscha [tarjimalari](CodeSystem-document-reference-status-cs.html) bilan [hujjat havolasi holatlari](ValueSet-document-reference-status-vs.html) to'plamidan olinadi.
 
-[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html), shuningdek [tez tibbiy yordam vrachi](Practitioner-example-ambulance-doctor.html) va [uning roli](PractitionerRole-example-ambulance-doctor-role.html) misollari qo'shildi.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) uchun uyga chiqarish bilan yakunlangan [statsionar davolanish misoli](Encounter-example-salim-inpatient-encounter.html) qo'shildi.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) va [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) uchun [umumiy amaliyot shifokori](Practitioner-example-general-practitioner.html) va [uning roli](PractitionerRole-example-general-practitioner-role.html), [statsionar terapevti](Practitioner-example-hospital-internist.html) va [uning roli](PractitionerRole-example-hospital-internist-role.html), shuningdek [tez tibbiy yordam vrachi](Practitioner-example-ambulance-doctor.html) va [uning roli](PractitionerRole-example-ambulance-doctor-role.html) misollari qo'shildi.
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) bemorlar ishtirok etishi mumkin bo'lgan tadqiqotni tavsiflaydi, masalan menejer PHR boshqaruv panelida yaratadigan ixtiyoriy tadqiqot guruhini; tadqiqot [so'rovnomasi](Questionnaire-example-research-questionnaire.html) va [rozilik matni](DocumentReference-example-consent-text-document-v2.html) havolalari `relatedArtifact` da, qabul holati esa `progressStatus.state` da beriladi; u yangi [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) qidiruv parametri bilan qidiriladi. [Tadqiqot artefakti](CodeSystem-research-study-artifact-cs.html) dagi `classifier` kodi so'rovnomani rozilik matnidan ajratadi. Rozilik matnining har bir tahriri hech qachon tahrirlanmaydigan DocumentReference bo'lib, yangi tahrir `relatesTo.code` = `replaces` bilan oldingisining o'rnini egallaydi.
 
@@ -38,6 +40,8 @@
 
 [Emlash](PlanDefinition-example-uz-core-immunization-plan-definition.html) va [hududiy skrining](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition misollari `action.participant.actorId` ko'rsatadigan `actor` ni belgilaydi.
 
+[DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) ga CareTeam, ChargeItem, DeviceRequest, DeviceUsage va FamilyMemberHistory o'zaro ta'sirlari va qidiruv parametrlari bilan qo'shildi, Device uchun esa `create` e'lon qilindi. Device, GuidanceResponse, Library, Measure va RiskAssessment endi shartli yaratishni (conditional create) qo'llab-quvvatlaydi. `_sort`, `_total`, `_summary` va `_count` natija parametrlari endi har bir resurs uchun ko'rsatilgan.
+
 [Encounter sinflari](ValueSet-encounter-class-vs.html) `OBSENC` kuzatuv va kunduzgi statsionar uchun `SS` kodlari bilan to'ldirildi, ularning o'zbekcha va ruscha nomlari [act code qo'shimchasida](CodeSystem-actcode-cs.html) berilgan, shuning uchun UZ Core Encounter va UZ Core Appointment ularni qabul qiladi.
 
 [Encounter sababi qo'llanilishi](ValueSet-encounter-reason-use-vs.html) tez tibbiy yordam chaqiruvining ikkita mahalliy sababi, `emer6-0001-00004` to'satdan yuz bergan kasallik va `emer6-0001-00006` feldsherlik tekshiruvi, hamda o'zbekcha va ruscha nomlari [to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html) berilgan SNOMED CT `27624003` surunkali kasallik kodi bilan to'ldirildi.
@@ -53,8 +57,6 @@
 [Qon quyish asorati](ValueSet-blood-transfusion-complication-vs.html) to'plamida DHP noma'lum deb rad etadigan AQSh nashri kodi `435001000124103` (gemolizsiz febril transfuzion reaksiya) SNOMED CT xalqaro nashrining `73301000` (febril transfuzion reaksiya) kodi bilan almashtirildi. `73301000` ni `version` siz yuboring. AQSh kodi uchun alohida to'ldirma olib tashlandi.
 
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.
-
-ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject va Substance havolalari endi ularning UZ Core profillariga yo'naltiriladi.
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
@@ -79,9 +81,11 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 |---|---|
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
+Shu turdagi istalgan resursga ruxsat berib kelgan Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest va Substance havolalari endi uning UZ Core profiliga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
+
 [Patient/$relate](OperationDefinition-patient-relate.html) endi rad etishda HTTP 200 va faqat `error` darajasidagi OperationOutcome ni saqlovchi Bundle o'rniga, FHIR R5 muvaffaqiyatsiz operatsiya uchun talab qilganidek, HTTP 4xx yoki 5xx kodi va OperationOutcome bilan javob beradi. Rad etishni 200 javobdan o'qigan mijozlar OperationOutcome ni xato kodli javobdan o'qishi kerak. Muvaffaqiyatli chaqiruv avvalgidek 200 va o'sha Bundle bilan javob beradi.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Agar u yozib olinmagan bo'lsa, `actualPeriod.end` da `data-absent-reason` kengaytmasini yuboring; bunday tashrif yopilgandan keyin bemor ma'lumotlariga kirish huquqini bermaydi. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring. DHP integratsiya qo'llanmasida qon xizmati, tez yordam, elektron retseptlar, narkologiya, psixiatriya hamda 066, 096 va 097 shakllariga oid misollarni yangilash kerak.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) endi aynan bitta milliy tashrif sinfini va `discharged`, `completed` hamda `discontinued` holatlarida tugash vaqtini talab qiladi. Mavjud tashriflarni ushbu versiya bo'yicha tekshirishdan oldin, mavjud sinfni milliy sinfga moslang va tugash vaqtini manba yozuvidan to'ldiring. Agar u yozib olinmagan bo'lsa, `actualPeriod.end` da `data-absent-reason` kengaytmasini yuboring; bunday tashrif yopilgandan keyin bemor ma'lumotlariga kirish huquqini bermaydi. Bog'liq qo'llanmani ushbu versiyaga o'tkazishdan oldin undagi Encounter misollarini ikkala qoida bo'yicha tekshiring.
 
 | Element | Avvalgi qoida | Yangi qoida |
 |---|---|---|

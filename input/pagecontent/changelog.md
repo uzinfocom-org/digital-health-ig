@@ -1,4 +1,4 @@
-### In development
+### Version 0.16.0
 
 #### Added
 
@@ -14,7 +14,9 @@
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) references a document of any kind and carries or links its content, such as a patient's discharge summary in PDF or the versioned text of a consent that patients agree to, where a new version [replaces](DocumentReference-example-consent-text-document-v2.html) the previous one and a patient's [Consent](Consent-example-research-consent.html) points to the version the patient read, with the [document reference status](ValueSet-document-reference-status-vs.html) value set and its Uzbek and Russian [translations](CodeSystem-document-reference-status-cs.html).
 
-[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html), and of an [ambulance doctor](Practitioner-example-ambulance-doctor.html) and [their role](PractitionerRole-example-ambulance-doctor-role.html).
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) adds an [example of an inpatient stay](Encounter-example-salim-inpatient-encounter.html) that ended with a discharge home.
+
+[UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) and [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) add examples of a [general practitioner](Practitioner-example-general-practitioner.html) and [their role](PractitionerRole-example-general-practitioner-role.html), a [hospital internist](Practitioner-example-hospital-internist.html) and [their role](PractitionerRole-example-hospital-internist-role.html), and an [ambulance doctor](Practitioner-example-ambulance-doctor.html) and [their role](PractitionerRole-example-ambulance-doctor-role.html).
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) describes a research study that patients can take part in, such as a voluntary research group a manager creates in the PHR administration panel, with links to the study [questionnaire](Questionnaire-example-research-questionnaire.html) and the [consent text](DocumentReference-example-consent-text-document-v2.html) in `relatedArtifact`, and its recruitment state in `progressStatus.state`, searchable with the new [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html) search parameter. A `classifier` from [research study artifact](CodeSystem-research-study-artifact-cs.html) tells the questionnaire from the consent text. Each wording of the consent text is a DocumentReference that is never edited; a new wording replaces the previous one with `relatesTo.code` = `replaces`.
 
@@ -50,9 +52,9 @@
 
 [Location kind](CodeSystem-location-kinds-cs.html) adds `Warehouse` and [Location types](ValueSet-location-types-vs.html) adds SNOMED CT `257727001` warehouse, with Uzbek and Russian names, so a [UZ Core Location](StructureDefinition-uz-core-location.html) can carry the identifier and type of a warehouse or storeroom.
 
-References to ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
-
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) lists SNOMED CT `715537001` transportation by ambulance, for ordering ambulance transport, with Uzbek and Russian names from the [ambulance encounter type supplement](CodeSystem-encounter-type-ambulance-sct-cs.html).
+
+The [DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) adds CareTeam, ChargeItem, DeviceRequest, DeviceUsage and FamilyMemberHistory with their interactions and search parameters, and declares `create` for Device. Device, GuidanceResponse, Library, Measure and RiskAssessment now support conditional create. The `_sort`, `_total`, `_summary` and `_count` result parameters are now listed for every resource.
 
 The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.html) and [regional screening](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) PlanDefinition examples define the `actor` that their `action.participant.actorId` points to.
 
@@ -79,9 +81,11 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 |---|---|
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
 
+References to Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest and Substance that still allowed any resource of that type now require its UZ Core profile. Update the referenced resources to meet its requirements.
+
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and an end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. If it was never recorded, send a `data-absent-reason` extension on `actualPeriod.end`; such a visit gives no access to the patient after it is closed. Before upgrading a dependent guide to this release, check its Encounter examples against both rules. The DHP integrations guide has examples that need updates in the blood service, ambulance, prescription, narcology, psychiatry, and forms 066, 096 and 097 workflows.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) now requires exactly one national visit class and an end time for `discharged`, `completed` and `discontinued`. Before validating existing visits against this version, map an existing classification to a national class and backfill the end time from the source record. If it was never recorded, send a `data-absent-reason` extension on `actualPeriod.end`; such a visit gives no access to the patient after it is closed. Before upgrading a dependent guide to this release, check its Encounter examples against both rules.
 
 | Element | Previous rule | New rule |
 |---|---|---|

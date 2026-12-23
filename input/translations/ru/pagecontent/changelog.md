@@ -1,4 +1,4 @@
-### В разработке
+### Версия 0.16.0
 
 #### Добавлено
 
@@ -7,6 +7,8 @@
 [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html) описывает команду пациента, её статус, период работы команды и периоды участия её членов с обязательной датой начала. Для [статусов команды](ValueSet-care-team-status-vs.html) используются коды HL7 с названиями на русском и узбекском языках. [Пример команды](CareTeam-example-careteam-membership.html) показывает текущее и завершённое участие.
 
 [UZ Core DocumentReference](StructureDefinition-uz-core-documentreference.html) ссылается на документ любого вида и передаёт его содержимое или ссылку на него, например выписной эпикриз пациента в PDF или текст согласия пациента с версией, где новая версия [заменяет](DocumentReference-example-consent-text-document-v2.html) предыдущую, а [Consent](Consent-example-research-consent.html) пациента указывает на прочитанную им версию; статус берётся из набора [статусов ссылки на документ](ValueSet-document-reference-status-vs.html) с узбекскими и русскими [переводами](CodeSystem-document-reference-status-cs.html).
+
+Для [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) добавлен [пример стационарного лечения](Encounter-example-salim-inpatient-encounter.html), завершившегося выпиской домой.
 
 [UZ Core ResearchStudy](StructureDefinition-uz-core-researchstudy.html) описывает исследование, в котором могут участвовать пациенты, например добровольную группу исследования, которую менеджер создаёт в административной панели PHR; ссылки на [опросник](Questionnaire-example-research-questionnaire.html) исследования и [текст согласия](DocumentReference-example-consent-text-document-v2.html) указываются в `relatedArtifact`, состояние набора - в `progressStatus.state`, по нему ищут новым параметром поиска [progress-state](SearchParameter-uz-core-researchstudy-progress-state.html). Код `classifier` из [артефактов исследования](CodeSystem-research-study-artifact-cs.html) отличает опросник от текста согласия. Каждая редакция текста согласия - DocumentReference, который никогда не редактируется; новая редакция заменяет прежнюю с `relatesTo.code` = `replaces`.
 
@@ -20,7 +22,7 @@
 
 [UZ Core Task Evidence Request](StructureDefinition-uz-core-evidence-request-task.html) фиксирует запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR на основании выбранных случаев пациентов или результатов исследований проб; в [коды задач](CodeSystem-task-codes-cs.html) добавлен `evidence-request`, а новая система кодов [типов входных данных задачи](CodeSystem-task-input-type-cs.html) содержит `evidence-basis`, которым отмечен каждый случай или результат в `input`.
 
-Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html), а также [врача скорой помощи](Practitioner-example-ambulance-doctor.html) и [его роли](PractitionerRole-example-ambulance-doctor-role.html).
+Для [UZ Core Practitioner](StructureDefinition-uz-core-practitioner.html) и [UZ Core PractitionerRole](StructureDefinition-uz-core-practitioner-role.html) добавлены примеры [врача общей практики](Practitioner-example-general-practitioner.html) и [его роли](PractitionerRole-example-general-practitioner-role.html), [терапевта стационара](Practitioner-example-hospital-internist.html) и [его роли](PractitionerRole-example-hospital-internist-role.html), а также [врача скорой помощи](Practitioner-example-ambulance-doctor.html) и [его роли](PractitionerRole-example-ambulance-doctor-role.html).
 
 [Набор целей доступа DHP](ValueSet-dhp-purpose-of-use-vs.html) содержит девять кодов HL7, предложенных для первого этапа контроля доступа. Страница [Ограниченный доступ](restricted-access.html) описывает лечебную связь, включая отсутствие доступа по запланированному визиту и доступ на чтение незадолго до приёма по подтверждённой записи, правила записи данных по визиту, поиск пациента, выдачу чувствительных и скрытых записей и цели доступа.
 
@@ -37,6 +39,8 @@
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) может ссылаться в `target` на профили UZ Core клинических записей, например Observation, Condition, Encounter, ServiceRequest, Procedure и AllergyIntolerance, чтобы система могла зафиксировать, какой медицинский работник изменил запись, как в [примере исправленной частоты сердечных сокращений в вызове скорой помощи](Provenance-example-ambulance-observation-correction-provenance.html). Его `encounter` теперь ссылается на [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 В [дополнении act reason](CodeSystem-actreason-cs.html) появились русские и узбекские названия для `CAREMGT`, `COC`, `HPAYMT` и `HRESCH`, а `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` и `TREAT` получили узбекские названия вместо английских.
+
+[CapabilityStatement DHP](CapabilityStatement-DHPCapabilityStatement.html) добавляет CareTeam, ChargeItem, DeviceRequest, DeviceUsage и FamilyMemberHistory с их взаимодействиями и параметрами поиска и объявляет `create` для Device. Device, GuidanceResponse, Library, Measure и RiskAssessment теперь поддерживают условное создание (conditional create). Параметры результата `_sort`, `_total`, `_summary` и `_count` теперь указаны для каждого ресурса.
 
 [Виды лабораторных отчётов](CodeSystem-lab-report-types-cs.html) дополнены протоколом исследования проб воздуха `lab-rep-152` и актами отбора проб воздуха, микроклимата и почвы `lab-rep-153`, `lab-rep-154` и `lab-rep-155` лабораторий санитарно-эпидемиологической службы.
 
@@ -58,8 +62,6 @@
 
 Системы кодов [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) теперь помечены как фрагменты (`content` = `fragment`) справочников реестра изделий Фармкомитета, в тип свойства добавлено 13 физических свойств, например площадь, плотность и радиус, а в тип продукции - `10800` нестерильные режущие инструменты.
 
-Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
-
 [Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.
 
 #### Несовместимые изменения
@@ -75,7 +77,7 @@
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
 
-[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) теперь требует ровно один национальный класс визита и время окончания при статусах `discharged`, `completed` и `discontinued`. Перед валидацией существующих визитов по этой версии сопоставьте имеющийся класс с национальным и заполните время окончания по исходной записи. Если оно не было записано, передайте в `actualPeriod.end` расширение `data-absent-reason`; после закрытия такой визит не даёт доступа к данным пациента. Перед переходом зависимого руководства на эту версию проверьте его примеры Encounter по обоим правилам. В руководстве по интеграциям DHP нужно обновить примеры службы крови, скорой помощи, электронных рецептов, наркологии, психиатрии и форм 066, 096 и 097.
+[UZ Core Encounter](StructureDefinition-uz-core-encounter.html) теперь требует ровно один национальный класс визита и время окончания при статусах `discharged`, `completed` и `discontinued`. Перед валидацией существующих визитов по этой версии сопоставьте имеющийся класс с национальным и заполните время окончания по исходной записи. Если оно не было записано, передайте в `actualPeriod.end` расширение `data-absent-reason`; после закрытия такой визит не даёт доступа к данным пациента. Перед переходом зависимого руководства на эту версию проверьте его примеры Encounter по обоим правилам.
 
 | Элемент | Прежнее правило | Новое правило |
 |---|---|---|
@@ -87,6 +89,8 @@
 | Прежняя цель ссылки | Новая цель ссылки |
 |---|---|
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
+
+Ссылки на Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest и Substance, которые ещё допускали любой ресурс этого типа, теперь требуют соответствия его профилю UZ Core. Обновите ресурсы, на которые указывают эти ссылки.
 
 #### Документация
 
