@@ -75,6 +75,8 @@ CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense,
 
 #### Hujjatlashtirish
 
+[Bosh sahifa](index.html) platformaga kimlar ulanishi va ular nimalarni almashishi haqidagi sharh hamda 19 ta komponentni guruhlab, har birini [Komponentlar](components.html) sahifasidagi bo'limiga bog'laydigan panel bilan boshlanadi. Kirish qismida endi tug'ilish va o'lim reyestrlari, ICD-11 va CBPEPW-2020 o'rniga ish jarayonlari qo'llanmalari va qo'llanma foydalanadigan terminologiyalar keltirilgan.
+
 [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) va [Provenance](StructureDefinition-uz-core-provenance.html) sahifalari hamda [Ta'minot va zaxiralar](workflow-supplies.html) jarayoni serverlar ularni hali qo'llab-quvvatlamasligi haqidagi gap o'rniga CapabilityStatement dagi yozuvlariga havola qiladi va ChargeItem va InventoryReport ni qidirishni ko'rsatadi.
 
 ### Versiya 0.15.0

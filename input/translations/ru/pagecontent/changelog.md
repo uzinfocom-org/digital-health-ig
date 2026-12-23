@@ -75,6 +75,8 @@
 
 #### Документация
 
+[Главная страница](index.html) начинается с обзора того, кто подключается к платформе и какими данными обменивается, и панели, которая группирует 19 компонентов и ведёт к разделу каждого из них на странице [Компоненты](components.html). Во введении теперь названы руководства по рабочим процессам и терминологии, которые использует руководство, вместо реестров рождения и смерти, ICD-11 и CBPEPW-2020.
+
 Страницы [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) и [Provenance](StructureDefinition-uz-core-provenance.html) и процесс [Поставки и запасы](workflow-supplies.html) ссылаются на их записи в CapabilityStatement вместо утверждения, что серверы их пока не поддерживают, и показывают поиск ChargeItem и InventoryReport.
 
 ### Версия 0.15.0

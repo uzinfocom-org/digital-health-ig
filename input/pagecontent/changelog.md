@@ -75,6 +75,8 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 
 #### Documentation
 
+The [home page](index.html) opens with an overview of who connects to the platform and what they share, and a panel that groups the 19 components and links each one to its section on the [Components](components.html) page. Its introduction now names the workflow guides and the terminologies the guide uses, in place of a Birth and Death registry, ICD-11 and CBPEPW-2020.
+
 The [BiologicallyDerivedProductDispense](StructureDefinition-uz-core-biologicallyderivedproductdispense.html), [ChargeItem](StructureDefinition-uz-core-chargeitem.html), [Device](StructureDefinition-uz-core-device.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html), [DeviceUsage](StructureDefinition-uz-core-deviceusage.html), [InventoryReport](StructureDefinition-uz-core-inventoryreport.html) and [Provenance](StructureDefinition-uz-core-provenance.html) pages and the [Supplies and stock](workflow-supplies.html) workflow link to their CapabilityStatement entries instead of saying the servers do not list them yet, and show how to search ChargeItem and InventoryReport.
 
 ### Version 0.15.0
