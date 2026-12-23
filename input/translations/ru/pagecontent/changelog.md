@@ -67,6 +67,8 @@
 | `class[dhpClass]` | Необязателен | Ровно один национальный класс |
 | `actualPeriod.end` | Необязателен при любом статусе | Значение или `data-absent-reason` обязательны при `discharged`, `completed` и `discontinued` |
 
+[Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) теперь передаётся в отдельной системе для каждой медицинской информационной системы, потому что номера записей в них могут совпасть. DMED передаёт номера в системе `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` вместо `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`. [Condition](Condition-example-dispensary-observation-condition.html), Encounter и DeviceUsage той же записи тоже могут использовать эту систему, с суффиксом после номера, например `72414-dispensary-diagnosis`.
+
 Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют соответствия национальному профилю. Обновите ресурсы, на которые указывают эти ссылки.
 
 | Прежняя цель ссылки | Новая цель ссылки |

@@ -4,7 +4,7 @@ Title: "Example UZ Core EpisodeOfCare - Dispensary Observation"
 Description: "An active period of dispensary observation, identified by its dedicated episode type rather than a general preventive-service classification."
 Usage: #example
 * language = #uz
-* identifier.system = $dispensary-registration-number
+* identifier.system = $dispensary-registration-number-dmed
 * identifier.value = "72518"
 * status = #active
 * type[serviceType] = episode-of-care-type-cs#chr-0130-0001 "Dispanser kuzatuvi"
@@ -19,9 +19,11 @@ Usage: #example
 Instance: example-dispensary-observation-condition
 InstanceOf: UZCoreCondition
 Title: "Example UZ Core Condition - Dispensary Observation"
-Description: "Established hypertension linked from the dispensary-observation episode."
+Description: "Established hypertension linked from the dispensary-observation episode. Its identifier is the number of the same dispensary registration record with a suffix for the diagnosis."
 Usage: #example
 * language = #uz
+* identifier.system = $dispensary-registration-number-dmed
+* identifier.value = "72518-dispensary-diagnosis"
 * clinicalStatus = $condition-clinical#active
 * verificationStatus = $condition-ver-status#confirmed
 * code = $icd-10#I10

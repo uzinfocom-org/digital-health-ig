@@ -312,7 +312,9 @@ https://dhp.uz/fhir/core/sid/{namespace}/{country}/{type}[/subtype]
 
 Документы идентифицируются с использованием пространства имён `doc`. Это позволяет отслеживать клинические документы, отчёты и другую медицинскую документацию.
 
-**Шаблон System URI**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**Шаблон System URI**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+Если каждая медицинская информационная система (МИС) нумерует записи самостоятельно, один и тот же номер может встретиться в двух системах. Тогда subtype - это код МИС, которая присвоила номер, а значение - сам номер в том виде, в каком он хранится в МИС. Например, DMED передаёт [номера записей диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) в системе `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed`.
 
 ### Идентификаторы продуктов {#product-identifiers}
 

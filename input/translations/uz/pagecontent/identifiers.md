@@ -312,7 +312,9 @@ Qo'llab-quvvatlanadigan barcha tashkilot identifikatorlarining to'liq ro'yxati [
 
 Hujjatlar `doc` nom maydoni orqali identifikatsiya qilinadi. Bu klinik hujjatlar, hisobotlar va boshqa tibbiy hujjatlarni kuzatish imkonini beradi.
 
-**System URI namunasi**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**System URI namunasi**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+Har bir tibbiy axborot tizimi yozuvlarini o'zi raqamlasa, bir xil raqam ikkita tizimda uchrashi mumkin. Bunda subtype - raqamni bergan tizimning kodi, qiymat esa raqamning shu tizimda saqlangan ko'rinishidir. Masalan, DMED [dispanser hisobi yozuvi raqamlarini](NamingSystem-uzb-dispensary-registration-number.html) `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` tizimida uzatadi.
 
 ### Mahsulot identifikatorlari {#product-identifiers}
 

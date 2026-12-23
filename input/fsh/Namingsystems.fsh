@@ -907,16 +907,17 @@ Usage: #definition
 * name = "UzbekistanDispensaryRegistrationNumber"
 * status = #active
 * kind = #identifier
-* date = "2026-12-02"
+* date = "2026-12-23"
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * type = $identifier-type#FILL "Filler Identifier"
-* description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration."
+* description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration. Each system numbers its records on its own, so the system URI is scoped by the medical information system: the base URI and the code of that system, as https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed for DMED. The value is the record number as the medical information system stores it, with no prefix, such as 72414."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in EpisodeOfCare.identifier for the period of dispensary observation, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones. Values must be unique across information systems that keep dispensary registers, using coordinated allocation or an issuer-qualified value."
+* usage = "The record number itself is used in EpisodeOfCare.identifier for the period of dispensary observation. Other resources made from the same record, such as its Condition, Encounter and DeviceUsage, use the same system with a suffix that says which part of the record they carry: 72414-dispensary-diagnosis is the diagnosis of record 72414. A value identifies one resource, so when a record has several parts of one kind, the suffix also includes the ID of the part in the medical information system. The suffix never changes, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number
 * uniqueId[=].preferred = true
+* uniqueId[=].comment = "This is the base URI. In practice, append the code of the medical information system: https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/{mis}"
 
 Instance: uzb-health-program
 InstanceOf: NamingSystem

@@ -310,7 +310,9 @@ For a complete list of all supported organization identifier systems, see the [O
 
 Documents are identified using the `doc` namespace. This allows tracking of clinical documents, reports, and other healthcare documentation.
 
-**System URI pattern**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**System URI pattern**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+When each medical information system numbers its records on its own, the same number can occur in two of them. The subtype is then the code of the system that assigned the number, and the value is the number as that system stores it. For example, DMED sends [dispensary registration numbers](NamingSystem-uzb-dispensary-registration-number.html) in `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed`.
 
 ### Product identifiers
 
