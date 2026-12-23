@@ -14,7 +14,7 @@ Ushbu profil qo'shadigan yagona majburiy element bu o'zbek tilidagi nom - joynin
 
 
 
-- identifikator - Soliq soliq identifikatori slayci va birlik slayci (filial, palata yoki to'shak, location-kinds qiymatlar to'plamidan turlanadi). Qo'llab-quvvatlanadigan system URI lar uchun [Identifikator tizimlari](identifiers.html) ga qarang;
+- identifikator - Soliq soliq identifikatori slayci va birlik slayci (filial, palata, to'shak yoki ombor, location-kinds qiymatlar to'plamidan turlanadi). Qo'llab-quvvatlanadigan system URI lar uchun [Identifikator tizimlari](identifiers.html) ga qarang;
 - holat (`active` / `suspended` / `inactive`, talab etiladigan qiymatlar to'plamidan);
 - joy turi (milliy location-types qiymatlar to'plamidan kodlangan);
 - aloqa ma'lumotlari va manzil (o'zbek kodlangan ma'muriy bo'linmalar);
@@ -95,7 +95,7 @@ O'zbek tili vakolatli `name`; rus va qoraqalpoq tillari asosiy `_name` elementid
 
 #### Identifikatorlarni qo'shish - soliq identifikatori va birlik
 
-Muassasa Soliq soliq identifikatorini olib yuradi; quyi birlik (filial, palata yoki to'shak) esa o'rniga birlik identifikatorini olib yuradi. `identifier` elementi `system` bo'yicha slayslangan, shuning uchun har bir slaycni tanlaydigan narsa `system` URI bo'lib, u aniq mos kelishi kerak. Soliq identifikatori slayci:
+Muassasa Soliq soliq identifikatorini olib yuradi; quyi birlik (filial, palata, to'shak yoki ombor) esa o'rniga birlik identifikatorini olib yuradi. `identifier` elementi `system` bo'yicha slayslangan, shuning uchun har bir slaycni tanlaydigan narsa `system` URI bo'lib, u aniq mos kelishi kerak. Soliq identifikatori slayci:
 
 ```json
 "identifier": [
@@ -127,6 +127,8 @@ Muassasa ichidagi bo'lim uchun birlik slaycidan foydalaning - uning `type` i loc
   }
 ]
 ```
+
+Ombor yoki omborxona uchun bu yerda `Warehouse` kodini, joylashuvning `type` elementida esa SNOMED CT `257727001` (Ombor) kodini ko'rsating, [markaziy ombor misolidagi](Location-example-central-warehouse.html) kabi. Barcha darajadagi omborlar bir xil kodlardan foydalanadi: darajani `name` da ko'rsating, `partOf` dan esa faqat ombor jismonan boshqa joy ichida bo'lganda foydalaning. Identifikator qiymati faqat sizning tizimingizda emas, balki platformadagi barcha joylashuvlar orasida noyob bo'lishi kerak.
 
 Bu `identifier` massivlari yuqoridagi misollar bilan bir xil resursga joylashadi. Qo'llab-quvvatlanadigan system URI lar uchun [Identifikator tizimlari](identifiers.html) ga qarang.
 

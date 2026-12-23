@@ -18,3 +18,8 @@ Description: "Location kinds in Uzbekistan"
   * ^designation[=].value = "Койка"
   * ^designation[+].language = #en
   * ^designation[=].value = "Bed"
+* #Warehouse "Ombor"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Склад"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Warehouse"
