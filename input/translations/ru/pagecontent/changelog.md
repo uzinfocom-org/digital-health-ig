@@ -62,7 +62,14 @@
 
 #### Несовместимые изменения
 
-Записи диспансерного учёта больше не передаются в корневой системе `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, которая теперь недоступна для выбора в [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html); отправители используют собственную систему, например `…/dispensary-registration/dmed`. Ресурсы, уже переданные в другой системе, сохраняют её, пока отправитель их не обновит, поэтому отправитель, который меняет систему, должен обновить существующие ресурсы на месте, а не передать их заново, иначе появятся дубли.
+Записи диспансерного учёта больше не передаются в корневой системе `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, которая теперь недоступна для выбора в [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html); отправители используют собственную систему, например `…/dispensary-registration/dmed`. Меняется и значение: EpisodeOfCare, как и остальные ресурсы записи, несёт номер записи с суффиксом, который называет ресурс, поэтому отправитель, сменивший только систему, не найдёт свои записи.
+
+| | Было | Стало |
+|---|---|---|
+| `system` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` |
+| `value` у EpisodeOfCare | `72414` | `72414-dispensary` |
+
+Ресурсы, уже переданные в другой системе, сохраняют её, пока отправитель их не обновит, поэтому отправитель, который меняет систему, должен обновить существующие ресурсы на месте, а не передать их заново, иначе появятся дубли.
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
 

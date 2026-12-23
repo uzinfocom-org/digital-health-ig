@@ -913,7 +913,7 @@ Usage: #definition
 * type = $identifier-type#FILL "Filler Identifier"
 * description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration. A record number is unique only within the information system that assigned it, so this URI is the root of one system per information system, such as https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed for DMED. Identifiers are sent in the system of the information system that keeps the record, not in this root."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Each resource sent for a record, such as the EpisodeOfCare of the period of observation, the Condition under observation, the Encounters of registration and deregistration and a DeviceUsage, carries the record number with a suffix naming the resource, such as 72414-dispensary for the EpisodeOfCare and 72414-dispensary-diagnosis for the Condition, so that each value names one resource. A later deregistration, its cancellation or a corrected date then updates the same resources instead of creating new ones. An information system that starts sending dispensary registration records gets its own system under this root before it sends them."
+* usage = "Each resource sent for a record, such as the EpisodeOfCare of the period of observation, the Condition under observation, the Encounters of registration and deregistration and a DeviceUsage, carries the record number with a suffix naming the resource, such as 72414-dispensary for the EpisodeOfCare and 72414-dispensary-diagnosis for the Condition, so that each value names one resource and a record that is sent again updates the same resources instead of creating new ones. An information system that starts sending dispensary registration records gets its own system under this root before it sends them."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number
 * uniqueId[=].preferred = true
@@ -932,7 +932,7 @@ Usage: #definition
 * type = $identifier-type#FILL "Filler Identifier"
 * description = "Naming system for the numbers of the dispensary registration records that DMED keeps. The value is the ID of the record in DMED, such as 72414, with a suffix naming the resource. It is one of the per-system naming systems under the [dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) root."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Each resource sent for a DMED record carries the record ID with a suffix naming the resource: 72414-dispensary for the EpisodeOfCare, 72414-dispensary-diagnosis for the Condition, 72414-dispensary-register for the Encounter of registration, 72414-dispensary-deregister-20261201-1 for an Encounter of deregistration and 72414-device for a DeviceUsage."
+* usage = "Each resource sent for a DMED record carries the record ID with a suffix naming the resource: 72414-dispensary for the EpisodeOfCare, 72414-dispensary-diagnosis for the Condition, 72414-dispensary-register for the Encounter of registration, 72414-dispensary-deregister for the Encounter of deregistration and 72414-device for a DeviceUsage."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number-dmed
 * uniqueId[=].preferred = true

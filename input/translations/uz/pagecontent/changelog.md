@@ -62,7 +62,14 @@ ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration,
 
 #### Buzuvchi o'zgarishlar
 
-Dispanser hisobi yozuvlari endi `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` ildiz tizimida yuborilmaydi, u endi [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html)'da tanlab bo'lmaydigan; yuboruvchilar o'z tizimidan foydalanadi, masalan `…/dispensary-registration/dmed`. Boshqa tizimda allaqachon yuborilgan resurslar yuboruvchi ularni yangilamaguncha o'sha tizimni saqlaydi, shuning uchun tizimni almashtiradigan yuboruvchi mavjud resurslarni qayta yubormasdan, joyida yangilashi kerak, aks holda ular takrorlanadi.
+Dispanser hisobi yozuvlari endi `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` ildiz tizimida yuborilmaydi, u endi [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html)'da tanlab bo'lmaydigan; yuboruvchilar o'z tizimidan foydalanadi, masalan `…/dispensary-registration/dmed`. Qiymat ham o'zgaradi: EpisodeOfCare, yozuvning boshqa resurslari kabi, yozuv raqamini resursni nomlovchi qo'shimcha bilan olib yuradi, shuning uchun faqat tizimni almashtirgan yuboruvchi o'z yozuvlarini topa olmaydi.
+
+| | Avval | Endi |
+|---|---|---|
+| `system` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` |
+| EpisodeOfCare `value` | `72414` | `72414-dispensary` |
+
+Boshqa tizimda allaqachon yuborilgan resurslar yuboruvchi ularni yangilamaguncha o'sha tizimni saqlaydi, shuning uchun tizimni almashtiradigan yuboruvchi mavjud resurslarni qayta yubormasdan, joyida yangilashi kerak, aks holda ular takrorlanadi.
 
 CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
 

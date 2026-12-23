@@ -62,7 +62,14 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 #### Breaking changes
 
-Dispensary registration records are no longer sent in the root system `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, which is now not selectable in the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html); senders use their own system, such as `…/dispensary-registration/dmed`. Resources already sent in another system keep it until the sender updates them, so a sender that switches systems has to update its existing resources in place rather than send them again, or they are duplicated.
+Dispensary registration records are no longer sent in the root system `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, which is now not selectable in the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html); senders use their own system, such as `…/dispensary-registration/dmed`. The value changes too: the EpisodeOfCare, like the other resources of the record, carries the record number with a suffix naming the resource, so a sender that changes only the system does not find its records.
+
+| | Before | After |
+|---|---|---|
+| `system` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` |
+| EpisodeOfCare `value` | `72414` | `72414-dispensary` |
+
+Resources already sent in another system keep it until the sender updates them, so a sender that switches systems has to update its existing resources in place rather than send them again, or they are duplicated.
 
 CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
 
