@@ -44,6 +44,8 @@
 
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Joylashuv turlari](CodeSystem-location-kinds-cs.html) ga `Warehouse` kodi, [joy turlari](ValueSet-location-types-vs.html) ga esa o'zbekcha va ruscha nomlari bilan SNOMED CT `257727001` (ombor) qo'shildi, shuning uchun [UZ Core Location](StructureDefinition-uz-core-location.html) ombor yoki omborxonaning identifikatori va turini uzata oladi.
+
 [Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
 
 [ServiceRequest muolajalari va tekshiruvlari](ValueSet-service-request-code-vs.html) tez tibbiy yordam transportida tashishni buyurish uchun SNOMED CT `715537001` kodini o'z ichiga oladi, uning o'zbekcha va ruscha nomlari [tez tibbiy yordam murojaat turlari to'ldiruvchisida](CodeSystem-encounter-type-ambulance-sct-cs.html) berilgan.

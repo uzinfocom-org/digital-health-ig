@@ -360,9 +360,9 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Uzinfocom"
 * type = $identifier-type#FI "Facility ID"
-* description = "Naming system for unique identifiers assigned to location units such as branches, wards, and beds within healthcare facilities in the Uzbekistan Digital Health Platform"
+* description = "Naming system for unique identifiers assigned to location units such as branches, wards, beds, and warehouses within healthcare facilities in the Uzbekistan Digital Health Platform"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used for identifying specific units within healthcare locations, such as branches, departments, wards, and beds."
+* usage = "Used for identifying specific units within healthcare locations, such as branches, departments, wards, beds, and warehouses."
 * uniqueId.type = #uri
 * uniqueId.value = $location-unit
 * uniqueId.preferred = true

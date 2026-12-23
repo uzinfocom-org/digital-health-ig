@@ -103,6 +103,10 @@ Description: "Illustrative central warehouse of a hospital, the sending location
 * status = #active
 * mode = #instance
 * name = "Central warehouse"
+* type.coding[type] = $sct#257727001
+* identifier[unit]
+  * type = LocationKindsCS#Warehouse
+  * value = "6f1c2a9e-4b7d-4e58-9c03-2d8a7b51e640"
 * managingOrganization = Reference(tashkent-diseases-hospital)
 
 
@@ -115,4 +119,8 @@ Description: "Illustrative storeroom of a hospital's surgical department, the re
 * status = #active
 * mode = #instance
 * name = "Surgical department storeroom"
+* type.coding[type] = $sct#257727001
+* identifier[unit]
+  * type = LocationKindsCS#Warehouse
+  * value = "b83e5d17-0a62-4f9b-8d4c-71f6c39a2e05"
 * managingOrganization = Reference(tashkent-diseases-hospital)

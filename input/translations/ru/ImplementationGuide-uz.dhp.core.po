@@ -2645,11 +2645,11 @@ msgstr "location-unit"
 #: ImplementationGuide.definition.resource.description
 msgid ""
 "Naming system for unique identifiers assigned to location units such as "
-"branches, wards, and beds within healthcare facilities in the Uzbekistan "
-"Digital Health Platform"
+"branches, wards, beds, and warehouses within healthcare facilities in the "
+"Uzbekistan Digital Health Platform"
 msgstr ""
 "NamingSystem для уникальных идентификаторов, присваиваемых единицам Location,"
-" таким как филиалы, отделения и койки в медицинских учреждениях Платформы "
+" таким как филиалы, палаты, койки и склады в медицинских учреждениях Платформы "
 "цифрового здравоохранения Узбекистана"
 
 # ImplementationGuide.definition.resource.name

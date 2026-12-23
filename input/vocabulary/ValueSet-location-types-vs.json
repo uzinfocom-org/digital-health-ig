@@ -1278,6 +1278,24 @@
             ]
           }
         ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "257727001",
+            "designation": [
+              {
+                "language": "ru",
+                "value": "Склад"
+              },
+              {
+                "language": "uz",
+                "value": "Ombor"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

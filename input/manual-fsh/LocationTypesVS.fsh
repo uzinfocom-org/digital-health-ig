@@ -492,3 +492,9 @@ Description: "Location types defined by the Ministry of Health of the Republic o
 * $v3-RoleCode#WORK ^designation[=].value = "Рабочее место"
 * $v3-RoleCode#WORK ^designation[+].language = #uz
 * $v3-RoleCode#WORK ^designation[=].value = "Ish joyi"
+
+* include $sct#257727001
+* $sct#257727001 ^designation[0].language = #ru
+* $sct#257727001 ^designation[=].value = "Склад"
+* $sct#257727001 ^designation[+].language = #uz
+* $sct#257727001 ^designation[=].value = "Ombor"
