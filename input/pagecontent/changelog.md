@@ -32,6 +32,8 @@
 
 [Act reason translations](CodeSystem-actreason-cs.html) adds Russian and Uzbek names for `CAREMGT`, `COC`, `HPAYMT` and `HRESCH`, and gives `DISASTER`, `ETREAT`, `FAMRQT`, `GOV`, `HDIRECT`, `HOPERAT`, `HPRGRP`, `HSYSADMIN`, `PATRQT`, `PWATRNY`, `RECORDMGT` and `TREAT` Uzbek names in place of the English ones.
 
+[Blood transfusion complication](ValueSet-blood-transfusion-complication-vs.html) replaces the US Edition code `435001000124103` febrile transfusion reaction without hemolysis, which DHP rejects as unknown, with SNOMED CT International `73301000` febrile transfusion reaction. Send `73301000` without a `version`. The separate supplement for the US code is removed.
+
 [Condition codes](ValueSet-condition-code-vs.html) give Uzbek and Russian names to five SNOMED CT codes the ambulance service records as diagnoses: aspiration into the respiratory tract, shock (including circulatory collapse) and multiple organ failure from a new [supplement](CodeSystem-condition-code-snomed-cs.html), and cardiac arrhythmia and bleeding from the [ambulance call reason supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Device product type](CodeSystem-device-product-type-cs.html) and [Device property type](CodeSystem-device-property-type-cs.html) are now marked as fragments (`content` = `fragment`) of the Pharmaceutical Committee device registry lists. Device property type adds 13 physical properties, such as area, density and radius, and Device product type adds `10800` non-sterile cutting instruments.

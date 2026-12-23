@@ -48,6 +48,8 @@
 
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Осложнение переливания крови](ValueSet-blood-transfusion-complication-vs.html): код американской редакции `435001000124103` (фебрильная трансфузионная реакция без гемолиза), который DHP отклоняет как неизвестный, заменён кодом международной редакции SNOMED CT `73301000` (фебрильная трансфузионная реакция). Передавайте `73301000` без `version`. Отдельное дополнение для американского кода удалено.
+
 Примеры PlanDefinition для [вакцинации](PlanDefinition-example-uz-core-immunization-plan-definition.html) и [регионального скрининга](PlanDefinition-example-uz-core-regional-screening-plan-definition.html) определяют `actor`, на который ссылается их `action.participant.actorId`.
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) включают SNOMED CT `715537001` для назначения перевозки машиной скорой медицинской помощи с узбекским и русским названиями в [дополнении типов обращений скорой помощи](CodeSystem-encounter-type-ambulance-sct-cs.html).

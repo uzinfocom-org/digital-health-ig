@@ -51,3 +51,9 @@ Description: "Procedure complication supplement with translations in Uzbek and R
   * ^designation[=].value = "Перегрузка кровообращения, связанная с трансфузией"
   * ^designation[+].language = #uz
   * ^designation[=].value = "Transfuziya bilan bog'liq qon aylanishining ortiqcha yuklanishi"
+
+* #73301000 "Febrile transfusion reaction"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Фебрильная трансфузионная реакция"
+  * ^designation[+].language = #uz
+  * ^designation[=].value = "Febril transfuzion reaksiya"
