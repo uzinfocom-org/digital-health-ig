@@ -62,6 +62,8 @@
 
 Системы кодов [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) теперь помечены как фрагменты (`content` = `fragment`) справочников реестра изделий Фармкомитета, в тип свойства добавлено 13 физических свойств, например площадь, плотность и радиус, а в тип продукции - `10800` нестерильные режущие инструменты.
 
+Ссылки на ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject и Substance теперь указывают на их профили UZ Core.
+
 [Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.
 
 #### Несовместимые изменения
@@ -89,8 +91,6 @@
 | Прежняя цель ссылки | Новая цель ссылки |
 |---|---|
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
-
-Ссылки на Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest и Substance, которые ещё допускали любой ресурс этого типа, теперь требуют соответствия его профилю UZ Core. Обновите ресурсы, на которые указывают эти ссылки.
 
 #### Документация
 

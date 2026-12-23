@@ -52,6 +52,8 @@
 
 [Location kind](CodeSystem-location-kinds-cs.html) adds `Warehouse` and [Location types](ValueSet-location-types-vs.html) adds SNOMED CT `257727001` warehouse, with Uzbek and Russian names, so a [UZ Core Location](StructureDefinition-uz-core-location.html) can carry the identifier and type of a warehouse or storeroom.
 
+References to ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
+
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) lists SNOMED CT `715537001` transportation by ambulance, for ordering ambulance transport, with Uzbek and Russian names from the [ambulance encounter type supplement](CodeSystem-encounter-type-ambulance-sct-cs.html).
 
 The [DHP CapabilityStatement](CapabilityStatement-DHPCapabilityStatement.html) adds CareTeam, ChargeItem, DeviceRequest, DeviceUsage and FamilyMemberHistory with their interactions and search parameters, and declares `create` for Device. Device, GuidanceResponse, Library, Measure and RiskAssessment now support conditional create. The `_sort`, `_total`, `_summary` and `_count` result parameters are now listed for every resource.
@@ -80,8 +82,6 @@ CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Gro
 | Previous target | New target |
 |---|---|
 | `CareTeam` | [`UZCoreCareTeam`](StructureDefinition-uz-core-careteam.html) |
-
-References to Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest and Substance that still allowed any resource of that type now require its UZ Core profile. Update the referenced resources to meet its requirements.
 
 [Patient/$relate](OperationDefinition-patient-relate.html) now refuses with an HTTP 4xx or 5xx status and an OperationOutcome, as FHIR R5 requires for a failed operation, instead of HTTP 200 and a Bundle holding only an OperationOutcome with severity `error`. Clients that read the refusal from a 200 response must read the OperationOutcome from the error response. A successful call still answers 200 with the same Bundle.
 
