@@ -911,11 +911,49 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * type = $identifier-type#FILL "Filler Identifier"
-* description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration."
+* description = "Naming system for the numbers of dispensary registration records: the record a medical information system keeps while a patient is under dispensary observation for one condition, from registration to deregistration. A record number is unique only within the information system that assigned it, so this URI is the root of one system per information system, such as https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed for DMED. Identifiers are sent in the system of the information system that keeps the record, not in this root."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in EpisodeOfCare.identifier for the period of dispensary observation, so that a later deregistration, its cancellation or a corrected date updates the same resources instead of creating new ones. Values must be unique across information systems that keep dispensary registers, using coordinated allocation or an issuer-qualified value."
+* usage = "The EpisodeOfCare of the period of dispensary observation carries the record number as its value. The other resources sent for the same record, such as the Condition under observation, the Encounters of registration and deregistration and a DeviceUsage, carry the record number with a suffix naming the resource, such as 72414-dispensary-diagnosis, so that each value names one resource. A later deregistration, its cancellation or a corrected date then updates the same resources instead of creating new ones. An information system that starts sending dispensary registration records gets its own system under this root before it sends them."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dispensary-registration-number
+* uniqueId[=].preferred = true
+
+Instance: uzb-dispensary-registration-number-dmed
+InstanceOf: NamingSystem
+Description: "Dispensary registration record numbers assigned by DMED"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-dispensary-registration-number-dmed"
+* name = "UzbekistanDispensaryRegistrationNumberDmed"
+* status = #active
+* kind = #identifier
+* date = "2026-12-23"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* type = $identifier-type#FILL "Filler Identifier"
+* description = "Naming system for the numbers of the dispensary registration records that DMED keeps. The value is the ID of the record in DMED, such as 72414. It is one of the per-system naming systems under the [dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) root."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "The EpisodeOfCare of the period of dispensary observation carries the DMED record ID, such as 72414. The other resources sent for the same record carry the ID with a suffix naming the resource, such as 72414-dispensary-diagnosis for the Condition, 72414-dispensary-register for the Encounter of registration and 72414-device for a DeviceUsage."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dispensary-registration-number-dmed
+* uniqueId[=].preferred = true
+
+Instance: uzb-medical-record-number-dmed
+InstanceOf: NamingSystem
+Description: "Inpatient stay identifiers assigned by DMED"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-medical-record-number-dmed"
+* name = "UzbekistanMedicalRecordNumberDmed"
+* status = #active
+* kind = #identifier
+* date = "2026-12-23"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* type = $identifier-type#VN "Visit number"
+* description = "Naming system for the inpatient stays that DMED records. The value is the ID of the hospitalization in DMED, such as 20761, which DMED assigns once per stay. The number printed on the inpatient card is not used: it is entered by hand and can be shared by different stays, even in one organization. Inpatient stay identifiers are unique only within the information system that assigned them, so each information system that sends inpatient stays has its own system under https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Encounter.identifier of the inpatient stay, and in the identifier of a ServiceRequest for the hospitalization, so that all documents about one stay, such as an inpatient record and its discharge summary, refer to the same stay."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $medical-record-number-dmed
 * uniqueId[=].preferred = true
 
 Instance: uzb-health-program

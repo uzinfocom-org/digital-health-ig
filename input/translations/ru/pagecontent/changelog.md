@@ -42,6 +42,8 @@
 
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Идентификаторы](identifiers.html#mis-scoped-identifiers) описывают номера, которые присваивает медицинская информационная система и которые уникальны только в ней: каждая информационная система передаёт их в собственной системе под корнем. Новые [номер записи диспансерного учёта DMED](NamingSystem-uzb-dispensary-registration-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed`) и [идентификатор стационарной госпитализации DMED](NamingSystem-uzb-medical-record-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/dmed`) - системы DMED, перечисленные в [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html). [Номер записи диспансерного учёта](NamingSystem-uzb-dispensary-registration-number.html) теперь описывает корень и позволяет Condition, Encounter и DeviceUsage, переданным по записи, нести её номер с суффиксом, который называет ресурс, например `72414-dispensary-diagnosis`, как в [примере диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html).
+
 [Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодами `OBSENC` (наблюдение) и `SS` (дневной стационар) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают их.
 
 [Коды состояний](ValueSet-condition-code-vs.html) получили узбекские и русские названия для пяти кодов SNOMED CT, которые служба скорой помощи записывает как диагнозы: аспирация в дыхательные пути, шок (включая коллапс) и полиорганная недостаточность в новом [дополнении](CodeSystem-condition-code-snomed-cs.html), нарушение сердечного ритма и кровотечение в [дополнении причин вызова скорой помощи](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
@@ -57,6 +59,8 @@
 [Тип свойства изделия](CodeSystem-device-property-type-cs.html) дополнен кодом `country-of-origin` - страной, где изделие произведено, которая может отличаться от страны производителя, а в [UZ Core Device](StructureDefinition-uz-core-device.html) добавлен соответствующий срез `countryOfOrigin` свойства с кодами стран ISO 3166.
 
 #### Несовместимые изменения
+
+Записи диспансерного учёта больше не передаются в корневой системе `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, которая теперь недоступна для выбора в [CodeSystem IdentifierDomainCS](CodeSystem-identifier-domain-cs.html); отправители используют собственную систему, например `…/dispensary-registration/dmed`. Ресурсы, уже переданные в другой системе, сохраняют её, пока отправитель их не обновит, поэтому отправитель, который меняет систему, должен обновить существующие ресурсы на месте, а не передать их заново, иначе появятся дубли.
 
 [Patient/$relate](OperationDefinition-patient-relate.html) теперь отказывает HTTP-кодом 4xx или 5xx и OperationOutcome, как FHIR R5 требует для неуспешной операции, вместо HTTP 200 и Bundle с одним OperationOutcome уровня `error`. Клиенты, которые читали отказ из ответа 200, должны читать OperationOutcome из ответа с кодом ошибки. Успешный вызов по-прежнему отвечает 200 тем же Bundle.
 

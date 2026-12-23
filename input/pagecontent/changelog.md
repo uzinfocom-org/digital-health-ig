@@ -42,6 +42,8 @@
 
 [Encounter reason use](ValueSet-encounter-reason-use-vs.html) adds two local ambulance call reasons, `emer6-0001-00004` sudden onset of illness and `emer6-0001-00006` paramedic examination, and SNOMED CT `27624003` chronic disease, with Uzbek and Russian names in its [supplement](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Identifiers](identifiers.html#mis-scoped-identifiers) describe numbers that a medical information system assigns and that are unique only within it: each information system sends them in its own system under a root. The new [DMED dispensary registration number](NamingSystem-uzb-dispensary-registration-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed`) and [DMED inpatient stay identifier](NamingSystem-uzb-medical-record-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/dmed`) are the systems of DMED, listed in the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html). The [dispensary registration number](NamingSystem-uzb-dispensary-registration-number.html) now describes the root and lets the Condition, the Encounters and a DeviceUsage sent for a record carry its number with a suffix naming the resource, such as `72414-dispensary-diagnosis`, as the [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html) shows.
+
 [Laboratory report type](CodeSystem-lab-report-types-cs.html) adds the air sample report `lab-rep-152` and the air, microclimate and soil sampling acts `lab-rep-153`, `lab-rep-154` and `lab-rep-155` of the sanitary and epidemiological service laboratories.
 
 References to ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
@@ -57,6 +59,8 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target the UZ Core profiles of clinical records, such as Observation, Condition, Encounter, ServiceRequest, Procedure and AllergyIntolerance, so a system can record which practitioner changed a record, as in the [corrected ambulance heart rate example](Provenance-example-ambulance-observation-correction-provenance.html). Its `encounter` now targets [UZ Core Encounter](StructureDefinition-uz-core-encounter.html).
 
 #### Breaking changes
+
+Dispensary registration records are no longer sent in the root system `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration`, which is now not selectable in the [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html); senders use their own system, such as `…/dispensary-registration/dmed`. Resources already sent in another system keep it until the sender updates them, so a sender that switches systems has to update its existing resources in place rather than send them again, or they are duplicated.
 
 CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require the national profile. Update the referenced resources to meet its requirements.
 

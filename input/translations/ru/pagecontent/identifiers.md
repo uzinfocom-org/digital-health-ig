@@ -312,7 +312,32 @@ https://dhp.uz/fhir/core/sid/{namespace}/{country}/{type}[/subtype]
 
 Документы идентифицируются с использованием пространства имён `doc`. Это позволяет отслеживать клинические документы, отчёты и другую медицинскую документацию.
 
-**Шаблон System URI**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**Шаблон System URI**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+#### Номера, которые присваивает медицинская информационная система {#mis-scoped-identifiers}
+
+Некоторые номера присваивает медицинская информационная система, которая ведёт запись, например идентификатор госпитализации или записи диспансерного учёта. Такой номер уникален только в этой системе: две системы могут дать один и тот же номер разным записям. Поэтому у таких систем есть корневой URI, а под ним - отдельная система для каждой информационной системы в сегменте подтипа. Идентификаторы передаются в системе той информационной системы, которая присвоила номер, и никогда - в корневой.
+
+| Корень | Система DMED | Что идентифицирует |
+|---|---|---|
+| `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | стационарную госпитализацию |
+| `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | запись диспансерного учёта и ресурсы, переданные по ней |
+
+Запись диспансерного учёта передаётся несколькими ресурсами. EpisodeOfCare несёт номер записи, а остальные ресурсы - номер с суффиксом, который называет ресурс, например `72414-dispensary-diagnosis` для Condition, по которому ведётся наблюдение:
+
+```json
+{
+  "resourceType": "Condition",
+  "identifier": [
+    {
+      "system": "https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed",
+      "value": "72414-dispensary-diagnosis"
+    }
+  ]
+}
+```
+
+Информационная система, которая начинает передавать такие номера, получает собственную систему: её добавляют в UZ Core вместе с NamingSystem до начала передачи данных.
 
 ### Идентификаторы продуктов {#product-identifiers}
 
