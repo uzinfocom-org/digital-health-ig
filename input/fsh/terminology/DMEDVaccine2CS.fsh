@@ -1,7 +1,7 @@
 CodeSystem: DMEDVaccine2CS
 Id: dmed-vaccine2-cs
 Title: "DMED vaccine 2"
-Description: "Vaccine collection (based on UzpharmID)"
+Description: "Vaccine products used in the second version of the DMED vaccine module, identified by their UzpharmID (`pharm_id`, the product's ID in the Pharmaceutical Committee registry). The first version used the codes in DMED vaccine."
 * insert OriginalCodeSystemDraft(dmed-vaccine2-cs)
 
 * #28018 "RIGVIR® mushak ichiga yuborish uchun eritma 2 ml, flakonda"
