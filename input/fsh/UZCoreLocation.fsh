@@ -18,7 +18,7 @@ Description: "Uzbekistan Core Location profile, used to define physical places a
 
 //* insert TaxIdentifier
 * identifier[unit]
-  * ^short = "Unique identifier of the location unit (branch, ward, bed)"
+  * ^short = "Unique identifier of the location unit (branch, ward, bed, warehouse)"
   * system 1..1 MS
   * system = $location-unit
   * type 1..1 MS

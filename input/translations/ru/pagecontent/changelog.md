@@ -40,6 +40,8 @@
 
 [Виды лабораторных отчётов](CodeSystem-lab-report-types-cs.html) дополнены протоколом исследования проб воздуха `lab-rep-152` и актами отбора проб воздуха, микроклимата и почвы `lab-rep-153`, `lab-rep-154` и `lab-rep-155` лабораторий санитарно-эпидемиологической службы.
 
+[Виды мест](CodeSystem-location-kinds-cs.html) дополнены кодом `Warehouse`, а [типы мест](ValueSet-location-types-vs.html) - SNOMED CT `257727001` (склад) с узбекским и русским названиями, поэтому [UZ Core Location](StructureDefinition-uz-core-location.html) может передавать идентификатор и тип склада или кладовой.
+
 [Использование причины Encounter](ValueSet-encounter-reason-use-vs.html) дополнено двумя локальными причинами вызова скорой помощи, `emer6-0001-00004` внезапно возникшее заболевание и `emer6-0001-00006` фельдшерский осмотр, и кодом SNOMED CT `27624003` хроническое заболевание с узбекским и русским названиями в его [дополнении](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
 [Классы Encounter](ValueSet-encounter-class-vs.html) дополнены кодами `OBSENC` (наблюдение) и `SS` (дневной стационар) с узбекским и русским названиями в [дополнении act code](CodeSystem-actcode-cs.html), поэтому UZ Core Encounter и UZ Core Appointment принимают их.
