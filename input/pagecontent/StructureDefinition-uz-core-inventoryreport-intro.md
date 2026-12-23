@@ -10,6 +10,7 @@ On top of the base FHIR requirements - a `status`, a `countType` and the `report
 
 #### Each UZ Core InventoryReport Must Support
 
+- the inventory report number assigned by the warehouse information system, always sent with its `system` (see [identifier slices](#identifier-slices));
 - the status (draft / requested / active / entered-in-error) and the count type (snapshot or difference);
 - for a difference report, the operation type (addition, subtraction or no change) and its reason, such as a new receipt, a transfer or a write-off;
 - when the report was made, who made it (a practitioner, patient, related person or a device such as an automated dispensing cabinet), and the period it covers;
@@ -126,5 +127,15 @@ A difference report says whether stock was added or removed in `operationType`, 
 ```
 
 The full example is the [medication receipt report](InventoryReport-example-inventory-report-medication-receipt.html).
+
+#### The inventory report number {#identifier-slices}
+
+`identifier` is sliced by its `system` URI, so the system must match exactly:
+
+| Identifier | `system` | Issued by |
+|---|---|---|
+| [Inventory report number](NamingSystem-uzb-inventory-report-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/inventory-report` | The warehouse information system that makes the report |
+
+The number identifies the report, for example by the warehouse transaction that produced it, so that a report sent again can be recognised.
 
 See the [Quick Start](#quick-start) for API calls.
