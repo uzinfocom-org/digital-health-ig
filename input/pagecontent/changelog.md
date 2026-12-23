@@ -133,7 +133,7 @@ The [UCUM units supplement](CodeSystem-ucum-units-supp-cs.html) adds Uzbek and R
 
 The [unit of measurement map](ConceptMap-unit-of-measurement-cm.html) maps 18 more registry units to UCUM, among them the new [registry unit](CodeSystem-unit-of-measurement-cs.html) `1402` (millimole per litre).
 
-[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions.
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) adds [blood transfusion complication codes](ValueSet-blood-transfusion-complication-vs.html) as an additional binding for `code`, with five examples of transfusion reactions. The value set and the [febrile transfusion reaction example](AdverseEvent-example-febrile-transfusion-reaction.html) use SNOMED CT `73301000`.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) adds the registry product types to the `type` value set, binds `property.type` to the new [Device property type](ValueSet-device-property-type-vs.html) codes, and adds Must Support `property` slices for `manufacturerCountry` (ISO 3166 country) and `riskClass` (registry risk class). The CT scanner and copper IUD examples show them.
 

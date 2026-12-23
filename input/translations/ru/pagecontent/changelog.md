@@ -109,7 +109,7 @@
 
 [ID групповой упаковки UzPharm](NamingSystem-uz-pharm-box-id.html) теперь описан как идентификатор зарегистрированного препарата в реестре Фармацевтического комитета, как уже сказано в [UZ Core Medication](StructureDefinition-uz-core-medication.html), а не как ID короба в системе прослеживаемости.
 
-[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови. В наборе значений и [примере фебрильной трансфузионной реакции](AdverseEvent-example-febrile-transfusion-reaction.html) используется код SNOMED CT `73301000`.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) добавляет типы продукции из реестра в набор значений `type`, привязывает `property.type` к новым кодам [типа свойства изделия](ValueSet-device-property-type-vs.html) и добавляет срезы `property` с Must Support для `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра). Их показывают примеры КТ-сканера и медной ВМС.
 

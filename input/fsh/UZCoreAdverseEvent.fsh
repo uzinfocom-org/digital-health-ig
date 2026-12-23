@@ -291,20 +291,19 @@ Description: "Transfusion-associated circulatory overload with shortness of brea
 Instance: example-transfusion-for-febrile-reaction
 InstanceOf: UZCoreProcedure
 Usage: #example
-Title: "Example UZ Core Procedure - Transfusion Followed by Febrile Transfusion Reaction Without Hemolysis"
-Description: "A red cell transfusion during which the patient developed a febrile transfusion reaction without hemolysis."
+Title: "Example UZ Core Procedure - Transfusion Followed by Febrile Transfusion Reaction"
+Description: "A red cell transfusion during which the patient developed a febrile transfusion reaction."
 * insert TransfusionForAdverseEvent(03-14)
 
 Instance: example-febrile-transfusion-reaction
 InstanceOf: UZCoreAdverseEvent
 Usage: #example
-Title: "Example UZ Core AdverseEvent - Febrile Transfusion Reaction Without Hemolysis"
-Description: "Febrile non-hemolytic transfusion reaction with a temperature rise to 38.6 degrees Celsius during a red cell transfusion."
+Title: "Example UZ Core AdverseEvent - Febrile Transfusion Reaction"
+Description: "Febrile transfusion reaction with a temperature rise to 38.6 degrees Celsius during a red cell transfusion."
 * language = #en
 * status = $event-status#completed "Completed"
 * actuality = $adverse-event-actuality#actual "Adverse Event"
-* code = $sct#435001000124103 "Febrile transfusion reaction without hemolysis"
-* code.coding[0].version = "http://snomed.info/sct/731000124108/version/20250901"
+* code = $sct#73301000 "Febrile transfusion reaction"
 * subject = Reference(example-patient)
 * encounter = Reference(example-encounter)
 * occurrenceDateTime = "2026-03-14T10:25:00+05:00"

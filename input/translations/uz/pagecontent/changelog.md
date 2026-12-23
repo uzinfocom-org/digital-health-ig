@@ -131,7 +131,7 @@ Audit qiymatlar to'plamlari yangi kodlar bilan to'ldirildi: [AuditEvent turi](Va
 
 [UCUM birliklari qo'shimchasi](CodeSystem-ucum-units-supp-cs.html) 35 ta birlik uchun o'zbekcha va ruscha nomlar bilan to'ldirildi.
 
-[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyish reaksiyalarining beshta misoli qo'shildi.
+[UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) `code` uchun [qon quyish asoratlari kodlari](ValueSet-blood-transfusion-complication-vs.html) ni qo'shimcha bog'lanish sifatida qo'shadi; qon quyish reaksiyalarining beshta misoli qo'shildi. Qiymatlar to'plamida va [febril transfuzion reaksiya misolida](AdverseEvent-example-febrile-transfusion-reaction.html) SNOMED CT `73301000` kodi ishlatiladi.
 
 [UZ Core Device](StructureDefinition-uz-core-device.html) da `type` qiymatlar to'plamiga reyestrdagi mahsulot turlari qo'shildi, `property.type` yangi [buyum xususiyati turi](ValueSet-device-property-type-vs.html) kodlariga bog'landi hamda `manufacturerCountry` (ISO 3166 mamlakati) va `riskClass` (reyestrdagi xavf sinfi) uchun Must Support `property` kesimlari qo'shildi. Ular KT skaner va mis saqlovchi bachadon ichi vositasi misollarida ko'rsatilgan.
 
