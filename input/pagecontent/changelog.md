@@ -46,6 +46,8 @@
 
 [Laboratory report type](CodeSystem-lab-report-types-cs.html) adds the air sample report `lab-rep-152` and the air, microclimate and soil sampling acts `lab-rep-153`, `lab-rep-154` and `lab-rep-155` of the sanitary and epidemiological service laboratories.
 
+[Location kind](CodeSystem-location-kinds-cs.html) adds `Warehouse` and [Location types](ValueSet-location-types-vs.html) adds SNOMED CT `257727001` warehouse, with Uzbek and Russian names, so a [UZ Core Location](StructureDefinition-uz-core-location.html) can carry the identifier and type of a warehouse or storeroom.
+
 References to ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration, MedicationDispense, Communication, Consent, DocumentReference, InventoryItem, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject and Substance now target their UZ Core profiles.
 
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) lists SNOMED CT `715537001` transportation by ambulance, for ordering ambulance transport, with Uzbek and Russian names from the [ambulance encounter type supplement](CodeSystem-encounter-type-ambulance-sct-cs.html).
