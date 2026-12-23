@@ -323,7 +323,7 @@ Ba'zi raqamlarni yozuvni yurituvchi tibbiy axborot tizimi beradi, masalan, kasal
 | `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | statsionarga yotqizishni |
 | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | dispanser hisobi yozuvini va u bo'yicha yuborilgan resurslarni |
 
-Dispanser hisobi yozuvi bir nechta resurs sifatida yuboriladi. EpisodeOfCare yozuv raqamini, qolgan resurslar esa resursni nomlovchi qo'shimchali raqamni o'z ichiga oladi, masalan, kuzatuv olib borilayotgan Condition uchun `72414-dispensary-diagnosis`:
+Dispanser hisobi yozuvi bir nechta resurs sifatida yuboriladi va ularning har biri yozuv raqamini resursni nomlovchi qo'shimcha bilan olib yuradi, masalan, EpisodeOfCare uchun `72414-dispensary` va kuzatuv olib borilayotgan Condition uchun `72414-dispensary-diagnosis`:
 
 ```json
 {

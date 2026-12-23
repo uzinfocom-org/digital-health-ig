@@ -321,7 +321,7 @@ Some numbers are assigned by the medical information system that keeps the recor
 | `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | an inpatient stay |
 | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | a dispensary registration record and the resources sent for it |
 
-A dispensary registration record is sent as several resources. The EpisodeOfCare carries the record number, and the other resources carry it with a suffix naming the resource, such as `72414-dispensary-diagnosis` for the Condition under observation:
+A dispensary registration record is sent as several resources, and each carries the record number with a suffix naming the resource, such as `72414-dispensary` for the EpisodeOfCare and `72414-dispensary-diagnosis` for the Condition under observation:
 
 ```json
 {

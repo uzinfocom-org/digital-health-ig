@@ -5,7 +5,7 @@ Description: "An active period of dispensary observation, identified by its dedi
 Usage: #example
 * language = #uz
 * identifier.system = $dispensary-registration-number-dmed
-* identifier.value = "72518"
+* identifier.value = "72518-dispensary"
 * status = #active
 * type[serviceType] = episode-of-care-type-cs#chr-0130-0001 "Dispanser kuzatuvi"
 * reason[0].use = episode-of-care-reason-use-cs#mserv-0002-00001 "Kasallik"

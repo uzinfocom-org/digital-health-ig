@@ -323,7 +323,7 @@ https://dhp.uz/fhir/core/sid/{namespace}/{country}/{type}[/subtype]
 | `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | стационарную госпитализацию |
 | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | запись диспансерного учёта и ресурсы, переданные по ней |
 
-Запись диспансерного учёта передаётся несколькими ресурсами. EpisodeOfCare несёт номер записи, а остальные ресурсы - номер с суффиксом, который называет ресурс, например `72414-dispensary-diagnosis` для Condition, по которому ведётся наблюдение:
+Запись диспансерного учёта передаётся несколькими ресурсами, и каждый несёт номер записи с суффиксом, который называет ресурс, например `72414-dispensary` для EpisodeOfCare и `72414-dispensary-diagnosis` для Condition, по которому ведётся наблюдение:
 
 ```json
 {
