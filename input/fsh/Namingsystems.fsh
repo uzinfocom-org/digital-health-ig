@@ -919,6 +919,25 @@ Usage: #definition
 * uniqueId[=].preferred = true
 * uniqueId[=].comment = "This is the base URI. In practice, append the code of the medical information system: https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/{mis}"
 
+Instance: uzb-dispensary-registration-number-dmed
+InstanceOf: NamingSystem
+Description: "Dispensary registration record numbers assigned by DMED"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/core/NamingSystem/uzb-dispensary-registration-number-dmed"
+* name = "UzbekistanDispensaryRegistrationNumberDMED"
+* status = #active
+* kind = #identifier
+* date = "2026-12-23"
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* type = $identifier-type#FILL "Filler Identifier"
+* description = "Naming system for the numbers of dispensary registration records kept in DMED. The value is the record number as DMED stores it, with no prefix, such as 72414, or that number with a suffix for a part of the record, such as 72414-dispensary-diagnosis."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used as described in the dispensary registration number naming system (uzb-dispensary-registration-number), which this system scopes to DMED."
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $dispensary-registration-number-dmed
+* uniqueId[=].preferred = true
+
 Instance: uzb-health-program
 InstanceOf: NamingSystem
 Description: "National health program a resource was created under"

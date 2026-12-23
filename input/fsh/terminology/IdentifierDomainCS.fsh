@@ -119,7 +119,16 @@ Description: """
       * ^property[+].code = #naming-system
       * ^property[=].valueString = Canonical(uzb-dispensary-registration-number)
       * ^property[+].code = #notSelectable
-      * ^property[=].valueBoolean = false
+      * ^property[=].valueBoolean = true
+      * #https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed "Dispensary registration record numbers assigned by DMED"
+        * ^property[0].code = #idtype
+        * ^property[=].valueCoding = $identifier-type#FILL
+        * ^property[+].code = #country
+        * ^property[=].valueCoding = $iso-3166#UZ
+        * ^property[+].code = #naming-system
+        * ^property[=].valueString = Canonical(uzb-dispensary-registration-number-dmed)
+        * ^property[+].code = #notSelectable
+        * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/supply-request "Supply request numbers assigned by requesting hospitals in Uzbekistan"
       * ^property[0].code = #idtype
       * ^property[=].valueCoding = $identifier-type#PLAC
