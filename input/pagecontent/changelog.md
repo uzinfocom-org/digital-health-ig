@@ -52,7 +52,7 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) adds the [exclusion reason](StructureDefinition-group-member-exclusion-reason.html) extension on `member` as Must Support: a system that receives Groups must store the reason and show it with the member, as in the [risk group example](Group-example-cardiovascular-risk-group.html).
 
-[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) identifies a report by its [inventory report number](NamingSystem-uzb-inventory-report-number.html), a new naming system for numbers that warehouse information systems assign, such as the identifier of a warehouse transaction.
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) identifies a report by its [inventory report number](NamingSystem-uzb-inventory-report-number.html), a new naming system for numbers that warehouse information systems assign, such as the identifier of a warehouse transaction. A snapshot report can now also give an `operationType`, naming the operation that led to the balance.
 
 [UZ Core Medication](StructureDefinition-uz-core-medication.html) binds `code` to [Medication classification](ValueSet-medication-classification-vs.html) as extensible instead of required, so a product that has neither an INN code nor a matching ATC code, such as dried calendula flowers, is sent with its name in `code.text` and its registry identifier.
 

@@ -32,7 +32,7 @@
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) добавляет расширение [причины исключения](StructureDefinition-group-member-exclusion-reason.html) у `member` с Must Support: система, получающая Group, должна сохранять причину и показывать её вместе с членом группы, как в [примере группы риска](Group-example-cardiovascular-risk-group.html).
 
-[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) идентифицирует отчёт по [номеру отчёта об остатках](NamingSystem-uzb-inventory-report-number.html) - новой системе имён для номеров, которые присваивают складские информационные системы, например идентификатора складской транзакции.
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) идентифицирует отчёт по [номеру отчёта об остатках](NamingSystem-uzb-inventory-report-number.html) - новой системе имён для номеров, которые присваивают складские информационные системы, например идентификатора складской транзакции. В отчёте-снимке теперь тоже можно указать `operationType` - операцию, после которой получился остаток.
 
 [UZ Core Medication](StructureDefinition-uz-core-medication.html) связывает `code` с [классификацией лекарственных средств](ValueSet-medication-classification-vs.html) как extensible вместо required, поэтому препарат без кода INN и без подходящего кода ATC, например высушенные цветки календулы, передаётся с названием в `code.text` и идентификатором реестра.
 

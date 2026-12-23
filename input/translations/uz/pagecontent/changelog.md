@@ -52,7 +52,7 @@ ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration,
 
 [UZ Core Group](StructureDefinition-uz-core-group.html) `member` ga [chiqarish sababi](StructureDefinition-group-member-exclusion-reason.html) kengaytmasini Must Support sifatida qo'shadi: Group qabul qiladigan tizim sababni saqlashi va uni a'zo bilan birga ko'rsatishi kerak, [xavf guruhi misolidagi](Group-example-cardiovascular-risk-group.html) kabi.
 
-[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) hisobotni [qoldiq hisoboti raqami](NamingSystem-uzb-inventory-report-number.html) bo'yicha identifikatsiya qiladi - bu ombor axborot tizimlari beradigan raqamlar, masalan ombor tranzaksiyasi identifikatori uchun yangi nomlar tizimi.
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) hisobotni [qoldiq hisoboti raqami](NamingSystem-uzb-inventory-report-number.html) bo'yicha identifikatsiya qiladi - bu ombor axborot tizimlari beradigan raqamlar, masalan ombor tranzaksiyasi identifikatori uchun yangi nomlar tizimi. Endi holat hisobotida ham `operationType` ni ko'rsatish mumkin: u qoldiqqa olib kelgan operatsiyani bildiradi.
 
 [UZ Core Medication](StructureDefinition-uz-core-medication.html) `code` ni [dori vositalari tasnifi](ValueSet-medication-classification-vs.html) bilan required o'rniga extensible sifatida bog'laydi, shuning uchun INN kodi ham, mos ATC kodi ham bo'lmagan preparat, masalan, quritilgan kalendula gullari, `code.text` da nomi va reyestr identifikatori bilan yuboriladi.
 

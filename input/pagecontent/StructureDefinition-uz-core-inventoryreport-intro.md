@@ -12,7 +12,7 @@ On top of the base FHIR requirements - a `status`, a `countType` and the `report
 
 - the inventory report number assigned by the warehouse information system, always sent with its `system` (see [identifier slices](#identifier-slices));
 - the status (draft / requested / active / entered-in-error) and the count type (snapshot or difference);
-- for a difference report, the operation type (addition, subtraction or no change) and its reason, such as a new receipt, a transfer or a write-off;
+- the operation type (addition, subtraction or no change) and its reason, such as a new receipt, a transfer or a write-off, for a difference report or for the operation that led to a snapshot;
 - when the report was made, who made it (a practitioner, patient, related person or a device such as an automated dispensing cabinet), and the period it covers;
 - each listing: the location counted, the status of the stock there (available, quarantined, expired and so on), and when it was counted;
 - each counted item: its inventory category (such as pending recount or damaged), the quantity with its unit - a SNOMED CT unit such as a box or a vial, or a national one such as a pack - and what was counted;
@@ -83,7 +83,7 @@ A fuller snapshot also says who made the report, the status of the stock at the 
 
 #### Reporting a change in stock
 
-A difference report says whether stock was added or removed in `operationType`, and why in `operationTypeReason`. Here 20 boxes arrived as a new receipt during October. `operationType` describes a change, so leave it out of snapshot reports.
+A difference report says whether stock was added or removed in `operationType`, and why in `operationTypeReason`. Here 20 boxes arrived as a new receipt during October. In a snapshot, `operationType` is optional and names the operation that led to this balance.
 
 ```json
 {
