@@ -312,7 +312,32 @@ Qo'llab-quvvatlanadigan barcha tashkilot identifikatorlarining to'liq ro'yxati [
 
 Hujjatlar `doc` nom maydoni orqali identifikatsiya qilinadi. Bu klinik hujjatlar, hisobotlar va boshqa tibbiy hujjatlarni kuzatish imkonini beradi.
 
-**System URI namunasi**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**System URI namunasi**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+#### Tibbiy axborot tizimi beradigan raqamlar {#mis-scoped-identifiers}
+
+Ba'zi raqamlarni yozuvni yurituvchi tibbiy axborot tizimi beradi, masalan, kasalxonaga yotqizish yoki dispanser hisobi yozuvining identifikatori. Bunday raqam faqat o'sha tizim ichida yagona: ikki tizim turli yozuvlarga bir xil raqam berishi mumkin. Shuning uchun bunday tizimlarning ildiz URI'si bor, uning ostida esa har bir axborot tizimi uchun alohida tizim kichik tur segmentida joylashadi. Identifikatorlar raqamni bergan axborot tizimining tizimida yuboriladi, hech qachon ildizda emas.
+
+| Ildiz | DMED tizimi | Nimani identifikatsiya qiladi |
+|---|---|---|
+| `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | statsionarga yotqizishni |
+| `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | dispanser hisobi yozuvini va u bo'yicha yuborilgan resurslarni |
+
+Dispanser hisobi yozuvi bir nechta resurs sifatida yuboriladi va ularning har biri yozuv raqamini resursni nomlovchi qo'shimcha bilan olib yuradi, masalan, EpisodeOfCare uchun `72414-dispensary` va kuzatuv olib borilayotgan Condition uchun `72414-dispensary-diagnosis`:
+
+```json
+{
+  "resourceType": "Condition",
+  "identifier": [
+    {
+      "system": "https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed",
+      "value": "72414-dispensary-diagnosis"
+    }
+  ]
+}
+```
+
+Bunday raqamlarni yubora boshlagan axborot tizimi o'z tizimini oladi: u ma'lumot yuborishdan oldin NamingSystem bilan birga UZ Core'ga qo'shiladi.
 
 ### Mahsulot identifikatorlari {#product-identifiers}
 

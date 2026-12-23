@@ -44,6 +44,8 @@
 
 [Holat kodlari](ValueSet-condition-code-vs.html) tez tibbiy yordam xizmati tashxis sifatida qayd etadigan beshta SNOMED CT kodi uchun o'zbekcha va ruscha nomlarni oldi: nafas yo'llariga aspiratsiya, shok (kollapsni ham o'z ichiga oladi) va poliorgan yetishmovchiligi yangi [to'ldiruvchida](CodeSystem-condition-code-snomed-cs.html), yurak ritmining buzilishi va qon ketishi esa [tez tibbiy yordam chaqiruv sabablari to'ldiruvchisida](CodeSystem-encounter-reason-use-ambulance-sct-cs.html).
 
+[Identifikatorlar](identifiers.html#mis-scoped-identifiers) tibbiy axborot tizimi beradigan va faqat uning ichida yagona bo'lgan raqamlarni tavsiflaydi: har bir axborot tizimi ularni ildiz ostidagi o'z tizimida yuboradi. Yangi [DMED dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed`) va [DMED statsionarga yotqizish identifikatori](NamingSystem-uzb-medical-record-number-dmed.html) (`https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/dmed`) [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html)'da keltirilgan DMED tizimlaridir. [Dispanser hisobi yozuvi raqami](NamingSystem-uzb-dispensary-registration-number.html) endi ildizni tavsiflaydi va yozuv bo'yicha yuborilgan har bir resursga, faqat EpisodeOfCare'ga emas, uning raqamini resursni nomlovchi qo'shimcha bilan olib yurishga ruxsat beradi, masalan Condition uchun `72414-dispensary-diagnosis`, [dispanser kuzatuvi misolida](EpisodeOfCare-example-dispensary-observation-episode.html) ko'rsatilganidek.
+
 [Joylashuv turlari](CodeSystem-location-kinds-cs.html) ga `Warehouse` kodi, [joy turlari](ValueSet-location-types-vs.html) ga esa o'zbekcha va ruscha nomlari bilan SNOMED CT `257727001` (ombor) qo'shildi, shuning uchun [UZ Core Location](StructureDefinition-uz-core-location.html) ombor yoki omborxonaning identifikatori va turini uzata oladi.
 
 [Laboratoriya hisobotlari turlari](CodeSystem-lab-report-types-cs.html) ga sanitariya-epidemiologiya xizmati laboratoriyalarining havo namunalarini tekshirish bayonnomasi `lab-rep-152` hamda havo, mikroiqlim va tuproq namunalarini olish dalolatnomalari `lab-rep-153`, `lab-rep-154` va `lab-rep-155` qo'shildi.
@@ -59,6 +61,15 @@ ServiceRequest, Appointment, Group, MedicationRequest, MedicationAdministration,
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) `target` da klinik yozuvlarning UZ Core profillariga, masalan Observation, Condition, Encounter, ServiceRequest, Procedure va AllergyIntolerance ga havola qila oladi, shunda tizim yozuvni qaysi tibbiyot xodimi o'zgartirganini qayd eta oladi, [tez tibbiy yordam chaqiruvida tuzatilgan yurak urish tezligi misolidagi](Provenance-example-ambulance-observation-correction-provenance.html) kabi. Uning `encounter` i endi [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) ga havola qiladi.
 
 #### Buzuvchi o'zgarishlar
+
+Dispanser hisobi yozuvlari endi `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` ildiz tizimida yuborilmaydi, u endi [IdentifierDomainCS CodeSystem](CodeSystem-identifier-domain-cs.html)'da tanlab bo'lmaydigan; yuboruvchilar o'z tizimidan foydalanadi, masalan `…/dispensary-registration/dmed`. Qiymat ham o'zgaradi: EpisodeOfCare, yozuvning boshqa resurslari kabi, yozuv raqamini resursni nomlovchi qo'shimcha bilan olib yuradi, shuning uchun faqat tizimni almashtirgan yuboruvchi o'z yozuvlarini topa olmaydi.
+
+| | Avval | Endi |
+|---|---|---|
+| `system` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed` |
+| EpisodeOfCare `value` | `72414` | `72414-dispensary` |
+
+Boshqa tizimda allaqachon yuborilgan resurslar yuboruvchi ularni yangilamaguncha o'sha tizimni saqlaydi, shuning uchun tizimni almashtiradigan yuboruvchi mavjud resurslarni qayta yubormasdan, joyida yangilashi kerak, aks holda ular takrorlanadi.
 
 CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance va SupplyRequest resurslaridagi CareTeam havolalari endi milliy profilga mos bo'lishi kerak. Havola qilingan resurslarni profil talablariga moslab yangilang.
 
