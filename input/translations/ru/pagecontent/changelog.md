@@ -62,7 +62,7 @@
 
 [Процедуры и исследования ServiceRequest](ValueSet-service-request-code-vs.html) дополнены кодом SNOMED CT `715537001` («Перевозка машиной скорой медицинской помощи»).
 
-Ссылки на Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest и Substance теперь указывают на их профили UZ Core.
+Ссылки на Appointment, CareTeam, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest и Substance теперь указывают на их профили UZ Core.
 
 [Тип продукции изделия](CodeSystem-device-product-type-cs.html) дополнен кодом `10800` («Инструменты медицинские: режущие - нестерильные»), а [тип свойства изделия](CodeSystem-device-property-type-cs.html) - кодом `country-of-origin` («Страна производства») и 13 физическими свойствами, например площадью и плотностью. Обе системы кодов теперь помечены как фрагменты справочников реестра Фармкомитета.
 
@@ -80,8 +80,6 @@
 | `value` у EpisodeOfCare | `72414` | `72414-dispensary` |
 
 Обновляйте существующие ресурсы на месте: повторная передача в новой системе создаст дубли.
-
-Ссылки на CareTeam в CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance и SupplyRequest теперь требуют [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html). Обновите ресурсы, на которые указывают эти ссылки, по требованиям профиля.
 
 #### Документация
 

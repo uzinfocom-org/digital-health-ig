@@ -50,7 +50,7 @@
 
 [Location kind](CodeSystem-location-kinds-cs.html) adds `Warehouse`, and [Location types](ValueSet-location-types-vs.html) adds SNOMED CT `257727001` (warehouse), so [UZ Core Location](StructureDefinition-uz-core-location.html) can describe a warehouse or storeroom.
 
-References to Appointment, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest and Substance now target their UZ Core profiles.
+References to Appointment, CareTeam, Communication, Consent, DocumentReference, Group, InventoryItem, MedicationAdministration, MedicationDispense, MedicationRequest, Practitioner, PractitionerRole, QuestionnaireResponse, ResearchStudy, ResearchSubject, ServiceRequest and Substance now target their UZ Core profiles.
 
 [ServiceRequest procedures and investigations](ValueSet-service-request-code-vs.html) adds SNOMED CT `715537001` (Transportation by ambulance).
 
@@ -67,8 +67,6 @@ The [immunization](PlanDefinition-example-uz-core-immunization-plan-definition.h
 [UZ Core Provenance](StructureDefinition-uz-core-provenance.html) can target clinical records, such as Observation, Condition and Encounter, to show who changed them, as in the [corrected heart rate example](Provenance-example-ambulance-observation-correction-provenance.html). Its `encounter` now targets UZ Core Encounter.
 
 #### Breaking changes
-
-CareTeam references in CarePlan, ChargeItem, Encounter, EpisodeOfCare, Goal, Group, MedicationDispense, Procedure, Provenance and SupplyRequest now require [UZ Core CareTeam](StructureDefinition-uz-core-careteam.html). Update the referenced resources to meet its requirements.
 
 [Dispensary registration numbers](NamingSystem-uzb-dispensary-registration-number.html) are now sent in a separate system for each medical information system, and the root system can no longer be used. Each resource of a record carries the record number with a suffix naming the resource, as in the [dispensary observation example](EpisodeOfCare-example-dispensary-observation-episode.html).
 
