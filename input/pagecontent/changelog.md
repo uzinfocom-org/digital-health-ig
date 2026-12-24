@@ -4,6 +4,8 @@
 
 [Legal status of supply](ValueSet-legal-status-of-supply-vs.html) is a new value set of two HL7 codes that tell whether a medicinal product is supplied on prescription or without one, with Uzbek and Russian names in its [supplement](CodeSystem-legal-status-of-supply-cs.html).
 
+[Medication manufacturer country](StructureDefinition-medication-manufacturer-country.html) is a new extension on Medication for the ISO 3166 country of the manufacturer, as in the [diazepam example](Medication-example-medication-diazepam.html).
+
 #### Changed
 
 [UZ Core Medication](StructureDefinition-uz-core-medication.html) adds the standard `medication-manufacturer` extension for the manufacturer of the product, when it is not the marketing authorization holder, as in the [diazepam example](Medication-example-medication-diazepam.html).

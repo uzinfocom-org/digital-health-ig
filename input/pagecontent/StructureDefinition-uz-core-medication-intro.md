@@ -17,6 +17,7 @@ Each UZ Core Medication has at least an identifier with its `system` and `value`
 - the status (active / inactive / entered-in-error);
 - the marketingAuthorizationHolder - a reference to the [Organization](StructureDefinition-uz-core-organization.html) that holds the registration;
 - the manufacturer (`medication-manufacturer` extension) - a reference to the [Organization](StructureDefinition-uz-core-organization.html) that makes the product, when it is not the holder of the registration;
+- the manufacturer country (`medication-manufacturer-country` extension) - an ISO 3166 country code;
 - the doseForm, coded from the national list of dose forms;
 - the totalVolume - the amount of the medicine in the product, as a UCUM quantity;
 - the ingredients - each one a concept (ATC / INN) or a reference to another Medication, with its strength as a ratio;
