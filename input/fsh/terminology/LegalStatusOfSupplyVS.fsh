@@ -6,4 +6,5 @@ Description: "Legal statuses of supply of medicinal products"
 * ^experimental = true
 * ^extension[0].url = $valueset-supplement
 * ^extension[=].valueCanonical = Canonical(LegalStatusOfSupplyCS)
-* include codes from system $legal-status-of-supply
+* $legal-status-of-supply#100000072084 "Medicinal product subject to medical prescription"
+* $legal-status-of-supply#100000072076 "Medicinal product not subject to medical prescription"

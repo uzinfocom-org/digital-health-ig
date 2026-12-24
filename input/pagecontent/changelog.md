@@ -2,7 +2,7 @@
 
 #### Added
 
-[Legal status of supply](ValueSet-legal-status-of-supply-vs.html) is a new value set of HL7 codes that tell whether a medicinal product is supplied on prescription or without one, with Uzbek and Russian names in its [supplement](CodeSystem-legal-status-of-supply-cs.html).
+[Legal status of supply](ValueSet-legal-status-of-supply-vs.html) is a new value set of two HL7 codes that tell whether a medicinal product is supplied on prescription or without one, with Uzbek and Russian names in its [supplement](CodeSystem-legal-status-of-supply-cs.html).
 
 #### Changed
 

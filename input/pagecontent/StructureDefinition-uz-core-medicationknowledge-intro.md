@@ -14,7 +14,7 @@ The base MedicationKnowledge resource has no mandatory elements at the top level
 - the `status` - whether the entry is in use ([active / inactive / entered-in-error](ValueSet-medicationknowledge-status-vs.html));
 - the `associatedMedication` - the [UZ Core Medication](StructureDefinition-uz-core-medication.html) the entry is about;
 - the `author` - the [UZ Core Organization](StructureDefinition-uz-core-organization.html) that publishes or maintains the entry;
-- `regulatory` - whether the product is under narcotic or psychotropic control (`schedule`, from the [regulatory schedule value set](ValueSet-medication-regulatory-schedule-vs.html)), with the authority that regulates it;
+- `regulatory` - whether the product is supplied on prescription or without one (`schedule`, from the [legal status of supply value set](ValueSet-legal-status-of-supply-vs.html)) and whether it is under narcotic or psychotropic control (`schedule`, from the [regulatory schedule value set](ValueSet-medication-regulatory-schedule-vs.html)), with the authority that regulates it;
 - each `cost` - which price it is (`type`, from the [cost type value set](ValueSet-medicationknowledge-cost-type-vs.html)), the period it applies to (`effectiveDate`) and the amount.
 
 ### Finding an existing MedicationKnowledge {#finding}

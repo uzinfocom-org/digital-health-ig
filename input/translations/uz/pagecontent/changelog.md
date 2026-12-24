@@ -2,7 +2,7 @@
 
 #### Qo'shildi
 
-[Berish huquqiy maqomi](ValueSet-legal-status-of-supply-vs.html) - dori vositasi retsept bo'yicha yoki retseptsiz berilishini ko'rsatadigan HL7 kodlarining yangi qiymatlar to'plami, o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-legal-status-of-supply-cs.html).
+[Berish huquqiy maqomi](ValueSet-legal-status-of-supply-vs.html) - dori vositasi retsept bo'yicha yoki retseptsiz berilishini ko'rsatadigan ikkita HL7 kodining yangi qiymatlar to'plami, o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-legal-status-of-supply-cs.html).
 
 #### O'zgartirildi
 

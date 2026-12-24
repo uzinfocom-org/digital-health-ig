@@ -16,7 +16,7 @@ Bazaviy MedicationKnowledge resursida yuqori darajadagi majburiy elementlar yo'q
 - `status` - yozuv foydalanishdami ([active / inactive / entered-in-error](ValueSet-medicationknowledge-status-vs.html));
 - `associatedMedication` - yozuv tegishli bo'lgan [UZ Core Medication](StructureDefinition-uz-core-medication.html);
 - `author` - yozuvni e'lon qiluvchi yoki yurituvchi [UZ Core Organization](StructureDefinition-uz-core-organization.html);
-- `regulatory` - mahsulot giyohvandlik vositasi yoki psixotrop modda sifatida nazoratdami (`schedule`, [nazorat rejimlari qiymatlar to'plamidan](ValueSet-medication-regulatory-schedule-vs.html)) va uni tartibga soluvchi organ;
+- `regulatory` - mahsulot retsept bo'yicha yoki retseptsiz beriladimi (`schedule`, [berish huquqiy maqomi qiymatlar to'plamidan](ValueSet-legal-status-of-supply-vs.html)), giyohvandlik vositasi yoki psixotrop modda sifatida nazoratdami (`schedule`, [nazorat rejimlari qiymatlar to'plamidan](ValueSet-medication-regulatory-schedule-vs.html)) va uni tartibga soluvchi organ;
 - har bir `cost` - qaysi narx ekani (`type`, [narx turlari qiymatlar to'plamidan](ValueSet-medicationknowledge-cost-type-vs.html)), amal qilish davri (`effectiveDate`) va summasi.
 
 ### Mavjud MedicationKnowledge ni topish {#finding}
