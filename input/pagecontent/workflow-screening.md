@@ -159,7 +159,7 @@ The screening questionnaires are published in the DHP Integrations IG:
 
 Draft questionnaires are not yet used to capture responses; the `status=active` lookup does not return them.
 
-The cerebrovascular program has two questionnaires with the same program identifier: DMED fills in version 2 since 22 December 2026, and responses to the earlier form keep referencing version 1. A response names its version by the `questionnaire` canonical.
+The cerebrovascular program has two questionnaires with the same program identifier: new responses use version 2, and responses to the earlier form keep referencing version 1. A response names its version by the `questionnaire` canonical.
 
 > A patient-entered QuestionnaireResponse is informational. It is not converted into a Condition or Observation automatically; that needs a clinician's action within an Encounter.
 

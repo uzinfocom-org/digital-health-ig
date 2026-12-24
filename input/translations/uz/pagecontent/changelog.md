@@ -2,7 +2,7 @@
 
 #### Hujjatlashtirish
 
-[Aholini skriningdan o'tkazish](workflow-screening.html) sahifasi DMED 2026-yil 22-dekabrdan to'ldiradigan tserebrovaskulyar so'rovnomaning 2-versiyasini ko'rsatadi va javoblar ikki versiyani `questionnaire` dagi kanonik URL orqali farqlashini tushuntiradi.
+[Aholini skriningdan o'tkazish](workflow-screening.html) sahifasi tserebrovaskulyar so'rovnomaning 2-versiyasini ko'rsatadi va javoblar ikki versiyani `questionnaire` dagi kanonik URL orqali farqlashini tushuntiradi.
 
 ### Versiya 0.16.0
 

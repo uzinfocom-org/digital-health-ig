@@ -159,7 +159,7 @@ Skrining so'rovnomalari DHP Integrations IG'da e'lon qilingan:
 
 `draft` holatidagi so'rovnomalar hali javoblarni yig'ish uchun ishlatilmaydi; `status=active` so'rovi ularni qaytarmaydi.
 
-Tserebrovaskulyar skrining dasturida dastur identifikatori bir xil bo'lgan ikkita so'rovnoma bor: DMED 2026-yil 22-dekabrdan 2-versiyani to'ldiradi, oldingi shakl bo'yicha javoblar esa avvalgidek 1-versiyaga havola qiladi. Javobning versiyasini `questionnaire` dagi kanonik URL belgilaydi.
+Tserebrovaskulyar skrining dasturida dastur identifikatori bir xil bo'lgan ikkita so'rovnoma bor: yangi javoblar 2-versiyaga, oldingi shakl bo'yicha javoblar esa avvalgidek 1-versiyaga havola qiladi. Javobning versiyasini `questionnaire` dagi kanonik URL belgilaydi.
 
 > Bemor tomonidan to'ldirilgan QuestionnaireResponse axborot xarakteriga ega. U avtomatik ravishda Condition yoki Observation'ga aylantirilmaydi; buning uchun tibbiyot xodimining Encounter doirasidagi harakati zarur.
 
