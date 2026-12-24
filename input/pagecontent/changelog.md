@@ -1,3 +1,15 @@
+### In development
+
+#### Added
+
+[Legal status of supply](ValueSet-legal-status-of-supply-vs.html) is a new value set of HL7 codes that tell whether a medicinal product is supplied on prescription or without one, with Uzbek and Russian names in its [supplement](CodeSystem-legal-status-of-supply-cs.html).
+
+#### Changed
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) adds the standard `medication-manufacturer` extension for the manufacturer of the product, when it is not the marketing authorization holder, as in the [diazepam example](Medication-example-medication-diazepam.html).
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) adds a `regulatory.schedule` slice for the [legal status of supply](ValueSet-legal-status-of-supply-vs.html) from the medicinal product registry, such as `100000072084` (Medicinal product subject to medical prescription), as in the [diazepam example](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
+
 ### Version 0.16.0
 
 #### Added
