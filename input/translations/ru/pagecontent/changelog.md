@@ -1,3 +1,17 @@
+### В разработке
+
+#### Добавлено
+
+[Правовой статус отпуска](ValueSet-legal-status-of-supply-vs.html) - новый набор значений из двух кодов HL7, которые показывают, отпускается ли лекарственный препарат по рецепту или без рецепта, с узбекскими и русскими названиями в [дополнении](CodeSystem-legal-status-of-supply-cs.html).
+
+[Страна производителя препарата](StructureDefinition-medication-manufacturer-country.html) - новое расширение Medication для страны производителя по ISO 3166, как в [примере диазепама](Medication-example-medication-diazepam.html).
+
+#### Изменено
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) добавляет стандартное расширение `medication-manufacturer` для производителя препарата, если он не держатель регистрационного удостоверения, как в [примере диазепама](Medication-example-medication-diazepam.html).
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) добавляет срез `regulatory.schedule` для [правового статуса отпуска](ValueSet-legal-status-of-supply-vs.html) из реестра лекарственных средств, например `100000072084` («Лекарственный препарат, отпускаемый по рецепту»), как в [примере диазепама](MedicationKnowledge-example-medication-knowledge-psychotropic.html).
+
 ### Версия 0.16.0
 
 #### Добавлено

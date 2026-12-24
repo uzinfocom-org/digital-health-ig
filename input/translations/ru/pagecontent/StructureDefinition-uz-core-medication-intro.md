@@ -18,6 +18,8 @@ UZ Core Medication описывает лекарственный препара�
 - код (code) - концепт ATC или INN для препарата;
 - статус (active / inactive / entered-in-error);
 - marketingAuthorizationHolder - ссылку на [Organization](StructureDefinition-uz-core-organization.html), которая является держателем регистрации;
+- производителя (расширение `medication-manufacturer`) - ссылку на [Organization](StructureDefinition-uz-core-organization.html), которая выпускает препарат, если она не является держателем регистрации;
+- страну производителя (расширение `medication-manufacturer-country`) - код страны по ISO 3166;
 - лекарственную форму (doseForm), кодированную по национальному перечню лекарственных форм;
 - общий объём (totalVolume) - количество препарата в продукте, величину в UCUM;
 - ингредиенты - каждый как концепт (ATC / INN) или ссылка на другой Medication, с дозировкой в виде отношения;

@@ -267,3 +267,17 @@ Context: Group.member
 * value[x] only CodeableConcept
 * value[x] ^short = "Reason for the exclusion, as a code and text"
 * value[x] from GroupMemberExclusionReasonVS (extensible)
+
+Extension: MedicationManufacturerCountry
+Id: medication-manufacturer-country
+Title: "Medication manufacturer country"
+Description: "Country of the manufacturer of a medicinal product, as in the medicinal product registry. FHIR R5 Medication has no element for it, and the standard medication-manufacturer extension holds only a reference to the manufacturer."
+Context: Medication
+
+* ^experimental = true
+* ^date = "2026-12-24"
+
+* value[x] 1..
+* value[x] only CodeableConcept
+* value[x] ^short = "ISO 3166 country of the manufacturer"
+* value[x] from ISO3166_2 (required)

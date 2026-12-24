@@ -69,6 +69,11 @@ Description: "Uzbekistan Core Medication profile, used for representing medicati
 * status from MedicationStatusVS (required)
 * marketingAuthorizationHolder MS
 * marketingAuthorizationHolder only Reference(UZCoreOrganization)
+* extension contains $medication-manufacturer named manufacturer 0..1 MS
+* extension[manufacturer] ^short = "Manufacturer of the medicinal product, when it is not the marketing authorization holder; its name may be sent in valueReference.display alone"
+* extension[manufacturer].valueReference only Reference(UZCoreOrganization)
+* extension contains MedicationManufacturerCountry named manufacturerCountry 0..1 MS
+* extension[manufacturerCountry] ^short = "Country of the manufacturer of the medicinal product"
 * doseForm MS
 * doseForm from MedicationDoseFormVS (extensible)
 * totalVolume MS
@@ -125,6 +130,8 @@ Usage: #example
   * value = "UZ/MED/2024/00456"
 * code = inn-medication-name-cs#002142 "diazepam"
 * status = $medication-status#active
+* extension[manufacturer].valueReference.display = "Example Pharmaceutical Manufacturer LLC"
+* extension[manufacturerCountry].valueCodeableConcept = $iso-3166#IN "India"
 * doseForm = medication-doseform-cs#TAB101 "tablets"
 * totalVolume
   * value = 5

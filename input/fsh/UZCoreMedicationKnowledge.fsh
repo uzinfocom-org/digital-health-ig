@@ -32,16 +32,19 @@ Description: "Uzbekistan Core MedicationKnowledge profile, used to represent ref
 * author ^short = "Organization responsible for publishing, approving or maintaining this record in DHP (e.g. SHIF for reimbursement or price ceiling)"
 
 * regulatory MS
-* regulatory ^short = "Regulatory information about the medicinal product, such as its narcotic or psychotropic control status"
+* regulatory ^short = "Regulatory information about the medicinal product, such as whether it is supplied on prescription and its narcotic or psychotropic control status"
 * regulatory.regulatoryAuthority only Reference(UZCoreOrganization)
 * regulatory.schedule MS
-* regulatory.schedule ^short = "Control schedule of the medicinal product, such as narcotic or psychotropic"
+* regulatory.schedule ^short = "Schedule of the medicinal product, such as prescription-only, narcotic or psychotropic"
 * regulatory.schedule ^slicing.discriminator.type = #value
 * regulatory.schedule ^slicing.discriminator.path = "coding.system"
 * regulatory.schedule ^slicing.rules = #open
-* regulatory.schedule ^slicing.description = "Narcotic and psychotropic control schedules from the medicinal product registry; schedules from other systems are allowed alongside them"
+* regulatory.schedule ^slicing.description = "Legal status of supply and narcotic and psychotropic control schedules from the medicinal product registry; schedules from other systems are allowed alongside them"
 * regulatory.schedule ^slicing.ordered = false
-* regulatory.schedule contains controlSchedule 0..* MS
+* regulatory.schedule contains legalStatusOfSupply 0..1 MS and controlSchedule 0..* MS
+* regulatory.schedule[legalStatusOfSupply] from LegalStatusOfSupplyVS (required)
+* regulatory.schedule[legalStatusOfSupply].coding.system = $legal-status-of-supply
+* regulatory.schedule[legalStatusOfSupply] ^short = "Whether the medicinal product is supplied on prescription or without one, as in the medicinal product registry"
 * regulatory.schedule[controlSchedule] from MedicationRegulatoryScheduleVS (required)
 * regulatory.schedule[controlSchedule].coding.system = Canonical(MedicationRegulatoryScheduleCS)
 * regulatory.schedule[controlSchedule] ^short = "Narcotic or psychotropic control schedule from the medicinal product registry; a product can have both"
@@ -94,6 +97,7 @@ Usage: #example
 * associatedMedication = Reference(Medication/example-medication-diazepam)
 
 * regulatory[0].regulatoryAuthority = Reference(Organization/example-organization-pharmaceutical-committee)
+* regulatory[0].schedule[legalStatusOfSupply] = $legal-status-of-supply#100000072084
 * regulatory[0].schedule[controlSchedule] = medication-regulatory-schedule-cs#medication-regulatory-schedule-0001-00002 "Psixotrop modda"
 
 Instance: example-organization-pharmaceutical-committee

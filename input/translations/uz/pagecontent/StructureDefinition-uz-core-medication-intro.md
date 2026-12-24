@@ -18,6 +18,8 @@ Har bir UZ Core Medication da kamida `system` va `value` ga ega identifikator yo
 - kod (code) - dori vositasi uchun ATC yoki INN tushunchasi;
 - status (active / inactive / entered-in-error);
 - marketingAuthorizationHolder - ro'yxatga olish egasi bo'lgan [Organization](StructureDefinition-uz-core-organization.html) ga havola;
+- ishlab chiqaruvchi (`medication-manufacturer` kengaytmasi) - mahsulotni ishlab chiqaradigan [Organization](StructureDefinition-uz-core-organization.html) ga havola, agar u ro'yxatga olish egasi bo'lmasa;
+- ishlab chiqaruvchi mamlakati (`medication-manufacturer-country` kengaytmasi) - ISO 3166 mamlakat kodi;
 - dori shakli (doseForm), dori shakllarining milliy ro'yxati bo'yicha kodlangan;
 - umumiy hajm (totalVolume) - mahsulotdagi dori miqdori, UCUM miqdori sifatida;
 - tarkibiy qismlar (ingredient) - har biri tushuncha (ATC / INN) yoki boshqa Medication ga havola, dozasi nisbat ko'rinishida;

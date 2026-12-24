@@ -1,3 +1,17 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[Berish huquqiy maqomi](ValueSet-legal-status-of-supply-vs.html) - dori vositasi retsept bo'yicha yoki retseptsiz berilishini ko'rsatadigan ikkita HL7 kodining yangi qiymatlar to'plami, o'zbekcha va ruscha nomlari [qo'shimchada](CodeSystem-legal-status-of-supply-cs.html).
+
+[Dori vositasi ishlab chiqaruvchisining mamlakati](StructureDefinition-medication-manufacturer-country.html) - ishlab chiqaruvchining ISO 3166 bo'yicha mamlakati uchun Medication ning yangi kengaytmasi, [diazepam misolida](Medication-example-medication-diazepam.html) ko'rsatilganidek.
+
+#### O'zgartirildi
+
+[UZ Core Medication](StructureDefinition-uz-core-medication.html) ro'yxatdan o'tkazish guvohnomasi egasi bo'lmagan ishlab chiqaruvchi uchun standart `medication-manufacturer` kengaytmasini qo'shadi, [diazepam misolida](Medication-example-medication-diazepam.html) ko'rsatilganidek.
+
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) dori vositalari reyestridagi [berish huquqiy maqomi](ValueSet-legal-status-of-supply-vs.html) uchun `regulatory.schedule` kesimini qo'shadi, masalan `100000072084` (Retsept bo'yicha beriladigan dori vositasi), [diazepam misolida](MedicationKnowledge-example-medication-knowledge-psychotropic.html) ko'rsatilganidek.
+
 ### Versiya 0.16.0
 
 #### Qo'shildi
