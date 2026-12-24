@@ -149,6 +149,7 @@ POST [base]/QuestionnaireResponse
 | [Риск сердечно-сосудистых заболеваний](https://dhp.uz/fhir/integrations/ru/Questionnaire-CVDRiskScreeningQuestionnaire.html) | `300007000` (Скрининг заболеваний сердечно-сосудистой системы) | `draft` |
 | [Сахарный диабет](https://dhp.uz/fhir/integrations/ru/Questionnaire-DiabetesScreeningQuestionnaire.html) | `171183004` (Скрининг сахарного диабета) | `active` |
 | [Цереброваскулярные заболевания](https://dhp.uz/fhir/integrations/ru/Questionnaire-CerebrovascularScreeningQuestionnaire.html) | `mserv-0007-00003` (Опросник по раннему выявлению цереброваскулярной патологии) | `draft` |
+| [Цереброваскулярные заболевания, версия 2](https://dhp.uz/fhir/integrations/ru/Questionnaire-CerebrovascularScreeningQuestionnaireV2.html) | `mserv-0007-00003` (Опросник по раннему выявлению цереброваскулярной патологии) | `active` |
 | [Рак шейки матки](https://dhp.uz/fhir/integrations/ru/Questionnaire-CervicalCancerScreeningQuestionnaire.html) | `mserv-0007-00009` (Программа DMED по скринингу рака шейки матки) | `active` |
 | [Рак молочной железы](https://dhp.uz/fhir/integrations/ru/Questionnaire-BreastCancerScreeningQuestionnaire.html) | `mserv-0007-00007` (Программа DMED по скринингу рака молочной железы) | `active` |
 | [Гельминтозы](https://dhp.uz/fhir/integrations/ru/Questionnaire-HelminthScreeningQuestionnaire.html) | `171147008` (Скрининг кишечных гельминтозов) | `draft` |
@@ -157,6 +158,8 @@ POST [base]/QuestionnaireResponse
 | [Фертильность](https://dhp.uz/fhir/integrations/ru/Questionnaire-FertilityQuestionnaire.html) | `408961002` (Оценка фертильности) | `active` |
 
 Опросники в статусе `draft` пока не используются для сбора ответов; запрос `status=active` их не возвращает.
+
+У программы цереброваскулярного скрининга два опросника с одним идентификатором программы: новые ответы ссылаются на версию 2, а ответы по прежней форме по-прежнему ссылаются на версию 1. Версию ответа определяет канонический URL в `questionnaire`.
 
 > QuestionnaireResponse, заполненный пациентом, носит информационный характер. Он не преобразуется в Condition или Observation автоматически; для этого необходимо действие медицинского работника в рамках Encounter.
 

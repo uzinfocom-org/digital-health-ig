@@ -149,6 +149,7 @@ Skrining so'rovnomalari DHP Integrations IG'da e'lon qilingan:
 | [Yurak-qon tomir kasalliklari xavfi](https://dhp.uz/fhir/integrations/uz/Questionnaire-CVDRiskScreeningQuestionnaire.html) | `300007000` (Yurak-qon tomir tizimi kasalliklari skriningi) | `draft` |
 | [Qandli diabet](https://dhp.uz/fhir/integrations/uz/Questionnaire-DiabetesScreeningQuestionnaire.html) | `171183004` (Qandli diabet skriningi) | `active` |
 | [Serebrovaskulyar kasalliklar](https://dhp.uz/fhir/integrations/uz/Questionnaire-CerebrovascularScreeningQuestionnaire.html) | `mserv-0007-00003` (Serebrovaskulyar kasalliklarni erta aniqlash so'rovnomasi) | `draft` |
+| [Serebrovaskulyar kasalliklar, 2-versiya](https://dhp.uz/fhir/integrations/uz/Questionnaire-CerebrovascularScreeningQuestionnaireV2.html) | `mserv-0007-00003` (Serebrovaskulyar kasalliklarni erta aniqlash so'rovnomasi) | `active` |
 | [Bachadon bo'yni saratoni](https://dhp.uz/fhir/integrations/uz/Questionnaire-CervicalCancerScreeningQuestionnaire.html) | `mserv-0007-00009` (DMED bachadon bo'yni saratoni skrining dasturi) | `active` |
 | [Ko'krak bezi saratoni](https://dhp.uz/fhir/integrations/uz/Questionnaire-BreastCancerScreeningQuestionnaire.html) | `mserv-0007-00007` (DMED ko'krak bezi saratoni skrining dasturi) | `active` |
 | [Gijja kasalliklari](https://dhp.uz/fhir/integrations/uz/Questionnaire-HelminthScreeningQuestionnaire.html) | `171147008` (Ichak gelmintozlari skriningi) | `draft` |
@@ -157,6 +158,8 @@ Skrining so'rovnomalari DHP Integrations IG'da e'lon qilingan:
 | [Fertillik](https://dhp.uz/fhir/integrations/uz/Questionnaire-FertilityQuestionnaire.html) | `408961002` (Fertillikni baholash) | `active` |
 
 `draft` holatidagi so'rovnomalar hali javoblarni yig'ish uchun ishlatilmaydi; `status=active` so'rovi ularni qaytarmaydi.
+
+Tserebrovaskulyar skrining dasturida dastur identifikatori bir xil bo'lgan ikkita so'rovnoma bor: yangi javoblar 2-versiyaga, oldingi shakl bo'yicha javoblar esa avvalgidek 1-versiyaga havola qiladi. Javobning versiyasini `questionnaire` dagi kanonik URL belgilaydi.
 
 > Bemor tomonidan to'ldirilgan QuestionnaireResponse axborot xarakteriga ega. U avtomatik ravishda Condition yoki Observation'ga aylantirilmaydi; buning uchun tibbiyot xodimining Encounter doirasidagi harakati zarur.
 

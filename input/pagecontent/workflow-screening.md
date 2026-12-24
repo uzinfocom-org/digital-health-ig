@@ -149,6 +149,7 @@ The screening questionnaires are published in the DHP Integrations IG:
 | [Cardiovascular disease risk](https://dhp.uz/fhir/integrations/en/Questionnaire-CVDRiskScreeningQuestionnaire.html) | `300007000` (Screening for cardiovascular system disease) | `draft` |
 | [Diabetes](https://dhp.uz/fhir/integrations/en/Questionnaire-DiabetesScreeningQuestionnaire.html) | `171183004` (Diabetes mellitus screening) | `active` |
 | [Cerebrovascular disease](https://dhp.uz/fhir/integrations/en/Questionnaire-CerebrovascularScreeningQuestionnaire.html) | `mserv-0007-00003` (Early Detection Questionnaire for Cerebrovascular Diseases) | `draft` |
+| [Cerebrovascular disease, version 2](https://dhp.uz/fhir/integrations/en/Questionnaire-CerebrovascularScreeningQuestionnaireV2.html) | `mserv-0007-00003` (Early Detection Questionnaire for Cerebrovascular Diseases) | `active` |
 | [Cervical cancer](https://dhp.uz/fhir/integrations/en/Questionnaire-CervicalCancerScreeningQuestionnaire.html) | `mserv-0007-00009` (DMED cervical cancer screening program) | `active` |
 | [Breast cancer](https://dhp.uz/fhir/integrations/en/Questionnaire-BreastCancerScreeningQuestionnaire.html) | `mserv-0007-00007` (DMED breast cancer screening program) | `active` |
 | [Helminth diseases](https://dhp.uz/fhir/integrations/en/Questionnaire-HelminthScreeningQuestionnaire.html) | `171147008` (Screening for intestinal helminthiasis) | `draft` |
@@ -157,6 +158,8 @@ The screening questionnaires are published in the DHP Integrations IG:
 | [Fertility](https://dhp.uz/fhir/integrations/en/Questionnaire-FertilityQuestionnaire.html) | `408961002` (Fertility care assessment) | `active` |
 
 Draft questionnaires are not yet used to capture responses; the `status=active` lookup does not return them.
+
+The cerebrovascular program has two questionnaires with the same program identifier: new responses use version 2, and responses to the earlier form keep referencing version 1. A response names its version by the `questionnaire` canonical.
 
 > A patient-entered QuestionnaireResponse is informational. It is not converted into a Condition or Observation automatically; that needs a clinician's action within an Encounter.
 

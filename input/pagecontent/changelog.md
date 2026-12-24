@@ -1,3 +1,9 @@
+### In development
+
+#### Documentation
+
+[Population screening](workflow-screening.html) lists version 2 of the cerebrovascular questionnaire and explains that responses tell the two versions apart by the `questionnaire` canonical.
+
 ### Version 0.16.0
 
 #### Added

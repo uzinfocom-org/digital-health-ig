@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Hujjatlashtirish
+
+[Aholini skriningdan o'tkazish](workflow-screening.html) sahifasi tserebrovaskulyar so'rovnomaning 2-versiyasini ko'rsatadi va javoblar ikki versiyani `questionnaire` dagi kanonik URL orqali farqlashini tushuntiradi.
+
 ### Versiya 0.16.0
 
 #### Qo'shildi
