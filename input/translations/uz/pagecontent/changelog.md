@@ -1,3 +1,9 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) uchun ikkita qidiruv parametri qo'shildi. [`item-category`](SearchParameter-uz-core-inventoryreport-item-category.html) orqali inventarizatsiya hisobotlarini mahsulot toifasi bo'yicha, [`location`](SearchParameter-uz-core-inventoryreport-location.html) orqali esa saqlash joyi bo'yicha qidirish mumkin. Saqlash joyini boshqaruvchi tashkilot bo'yicha qidirish uchun `location.organization` parametridan foydalaning.
+
 ### Versiya 0.16.0
 
 #### Qo'shildi

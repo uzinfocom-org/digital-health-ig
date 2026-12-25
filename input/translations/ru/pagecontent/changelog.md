@@ -1,3 +1,9 @@
+### В разработке
+
+#### Добавлено
+
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) добавляет два параметра поиска отчётов об инвентаризации. [`item-category`](SearchParameter-uz-core-inventoryreport-item-category.html) позволяет искать отчёты по категории позиции, а [`location`](SearchParameter-uz-core-inventoryreport-location.html) — по месту хранения. Для поиска по организации, управляющей местом хранения, используйте `location.organization`.
+
 ### Версия 0.16.0
 
 #### Добавлено

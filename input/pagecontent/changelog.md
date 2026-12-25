@@ -1,3 +1,9 @@
+### In development
+
+#### Added
+
+[UZ Core InventoryReport](StructureDefinition-uz-core-inventoryreport.html) adds two search parameters. [`item-category`](SearchParameter-uz-core-inventoryreport-item-category.html) filters reports by item category and [`location`](SearchParameter-uz-core-inventoryreport-location.html) by inventory location. Use `location.organization` to filter by the organization managing the location.
+
 ### Version 0.16.0
 
 #### Added

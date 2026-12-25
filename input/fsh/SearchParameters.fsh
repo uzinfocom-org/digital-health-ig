@@ -101,3 +101,45 @@ Usage: #definition
 * expression = "ResearchStudy.progressStatus.where(actual = true and period.end.empty()).state"
 * processingMode = #normal
 * multipleOr = true
+
+Instance: uz-core-inventoryreport-item-category
+InstanceOf: SearchParameter
+Description: "Search for inventory reports by inventory item category"
+Usage: #definition
+* url = "https://dhp.uz/fhir/core/SearchParameter/uz-core-inventoryreport-item-category"
+* name = "UZInventoryReportItemCategory"
+* title = "InventoryReport item category"
+* status = #active
+* experimental = true
+* date = "2026-12-25"
+* publisher = "Uzinfocom"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* description = "Search for InventoryReport entries by the category of an inventory item (`inventoryListing.item.category`)."
+* code = #item-category
+* base = #InventoryReport
+* type = #token
+* expression = "InventoryReport.inventoryListing.item.category"
+* processingMode = #normal
+* multipleOr = true
+
+Instance: uz-core-inventoryreport-location
+InstanceOf: SearchParameter
+Description: "Search for inventory reports by inventory location"
+Usage: #definition
+* url = "https://dhp.uz/fhir/core/SearchParameter/uz-core-inventoryreport-location"
+* name = "UZInventoryReportLocation"
+* title = "InventoryReport location"
+* status = #active
+* experimental = true
+* date = "2026-12-25"
+* publisher = "Uzinfocom"
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* description = "Search for InventoryReport entries by the location of the inventory (`inventoryListing.location`). Chain on `organization` to search by the organization managing the location."
+* code = #location
+* base = #InventoryReport
+* type = #reference
+* expression = "InventoryReport.inventoryListing.location"
+* processingMode = #normal
+* target = #Location
+* multipleOr = true
+* chain = "organization"
