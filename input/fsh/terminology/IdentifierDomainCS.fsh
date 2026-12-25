@@ -111,7 +111,7 @@ Description: """
       * ^property[=].valueString = Canonical(uzb-charge-item-identifier)
       * ^property[+].code = #notSelectable
       * ^property[=].valueBoolean = false
-    * #https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration "Dispensary registration record numbers assigned by medical information systems in Uzbekistan"
+    * #https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration "Root of dispensary registration record numbers, with one system for each medical information system in Uzbekistan"
       * ^property[0].code = #idtype
       * ^property[=].valueCoding = $identifier-type#FILL
       * ^property[+].code = #country
@@ -119,7 +119,30 @@ Description: """
       * ^property[+].code = #naming-system
       * ^property[=].valueString = Canonical(uzb-dispensary-registration-number)
       * ^property[+].code = #notSelectable
-      * ^property[=].valueBoolean = false
+      * ^property[=].valueBoolean = true
+      * #https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed "Dispensary registration record numbers assigned by DMED"
+        * ^property[0].code = #idtype
+        * ^property[=].valueCoding = $identifier-type#FILL
+        * ^property[+].code = #country
+        * ^property[=].valueCoding = $iso-3166#UZ
+        * ^property[+].code = #naming-system
+        * ^property[=].valueString = Canonical(uzb-dispensary-registration-number-dmed)
+        * ^property[+].code = #notSelectable
+        * ^property[=].valueBoolean = false
+    * #https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number "Root of inpatient stay identifiers, with one system for each medical information system in Uzbekistan"
+      * ^property[0].code = #notSelectable
+      * ^property[=].valueBoolean = true
+      * ^property[+].code = #country
+      * ^property[=].valueCoding = $iso-3166#UZ
+      * #https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/dmed "Inpatient stay identifiers assigned by DMED"
+        * ^property[0].code = #idtype
+        * ^property[=].valueCoding = $identifier-type#VN
+        * ^property[+].code = #country
+        * ^property[=].valueCoding = $iso-3166#UZ
+        * ^property[+].code = #naming-system
+        * ^property[=].valueString = Canonical(uzb-medical-record-number-dmed)
+        * ^property[+].code = #notSelectable
+        * ^property[=].valueBoolean = false
     * #https://dhp.uz/fhir/core/sid/doc/uz/supply-request "Supply request numbers assigned by requesting hospitals in Uzbekistan"
       * ^property[0].code = #idtype
       * ^property[=].valueCoding = $identifier-type#PLAC

@@ -310,7 +310,32 @@ For a complete list of all supported organization identifier systems, see the [O
 
 Documents are identified using the `doc` namespace. This allows tracking of clinical documents, reports, and other healthcare documentation.
 
-**System URI pattern**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}`
+**System URI pattern**: `https://dhp.uz/fhir/core/sid/doc/{country}/{type}[/subtype]`
+
+#### Numbers assigned by a medical information system {#mis-scoped-identifiers}
+
+Some numbers are assigned by the medical information system that keeps the record, such as the ID of a hospitalization or of a dispensary registration record. Such a number is unique only within that system: two systems can give the same number to different records. These systems therefore have a root URI with one system per information system under it, in the subtype segment. Identifiers are sent in the system of the information system that assigned the number, never in the root.
+
+| Root | DMED system | Identifies |
+|---|---|---|
+| `https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number` | [`…/medical-record-number/dmed`](NamingSystem-uzb-medical-record-number-dmed.html) | an inpatient stay |
+| `https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration` | [`…/dispensary-registration/dmed`](NamingSystem-uzb-dispensary-registration-number-dmed.html) | a dispensary registration record and the resources sent for it |
+
+A dispensary registration record is sent as several resources, and each carries the record number with a suffix naming the resource, such as `72414-dispensary` for the EpisodeOfCare and `72414-dispensary-diagnosis` for the Condition under observation:
+
+```json
+{
+  "resourceType": "Condition",
+  "identifier": [
+    {
+      "system": "https://dhp.uz/fhir/core/sid/doc/uz/dispensary-registration/dmed",
+      "value": "72414-dispensary-diagnosis"
+    }
+  ]
+}
+```
+
+An information system that starts sending such numbers gets its own system, added to UZ Core with its NamingSystem before it sends data.
 
 ### Product identifiers
 
