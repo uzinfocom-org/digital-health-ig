@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21T14:42:54+00:00",
+  "date": "2026-12-26T12:42:59+00:00",
   "fhirVersion": "5.0.0",
   "format": [
     "application/fhir+json",
@@ -784,6 +784,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: BiologicallyDerivedProduct.biologicalSourceEvent\nsubtype: Identifier",
               "name": "biological-source-event",
               "type": "token"
@@ -849,6 +854,21 @@
               "type": "token"
             },
             {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
+            },
+            {
               "name": "_has",
               "type": "special"
             },
@@ -901,6 +921,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: BiologicallyDerivedProductDispense.identifier\nsubtype: Identifier",
               "name": "identifier",
               "type": "token"
@@ -949,6 +974,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -2181,6 +2221,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Communication.basedOn",
               "name": "based-on",
               "type": "reference"
@@ -2284,6 +2329,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -3686,6 +3746,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: DiagnosticReport.basedOn",
               "name": "based-on",
               "type": "reference"
@@ -3794,6 +3859,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -7696,6 +7776,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: ObservationDefinition.category\nsubtype: CodeableConcept",
               "name": "category",
               "type": "token"
@@ -7759,6 +7844,21 @@
               "documentation": "expression: Resource.meta.tag\nsubtype: Coding",
               "name": "_tag",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -10770,6 +10870,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Resource.id\nsubtype: id",
               "name": "_id",
               "type": "token"
@@ -10908,6 +11013,21 @@
               "documentation": "expression: ServiceRequest.subject.where(reference.contains('Patient/'))",
               "name": "patient",
               "type": "reference"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
@@ -11089,6 +11209,11 @@
           ],
           "searchParam": [
             {
+              "documentation": "comma-separated search parameters of the type, a leading '-' sorts descending; quantity, composite and special parameters are ignored with a warning",
+              "name": "_sort",
+              "type": "string"
+            },
+            {
               "documentation": "expression: Resource.id\nsubtype: id",
               "name": "_id",
               "type": "token"
@@ -11172,6 +11297,21 @@
               "documentation": "expression: Specimen.type\nsubtype: CodeableConcept",
               "name": "type",
               "type": "token"
+            },
+            {
+              "documentation": "none | estimate | accurate",
+              "name": "_total",
+              "type": "token"
+            },
+            {
+              "documentation": "only 'count' is applied",
+              "name": "_summary",
+              "type": "string"
+            },
+            {
+              "documentation": "page size, capped by the server",
+              "name": "_count",
+              "type": "number"
             },
             {
               "name": "_has",
