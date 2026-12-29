@@ -6,9 +6,23 @@
   };
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
   var text = labels[lang] || labels.en;
-  var svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var copyIcon = svg + '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  var doneIcon = svg + '<path d="M20 6 9 17l-5-5"/></svg>';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function icon(shapes) {
+    var svg = svgEl('svg', { viewBox: '0 0 24 24', width: '16', height: '16', fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
+    shapes.forEach(function (s) { svg.appendChild(svgEl(s[0], s[1])); });
+    return svg;
+  }
+  function copyIcon() {
+    return icon([['rect', { x: '9', y: '9', width: '12', height: '12', rx: '2' }],
+      ['path', { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }]]);
+  }
+  function doneIcon() { return icon([['path', { d: 'M20 6 9 17l-5-5' }]]); }
 
   function fallbackCopy(value) {
     var focused = document.activeElement;
@@ -63,10 +77,10 @@
       button.className = 'dhp-copy';
       button.title = text[0];
       button.setAttribute('aria-label', text[0]);
-      button.innerHTML = copyIcon;
+      button.replaceChildren(copyIcon());
       button.addEventListener('click', function () {
         copy(codeText(pre)).then(function () {
-          button.innerHTML = doneIcon;
+          button.replaceChildren(doneIcon());
           button.classList.add('done');
           button.title = text[1];
           button.setAttribute('aria-label', text[1]);
@@ -74,7 +88,7 @@
           setTimeout(function () { status.textContent = text[1]; }, 50);
           clearTimeout(button.timer);
           button.timer = setTimeout(function () {
-            button.innerHTML = copyIcon;
+            button.replaceChildren(copyIcon());
             button.classList.remove('done');
             button.title = text[0];
             button.setAttribute('aria-label', text[0]);

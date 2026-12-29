@@ -355,7 +355,7 @@
 
   // Captured before the first render, while the panel still holds the markup
   // the page shipped with, and restored whenever nothing is selected.
-  var defaultInfoHTML = infoBody.innerHTML;
+  var defaultInfo = Array.prototype.slice.call(infoBody.childNodes);
 
   function resolveEndpoint(str) {
     var parts = str.split('.');
@@ -575,7 +575,7 @@
     }
 
     function setActive(id) {
-      if (!id) { clearHighlight(); infoBody.innerHTML = defaultInfoHTML; return; }
+      if (!id) { clearHighlight(); infoBody.replaceChildren.apply(infoBody, defaultInfo); return; }
 
       var isBox = !!boxes[id];
       var related = edgesTouching(id, isBox);
@@ -628,7 +628,7 @@
         });
         wrap.appendChild(ul);
       }
-      infoBody.innerHTML = '';
+      infoBody.replaceChildren();
       while (wrap.firstChild) infoBody.appendChild(wrap.firstChild);
     }
 
@@ -660,7 +660,7 @@
       var s = document.createElement('p'); s.className = 'arch-info-sub';
       s.textContent = T.resourceCount(matchCount);
       wrap.appendChild(t); wrap.appendChild(s);
-      infoBody.innerHTML = '';
+      infoBody.replaceChildren();
       while (wrap.firstChild) infoBody.appendChild(wrap.firstChild);
     }
 
