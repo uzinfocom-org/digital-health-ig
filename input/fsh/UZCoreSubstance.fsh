@@ -16,7 +16,7 @@ Description: "Uzbekistan Core Substance profile, used to record a substance or a
 * identifier ^slicing.ordered = false
 * identifier contains sanitarySample 0..1 MS
 * identifier[sanitarySample]
-  * ^short = "Sample number from the sample's QR code: sampling act ID and the sample's sequence number in the act, such as 247-1; unique nationwide"
+  * ^short = "Sample number from the sample's label and QR code, such as S-000985; unique nationwide"
   * system 1..1 MS
   * system = $sanitary-sample-number
   * value 1..1 MS
@@ -59,7 +59,7 @@ Usage: #example
 * language = #uz
 * identifier[sanitarySample]
   * system = $sanitary-sample-number
-  * value = "247-1"
+  * value = "S-000985"
 * extension[manufacturingBatch]
   * extension[additionalInformation].valueString = "\"Musaffo sut\" MChJ"
   * extension[manufacturingDate].valueDateTime = "2026-11-20"

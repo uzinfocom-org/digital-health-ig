@@ -44,7 +44,7 @@ Laboratoriya do'kondan qatiq namunasini oladi va namuna raqamini, qadoqda ko'rsa
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "identifier": [
-    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "247-1" }
+    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "S-000985" }
   ],
   "extension": [
     {
@@ -73,7 +73,7 @@ Ishlab chiqaruvchi va ishlab chiqarilgan sana HL7 [manufacturingBatch](https://h
 |---|---|---|
 | [Sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | Sanitariya-epidemiologiya xizmatining laboratoriya axborot tizimi |
 
-Namuna raqami - LIS dagi namuna QR-kodining qiymati: namuna olish dalolatnomasining ID si, defis va namunaning dalolatnomadagi tartib raqami, ya'ni `247-1` - 247-dalolatnomaning birinchi namunasi. Mamlakatdagi barcha sanitariya-epidemiologiya laboratoriyalari bitta LIS da ishlaydi, u namuna olish dalolatnomalarini yagona ketma-ketlikda raqamlaydi, shuning uchun namuna raqami faqat bitta laboratoriya ichida emas, butun mamlakat bo'yicha takrorlanmaydi. Laboratoriya dalolatnomani qabul qilganda beradigan tartib raqamini (Dalolatnoma tartib raqami) yubormang: bu raqam Specimen resursining `accessionIdentifier` ida qayd etiladi.
+Namuna raqami - LIS dagi namuna QR-kodining qiymati: namuna yorlig'ida bosilgan kod, masalan `S-000985`. Uni LIS qanday ko'rsatsa, aynan shunday yuboring. Mamlakatdagi barcha sanitariya-epidemiologiya laboratoriyalari bitta LIS da ishlaydi va namuna raqami faqat bitta laboratoriya ichida emas, butun mamlakat bo'yicha bitta namunani ko'rsatishi kerak. Laboratoriya dalolatnomani qabul qilganda beradigan tartib raqamini (Dalolatnoma tartib raqami) yubormang: bu raqam Specimen resursining `accessionIdentifier` ida qayd etiladi.
 
 Substance ni xuddi shu namuna raqami bilan qayta yuborish yangisini yaratmasdan mavjud resursni yangilaydi. Laboratoriya namuna olish dalolatnomasini o'chirsa, `status` ni `entered-in-error` ga o'rnating.
 

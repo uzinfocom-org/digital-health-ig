@@ -4,6 +4,8 @@
 
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) теперь принимает наименование производителя текстом в `additionalInformation` расширения `manufacturingBatch` вместо ссылки в `assignedManufacturer`. Перенесите наименование из `valueReference.display` в `valueString`, как в [примере пробы йогурта](Substance-example-substance-food-sample.html).
 
+[Номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) - теперь код с этикетки и QR-кода пробы, например `S-000985`, а не ID акта отбора проб с порядковым номером пробы, например `247-1`. URI системы не меняется.
+
 ### Версия 0.16.0
 
 #### Добавлено

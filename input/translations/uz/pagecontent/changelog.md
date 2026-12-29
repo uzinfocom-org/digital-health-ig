@@ -2,6 +2,8 @@
 
 #### Buzuvchi o'zgarishlar
 
+[Sanitariya namunasi raqami](NamingSystem-uzb-sanitary-sample-number.html) endi namuna yorlig'i va QR-kodidagi kod, masalan `S-000985`; avval u namuna olish dalolatnomasining ID si va namunaning tartib raqamidan iborat edi, masalan `247-1`. Tizim URI si o'zgarmaydi.
+
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) endi ishlab chiqaruvchi nomini `assignedManufacturer` dagi havola o'rniga `manufacturingBatch` kengaytmasining `additionalInformation` qismida matn sifatida qabul qiladi. Nomni `valueReference.display` dan `valueString` ga ko'chiring, [qatiq namunasi misolidagi](Substance-example-substance-food-sample.html) kabi.
 
 ### Versiya 0.16.0

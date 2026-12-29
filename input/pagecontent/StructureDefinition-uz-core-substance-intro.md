@@ -45,7 +45,7 @@ A laboratory takes a sample of yogurt (qatiq) from a shop and records its sample
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "identifier": [
-    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "247-1" }
+    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "S-000985" }
   ],
   "extension": [
     {
@@ -75,7 +75,7 @@ The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https
 |---|---|---|
 | [Sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | The laboratory information system of the sanitary-epidemiological service |
 
-The sample number is the value of the sample's QR code in the LIS: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so `247-1` is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so the sample number is unique nationwide, not only within one laboratory. Do not send the sequence number (Dalolatnoma tartib raqami) that the laboratory gives the act when it receives it: that number is recorded on the Specimen, in `accessionIdentifier`.
+The sample number is the value of the sample's QR code in the LIS: the code printed on the sample label, such as `S-000985`. Send it exactly as the LIS shows it. All sanitary-epidemiological laboratories in the country work in one LIS, and a sample number must identify one sample nationwide, not only within one laboratory. Do not send the sequence number (Dalolatnoma tartib raqami) that the laboratory gives the act when it receives it: that number is recorded on the Specimen, in `accessionIdentifier`.
 
 Sending a Substance again with the same sample number updates the existing resource instead of creating a new one. When the laboratory deletes the sampling act, set `status` to `entered-in-error`.
 

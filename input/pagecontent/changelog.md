@@ -2,6 +2,8 @@
 
 #### Breaking changes
 
+[Sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) is now the code from the sample label and QR code, such as `S-000985`, instead of the sampling act ID and the sample's sequence number, such as `247-1`. The system URI does not change.
+
 [UZ Core Substance](StructureDefinition-uz-core-substance.html) now takes the manufacturer's name as text in `additionalInformation` of the `manufacturingBatch` extension, instead of a reference in `assignedManufacturer`. Move the name from `valueReference.display` to `valueString`, as in the [yogurt sample](Substance-example-substance-food-sample.html).
 
 ### Version 0.16.0
