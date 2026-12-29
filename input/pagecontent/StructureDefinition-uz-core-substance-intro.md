@@ -45,13 +45,13 @@ A laboratory takes a sample of yogurt (qatiq) from a shop and records its sample
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "identifier": [
-    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "247-1" }
+    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "S-000985" }
   ],
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/medication-manufacturingBatch",
       "extension": [
-        { "url": "assignedManufacturer", "valueReference": { "display": "\"Musaffo sut\" MChJ" } },
+        { "url": "additionalInformation", "valueString": "\"Musaffo sut\" MChJ" },
         { "url": "manufacturingDate", "valueDateTime": "2026-11-20" }
       ]
     }
@@ -65,7 +65,7 @@ A laboratory takes a sample of yogurt (qatiq) from a shop and records its sample
 }
 ```
 
-The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html) extension. When the source system has only the manufacturer's name, send it in `valueReference.display` and create no Organization; when the manufacturer is known as an organization, reference its [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` and `category` use HL7 codes, whose Uzbek and Russian displays come from DHP supplements, so you can leave `display` out. The weight or volume of the sample is recorded in the Specimen's `collection.quantity`, not in `quantity` here, and the Specimen's `type` is a specimen type such as `EFOD` (Environmental, Food) from HL7 v2 table 0487, not the substance code.
+The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html) extension. Send the manufacturer's name as text in `additionalInformation`, with nothing else in that string, and create no Organization for it. `status` and `category` use HL7 codes, whose Uzbek and Russian displays come from DHP supplements, so you can leave `display` out. The weight or volume of the sample is recorded in the Specimen's `collection.quantity`, not in `quantity` here, and the Specimen's `type` is a specimen type such as `EFOD` (Environmental, Food) from HL7 v2 table 0487, not the substance code.
 
 #### The sample number {#identifier-slices}
 
@@ -75,7 +75,7 @@ The manufacturer and manufacturing date go in the HL7 [manufacturingBatch](https
 |---|---|---|
 | [Sanitary sample number](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | The laboratory information system of the sanitary-epidemiological service |
 
-The sample number is the value of the sample's QR code in the LIS: the ID of the sampling act, a hyphen and the sample's sequence number within the act, so `247-1` is the first sample of act 247. All sanitary-epidemiological laboratories in the country work in one LIS, which numbers sampling acts in a single sequence, so the sample number is unique nationwide, not only within one laboratory. Do not send the sequence number (Dalolatnoma tartib raqami) that the laboratory gives the act when it receives it: that number is recorded on the Specimen, in `accessionIdentifier`.
+The sample number is the value of the sample's QR code in the LIS: the code printed on the sample label, such as `S-000985`. Send it exactly as the LIS shows it. All sanitary-epidemiological laboratories in the country work in one LIS, and a sample number must identify one sample nationwide, not only within one laboratory. Do not send the sequence number (Dalolatnoma tartib raqami) that the laboratory gives the act when it receives it: that number is recorded on the Specimen, in `accessionIdentifier`.
 
 Sending a Substance again with the same sample number updates the existing resource instead of creating a new one. When the laboratory deletes the sampling act, set `status` to `entered-in-error`.
 

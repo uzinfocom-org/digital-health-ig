@@ -11,7 +11,7 @@ GET [base]/Substance/[id]/_history
 ```
 **Поиск**
 ```
-GET [base]/Substance?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample%7C247-1
+GET [base]/Substance?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample%7CS-000985
 GET [base]/Substance?code:text=Qatiq
 GET [base]/Substance?category=food&status=active
 ```

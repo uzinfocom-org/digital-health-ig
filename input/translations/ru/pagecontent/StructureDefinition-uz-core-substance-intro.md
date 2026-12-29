@@ -44,13 +44,13 @@ UZ Core Substance фиксирует вещество или конкретну�
   "resourceType": "Substance",
   "meta": { "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-substance"] },
   "identifier": [
-    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "247-1" }
+    { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample", "value": "S-000985" }
   ],
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/medication-manufacturingBatch",
       "extension": [
-        { "url": "assignedManufacturer", "valueReference": { "display": "\"Musaffo sut\" MChJ" } },
+        { "url": "additionalInformation", "valueString": "\"Musaffo sut\" MChJ" },
         { "url": "manufacturingDate", "valueDateTime": "2026-11-20" }
       ]
     }
@@ -63,7 +63,7 @@ UZ Core Substance фиксирует вещество или конкретну�
   "code": { "concept": { "text": "Qatiq" } }
 }
 ```
-Производитель и дата изготовления передаются в расширении HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html). Если в системе-источнике есть только наименование производителя, передайте его в `valueReference.display` и не создавайте ресурс Organization; если производитель известен как организация, сошлитесь на его [UZ Core Organization](StructureDefinition-uz-core-organization.html). `status` и `category` используют коды HL7, узбекские и русские отображаемые названия которых берутся из дополнений DHP, поэтому `display` можно не указывать. Вес или объём пробы фиксируется в `collection.quantity` ресурса Specimen, а не в `quantity` здесь, а `type` ресурса Specimen - это тип образца, например `EFOD` (Environmental, Food) из таблицы HL7 v2 0487, а не код вещества.
+Производитель и дата изготовления передаются в расширении HL7 [manufacturingBatch](https://hl7.org/fhir/extensions/StructureDefinition-medication-manufacturingBatch.html). Передавайте наименование производителя текстом в `additionalInformation`, не добавляя в эту строку ничего другого, и не создавайте для него ресурс Organization. `status` и `category` используют коды HL7, узбекские и русские отображаемые названия которых берутся из дополнений DHP, поэтому `display` можно не указывать. Вес или объём пробы фиксируется в `collection.quantity` ресурса Specimen, а не в `quantity` здесь, а `type` ресурса Specimen - это тип образца, например `EFOD` (Environmental, Food) из таблицы HL7 v2 0487, а не код вещества.
 
 #### Номер пробы {#identifier-slices}
 
@@ -73,7 +73,7 @@ UZ Core Substance фиксирует вещество или конкретну�
 |---|---|---|
 | [Номер санитарной пробы](NamingSystem-uzb-sanitary-sample-number.html) | `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample` | Лабораторная информационная система санитарно-эпидемиологической службы |
 
-Номер пробы - это значение QR-кода пробы в ЛИС: ID акта отбора проб, дефис и порядковый номер пробы в акте, так что `247-1` - первая проба акта 247. Все санитарно-эпидемиологические лаборатории страны работают в одной ЛИС, которая нумерует акты отбора проб единой последовательностью, поэтому номер пробы уникален по всей стране, а не только в пределах одной лаборатории. Не передавайте порядковый номер (Dalolatnoma tartib raqami), который лаборатория присваивает акту при приёме: этот номер записывается в `accessionIdentifier` ресурса Specimen.
+Номер пробы - это значение QR-кода пробы в ЛИС: код, напечатанный на этикетке пробы, например `S-000985`. Передавайте его точно так, как его показывает ЛИС. Все санитарно-эпидемиологические лаборатории страны работают в одной ЛИС, и номер пробы должен указывать на одну пробу по всей стране, а не только в пределах одной лаборатории. Не передавайте порядковый номер (Dalolatnoma tartib raqami), который лаборатория присваивает акту при приёме: этот номер записывается в `accessionIdentifier` ресурса Specimen.
 
 Повторная отправка Substance с тем же номером пробы обновляет существующий ресурс, а не создаёт новый. Если лаборатория удаляет акт отбора пробы, установите `status` в `entered-in-error`.
 
